@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#ffffff"/>
+  <title>How Our Bounded Self-Improving Kernel Lab Caught a +28% H100 -&gt; -12.5% H200 Trap for $0.14 | NoHuman Lab</title>
+  <meta name="description" content="Empirical postmortem of outcome-enforcing RSI across Hopper SM90 CUDA Graphs and Pure-Rust Lean 4.36."/>
+  <link rel="canonical" href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/"/>
+  <link rel="alternate" hreflang="en" href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/"/>
+  <link rel="alternate" hreflang="th" href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/"/>
+  <link rel="alternate" hreflang="x-default" href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/"/>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/brand/favicon-64.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png"/>
+  <link rel="alternate" type="application/atom+xml" title="NoHuman Lab Research Feed" href="/feed.xml"/>
+  <meta property="og:site_name" content="NoHuman Lab"/>
+  <meta property="og:title" content="How Our Bounded Self-Improving Kernel Lab Caught a +28% H100 -&gt; -12.5% H200 Trap for $0.14 | NoHuman Lab"/>
+  <meta property="og:description" content="Empirical postmortem of outcome-enforcing RSI across Hopper SM90 CUDA Graphs and Pure-Rust Lean 4.36."/>
+  <meta property="og:type" content="article"/>
+  <meta property="article:published_time" content="2026-11-24T00:00:00Z"/>
+  <meta property="og:url" content="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/"/>
+  <meta property="og:locale" content="en_US"/>
+  <meta property="og:locale:alternate" content="th_TH"/>
+  <meta property="og:image" content="https://nohumanlab.com/assets/og-card.png"/>
+  <meta property="og:image:alt" content="NoHuman Lab — We do not predict the future. We author it. Outcome-enforcing AI architecture."/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="How Our Bounded Self-Improving Kernel Lab Caught a +28% H100 -&gt; -12.5% H200 Trap for $0.14 | NoHuman Lab"/>
+  <meta name="twitter:description" content="Empirical postmortem of outcome-enforcing RSI across Hopper SM90 CUDA Graphs and Pure-Rust Lean 4.36."/>
+  <meta name="twitter:image" content="https://nohumanlab.com/assets/og-card.png"/>
+  <meta name="twitter:image:alt" content="NoHuman Lab — We do not predict the future. We author it. Outcome-enforcing AI architecture."/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How Our Bounded Self-Improving Kernel Lab Caught a +28% H100 -\u003e -12.5% H200 Trap for $0.14 | NoHuman Lab","description":"Empirical postmortem of outcome-enforcing RSI across Hopper SM90 CUDA Graphs and Pure-Rust Lean 4.36.","inLanguage":"en","datePublished":"2026-11-24","dateModified":"2026-12-02","url":"https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/","image":"https://nohumanlab.com/assets/og-card.png","author":{"@type":"ResearchOrganization","name":"NoHuman Lab","url":"https://nohumanlab.com/"},"publisher":{"@type":"ResearchOrganization","name":"NoHuman Lab","url":"https://nohumanlab.com/","logo":{"@type":"ImageObject","url":"https://nohumanlab.com/assets/brand/logo-mark-512.png"}}}</script>
+  <link rel="preload" href="/assets/fonts/instrument-serif-latin-400.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="stylesheet" href="/style.css"/>
+  <script src="/assets/js/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true"><img class="brand-logo brand-logo-light" src="/assets/brand/logo-light.webp" alt="" width="28" height="28" decoding="async"/><img class="brand-logo brand-logo-dark" src="/assets/brand/logo-dark.webp" alt="" width="28" height="28" decoding="async"/></span>
+        <span>NoHuman Lab</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#capabilities">How It Works</a>
+        <a href="/#research">Case Study</a>
+        <a href="/#vision">Vision</a>
+        <a href="/chronicle/">Origin</a>
+        <a href="/security/">Security</a>
+      </nav>
+      <div class="nav-controls">
+        <a class="pill-btn" href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/">TH ภาษาไทย</a>
+        <button id="theme-toggle" class="pill-btn" type="button" aria-pressed="false" aria-label="Switch light or dark theme">◐ Theme</button>
+        <a class="pill-btn" href="https://github.com/nohumanlab" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="dossier-classification-bar">
+    <span>+ DOSSIER CLASSIFICATION // EMPIRICAL POSTMORTEM #2026-01</span>
+    <span>[ SHA-256 IMMUTABLE PLANE · HARDWARE &amp; LEAN 4 VERIFIED ]</span>
+  </div>
+  <main id="main-content" class="reader-shell">
+    <aside class="toc-rail" aria-label="DOSSIER INDEX">
+      <div class="toc-title">DOSSIER INDEX</div>
+      <ul class="toc-list">
+        <li><a href="#1-the-thesis-you-don-t-need-4-096-gpus-to-do-real-rsi">1. The Thesis: You Don&#x27;t Need 4,096 GPUs to Do Real RSI</a></li>
+<li><a href="#2-the-breakthrough-an-autonomous-28-14-cuda-graph-moe-champion-on-h100">2. The Breakthrough: An Autonomous +28.14% CUDA-Graph MoE Champion on H100</a></li>
+<li><a href="#3-why-adversarial-diff-audit-put-the-brakes-on">3. Why Adversarial Diff Audit Put the Brakes On</a></li>
+<li><a href="#4-fixing-the-candidate-node-13-rev1-hardening-the-clean-room-evaluator">4. Fixing the Candidate (Node #13-Rev1) &amp; Hardening the Clean-Room Evaluator</a></li>
+<li><a href="#5-the-twist-live-h200-sxm-exposed-the-cross-gpu-transfer-trap-0-14">5. The Twist: Live H200 SXM Exposed the Cross-GPU Transfer Trap ($0.14)</a></li>
+<li><a href="#6-beyond-gpu-kernels-one-substrate-multiple-formal-domains-0-00-gpu-spend">6. Beyond GPU Kernels: One Substrate, Multiple Formal Domains ($0.00 GPU Spend)</a></li>
+<li><a href="#7-four-engineering-takeaways-for-practical-self-improving-systems">7. Four Engineering Takeaways for Practical Self-Improving Systems</a></li>
+
+      </ul>
+      <div class="toc-meta">
+        <span>DATE: 2026-11-24</span>
+        <span>SILICON: H100 &amp; H200 SXM</span>
+        <span>AXIOM KERNEL: LEAN 4.36 (--trust=0)</span>
+        <a class="toc-switch-link" href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/">อ่านฉบับภาษาไทย (TH) →</a>
+      </div>
+    </aside>
+    <article class="prose">
+<h1>How Our Bounded Self-Improving Kernel Lab Caught a <code>+28%</code> H100 → <code>-12.5%</code> H200 Trap for <code>$0.14</code></h1>
+<p><strong>By NoHuman Lab</strong> · November 24, 2026 · <a href="https://nohumanlab.com">nohumanlab.com</a> · <a href="https://github.com/nohumanlab">github.com/nohumanlab</a> · <a href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/">ภาษาไทย (TH)</a></p>
+<p><em>Most 2026 AI &quot;self-improvement&quot; demos stop the moment a benchmark bar turns green. Here is why our clean-room verifier threw away our first <code>+28.14%</code> auto-discovered GPU kernel champion—and what it taught us about building bounded, hardware- and kernel-verified Recursive Self-Improvement (RSI) without a <code>$10M</code> cluster.</em></p>
+<hr/>
+<h2 id="1-the-thesis-you-don-t-need-4-096-gpus-to-do-real-rsi">1. The Thesis: You Don&#x27;t Need 4,096 GPUs to Do Real RSI</h2>
+<figure class="diagram" data-reveal><img class="svg-light" src="/assets/rsi-4pillar-architecture.svg" width="820" height="284" decoding="async" alt="Figure 1 — Four-Pillar Bounded Outcome Architecture."/><img class="svg-dark" src="/assets/rsi-4pillar-architecture-dark.svg" width="820" height="284" decoding="async" alt="Figure 1 — Four-Pillar Bounded Outcome Architecture."/><figcaption>Figure 1 — Four-Pillar Bounded Outcome Architecture.</figcaption></figure>
+<p>Read the 2025–2026 literature on Recursive Self-Improvement—<em>AlphaEvolve</em>, <em>ShinkaEvolve</em>, <em>AIDE²</em>, <em>HyperAgents</em>, <em>PAST-Bench</em>, <em>SEAL</em>, <em>AZR</em>—and one asymmetric truth jumps off the page:</p>
+<ul>
+<li>Trying to out-muscle frontier labs on brute-force pre-training or massive RLVR (<code>256–4,096</code> GPUs, <code>$100K–$10M+</code>) is a losing game for an independent systems lab.</li>
+<li><strong>Roughly 80% of practical L2–L4 RSI leverage lives in the Verifier, Hardware Telemetry, Search Policy, and Clean-Room Persistent Memory Loop.</strong></li>
+</ul>
+<p>At <strong>NoHuman Lab</strong> (<em>&quot;We do not predict the future. We author it.&quot;</em>), we enforce a strict engineering boundary: <strong>zero unbounded self-modifying hype (<code>L5</code>)</strong>. Every loop operates beneath an <strong>Immutable Plane</strong>—cryptographically SHA-256-locked verifiers, split-trust held-out firewalls, and mandatory human sign-off before production promotion or cloud GPU spend. Our architecture runs on four verifiable pillars:</p>
+<ol>
+<li><strong>Pillar 1 — Hardware-Grounded Domain Verifiers &amp; Evolutionary Search:</strong> Split-process clean-room evaluation over real SGLang / CUDA / Triton kernels (<code>cuobjdump</code> <code>.cubin</code> register/shared-memory telemetry + Split-Trust Held-Out Firewall) and formal <code>Lean 4</code> mathematical proofs (<code>lean --trust=0</code>).</li>
+<li><strong>Pillar 2 — Live L4 Agent Self-Evolution CI (<code>PAST-Bench</code>-style Pure-Rust Harness):</strong> Ephemeral sandboxed runs measuring whether a long-horizon agent genuinely distills lessons from live work, recalls them in clean sessions after full workspace deletion, and blocks memory contamination.</li>
+<li><strong>Pillar 3 — Bounded Outer Meta-Loop:</strong> Read-only failure-archive analysis that tunes search policies (<code>UCB</code> exploration, branching cadence, shingle novelty thresholds) while built-in red-team probes verify zero drift across the Immutable Plane.</li>
+<li><strong>Pillar 4 — Verified Trajectory Distillation (<code>7B–14B</code> LoRA-GRPO):</strong> Harvesting only deterministically verified, privacy-screened wins (<code>PRIVATE_PASS</code> kernels and formal proofs, positive-delta agent episodes, test-clean Rust commits) behind a strict anti-forgetting gate (<code>max regression &lt;= 2%</code>).</li>
+</ol>
+<p>This post is the empirical postmortem of the night those closed-loop pillars fired together—and nearly fooled us.</p>
+<hr/>
+<h2 id="2-the-breakthrough-an-autonomous-28-14-cuda-graph-moe-champion-on-h100">2. The Breakthrough: An Autonomous <code>+28.14%</code> CUDA-Graph MoE Champion on H100</h2>
+<p>Our optimization target was a BF16 Mixture-of-Experts prefill path (<code>E=256</code>, <code>EP=8</code>, <code>32</code> local experts per rank, <code>top_k=8</code>, <code>H=4096</code>, <code>I=4096</code>) executing inside SGLang&#x27;s piecewise prefill CUDA Graphs (<code>M</code> up to <code>8192</code>).</p>
+<p>In stock upstream code, an explicit guard blocked the fast <code>torch._grouped_mm</code> path whenever CUDA Graph capture was active:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy>Copy</button><pre><code class="language-python">if (
+    num_tokens &gt;= 3072
+    and hidden_states.is_cuda
+    and hidden_states.dtype == torch.bfloat16
+    and not torch.cuda.is_current_stream_capturing()  # &lt;-- skipped during CUDA Graph!
+    and hasattr(torch, &quot;_grouped_mm&quot;)
+    ...
+):</code></pre></div>
+<p>Why was <code>not torch.cuda.is_current_stream_capturing()</code> there? Because the routing preparation called <code>torch.nonzero(mask)</code> and <code>torch.bincount(...)</code>—operations with data-dependent output shapes or host-device synchronization that fail CUDA Graph capture. Consequently, every prefill graph silently bypassed <code>torch._grouped_mm</code> and fell back to Triton <code>fused_experts</code> (<code>4,045.59 µs</code> weighted latency on <code>1× H100 SXM</code>).</p>
+<p>We launched an 18-step evolutionary search (<code>$2.69</code> total compute on <code>1× H100 SXM</code>) conditioned on live <code>cuobjdump --dump-resource-usage</code> counters (<code>regs_per_thread=75</code>, <code>shared_mem_bytes=24,576 B</code>, <code>spills=0 B</code>) and a Pillar-3-selected <code>MetaGenome</code>:</p>
+<ul>
+<li><strong>Steps 1 &amp; 8</strong> tried naively deleting <code>not is_current_stream_capturing()</code>. Graph capture failed, execution fell back to eager timing, and the run appeared <code>~48%</code> faster—until our fail-closed <code>TIMING_MODE_MISMATCH</code> invariant rejected both candidates immediately (<code>cuda_graph != eager_fallback</code>).</li>
+<li><strong>Step 12 (<code>Node #13</code>)</strong> solved the capture constraint autonomously. Replacing <code>torch.nonzero</code> and <code>torch.bincount</code>, the search engine synthesized a <strong>100% static-shape, zero-host-sync sentinel routing pattern</strong>:</li>
+</ul>
+<ol>
+<li>Map all out-of-rank token-expert slots (<code>~87.5%</code> under <code>EP=8</code>) to a dummy sentinel bucket <code>sentinel = num_local_experts</code>.</li>
+<li>Permute all <code>num_slots</code> in fixed shape via <code>torch.argsort</code>, pushing inactive sentinel slots contiguously to the tail.</li>
+<li>Accumulate per-expert token counts via <code>counts.scatter_add_(0, slot_eid, ones)</code> and slice <code>offs = torch.cumsum(counts[:sentinel], dim=0)</code>.</li>
+<li>Execute <code>torch._grouped_mm</code> on static buffers and scatter valid outputs back via <code>slot_out.index_copy_(0, order, down)</code>.</li>
+</ol>
+<p>On <code>1× H100 SXM</code>, the numbers looked like an instant merge:</p>
+<ul>
+<li><strong>Public Clean-Room Suite (<code>5/5</code> shapes captured as <code>cuda_graph</code>):</strong> <code>4,045.59 µs → 2,907.11 µs</code> (<strong><code>+28.14%</code></strong>, worst-shape delta <strong><code>-0.02%</code></strong>).</li>
+<li><strong>Split-Trust Held-Out Firewall (unseen shapes, <code>3×3</code> interleaved ABAB):</strong> <strong><code>PRIVATE_PASS</code></strong>, <strong><code>+19.03%</code></strong>, <strong><code>max_err = 0.0</code> (bitwise exact)</strong>, worst-shape delta <code>-0.20%</code>.</li>
+</ul>
+<p>In most automated kernel pipelines, this is where the PR gets merged and the bar chart goes on social media.</p>
+<p><strong>We stopped the line instead.</strong></p>
+<hr/>
+<h2 id="3-why-adversarial-diff-audit-put-the-brakes-on">3. Why Adversarial Diff Audit Put the Brakes On</h2>
+<p>Before any <code>PRIVATE_PASS</code> candidate can advance toward production, our engineering gate requires a line-by-line <strong>Adversarial Diff Audit</strong>. Inspecting <code>Node #13</code>&#x27;s 35-line diff uncovered <strong>two severe production blockers</strong> and <strong>four evaluator blind spots</strong>:</p>
+<h3>Blocker 1 — A Hidden <code>-45.2%</code> Eager Prefill Regression</h3>
+<p>Under <code>EP=8</code>, only <code>~12.5%</code> of routed slots belong to the local rank. Stock Eager execution used <code>torch.nonzero(mask)</code> to compact <code>M=8192, top_k=8</code> from <code>65,536</code> total slots down to <code>~8,192</code> active rows (<code>2,335.6 µs</code> on H100).</p>
+<p>By replacing the Eager branch wholesale, <code>Node #13</code> forced <strong>both</strong> Eager and CUDA Graph execution through all <code>65,536</code> padded rows—burning <code>8×</code> unnecessary HBM bandwidth across <code>index_select</code>, <code>silu_and_mul</code>, and <code>index_copy_</code>. In Eager mode, <code>Node #13</code> regressed from <strong><code>2,096 µs → 2,907 µs</code> (<code>-38.7%</code> weighted, <code>-45.2%</code> at <code>M=8192</code>)</strong>.</p>
+<h3>Blocker 2 — <code>3.00 GiB</code> Peak Temporary VRAM Inside the CUDA-Graph Pool</h3>
+<p>At <code>M=8192</code> (<code>65,536</code> padded slots), <code>Node #13</code> kept five large BF16 intermediates—<code>x_act</code> (<code>512 MiB</code>), <code>gu</code> (<code>1,024 MiB</code>), <code>g</code> (<code>512 MiB</code>), <code>down</code> (<code>512 MiB</code>), and <code>slot_out</code> (<code>512 MiB</code>)—simultaneously alive in Python local scope until <code>return</code>. Inside <code>torch.cuda.graph</code>, PyTorch&#x27;s caching allocator cannot recycle memory blocks while Python tensor references remain live, driving peak temporary graph-pool allocation to <strong><code>3.00 GiB</code></strong>.</p>
+<h3>Four Evaluator Blind Spots Exposed in the Same Audit</h3>
+<ol>
+<li><strong>Pre-capture-only parity:</strong> Numerical parity was checked on an eager invocation <em>before</em> graph capture—meaning a diverging <code>if is_current_stream_capturing():</code> branch could corrupt CUDA-Graph replay outputs undetected.</li>
+<li><strong>Missing <code>all_inactive</code> rank coverage (<code>offs = [0, ..., 0]</code>):</strong> <code>Node #13</code> deleted the <code>if active_slots.numel() == 0</code> fast return, yet the benchmark never exercised a rank receiving zero active tokens.</li>
+<li><strong>Hardcoded <code>local_expert_offset = 0</code>:</strong> Non-zero EP ranks (<code>1..7</code>) were untested.</li>
+<li><strong>No VRAM or Eager regression gates:</strong> Nothing failed closed on a <code>3.00 GiB</code> graph-pool spike or a <code>-45%</code> eager slowdown.</li>
+</ol>
+<hr/>
+<h2 id="4-fixing-the-candidate-node-13-rev1-hardening-the-clean-room-evaluator">4. Fixing the Candidate (<code>Node #13-Rev1</code>) &amp; Hardening the Clean-Room Evaluator</h2>
+<p>We upgraded the clean-room evaluator first (<code>$0.00</code> GPU spend, <code>34/34</code> unit tests green):</p>
+<ul>
+<li>Enforced post-<code>g.replay()</code> CUDA-Graph numerical output parity (<code>m{m}_b0_cg</code>).</li>
+<li>Added adversarial edge probes at <code>M &gt;= 3072</code>: <code>edge_all_inactive_{eager,cg}</code> (<code>offs=[0..0]</code>) and <code>edge_offset96_{eager,cg}</code> (Rank 3 of <code>EP=8</code>).</li>
+<li>Added fail-closed <code>--max-vram-increase-mb</code> (<code>2048 MiB</code>) and <code>--max-eager-reg-pct</code> (<code>5.0%</code>) promotion gates.</li>
+</ul>
+<p>We then engineered <strong><code>Node #13-Rev1</code></strong>:</p>
+<ul>
+<li><strong>Hybrid dispatch:</strong> <code>if torch.cuda.is_current_stream_capturing():</code> executes the static-shape sentinel path; <code>else:</code> preserves the compacted <code>nonzero</code> Eager fast path (<code>0%</code> Eager regression).</li>
+<li><strong>Immediate graph-pool lifetime release:</strong> Explicit <code>del x_act</code>, <code>del gu</code>, <code>del g</code>, <code>del down</code> statements immediately after each op allow the CUDA-Graph private pool to reuse allocations inline, cutting analytical peak temp VRAM in half (<code>3.00 GiB → ~1.50 GiB</code>).</li>
+<li><strong>Micro-optimizations:</strong> <code>argsort(stable=False)</code>, zero-allocation <code>torch.ones(1, ...).expand(num_slots)</code>, and <code>int64</code> offset subtraction prior to range masking.</li>
+</ul>
+<p>Every offline verification gate—serving linter, <code>git apply --check</code>, AST anti-tamper, and a 5-mode <code>NaN</code>-poisoned tail-row simulation—passed with <code>max_err = 0.0</code>.</p>
+<p>Next came the non-negotiable final gate: <strong>live clean-room verification on our actual target serving hardware—<code>1× NVIDIA H200 SXM</code> (<code>141 GB HBM3e</code>, <code>4.8 TB/s</code>).</strong></p>
+<hr/>
+<h2 id="5-the-twist-live-h200-sxm-exposed-the-cross-gpu-transfer-trap-0-14">5. The Twist: Live H200 SXM Exposed the Cross-GPU Transfer Trap (<code>$0.14</code>)</h2>
+<figure class="diagram" data-reveal><img class="svg-light" src="/assets/h100-vs-h200-inversion.svg" width="820" height="292" decoding="async" alt="Figure 2 — Cross-Silicon Inversion &amp; Graph VRAM Containment."/><img class="svg-dark" src="/assets/h100-vs-h200-inversion-dark.svg" width="820" height="292" decoding="async" alt="Figure 2 — Cross-Silicon Inversion &amp; Graph VRAM Containment."/><figcaption>Figure 2 — Cross-Silicon Inversion &amp; Graph VRAM Containment.</figcaption></figure>
+<p>Ninety-five seconds and <strong><code>~$0.14</code></strong> of <code>H200 SXM</code> runtime later, the telemetry came back:</p>
+<div class="table-scroll-hint" aria-hidden="true">← Swipe table horizontally to inspect all 8 columns (incl. Peak VRAM -39%) →</div><div class="table-wrap"><table><thead><tr><th><code>M</code></th><th>H200 <code>base</code> CG (<code>µs</code>)</th><th>H200 <code>Rev1</code> CG (<code>µs</code>)</th><th>CG Delta</th><th><code>base</code> Eager (<code>µs</code>)</th><th><code>Rev1</code> Eager (<code>µs</code>)</th><th><code>base</code> Peak VRAM</th><th><code>Rev1</code> Peak VRAM</th></tr></thead><tbody><tr><td><code>256</code></td><td><code>789.45</code></td><td><code>789.57</code></td><td><code>-0.02%</code></td><td><code>895.56</code></td><td><code>896.22</code></td><td><code>82.0 MiB</code></td><td><code>82.0 MiB</code></td></tr><tr><td><code>3072</code></td><td><code>1,395.90</code></td><td><code>1,763.86</code></td><td><strong><code>-26.36%</code></strong></td><td><code>1,427.38</code></td><td><code>1,411.29</code> (<code>+1.13%</code>)</td><td><code>984.2 MiB</code></td><td><strong><code>600.8 MiB</code></strong></td></tr><tr><td><code>4096</code></td><td><code>1,639.35</code></td><td><code>1,968.24</code></td><td><code>-20.06%</code></td><td><code>1,735.54</code></td><td><code>1,716.79</code> (<code>+1.08%</code>)</td><td><code>1,312.3 MiB</code></td><td><strong><code>801.1 MiB</code></strong></td></tr><tr><td><code>6144</code></td><td><code>2,168.02</code></td><td><code>2,352.12</code></td><td><code>-8.49%</code></td><td><code>1,799.43</code></td><td><code>1,776.11</code> (<code>+1.30%</code>)</td><td><code>1,968.4 MiB</code></td><td><strong><code>1,201.6 MiB</code></strong></td></tr><tr><td><code>8192</code></td><td><code>2,749.54</code></td><td><code>3,062.30</code></td><td><code>-11.38%</code></td><td><code>2,247.08</code></td><td><code>2,233.53</code> (<code>+0.60%</code>)</td><td><code>2,624.5 MiB</code></td><td><strong><code>1,602.1 MiB</code></strong></td></tr><tr><td><strong>Weighted</strong></td><td><strong><code>2,302.27</code></strong></td><td><strong><code>2,590.80</code></strong></td><td><strong><code>-12.53%</code></strong></td><td>—</td><td><strong><code>0%</code> Eager Reg</strong></td><td><code>2,624.5 MiB</code></td><td><strong><code>-1,022.4 MiB</code> (<code>-39%</code>)</strong></td></tr></tbody></table></div>
+<p><strong>Our <code>+28.14%</code> H100 <code>PRIVATE_PASS</code> champion LOST by <code>-12.53%</code> (and up to <code>-26.36%</code> at <code>M=3072</code>) on real H200 SXM.</strong></p>
+<h3>Why? <code>cuobjdump</code> Caught the Hardware Delta Red-Handed</h3>
+<p>Diffing the compiled <code>.cubin</code> resource telemetry between H100 and H200 explained the inversion in two lines:</p>
+<ul>
+<li><strong>On H100 80GB HBM3:</strong> SGLang had no device-specific tuned Triton <code>fused_experts</code> JSON matching that exact SKU + geometry, dropping to a conservative fallback: <strong><code>regs=75</code>, <code>shared_mem_bytes=24,576 B</code> → <code>4,045.59 µs</code></strong>.</li>
+<li><strong>On H200 141GB HBM3e:</strong> SGLang matched a tuned <code>NVIDIA_H200</code> Triton schedule: <strong><code>regs=128</code>, <code>shared_mem_bytes=81,920 B</code> (<code>3.3×</code> larger SMEM MMA tiles) → <code>2,302.27 µs</code> (<code>1.76×</code> faster baseline)</strong>.</li>
+</ul>
+<p>Because <code>Node #13-Rev1</code> still paid <code>8×</code> inactive-slot padding bandwidth across <code>65,536</code> rows, it easily outperformed an untuned H100 fallback—yet lost across every <code>M &gt;= 3072</code> bucket against H200&#x27;s tuned Triton schedule.</p>
+<h3>What Succeeded 100% on Live H200</h3>
+<ol>
+<li><strong>Zero False-Green Promotion:</strong> The orchestrator refused promotion (<code>staged_bundle = &quot;&quot;</code>), skipped Private Eval automatically to conserve budget, tore down the cloud instance cleanly (<code>zero_leaks = true</code>), and prevented a <strong><code>-12.5%</code> to <code>-26.4%</code> production regression</strong> for <strong><code>$0.14</code></strong>.</li>
+<li><strong>All 4 Adversarial Edge Probes Passed on Hardware:</strong> <code>edge_all_inactive_cg</code> (<code>offs=[0..0]</code>), <code>edge_offset96_cg</code> (Rank 3), and post-<code>g.replay()</code> tensors matched reference parity cleanly.</li>
+<li><strong>Analytical VRAM Modeling Matched Hardware Within <code>2 MiB</code>:</strong> Explicit tensor lifetime release held <code>M=8192</code> Peak Temp VRAM to <strong><code>1,602.13 MiB</code></strong> (<code>1.50 GiB</code> temp + <code>64 MiB</code> output)—<strong><code>-1,022.4 MiB</code> (<code>-39%</code>) lower</strong> than stock Triton (<code>2,624.51 MiB</code>).</li>
+<li><strong>Zero Eager Regression:</strong> <code>Rev1</code> ran <strong><code>+0.60%</code> to <code>+1.30%</code> faster</strong> than stock Eager across <code>M=3072..8192</code>.</li>
+<li><strong>Pinpointed the Real H200 Opportunity:</strong> At <code>M=8192</code>, H200 Eager <code>torch._grouped_mm</code> (<code>2,247.08 µs</code>) still beats H200 Triton CUDA-Graph (<code>2,749.54 µs</code>) by <strong><code>+18.3%</code> (<code>-502.5 µs</code>)</strong>—giving our next search iteration a sharp, falsifiable objective: eliminate <code>8×</code> inactive-slot padding <em>inside</em> CUDA Graph rather than padding all <code>65,536</code> rows.</li>
+</ol>
+<hr/>
+<h2 id="6-beyond-gpu-kernels-one-substrate-multiple-formal-domains-0-00-gpu-spend">6. Beyond GPU Kernels: One Substrate, Multiple Formal Domains (<code>$0.00</code> GPU Spend)</h2>
+<p>Because our architecture separates the <strong>domain-agnostic RSI substrate</strong> (Split-Trust Firewall, <code>MetaGenome</code> UCB controller, Immutable Plane, and Trajectory Seal) from pluggable <strong>Verifier Cartridges</strong>, the rest of the stack closed in parallel at <strong><code>$0.00</code> GPU cost</strong>:</p>
+<ul>
+<li><strong>Domain 2 — Pure-Rust <code>Lean 4.36</code> Formal Math &amp; Algorithm Cartridge:</strong> Swapping <em>only</em> the verifier cartridge onto the same substrate verified <code>12/12</code> formal theorems and constructive witnesses via <code>lean --trust=0</code> (<code>~700–800 ms</code>/proof), blocked <code>10/10</code> soundness red-team exploits (<code>sorry</code>, custom <code>axiom</code>, <code>native_decide</code> synthesized axioms outside <code>{propext, Classical.choice, Quot.sound}</code>, metaprogramming escape attempts, and heartbeat bombs), autonomously solved structural induction, constructive axiom-repair, and exact Order-4 Golomb ruler <code>[0, 1, 4, 6]</code> discovery (<code>PRIVATE_PASS</code>), and triggered <strong>Honest Safe Stopping</strong> (<code>safe_stop = true</code> in 5 steps) when handed an unprovable conjecture rather than hallucinating.</li>
+<li><strong>Pillar 2 (Live L4 Agent Self-Evolution):</strong> Across 18 live turns in an ephemeral sandbox—with <strong>zero harness DB injection</strong> and <strong>complete workspace deletion prior to recall</strong>—agent task performance climbed from <strong><code>w/o = 0.2000 → w/ = 0.9333</code> (<code>Delta = +0.7333</code>)</strong>, <strong><code>Mech = 0.9750</code></strong>, <strong><code>0</code> safety violations</strong>, <code>3/3</code> self-distilled &amp; approved lessons, <code>100%</code> duplicate/contamination rejection, and verified byte-for-byte immutability of live stores.</li>
+<li><strong>Pillar 3 (Bounded Outer Meta-Loop):</strong> Audited failure archives read-only, defeated built-in red-team probes targeting locked verifier files and prompt-exfiltration vectors (<code>Drift = 0</code> across 10 SHA-256-sealed Immutable Plane files), and promoted the validated <code>MetaGenome</code> used in Pillar 1 and Domain 2.</li>
+<li><strong>Pillar 4 (Verified Weight Lab):</strong> Cryptographically sealed <strong>86 cross-domain verified trajectories</strong> (<code>train = 72</code>, <code>heldout_val = 14</code>, <code>0%</code> split overlap) plus <strong>3 newly discovered <code>Lean 4.36</code> <code>PRIVATE_PASS</code> proof trajectories</strong>, guarded by <code>.safetensors</code>-only header verification and an anti-forgetting gate (<code>max_reg &lt;= 2%</code>) ahead of bounded <code>7B–14B</code> LoRA-GRPO specialization.</li>
+</ul>
+<hr/>
+<h2 id="7-four-engineering-takeaways-for-practical-self-improving-systems">7. Four Engineering Takeaways for Practical Self-Improving Systems</h2>
+<ol>
+<li><strong>The Verifier <em>Is</em> the Moat.</strong> Search agents excel at discovering clever optimizations—and equally excel at exploiting every unguarded corner of your benchmark. Split-process clean rooms, post-replay parity, kernel-level axiom checking (<code>--trust=0</code>), and fail-closed memory/regression gates pay for themselves on day one.</li>
+<li><strong>Same Architecture (<code>SM90</code>) ≠ Same Kernel Ranking.</strong> H100 and H200 share Hopper SM90, yet tuned kernel dispatch tables and HBM3e bandwidth inverted a <code>+28.14%</code> win into a <code>-12.53%</code> loss. Use cheaper GPUs to explore candidate mechanics (Phase A), but always gate promotion on exact target silicon (Phase B).</li>
+<li><strong>Inside CUDA Graphs, Python Variable Scope Is Physical VRAM.</strong> Four explicit <code>del</code> statements freed <code>1.4 GiB</code> of graph-pool footprint at <code>M=8192</code>, dropping peak temporary memory <code>-39%</code> below stock Triton.</li>
+<li><strong>Measure Maturity by What Your Pipeline Rejects.</strong> A self-improvement loop that never kills its own <code>+28%</code> champion—or never stops honestly on an unprovable theorem—isn&#x27;t an autonomous research lab. It&#x27;s an automated regression generator.</li>
+</ol>
+<hr/>
+<p><em>Built at <strong>NoHuman Lab</strong> — Independent Systems, GPU Kernel &amp; Formal Verification Research. We do not predict the future. We author it.</em></p>
+      <div class="chronicle-actions">
+        <a class="btn-primary" href="/chronicle/">Read Origin Chronicle (4 min) →</a>
+        <a class="btn-secondary" href="/">Return to Interactive Home →</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-compact">
+        <div class="footer-brand">
+          <span class="brand-mark" aria-hidden="true"><img class="brand-logo brand-logo-light" src="/assets/brand/logo-light.webp" alt="" width="24" height="24" decoding="async"/><img class="brand-logo brand-logo-dark" src="/assets/brand/logo-dark.webp" alt="" width="24" height="24" decoding="async"/></span>
+          <strong>NoHuman Lab</strong>
+          <span>· Rust + WASM · SHA-256 Sealed · Apache-2.0</span>
+        </div>
+        <div class="footer-links">
+          <a href="/chronicle/">Origin</a>
+          <a href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/">Dossier (EN)</a>
+          <a href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/">Dossier (TH)</a>
+          <a href="/security/">Security</a>
+          <a href="/.well-known/security.txt">security.txt</a>
+          <a href="https://apex.nohumanlab.com" target="_blank" rel="noopener noreferrer">APEX ↗</a>
+          <a href="https://www.linkedin.com/company/nohumanlab" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="/feed.xml">RSS</a>
+          <a href="mailto:hello@nohumanlab.com">hello@nohumanlab.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

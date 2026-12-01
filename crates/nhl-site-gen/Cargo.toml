@@ -1,0 +1,17 @@
+[package]
+name = "nhl-site-gen"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Pure-std Rust static site generator, WASM bundler, PNG rasterizer, and OPSEC verifier for nohumanlab.com"
+
+[dependencies]
+rehoboam-wasm = { workspace = true }
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "nhl-site-gen"
+path = "src/main.rs"

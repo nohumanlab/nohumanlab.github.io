@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="292" viewBox="0 0 820 292">
+  <rect width="820" height="292" fill="#080808"/>
+
+  <!-- Left Twin Card: Execution Latency (x=0..398, inner x=24..374, width=350) -->
+  <rect x="0" y="6" width="398" height="280" rx="14" fill="#121212"/>
+  <text x="24" y="36" fill="#b0b0ac" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600">EXECUTION TIME (µs · SHORTER = FASTER)</text>
+
+  <text x="24" y="70" fill="#b0b0ac" font-family="Geist Mono, monospace" font-size="10.5">Lab Chip Baseline (H100)</text>
+  <text x="374" y="70" fill="#b0b0ac" font-family="Geist Mono, monospace" font-size="10.5" text-anchor="end">4,045.6 µs</text>
+  <rect x="24" y="78" width="350" height="11" rx="4" fill="#1e1e1c"/>
+  <rect x="24" y="78" width="350" height="11" rx="4" fill="#5c5c56"/>
+
+  <text x="24" y="122" fill="#f5f5f3" font-family="Geist Mono, monospace" font-size="10.5">AI Lab Claim (+28.1%)</text>
+  <text x="374" y="122" fill="#f5f5f3" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600" text-anchor="end">2,907.1 µs</text>
+  <rect x="24" y="130" width="350" height="11" rx="4" fill="#1e1e1c"/>
+  <rect x="24" y="130" width="251" height="11" rx="4" fill="#8e8e88"/>
+
+  <text x="24" y="174" fill="#f5f5f3" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600">Prod Baseline (Tuned H200)</text>
+  <text x="374" y="174" fill="#f5f5f3" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700" text-anchor="end">2,302.3 µs</text>
+  <rect x="24" y="182" width="350" height="11" rx="4" fill="#1e1e1c"/>
+  <rect x="24" y="182" width="199" height="11" rx="4" fill="#f5f5f3"/>
+
+  <text x="24" y="226" fill="#ef4444" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700">AI Patch in Prod (BLOCKED)</text>
+  <text x="374" y="226" fill="#ef4444" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700" text-anchor="end">2,590.8 µs (-12.5%)</text>
+  <rect x="24" y="234" width="350" height="11" rx="4" fill="#1e1e1c"/>
+  <rect x="24" y="234" width="224" height="11" rx="4" fill="#ef4444"/>
+
+  <!-- Right Twin Card: Memory Footprint (x=422..820, inner x=446..796, width=350) -->
+  <rect x="422" y="6" width="398" height="280" rx="14" fill="#121212"/>
+  <text x="446" y="36" fill="#b0b0ac" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600">PEAK MEMORY FOOTPRINT (MiB · SHORTER = LEANER)</text>
+
+  <text x="446" y="70" fill="#ef4444" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700">Unchecked AI Patch (Leak)</text>
+  <text x="796" y="70" fill="#ef4444" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700" text-anchor="end">3,072.0 MiB</text>
+  <rect x="446" y="78" width="350" height="11" rx="4" fill="#1e1e1c"/>
+  <rect x="446" y="78" width="350" height="11" rx="4" fill="#ef4444"/>
+
+  <text x="446" y="122" fill="#b0b0ac" font-family="Geist Mono, monospace" font-size="10.5">Standard Baseline (Triton)</text>
+  <text x="796" y="122" fill="#b0b0ac" font-family="Geist Mono, monospace" font-size="10.5" text-anchor="end">2,624.5 MiB</text>
+  <rect x="446" y="130" width="350" height="11" rx="4" fill="#1e1e1c"/>
+  <rect x="446" y="130" width="299" height="11" rx="4" fill="#5c5c56"/>
+
+  <text x="446" y="174" fill="#f5f5f3" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600">Target Safety Budget</text>
+  <text x="796" y="174" fill="#f5f5f3" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600" text-anchor="end">2,048.0 MiB</text>
+  <rect x="446" y="182" width="350" height="11" rx="4" fill="#1e1e1c"/>
+  <rect x="446" y="182" width="233" height="11" rx="4" fill="#8e8e88"/>
+
+  <text x="446" y="226" fill="#f5f5f3" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700">Our Enforced Gate (-39.0%)</text>
+  <text x="796" y="226" fill="#f5f5f3" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700" text-anchor="end">1,602.1 MiB</text>
+  <rect x="446" y="234" width="350" height="11" rx="4" fill="#1e1e1c"/>
+  <rect x="446" y="234" width="182" height="11" rx="4" fill="#f5f5f3"/>
+</svg>

@@ -1,0 +1,38 @@
+name: Verify Sovereign Site & SHA-256 Manifest
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Pure-Std Rust + V8 WASM + SHA-256 Integrity
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Install stable Rust toolchain
+        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          components: clippy
+
+      - name: Enforce zero-warning Clippy gate
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Rebuild site deterministically
+        run: cargo run --release -p nhl-site-gen
+
+      - name: Run integrity, Strict-CSP, JSON-LD, OPSEC, and V8 WASM tests
+        run: cargo test --workspace
+
+      - name: Verify FIPS 180-4 MANIFEST.sha256 digests
+        run: sha256sum -c MANIFEST.sha256
+
+      - name: Assert deterministic zero-diff build output
+        run: git diff --exit-code

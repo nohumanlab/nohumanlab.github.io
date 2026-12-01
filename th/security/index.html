@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#ffffff"/>
+  <title>มาตรฐานความปลอดภัยและการพิสูจน์ผล | NoHuman Lab</title>
+  <meta name="description" content="การตรวจสอบซ้ำระดับ SHA-256 นโยบาย Strict Zero-Inline CSP และช่องทางเปิดเผยช่องโหว่ตามมาตรฐาน RFC 9116"/>
+  <link rel="canonical" href="https://nohumanlab.com/th/security/"/>
+  <link rel="alternate" hreflang="en" href="https://nohumanlab.com/security/"/>
+  <link rel="alternate" hreflang="th" href="https://nohumanlab.com/th/security/"/>
+  <link rel="alternate" hreflang="x-default" href="https://nohumanlab.com/security/"/>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/brand/favicon-64.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png"/>
+  <link rel="alternate" type="application/atom+xml" title="NoHuman Lab Research Feed" href="/feed.xml"/>
+  <meta property="og:site_name" content="NoHuman Lab"/>
+  <meta property="og:title" content="มาตรฐานความปลอดภัยและการพิสูจน์ผล | NoHuman Lab"/>
+  <meta property="og:description" content="การตรวจสอบซ้ำระดับ SHA-256 นโยบาย Strict Zero-Inline CSP และช่องทางเปิดเผยช่องโหว่ตามมาตรฐาน RFC 9116"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://nohumanlab.com/th/security/"/>
+  <meta property="og:locale" content="th_TH"/>
+  <meta property="og:locale:alternate" content="en_US"/>
+  <meta property="og:image" content="https://nohumanlab.com/assets/og-card.png"/>
+  <meta property="og:image:alt" content="NoHuman Lab — We do not predict the future. We author it. Outcome-enforcing AI architecture."/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="มาตรฐานความปลอดภัยและการพิสูจน์ผล | NoHuman Lab"/>
+  <meta name="twitter:description" content="การตรวจสอบซ้ำระดับ SHA-256 นโยบาย Strict Zero-Inline CSP และช่องทางเปิดเผยช่องโหว่ตามมาตรฐาน RFC 9116"/>
+  <meta name="twitter:image" content="https://nohumanlab.com/assets/og-card.png"/>
+  <meta name="twitter:image:alt" content="NoHuman Lab — We do not predict the future. We author it. Outcome-enforcing AI architecture."/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ResearchOrganization","@id":"https://nohumanlab.com/#organization","name":"NoHuman Lab","url":"https://nohumanlab.com/","logo":"https://nohumanlab.com/assets/brand/logo-mark-512.png","sameAs":["https://github.com/nohumanlab","https://www.linkedin.com/company/nohumanlab"]},{"@type":"WebPage","url":"https://nohumanlab.com/th/security/","name":"มาตรฐานความปลอดภัยและการพิสูจน์ผล | NoHuman Lab","description":"การตรวจสอบซ้ำระดับ SHA-256 นโยบาย Strict Zero-Inline CSP และช่องทางเปิดเผยช่องโหว่ตามมาตรฐาน RFC 9116","inLanguage":"th","isPartOf":{"@id":"https://nohumanlab.com/#organization"}}]}</script>
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="preload" href="/assets/fonts/noto-sans-thai-looped.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="stylesheet" href="/style.css"/>
+  <script src="/assets/js/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">ข้ามไปเนื้อหาหลัก</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/th/">
+        <span class="brand-mark" aria-hidden="true"><img class="brand-logo brand-logo-light" src="/assets/brand/logo-light.webp" alt="" width="28" height="28" decoding="async"/><img class="brand-logo brand-logo-dark" src="/assets/brand/logo-dark.webp" alt="" width="28" height="28" decoding="async"/></span>
+        <span>NoHuman Lab</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/th/#capabilities">วิธีคุมผลลัพธ์</a>
+        <a href="/th/#research">กรณีศึกษา</a>
+        <a href="/th/#vision">วิสัยทัศน์</a>
+        <a href="/th/chronicle/">จุดกำเนิด</a>
+        <a href="/th/security/">ความปลอดภัย</a>
+      </nav>
+      <div class="nav-controls">
+        <a class="pill-btn" href="/security/">EN English</a>
+        <button id="theme-toggle" class="pill-btn" type="button" aria-pressed="false" aria-label="Switch light or dark theme">◐ Theme</button>
+        <a class="pill-btn" href="https://github.com/nohumanlab" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container security-main">
+    <div data-reveal>
+      <div class="eyebrow">+ ASSURANCE &amp; GOVERNANCE</div>
+      <h1 class="security-title">มาตรฐานความปลอดภัย การตรวจสอบซ้ำ และการพิสูจน์ผล</h1>
+    </div>
+    <div class="table-wrap reveal-d1" data-reveal>
+      <table>
+        <thead>
+          <tr><th>ระนาบควบคุม (Control Plane)</th><th>มาตรฐานที่บังคับใช้จริง</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1. Reproducible Artifacts</strong></td><td>ลงรหัส <a href="/MANIFEST.sha256"><code>MANIFEST.sha256</code></a> ควบคู่ชุดทดสอบ Rust ล้วนแบบออฟไลน์ (&lt; 1 วินาที, ไม่พึ่ง GPU) และ <code>#![forbid(unsafe_code)]</code></td></tr>
+          <tr><td><strong>2. Hardware-Signed Releases</strong></td><td>สแกนป้องกันข้อมูลรั่วและ BiDi Trojan-Source (CVE-2021-42574) อัตโนมัติ พร้อมอนุมัติแบบออฟไลน์ด้วย Ed25519</td></tr>
+          <tr><td><strong>3. Strict Zero-Inline CSP</strong></td><td>บังคับ <code>default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'</code> ไร้ <code>'unsafe-inline'</code> ไร้คุกกี้ ไร้ตัวติดตาม และไร้ CDN ภายนอก</td></tr>
+          <tr><td><strong>4. RFC 9116 Disclosure</strong></td><td>แจ้งช่องโหว่ความปลอดภัยโดยตรงที่ <a href="mailto:security@nohumanlab.com">security@nohumanlab.com</a> (<a href="/.well-known/security.txt">security.txt</a>)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="chronicle-actions reveal-d2" data-reveal>
+      <a class="btn-primary" href="/MANIFEST.sha256">เปิดตรวจไฟล์ MANIFEST.sha256 →</a>
+      <a class="btn-secondary" href="/th/">กลับหน้าหลักแบบโต้ตอบ →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-compact">
+        <div class="footer-brand">
+          <span class="brand-mark" aria-hidden="true"><img class="brand-logo brand-logo-light" src="/assets/brand/logo-light.webp" alt="" width="24" height="24" decoding="async"/><img class="brand-logo brand-logo-dark" src="/assets/brand/logo-dark.webp" alt="" width="24" height="24" decoding="async"/></span>
+          <strong>NoHuman Lab</strong>
+          <span>· Rust + WASM · SHA-256 Sealed · Apache-2.0</span>
+        </div>
+        <div class="footer-links">
+          <a href="/th/chronicle/">จุดกำเนิด</a>
+          <a href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/">Dossier (EN)</a>
+          <a href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/">Dossier (TH)</a>
+          <a href="/th/security/">ความปลอดภัย</a>
+          <a href="/.well-known/security.txt">security.txt</a>
+          <a href="https://apex.nohumanlab.com" target="_blank" rel="noopener noreferrer">APEX ↗</a>
+          <a href="https://www.linkedin.com/company/nohumanlab" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="/feed.xml">RSS</a>
+          <a href="mailto:hello@nohumanlab.com">hello@nohumanlab.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,9 @@
+/target/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+/tmp_jit_cache/
+/tmp_triton_cache/
+*.egg-info/
+.DS_Store

@@ -1,0 +1,297 @@
+// Copyright 2026 nohumanlab. SPDX-License-Identifier: Apache-2.0
+//! Zero-dependency Markdown-to-HTML + TOC renderer for Dossier postmortems.
+
+pub fn html_escape(s: &str) -> String {
+    let mut out = String::with_capacity(s.len() + 16);
+    for ch in s.chars() {
+        match ch {
+            '&' => out.push_str("&amp;"),
+            '<' => out.push_str("&lt;"),
+            '>' => out.push_str("&gt;"),
+            '"' => out.push_str("&quot;"),
+            '\'' => out.push_str("&#x27;"),
+            _ => out.push(ch),
+        }
+    }
+    out
+}
+
+fn slugify(text: &str, idx: usize) -> String {
+    let mut slug = String::new();
+    let mut prev_dash = true;
+    for ch in text.chars() {
+        let lower = ch.to_ascii_lowercase();
+        if lower.is_ascii_alphanumeric() {
+            slug.push(lower);
+            prev_dash = false;
+        } else if !prev_dash {
+            slug.push('-');
+            prev_dash = true;
+        }
+    }
+    while slug.ends_with('-') {
+        slug.pop();
+    }
+    if slug.len() >= 4 {
+        slug
+    } else {
+        format!("section-{idx}")
+    }
+}
+
+fn strip_backticks(s: &str) -> String {
+    s.chars().filter(|&c| c != '`').collect()
+}
+
+pub fn render_inline(raw: &str) -> String {
+    let mut code_spans: Vec<String> = Vec::new();
+    let mut stashed = String::with_capacity(raw.len());
+    let mut rest = raw;
+    while let Some(open) = rest.find('`') {
+        stashed.push_str(&rest[..open]);
+        let after = &rest[open + 1..];
+        if let Some(close) = after.find('`') {
+            let idx = code_spans.len();
+            code_spans.push(format!("<code>{}</code>", html_escape(&after[..close])));
+            stashed.push_str(&format!("\x00CODE{idx}\x00"));
+            rest = &after[close + 1..];
+        } else {
+            stashed.push('`');
+            rest = after;
+        }
+    }
+    stashed.push_str(rest);
+
+    let escaped = html_escape(&stashed);
+    let with_links = replace_markdown_links(&escaped);
+    let with_bold = replace_delimited(&with_links, "**", "<strong>", "</strong>");
+    let mut out = replace_delimited(&with_bold, "*", "<em>", "</em>");
+    for (idx, span) in code_spans.iter().enumerate() {
+        out = out.replace(&format!("\x00CODE{idx}\x00"), span);
+    }
+    out
+}
+
+fn replace_markdown_links(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    let mut rest = s;
+    while let Some(lb) = rest.find('[') {
+        out.push_str(&rest[..lb]);
+        let after_lb = &rest[lb + 1..];
+        if let Some(rb_paren) = after_lb.find("](") {
+            let label = &after_lb[..rb_paren];
+            let after_paren = &after_lb[rb_paren + 2..];
+            if let Some(rp) = after_paren.find(')') {
+                let url = &after_paren[..rp];
+                if (url.starts_with("https://") || url.starts_with("http://") || url.starts_with('/'))
+                    && !url.contains(char::is_whitespace)
+                {
+                    out.push_str(&format!("<a href=\"{url}\">{label}</a>"));
+                    rest = &after_paren[rp + 1..];
+                    continue;
+                }
+            }
+        }
+        out.push('[');
+        rest = after_lb;
+    }
+    out.push_str(rest);
+    out
+}
+
+fn replace_delimited(s: &str, delim: &str, open_tag: &str, close_tag: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    let mut rest = s;
+    let dlen = delim.len();
+    while let Some(start) = rest.find(delim) {
+        out.push_str(&rest[..start]);
+        let after = &rest[start + dlen..];
+        if let Some(end) = after.find(delim) {
+            let inner = &after[..end];
+            if !inner.is_empty() && !inner.contains(delim) {
+                out.push_str(open_tag);
+                out.push_str(inner);
+                out.push_str(close_tag);
+                rest = &after[end + dlen..];
+                continue;
+            }
+        }
+        out.push_str(delim);
+        rest = after;
+    }
+    out.push_str(rest);
+    out
+}
+
+fn is_ordered_item(line: &str) -> Option<&str> {
+    let t = line.trim_start();
+    let digits = t.bytes().take_while(|b| b.is_ascii_digit()).count();
+    if digits > 0 {
+        let rem = &t[digits..];
+        if let Some(body) = rem.strip_prefix(". ") {
+            return Some(body.trim());
+        }
+    }
+    None
+}
+
+pub fn markdown_to_article_html(md_text: &str, lang: &str) -> (String, Vec<(String, String)>) {
+    let lines: Vec<&str> = md_text.lines().collect();
+    let mut out: Vec<String> = Vec::new();
+    let mut toc: Vec<(String, String)> = Vec::new();
+    let (mut i, n, mut h2_count) = (0_usize, lines.len(), 0_usize);
+
+    while i < n {
+        let stripped = lines[i].trim();
+        if stripped.is_empty() {
+            i += 1;
+            continue;
+        }
+        if let Some(code_lang_raw) = stripped.strip_prefix("```") {
+            let code_lang = code_lang_raw.trim();
+            i += 1;
+            let mut code_lines = Vec::new();
+            while i < n && !lines[i].trim().starts_with("```") {
+                code_lines.push(lines[i]);
+                i += 1;
+            }
+            if i < n {
+                i += 1;
+            }
+            let cls = if code_lang.is_empty() {
+                String::new()
+            } else {
+                format!(" class=\"language-{}\"", html_escape(code_lang))
+            };
+            out.push(format!(
+                "<div class=\"code-block\"><button class=\"copy-btn\" type=\"button\" data-copy>Copy</button><pre><code{cls}>{}</code></pre></div>",
+                html_escape(&code_lines.join("\n"))
+            ));
+            continue;
+        }
+        if stripped == "---" {
+            out.push("<hr/>".to_string());
+            i += 1;
+            continue;
+        }
+        if stripped.starts_with('#') {
+            let hashes = stripped.bytes().take_while(|&b| b == b'#').count();
+            if (1..=3).contains(&hashes) && stripped[hashes..].starts_with(' ') {
+                let raw_heading = stripped[hashes..].trim();
+                let clean_label = strip_backticks(raw_heading);
+                if hashes == 2 {
+                    h2_count += 1;
+                    let sec_id = slugify(&clean_label, h2_count);
+                    toc.push((sec_id.clone(), clean_label));
+                    out.push(format!("<h2 id=\"{sec_id}\">{}</h2>", render_inline(raw_heading)));
+                    if h2_count == 1 {
+                        let cap = if lang == "en" {
+                            "Figure 1 — Four-Pillar Bounded Outcome Architecture."
+                        } else {
+                            "รูปที่ 1 — สถาปัตยกรรมควบคุมผลลัพธ์ 4 เสาหลัก"
+                        };
+                        let esc = html_escape(cap);
+                        out.push(format!(
+                            "<figure class=\"diagram\" data-reveal><img class=\"svg-light\" src=\"/assets/rsi-4pillar-architecture.svg\" width=\"820\" height=\"284\" decoding=\"async\" alt=\"{esc}\"/><img class=\"svg-dark\" src=\"/assets/rsi-4pillar-architecture-dark.svg\" width=\"820\" height=\"284\" decoding=\"async\" alt=\"{esc}\"/><figcaption>{esc}</figcaption></figure>"
+                        ));
+                    } else if h2_count == 5 {
+                        let cap = if lang == "en" {
+                            "Figure 2 — Cross-Silicon Inversion & Graph VRAM Containment."
+                        } else {
+                            "รูปที่ 2 — ผลสกัดจับความเพี้ยนข้ามซิลิคอนและเพดาน Graph VRAM"
+                        };
+                        let esc = html_escape(cap);
+                        out.push(format!(
+                            "<figure class=\"diagram\" data-reveal><img class=\"svg-light\" src=\"/assets/h100-vs-h200-inversion.svg\" width=\"820\" height=\"292\" decoding=\"async\" alt=\"{esc}\"/><img class=\"svg-dark\" src=\"/assets/h100-vs-h200-inversion-dark.svg\" width=\"820\" height=\"292\" decoding=\"async\" alt=\"{esc}\"/><figcaption>{esc}</figcaption></figure>"
+                        ));
+                    }
+                } else {
+                    out.push(format!("<h{hashes}>{}</h{hashes}>", render_inline(raw_heading)));
+                }
+                i += 1;
+                continue;
+            }
+        }
+        if stripped.starts_with('|') && stripped.ends_with('|') {
+            let mut tbl_lines = Vec::new();
+            while i < n && lines[i].trim().starts_with('|') {
+                tbl_lines.push(lines[i].trim());
+                i += 1;
+            }
+            if tbl_lines.len() >= 2 {
+                let headers: Vec<&str> = tbl_lines[0].trim_matches('|').split('|').map(str::trim).collect();
+                let hint = if headers.len() >= 5 {
+                    if lang == "en" {
+                        "<div class=\"table-scroll-hint\" aria-hidden=\"true\">← Swipe table horizontally to inspect all 8 columns (incl. Peak VRAM -39%) →</div>"
+                    } else {
+                        "<div class=\"table-scroll-hint\" aria-hidden=\"true\">← ปัดตารางไปทางซ้ายเพื่อดูครบทั้ง 8 คอลัมน์ (รวมผลลด Peak VRAM -39%) →</div>"
+                    }
+                } else {
+                    ""
+                };
+                let mut tbl_html = format!("{hint}<div class=\"table-wrap\"><table><thead><tr>");
+                for h_cell in headers {
+                    tbl_html.push_str(&format!("<th>{}</th>", render_inline(h_cell)));
+                }
+                tbl_html.push_str("</tr></thead><tbody>");
+                for r_line in tbl_lines.iter().skip(2) {
+                    tbl_html.push_str("<tr>");
+                    for cell in r_line.trim_matches('|').split('|').map(str::trim) {
+                        tbl_html.push_str(&format!("<td>{}</td>", render_inline(cell)));
+                    }
+                    tbl_html.push_str("</tr>");
+                }
+                tbl_html.push_str("</tbody></table></div>");
+                out.push(tbl_html);
+            }
+            continue;
+        }
+        if stripped.starts_with("- ") {
+            out.push("<ul>".to_string());
+            while i < n {
+                let t = lines[i].trim_start();
+                if let Some(item) = t.strip_prefix("- ") {
+                    out.push(format!("<li>{}</li>", render_inline(item.trim())));
+                    i += 1;
+                } else {
+                    break;
+                }
+            }
+            out.push("</ul>".to_string());
+            continue;
+        }
+        if is_ordered_item(lines[i]).is_some() {
+            out.push("<ol>".to_string());
+            while i < n {
+                if let Some(item) = is_ordered_item(lines[i]) {
+                    out.push(format!("<li>{}</li>", render_inline(item)));
+                    i += 1;
+                } else {
+                    break;
+                }
+            }
+            out.push("</ol>".to_string());
+            continue;
+        }
+        let mut para = vec![stripped];
+        i += 1;
+        while i < n {
+            let cur = lines[i].trim();
+            if cur.is_empty()
+                || cur.starts_with('#')
+                || cur.starts_with("```")
+                || cur.starts_with('|')
+                || cur.starts_with("- ")
+                || cur == "---"
+                || is_ordered_item(cur).is_some()
+            {
+                break;
+            }
+            para.push(cur);
+            i += 1;
+        }
+        out.push(format!("<p>{}</p>", render_inline(&para.join(" "))));
+    }
+
+    (out.join("\n"), toc)
+}

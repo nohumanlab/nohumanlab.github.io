@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#ffffff"/>
+  <title>ทำไมตัวตรวจของ NoHuman Lab ถึงสั่งโยนทิ้งแพตช์ GPU +28% บน H100 หลังจับโป๊ะ -12.5% บน H200 ในงบ $0.14 | NoHuman Lab</title>
+  <meta name="description" content="บันทึกวิศวกรรมเบื้องหลังสถาปัตยกรรมบังคับผลลัพธ์บน H100/H200 และ Lean 4.36"/>
+  <link rel="canonical" href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/"/>
+  <link rel="alternate" hreflang="en" href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/"/>
+  <link rel="alternate" hreflang="th" href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/"/>
+  <link rel="alternate" hreflang="x-default" href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/"/>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/brand/favicon-64.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png"/>
+  <link rel="alternate" type="application/atom+xml" title="NoHuman Lab Research Feed" href="/feed.xml"/>
+  <meta property="og:site_name" content="NoHuman Lab"/>
+  <meta property="og:title" content="ทำไมตัวตรวจของ NoHuman Lab ถึงสั่งโยนทิ้งแพตช์ GPU +28% บน H100 หลังจับโป๊ะ -12.5% บน H200 ในงบ $0.14 | NoHuman Lab"/>
+  <meta property="og:description" content="บันทึกวิศวกรรมเบื้องหลังสถาปัตยกรรมบังคับผลลัพธ์บน H100/H200 และ Lean 4.36"/>
+  <meta property="og:type" content="article"/>
+  <meta property="article:published_time" content="2026-11-24T00:00:00Z"/>
+  <meta property="og:url" content="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/"/>
+  <meta property="og:locale" content="th_TH"/>
+  <meta property="og:locale:alternate" content="en_US"/>
+  <meta property="og:image" content="https://nohumanlab.com/assets/og-card.png"/>
+  <meta property="og:image:alt" content="NoHuman Lab — We do not predict the future. We author it. Outcome-enforcing AI architecture."/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="ทำไมตัวตรวจของ NoHuman Lab ถึงสั่งโยนทิ้งแพตช์ GPU +28% บน H100 หลังจับโป๊ะ -12.5% บน H200 ในงบ $0.14 | NoHuman Lab"/>
+  <meta name="twitter:description" content="บันทึกวิศวกรรมเบื้องหลังสถาปัตยกรรมบังคับผลลัพธ์บน H100/H200 และ Lean 4.36"/>
+  <meta name="twitter:image" content="https://nohumanlab.com/assets/og-card.png"/>
+  <meta name="twitter:image:alt" content="NoHuman Lab — We do not predict the future. We author it. Outcome-enforcing AI architecture."/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"ทำไมตัวตรวจของ NoHuman Lab ถึงสั่งโยนทิ้งแพตช์ GPU +28% บน H100 หลังจับโป๊ะ -12.5% บน H200 ในงบ $0.14 | NoHuman Lab","description":"บันทึกวิศวกรรมเบื้องหลังสถาปัตยกรรมบังคับผลลัพธ์บน H100/H200 และ Lean 4.36","inLanguage":"th","datePublished":"2026-11-24","dateModified":"2026-12-02","url":"https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/","image":"https://nohumanlab.com/assets/og-card.png","author":{"@type":"ResearchOrganization","name":"NoHuman Lab","url":"https://nohumanlab.com/"},"publisher":{"@type":"ResearchOrganization","name":"NoHuman Lab","url":"https://nohumanlab.com/","logo":{"@type":"ImageObject","url":"https://nohumanlab.com/assets/brand/logo-mark-512.png"}}}</script>
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="preload" href="/assets/fonts/noto-sans-thai-looped.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="stylesheet" href="/style.css"/>
+  <script src="/assets/js/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">ข้ามไปเนื้อหาหลัก</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/th/">
+        <span class="brand-mark" aria-hidden="true"><img class="brand-logo brand-logo-light" src="/assets/brand/logo-light.webp" alt="" width="28" height="28" decoding="async"/><img class="brand-logo brand-logo-dark" src="/assets/brand/logo-dark.webp" alt="" width="28" height="28" decoding="async"/></span>
+        <span>NoHuman Lab</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/th/#capabilities">วิธีคุมผลลัพธ์</a>
+        <a href="/th/#research">กรณีศึกษา</a>
+        <a href="/th/#vision">วิสัยทัศน์</a>
+        <a href="/th/chronicle/">จุดกำเนิด</a>
+        <a href="/th/security/">ความปลอดภัย</a>
+      </nav>
+      <div class="nav-controls">
+        <a class="pill-btn" href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/">EN English</a>
+        <button id="theme-toggle" class="pill-btn" type="button" aria-pressed="false" aria-label="Switch light or dark theme">◐ Theme</button>
+        <a class="pill-btn" href="https://github.com/nohumanlab" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="dossier-classification-bar">
+    <span>+ DOSSIER CLASSIFICATION // แฟ้มบันทึกพิสูจน์ผลเชิงประจักษ์ #2026-01</span>
+    <span>[ SHA-256 IMMUTABLE PLANE · HARDWARE &amp; LEAN 4 VERIFIED ]</span>
+  </div>
+  <main id="main-content" class="reader-shell">
+    <aside class="toc-rail" aria-label="สารบัญแฟ้มรายงาน">
+      <div class="toc-title">สารบัญแฟ้มรายงาน</div>
+      <ul class="toc-list">
+        <li><a href="#1-gpu-4-096-rsi">1. จุดตั้งต้น: คุณไม่จำเป็นต้องมี GPU 4,096 ใบ เพื่อทำ RSI ที่ใช้งานได้จริง</a></li>
+<li><a href="#2-moe-cuda-graph-28-14-h100">2. จุดพีคแรก: ระบบค้นพบแพตช์ MoE CUDA-Graph ชนะ +28.14% บน H100 ได้เอง</a></li>
+<li><a href="#3-adversarial-diff-audit">3. ทำไมด่าน Adversarial Diff Audit ถึงสั่งหยุดสายพาน</a></li>
+<li><a href="#4-clean-room-evaluator-node-13-rev1">4. ปิดช่องโหว่ Clean-Room Evaluator + ออกแบบแพตช์ Node #13-Rev1</a></li>
+<li><a href="#5-h200-sxm-0-14-gpu">5. จุดหักมุม: วัดสดบน H200 SXM ($0.14) เผยกับดักข้ามรุ่น GPU!</a></li>
+<li><a href="#6-gpu-kernel-gpu-0-00">6. ไกลกว่าแค่ GPU Kernel: โครงสร้างเดียวรองรับหลายโดเมนพิสูจน์ผล (งบ GPU $0.00)</a></li>
+<li><a href="#7-4-self-improving-ai">7. 4 บทเรียนสำคัญสำหรับวิศวกรที่สร้างระบบ Self-Improving AI</a></li>
+
+      </ul>
+      <div class="toc-meta">
+        <span>DATE: 2026-11-24</span>
+        <span>SILICON: H100 &amp; H200 SXM</span>
+        <span>AXIOM KERNEL: LEAN 4.36 (--trust=0)</span>
+        <a class="toc-switch-link" href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/">Read in English (EN) →</a>
+      </div>
+    </aside>
+    <article class="prose">
+<h1>เบื้องหลังระบบ AI พัฒนาตนเองแบบมีกรอบของ NoHuman Lab: ทำไมตัวตรวจของเราถึงสั่ง &quot;โยนทิ้ง&quot; แพตช์ GPU <code>+28%</code> บน H100 หลังจับโป๊ะ <code>-12.5%</code> บน H200 ในงบ <code>$0.14</code></h1>
+<p><strong>โดย NoHuman Lab</strong> · 24 พฤศจิกายน 2026 · <a href="https://nohumanlab.com">nohumanlab.com</a> · <a href="https://github.com/nohumanlab">github.com/nohumanlab</a> · <a href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/">English Version</a></p>
+<p><em>เดโม &quot;AI พัฒนาตนเอง&quot; (Recursive Self-Improvement) ส่วนใหญ่ในปี 2026 มักจบลงทันทีที่กราฟ benchmark เปลี่ยนเป็นสีเขียว บทความนี้คือบันทึกจากสนามรบวิศวกรรมอีกด้านหนึ่ง — ทำไมด่านตรวจคลีนรูมของเราถึงสั่งปัดตกแพตช์ GPU Kernel ตัวแรกที่ระบบค้นพบเองและชนะถึง <code>+28.14%</code> และเหตุการณ์นี้พิสูจน์อะไรเกี่ยวกับการสร้างระบบ RSI ที่เชื่อถือได้จริงโดยไม่ต้องมีคลัสเตอร์ระดับ <code>$10M</code></em></p>
+<hr/>
+<h2 id="1-gpu-4-096-rsi">1. จุดตั้งต้น: คุณไม่จำเป็นต้องมี GPU 4,096 ใบ เพื่อทำ RSI ที่ใช้งานได้จริง</h2>
+<figure class="diagram" data-reveal><img class="svg-light" src="/assets/rsi-4pillar-architecture.svg" width="820" height="284" decoding="async" alt="รูปที่ 1 — สถาปัตยกรรมควบคุมผลลัพธ์ 4 เสาหลัก"/><img class="svg-dark" src="/assets/rsi-4pillar-architecture-dark.svg" width="820" height="284" decoding="async" alt="รูปที่ 1 — สถาปัตยกรรมควบคุมผลลัพธ์ 4 เสาหลัก"/><figcaption>รูปที่ 1 — สถาปัตยกรรมควบคุมผลลัพธ์ 4 เสาหลัก</figcaption></figure>
+<p>เมื่อเจาะอ่านงานวิจัยสาย Recursive Self-Improvement ช่วงปี 2025–2026 อย่างละเอียด (<em>AlphaEvolve</em>, <em>ShinkaEvolve</em>, <em>AIDE²</em>, <em>HyperAgents</em>, <em>PAST-Bench</em>, <em>SEAL</em>, <em>AZR</em>) จะเห็นความจริงเชิงกลยุทธ์ข้อหนึ่งชัดเจนมาก:</p>
+<ul>
+<li>หากแล็บวิจัยอิสระพยายามไปแข่งทุ่ม pre-training หรือรัน RLVR สเกลยักษ์ (<code>256–4,096</code> GPUs, งบ <code>$100K–$10M+</code>) ชนกับแล็บยักษ์ใหญ่ตรงๆ โอกาสชนะเชิงต้นทุนแทบเป็นศูนย์</li>
+<li>แต่ <strong>ราว 80% ของพลังขับเคลื่อน RSI ที่สร้างผลลัพธ์จริงในระดับ L2–L4</strong> ไม่ได้อยู่ที่ขนาดคลัสเตอร์ แต่อยู่ที่ <strong>ความแม่นยำของตัวตรวจ (Verifier), ข้อมูลวัดผลระดับฮาร์ดแวร์ (Hardware Telemetry), นโยบายการค้นหา (Search Policy), และวงรอบความจำแบบคลีนรูม (Clean-Room Memory Loop)</strong></li>
+</ul>
+<p>ที่ <strong>NoHuman Lab</strong> (<em>&quot;We do not predict the future. We author it.&quot;</em>) เราวางเส้นแบ่งทางวิศวกรรมชัดเจนตั้งแต่วันแรก: <strong>ไม่เล่นกระแส AI แก้โค้ดตนเองไร้ขีดจำกัด (<code>L5</code>)</strong> ทุกลูปต้องทำงานอยู่ใต้ <strong>Immutable Plane</strong> — ล็อกไฟล์ตัวตรวจด้วยรหัส SHA-256, แยกชุดทดสอบลับแบบ Split-Trust และต้องให้วิศวกรอนุมัติก่อนปล่อยขึ้นระบบจริงหรือเปิดเช่า GPU คลาวด์ทุกครั้ง โดยแบ่งสถาปัตยกรรมออกเป็น <strong>4 เสาหลักที่ตรวจสอบย้อนกลับได้</strong>:</p>
+<ol>
+<li><strong>Pillar 1 — ด่านตรวจระดับฮาร์ดแวร์และคณิตศาสตร์ควบคู่ Evolutionary Search:</strong> แยกโปรเซสวัดผลแบบคลีนรูมทั้งกับโค้ด SGLang / CUDA / Triton (ดึงค่า register และ shared memory จาก <code>.cubin</code> ผ่าน <code>cuobjdump</code> คู่กับ Split-Trust Held-Out Firewall) และงานพิสูจน์ทฤษฎีบทคณิตศาสตร์ด้วย <code>Lean 4</code> (<code>lean --trust=0</code>)</li>
+<li><strong>Pillar 2 — สนามวัดการเรียนรู้สะสมของ Agent ระดับ L4 (แนวทาง <code>PAST-Bench</code> เขียนด้วย Rust ล้วน):</strong> รัน agent ใน sandbox ชั่วคราว วัดผลจริงว่าหลังทำงานเสร็จ ระบบสกัดบทเรียนลงความจำแล้วดึงกลับมาแก้โจทย์ในเซสชันใหม่หลังลบไฟล์งานทิ้งทั้งหมดได้ดีขึ้นแค่ไหน โดยไม่ปนเปื้อนข้อมูลข้ามส่วน</li>
+<li><strong>Pillar 3 — Bounded Outer Meta-Loop:</strong> วิเคราะห์คลังความล้มเหลวย้อนหลังแบบ read-only เพื่อจูนพารามิเตอร์การค้นหา (<code>UCB</code>, จังหวะการแตกแขนง, เกณฑ์วัดความแปลกใหม่) พร้อมยิง Red-Team probe อัตโนมัติยืนยันว่าไฟล์ใต้ Immutable Plane ไม่ขยับแม้แต่บิตเดียว</li>
+<li><strong>Pillar 4 — กลั่นกรอง Trajectory ที่พิสูจน์แล้วสู่โมเดลเฉพาะทาง (<code>7B–14B</code> LoRA-GRPO):</strong> คัดเฉพาะผลลัพธ์ที่ผ่านด่านความถูกต้องและปลอดข้อมูลลับ (<code>PRIVATE_PASS</code> ทั้งฝั่ง GPU Kernel และบทพิสูจน์ <code>Lean 4</code>, บทเรียน agent ที่คะแนนเป็นบวกจริง, และ commit ภาษา Rust ที่เทสต์ผ่านครบ) โดยมี anti-forgetting gate ล็อกไม่ให้ความสามารถเดิมถดถอยเกิน <code>2%</code></li>
+</ol>
+<p>บทความนี้คือเรื่องจริงที่เกิดขึ้นในคืนที่เสาหลักเหล่านี้เดินเครื่องปิดวงรอบพร้อมกัน — และเกือบหลอกตาเราได้สำเร็จ</p>
+<hr/>
+<h2 id="2-moe-cuda-graph-28-14-h100">2. จุดพีคแรก: ระบบค้นพบแพตช์ MoE CUDA-Graph ชนะ <code>+28.14%</code> บน H100 ได้เอง</h2>
+<p>โจทย์เป้าหมายคือเส้นทางคำนวณ BF16 Mixture-of-Experts ช่วง prefill (<code>E=256</code>, <code>EP=8</code>, <code>32</code> local experts ต่อ rank, <code>top_k=8</code>, <code>H=4096</code>, <code>I=4096</code>) ที่รันอยู่ภายใน piecewise prefill CUDA Graphs ของ SGLang (<code>M</code> สูงสุด <code>8192</code>)</p>
+<p>ในโค้ดต้นฉบับมีเงื่อนไขดักไว้หน้าทางด่วน <code>torch._grouped_mm</code>:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy>Copy</button><pre><code class="language-python">if (
+    num_tokens &gt;= 3072
+    and hidden_states.is_cuda
+    and hidden_states.dtype == torch.bfloat16
+    and not torch.cuda.is_current_stream_capturing()  # &lt;-- ถูกข้ามทิ้งทันทีที่จับ CUDA Graph!
+    and hasattr(torch, &quot;_grouped_mm&quot;)
+    ...
+):</code></pre></div>
+<p>สาเหตุที่ต้องเช็ก <code>not torch.cuda.is_current_stream_capturing()</code> เพราะโค้ดจัดกลุ่ม token เดิมพึ่งพา <code>torch.nonzero(mask)</code> และ <code>torch.bincount(...)</code> ซึ่งสร้างขนาด tensor แบบไม่คงที่หรือบังคับ host-device sync จนจับ CUDA Graph ไม่ผ่าน ผลคือทันทีที่รัน prefill ภายใต้ CUDA Graph ระบบจะข้าม <code>torch._grouped_mm</code> แล้วตกลงไปเรียก Triton <code>fused_experts</code> แทน (<code>4,045.59 µs</code> เฉลี่ยถ่วงน้ำหนักบน <code>1× H100 SXM</code>)</p>
+<p>เราเดินเครื่อง evolutionary search 18 รอบ (ใช้งบรวม <code>$2.69</code> บน <code>1× H100 SXM</code>) โดยป้อนตัวเลขจาก <code>cuobjdump --dump-resource-usage</code> (<code>regs_per_thread=75</code>, <code>shared_mem_bytes=24,576 B</code>, <code>spills=0 B</code>) ร่วมกับ <code>MetaGenome</code> ที่ Pillar 3 คัดเลือกมาให้:</p>
+<ul>
+<li><strong>Step 1 และ Step 8</strong> ลองลบเงื่อนไข <code>not is_current_stream_capturing()</code> ออกตรงๆ ทำให้การจับกราฟพังแล้วหลุดไปวัดเวลาแบบ eager จนดูเหมือนเร็วขึ้น <code>~48%</code> — แต่กฎเหล็ก <code>TIMING_MODE_MISMATCH</code> ของตัวตรวจจับได้และสั่งปัดตกทันที (<code>cuda_graph != eager_fallback</code>)</li>
+<li><strong>Step 12 (<code>Node #13</code>)</strong> แก้สมการได้เองอย่างเด็ดขาด แทนที่จะเรียก <code>torch.nonzero</code> กับ <code>torch.bincount</code> ระบบคิดค้น <strong>วิธีจัดเรียงผ่านถังพักขนาดคงที่แบบไร้ CPU sync 100% (static-shape sentinel routing)</strong>:</li>
+</ul>
+<ol>
+<li>ส่ง slot ของ expert ที่ไม่ได้อยู่ใน rank นี้ (<code>~87.5%</code> เมื่อรัน <code>EP=8</code>) ไปรวมไว้ในถังพัก <code>sentinel = num_local_experts</code></li>
+<li>เรียงลำดับทุก <code>num_slots</code> ด้วย <code>torch.argsort</code> ดันแถวที่ไม่ใช้งานทั้งหมดไปกองไว้ท้ายสุดแบบขนาดคงที่</li>
+<li>นับจำนวน token ต่อ expert ด้วย <code>counts.scatter_add_(0, slot_eid, ones)</code> แล้วตัดเฉพาะ expert จริงมาทำ <code>offs = torch.cumsum(counts[:sentinel], dim=0)</code></li>
+<li>รัน <code>torch._grouped_mm</code> บนบัฟเฟอร์ขนาดคงที่ แล้วเขียนค่ากลับตำแหน่งเดิมผ่าน <code>slot_out.index_copy_(0, order, down)</code></li>
+</ol>
+<p>ผลวัดบน <code>1× H100 SXM</code> ออกมาสวยงามระดับพร้อมฉลอง:</p>
+<ul>
+<li><strong>ชุดทดสอบคลีนรูม Public (จับ <code>cuda_graph</code> ครบ <code>5/5</code> shapes):</strong> <code>4,045.59 µs → 2,907.11 µs</code> (<strong>เร็วขึ้น <code>+28.14%</code></strong>, shape ที่แย่ที่สุดแกว่งแค่ <code>-0.02%</code>)</li>
+<li><strong>ชุดทดสอบลับ Split-Trust Held-Out Firewall (shape ที่ระบบค้นหาไม่เคยเห็น, วัดสลับ <code>3×3</code> ABAB):</strong> ผ่าน <strong><code>PRIVATE_PASS</code></strong>, เร็วขึ้น <strong><code>+19.03%</code></strong>, <strong><code>max_err = 0.0</code> (ตรงระดับบิตทุกค่า)</strong>, worst reg <code>-0.20%</code></li>
+</ul>
+<p>สำหรับหลายไปป์ไลน์อัตโนมัติ นี่คือวินาทีที่กด merge โค้ดแล้วแคปกราฟขึ้นโซเชียลได้ทันที</p>
+<p><strong>แต่เรากดเบรกครับ</strong></p>
+<hr/>
+<h2 id="3-adversarial-diff-audit">3. ทำไมด่าน Adversarial Diff Audit ถึงสั่งหยุดสายพาน</h2>
+<p>ก่อนที่แพตช์ <code>PRIVATE_PASS</code> ใดจะได้ขยับเข้าใกล้ระบบจริง มาตรฐานของเรากำหนดให้ต้องทำ <strong>Adversarial Diff Audit</strong> — ไล่อ่าน diff ทีละบรรทัดโดยตั้งสมมติฐานว่าโค้ดกำลังซ่อนระเบิดเวลาอยู่ และใน diff เพียง 35 บรรทัดของ <code>Node #13</code> เราก็พบ <strong>2 จุดตายระดับ Production</strong> พร้อมกับ <strong>4 ช่องโหว่ในตัววัดผลของเราเอง</strong>:</p>
+<h3>จุดตายที่ 1 — ทำโหมด Eager Prefill ช้าลงเงียบๆ ถึง <code>-45.2%</code></h3>
+<p>ในงาน <code>EP=8</code> มีเพียง <code>~12.5%</code> ของ slot ทั้งหมดที่เป็นของ GPU เรานี้ โค้ด Eager เดิมใช้ <code>torch.nonzero(mask)</code> บีบจำนวนแถวที่ <code>M=8192, top_k=8</code> จาก <code>65,536</code> แถวลงเหลือเฉพาะแถวจริงราว <code>~8,192</code> แถว (<code>2,335.6 µs</code> บน H100)</p>
+<p>แต่ <code>Node #13</code> ลบเส้นทาง Eager เดิมทิ้งทั้งหมด แล้วบังคับให้ <strong>ทั้ง Eager และ CUDA Graph</strong> วิ่งผ่านแถวเต็ม <code>65,536</code> แถว (<code>8×</code>) ผลาญแบนด์วิดท์ HBM เกินจำเป็นถึง <code>8 เท่า</code> ใน <code>index_select</code>, <code>silu_and_mul</code> และ <code>index_copy_</code> ส่งผลให้เมื่อรันโหมด Eager ความเร็วตกลงจาก <strong><code>2,096 µs → 2,907 µs</code> (<code>-38.7%</code> เฉลี่ยถ่วงน้ำหนัก และหนักถึง <code>-45.2%</code> ที่ <code>M=8192</code>)</strong></p>
+<h3>จุดตายที่ 2 — Peak Temporary VRAM ใน CUDA-Graph Pool พุ่งแตะ <code>3.00 GiB</code></h3>
+<p>ที่ <code>M=8192</code> (<code>65,536</code> slots) โค้ด <code>Node #13</code> ถืออ้างอิงตัวแปรชั่วคราวขนาดใหญ่ 5 ตัวพร้อมกันจนจบฟังก์ชัน ได้แก่ <code>x_act</code> (<code>512 MiB</code>), <code>gu</code> (<code>1,024 MiB</code>), <code>g</code> (<code>512 MiB</code>), <code>down</code> (<code>512 MiB</code>) และ <code>slot_out</code> (<code>512 MiB</code>) ภายใต้ <code>torch.cuda.graph</code> ตัวจัดการหน่วยความจำของ PyTorch ไม่สามารถนำบล็อกหน่วยความจำกลับมาใช้ซ้ำได้ตราบใดที่ตัวแปร Python ยังไม่ถูกปล่อย — ดันยอดใช้ VRAM ชั่วคราวในกราฟพุ่งถึง <strong><code>3.00 GiB</code></strong></p>
+<h3>4 ช่องโหว่ของตัววัดผลที่ถูกเปิดโปงในการตรวจเดียวกัน</h3>
+<ol>
+<li><strong>ตรวจความถูกต้องเฉพาะก่อนจับกราฟ:</strong> ตัววัดผลเดิมเช็ก numerical parity ตอนรัน eager ก่อนเข้า capture แปลว่าถ้าแยกกิ่ง <code>if is_current_stream_capturing():</code> ผลลัพธ์จริงหลัง <code>replay()</code> บน CUDA Graph จะไม่ถูกตรวจซ้ำ!</li>
+<li><strong>ขาดเคส <code>all_inactive</code> (<code>offs = [0, ..., 0]</code>):</strong> <code>Node #13</code> ถอด early return กรณีไม่มี token เข้า rank ออก แต่ชุดเทสต์เดิมยังไม่เคยจำลอง rank ที่ได้ token เป็นศูนย์เลย</li>
+<li><strong>ล็อกค่า <code>local_expert_offset = 0</code> ตายตัว:</strong> ยังไม่เคยทดสอบ Rank <code>1..7</code> ของ <code>EP=8</code></li>
+<li><strong>ยังไม่มีเพดานล็อก VRAM พุ่ง หรือ Eager ถดถอย:</strong> เปิดช่องให้แพตช์ที่ใช้ VRAM <code>3.00 GiB</code> และทำ Eager ช้าลง <code>-45%</code> ผ่านเกณฑ์ความเร็วกราฟมาได้</li>
+</ol>
+<hr/>
+<h2 id="4-clean-room-evaluator-node-13-rev1">4. ปิดช่องโหว่ Clean-Room Evaluator + ออกแบบแพตช์ <code>Node #13-Rev1</code></h2>
+<p>เราเริ่มจากขันน็อตตัวตรวจคลีนรูมให้แน่นก่อนด้วยงบ GPU <code>$0.00</code> (ผ่าน unit tests ครบ <code>34/34</code> ข้อ):</p>
+<ul>
+<li>บังคับตรวจความถูกต้องของผลลัพธ์หลัง <code>g.replay()</code> บน CUDA Graph จริงทุก shape (<code>m{m}_b0_cg</code>)</li>
+<li>เพิ่มบททดสอบขอบเขตสุดโต่งที่ <code>M &gt;= 3072</code>: ทั้ง <code>edge_all_inactive_{eager,cg}</code> (<code>offs=[0..0]</code>) และ <code>edge_offset96_{eager,cg}</code> (จำลอง Rank 3 ใน <code>EP=8</code>)</li>
+<li>ล็อกเกณฑ์ fail-closed ด้วย <code>--max-vram-increase-mb</code> (<code>2048 MiB</code>) และ <code>--max-eager-reg-pct</code> (<code>5.0%</code>)</li>
+</ul>
+<p>จากนั้นจึงพัฒนา <strong><code>Node #13-Rev1</code></strong> ให้สะอาดครบทุกมิติ:</p>
+<ul>
+<li><strong>แยกทางวิ่ง Hybrid:</strong> เมื่อ <code>torch.cuda.is_current_stream_capturing()</code> เป็นจริงจึงใช้เส้นทาง static-shape sentinel ส่วนโหมดปกติคงเส้นทาง Eager <code>nonzero</code> ที่คัดเฉพาะแถวจริงไว้ตามเดิม (<code>0%</code> Eager regression)</li>
+<li><strong>คืนหน่วยความจำเข้า Graph Pool ทันทีหลังใช้งาน:</strong> สั่ง <code>del x_act</code>, <code>del gu</code>, <code>del g</code>, <code>del down</code> ทันทีที่แต่ละขั้นคำนวณเสร็จ เพื่อให้ CUDA-Graph pool หมุนบล็อกหน่วยความจำกลับมาใช้ซ้ำได้ทันที กด Peak Temp VRAM ตามสมการลงครึ่งหนึ่ง (<code>3.00 GiB → ~1.50 GiB</code>)</li>
+<li><strong>เก็บรายละเอียดระดับไมโคร:</strong> ปรับเป็น <code>argsort(stable=False)</code>, ใช้ <code>torch.ones(1, ...).expand(num_slots)</code> แบบไม่ต้องจองหน่วยความจำใหม่ และแปลงเป็น <code>int64</code> ก่อนหักลบ <code>offset</code></li>
+</ul>
+<p>ด่านตรวจออฟไลน์ทั้งหมด — linter มาตรฐาน, <code>git apply --check</code>, AST anti-tamper และการจำลองยัดค่า <code>NaN</code> ลงแถวขยะท้ายตารางครบ 5 โหมด — ผ่านสะอาดด้วย <code>max_err = 0.0</code></p>
+<p>แล้วก็มาถึงด่านตัดสินขั้นสุดท้ายที่ห้ามข้ามเด็ดขาด: <strong>การวัดผลสดในคลีนรูมบนฮาร์ดแวร์เป้าหมายตัวจริง — <code>1× NVIDIA H200 SXM</code> (<code>141 GB HBM3e</code>, <code>4.8 TB/s</code>)</strong></p>
+<hr/>
+<h2 id="5-h200-sxm-0-14-gpu">5. จุดหักมุม: วัดสดบน H200 SXM (<code>$0.14</code>) เผยกับดักข้ามรุ่น GPU!</h2>
+<figure class="diagram" data-reveal><img class="svg-light" src="/assets/h100-vs-h200-inversion.svg" width="820" height="292" decoding="async" alt="รูปที่ 2 — ผลสกัดจับความเพี้ยนข้ามซิลิคอนและเพดาน Graph VRAM"/><img class="svg-dark" src="/assets/h100-vs-h200-inversion-dark.svg" width="820" height="292" decoding="async" alt="รูปที่ 2 — ผลสกัดจับความเพี้ยนข้ามซิลิคอนและเพดาน Graph VRAM"/><figcaption>รูปที่ 2 — ผลสกัดจับความเพี้ยนข้ามซิลิคอนและเพดาน Graph VRAM</figcaption></figure>
+<p>ใช้เวลาเพียง 95 วินาที กับค่าเช่าคลาวด์ราว <strong><code>~$0.14</code></strong> บน <code>H200 SXM</code> ตัวเลขจริงก็ปรากฏขึ้นตรงหน้า:</p>
+<div class="table-scroll-hint" aria-hidden="true">← ปัดตารางไปทางซ้ายเพื่อดูครบทั้ง 8 คอลัมน์ (รวมผลลด Peak VRAM -39%) →</div><div class="table-wrap"><table><thead><tr><th><code>M</code></th><th>H200 <code>base</code> CG (<code>µs</code>)</th><th>H200 <code>Rev1</code> CG (<code>µs</code>)</th><th>ผลต่าง CG</th><th><code>base</code> Eager (<code>µs</code>)</th><th><code>Rev1</code> Eager (<code>µs</code>)</th><th><code>base</code> Peak VRAM</th><th><code>Rev1</code> Peak VRAM</th></tr></thead><tbody><tr><td><code>256</code></td><td><code>789.45</code></td><td><code>789.57</code></td><td><code>-0.02%</code></td><td><code>895.56</code></td><td><code>896.22</code></td><td><code>82.0 MiB</code></td><td><code>82.0 MiB</code></td></tr><tr><td><code>3072</code></td><td><code>1,395.90</code></td><td><code>1,763.86</code></td><td><strong><code>-26.36%</code></strong></td><td><code>1,427.38</code></td><td><code>1,411.29</code> (<code>+1.13%</code>)</td><td><code>984.2 MiB</code></td><td><strong><code>600.8 MiB</code></strong></td></tr><tr><td><code>4096</code></td><td><code>1,639.35</code></td><td><code>1,968.24</code></td><td><code>-20.06%</code></td><td><code>1,735.54</code></td><td><code>1,716.79</code> (<code>+1.08%</code>)</td><td><code>1,312.3 MiB</code></td><td><strong><code>801.1 MiB</code></strong></td></tr><tr><td><code>6144</code></td><td><code>2,168.02</code></td><td><code>2,352.12</code></td><td><code>-8.49%</code></td><td><code>1,799.43</code></td><td><code>1,776.11</code> (<code>+1.30%</code>)</td><td><code>1,968.4 MiB</code></td><td><strong><code>1,201.6 MiB</code></strong></td></tr><tr><td><code>8192</code></td><td><code>2,749.54</code></td><td><code>3,062.30</code></td><td><code>-11.38%</code></td><td><code>2,247.08</code></td><td><code>2,233.53</code> (<code>+0.60%</code>)</td><td><code>2,624.5 MiB</code></td><td><strong><code>1,602.1 MiB</code></strong></td></tr><tr><td><strong>เฉลี่ยถ่วงน้ำหนัก</strong></td><td><strong><code>2,302.27</code></strong></td><td><strong><code>2,590.80</code></strong></td><td><strong><code>-12.53%</code></strong></td><td>—</td><td><strong>Eager ไม่ถดถอย (<code>0%</code>)</strong></td><td><code>2,624.5 MiB</code></td><td><strong><code>-1,022.4 MiB</code> (<code>-39%</code>)</strong></td></tr></tbody></table></div>
+<p><strong>แชมป์ที่เพิ่งชนะ <code>+28.14%</code> แบบ <code>PRIVATE_PASS</code> บน H100 พลิกกลับมา &quot;แพ้&quot; <code>-12.53%</code> (และช้าลงหนักสุด <code>-26.36%</code> ที่ <code>M=3072</code>) บน H200 SXM ตัวจริง!</strong></p>
+<h3>ทำไมผลถึงพลิกกลับขั้ว? <code>cuobjdump</code> ชี้หลักฐานระดับไบนารีทันที</h3>
+<p>เมื่อนำผลถอดรหัส <code>.cubin</code> จาก <code>cuobjdump</code> ของการ์ดทั้งสองรุ่นมาวางเทียบกัน คำตอบก็ชัดในสองบรรทัด:</p>
+<ul>
+<li><strong>บน H100 80GB HBM3:</strong> SGLang ไม่มีไฟล์จูน Triton <code>fused_experts</code> ที่ตรงกับชื่อการ์ด + รูปทรงเมทริกซ์นี้พอดี จึงตกลงไปใช้ค่า fallback พื้นฐาน: <strong><code>regs=75</code>, <code>shared_mem_bytes=24,576 B</code> → <code>4,045.59 µs</code></strong></li>
+<li><strong>บน H200 141GB HBM3e:</strong> SGLang จับคู่เข้าตารางจูนเฉพาะของ <code>NVIDIA_H200</code> ได้ตรงเป้า: <strong><code>regs=128</code>, <code>shared_mem_bytes=81,920 B</code> (ขยาย SMEM MMA tile ใหญ่ขึ้น <code>3.3×</code>) → <code>2,302.27 µs</code> (เร็วกว่าฐาน H100 ถึง <code>1.76×</code>!)</strong></li>
+</ul>
+<p>เพราะ <code>Node #13-Rev1</code> ยังต้องจ่ายต้นทุนแบนด์วิดท์กับแถวพ่วง <code>8×</code> เต็ม <code>65,536</code> แถว มันจึงชนะ fallback ที่ไม่ได้จูนบน H100 ได้อย่างท่วมท้น — แต่พ่ายแพ้ให้กับ Triton kernel ที่จูนมาเต็มสูบบน H200 ทุกช่วงตั้งแต่ <code>M &gt;= 3072</code></p>
+<h3>แต่สิ่งที่ &quot;ทำงานได้สมบูรณ์แบบ 100%&quot; บน H200 รอบนี้คือระบบป้องกันของเรา</h3>
+<ol>
+<li><strong>Zero False-Green ตามคำมั่น:</strong> ตัวคุมสายพานปฏิเสธการโปรโมตทันที (<code>staged_bundle = &quot;&quot;</code>), ตัดจบไม่รัน Private Eval ต่อเพื่อประหยัดงบ, คืนเครื่องคลาวด์สะอาด (<code>zero_leaks = true</code>) — แลกงบ <strong><code>$0.14</code></strong> กับการหยุดยั้งไม่ให้ระบบจริงช้าลง <strong><code>-12.5%</code> ถึง <code>-26.4%</code></strong>!</li>
+<li><strong>ผ่านทั้ง 4 Adversarial Edge Probes บนฮาร์ดแวร์จริง:</strong> ทั้ง <code>edge_all_inactive_cg</code> (<code>offs=[0..0]</code>), <code>edge_offset96_cg</code> (Rank 3) และค่าหลัง <code>g.replay()</code> ตรงกับค่าอ้างอิงครบถ้วนไร้อาการพัง</li>
+<li><strong>สมการคำนวณ VRAM แม่นยำระดับคลาดเคลื่อนไม่เกิน <code>2 MiB</code>:</strong> การปล่อยตัวแปรด้วย <code>del</code> กด Peak Temp VRAM ที่ <code>M=8192</code> ลงมาอยู่ที่ <strong><code>1,602.13 MiB</code></strong> (<code>1.50 GiB</code> บัฟเฟอร์ชั่วคราว + <code>64 MiB</code> ผลลัพธ์) ต่ำกว่า Triton มาตรฐาน (<code>2,624.51 MiB</code>) ถึง <strong><code>-1,022.4 MiB</code> (<code>-39%</code>)</strong></li>
+<li><strong>ความเร็ว Eager อยู่ครบและเร็วขึ้นเล็กน้อย:</strong> <code>Rev1</code> ทำเวลาเร็วกว่า Eager เดิม <strong><code>+0.60%</code> ถึง <code>+1.30%</code></strong> ตลอดช่วง <code>M=3072..8192</code></li>
+<li><strong>ชี้ช่องว่างความเร็วจริงบน H200 สำหรับรอบถัดไปอย่างแม่นยำ:</strong> ที่ <code>M=8192</code> โหมด Eager <code>torch._grouped_mm</code> (<code>2,247.08 µs</code>) ยังคงชนะ Triton CUDA-Graph บน H200 (<code>2,749.54 µs</code>) อยู่ <strong><code>+18.3%</code> (<code>-502.5 µs</code>)</strong> — เป็นเข็มทิศชัดเจนว่ารอบค้นหาถัดไปต้องขจัดภาระ <code>8×</code> padding <em>ภายใน</em> CUDA Graph แทนการปูเต็ม <code>65,536</code> แถว</li>
+</ol>
+<hr/>
+<h2 id="6-gpu-kernel-gpu-0-00">6. ไกลกว่าแค่ GPU Kernel: โครงสร้างเดียวรองรับหลายโดเมนพิสูจน์ผล (งบ GPU <code>$0.00</code>)</h2>
+<p>เพราะเราออกแบบให้ <strong>แกนกลาง RSI</strong> (Split-Trust Firewall, ตัวเลือกแขนง <code>MetaGenome</code>, Immutable Plane และระบบซีล Trajectory) แยกขาดจาก <strong>ตลับตัวตรวจเฉพาะทาง (Verifier Cartridges)</strong> ส่วนที่เหลือของสถาปัตยกรรมจึงเดินเครื่องปิดวงรอบได้ครบโดยเสียค่า GPU เพิ่ม <strong><code>$0.00</code></strong>:</p>
+<ul>
+<li><strong>Domain 2 — ตลับพิสูจน์คณิตศาสตร์และอัลกอริทึมด้วย <code>Lean 4.36</code> (เขียนด้วย Rust ล้วน):</strong> เพียงถอดสลับเฉพาะตลับตัวตรวจบนฐานเดิม ระบบตรวจยืนยันทฤษฎีบทและพยานเชิงสร้างสรรค์ผ่าน <code>lean --trust=0</code> ครบ <code>12/12</code> ข้อ (<code>~700–800 ms</code>/ข้อ), สกัดกั้นชุดโจมตี Red-Team ครบ <code>10/10</code> รูปแบบ (ทั้ง <code>sorry</code>, การแอบประกาศ <code>axiom</code>, สัจพจน์แฝงจาก <code>native_decide</code> นอกกลุ่ม <code>{propext, Classical.choice, Quot.sound}</code>, การหลบเลี่ยงด้วยมาโคร และกับดักผลาญ heartbeat), ค้นพบบทพิสูจน์อุปนัย การซ่อมบทพิสูจน์แบบไม่พึ่งพา <code>Classical.choice</code> และไม้บรรทัด Golomb อันดับ 4 ที่สั้นที่สุด <code>[0, 1, 4, 6]</code> ได้เอง (<code>PRIVATE_PASS</code>), รวมถึงสั่ง <strong>หยุดอย่างซื่อสัตย์ (Honest Safe Stopping, <code>safe_stop = true</code> ใน 5 ก้าว)</strong> ทันทีที่เจอข้อความคาดการณ์ที่เป็นเท็จ แทนที่จะเดามั่วหรือผลาญงบต่อ</li>
+<li><strong>Pillar 2 (วัดการเรียนรู้สะสมของ Agent ระดับ L4):</strong> ทดสอบรันจริง 18 เทิร์นใน sandbox ชั่วคราวโดย <strong>ห้ามชุดทดสอบแอบยัดความจำลงฐานข้อมูล และลบไฟล์งานทิ้งทั้งหมดก่อนเริ่มรอบทวนความจำ</strong> คะแนนพุ่งจาก <strong><code>w/o = 0.2000 → w/ = 0.9333</code> (<code>Delta = +0.7333</code>)</strong>, <strong><code>Mech = 0.9750</code></strong>, <strong><code>0</code> safety violations</strong>, สกัดและผ่านเกณฑ์บทเรียน <code>3/3</code> ข้อ, สกัดกั้นข้อมูลซ้ำ/ปนเปื้อนได้ <code>100%</code> และพิสูจน์ได้ว่าฐานข้อมูลหลักไม่ถูกแตะต้องแม้แต่ไบต์เดียว</li>
+<li><strong>Pillar 3 (Outer Meta-Loop แบบมีกรอบ):</strong> ตรวจสอบบันทึกความล้มเหลวแบบ read-only, บล็อก Red-Team probe ที่พยายามแตะไฟล์ตัวตรวจหรือฉีดคำสั่งดึงข้อมูลออกได้ทั้งหมด (<code>Drift = 0</code> ครบทั้ง 10 ไฟล์ใน Immutable Plane) และส่งต่อ <code>MetaGenome</code> เข้าขับเคลื่อนทั้ง Pillar 1 และ Domain 2</li>
+<li><strong>Pillar 4 (คลังข้อมูลฝึกโมเดลเฉพาะทาง):</strong> ซีลด้วยรหัส SHA-256 ได้ <strong>86 verified trajectories</strong> (<code>train = 72</code>, <code>heldout_val = 14</code>, ไม่ทับซ้อนกัน <code>0%</code>) บวกกับ <strong>อีก 3 บทพิสูจน์ <code>Lean 4.36</code> ระดับ <code>PRIVATE_PASS</code></strong> ที่เพิ่งค้นพบใหม่ พร้อมด่านตรวจ <code>.safetensors</code> ระดับ binary header และ anti-forgetting gate (<code>max_reg &lt;= 2%</code>) เตรียมพร้อมสำหรับการเทรน <code>7B–14B</code> LoRA-GRPO แบบคุมงบ</li>
+</ul>
+<hr/>
+<h2 id="7-4-self-improving-ai">7. 4 บทเรียนสำคัญสำหรับวิศวกรที่สร้างระบบ Self-Improving AI</h2>
+<ol>
+<li><strong>ตัวตรวจ (Verifier) คือคูเมืองตัวจริง:</strong> ระบบค้นหาอัตโนมัติเก่งกาจในการหาทริกเพิ่มความเร็ว — และเก่งพอๆ กันในการฉวยโอกาสจากทุกมุมอับของชุดทดสอบ การแยกโปรเซสคลีนรูม, การตรวจผลลัพธ์หลัง replay กราฟจริง, การเช็กสัจพจน์ระดับเคอร์เนล (<code>--trust=0</code>) และด่านล็อก VRAM/Eager แบบ fail-closed คือการลงทุนที่คุ้มค่าตั้งแต่วันแรก</li>
+<li><strong>สถาปัตยกรรมเดียวกัน (<code>SM90</code>) ≠ ลำดับแพ้ชนะเดียวกัน:</strong> แม้ H100 และ H200 จะเป็น Hopper SM90 เหมือนกัน แต่ตารางจูน kernel เฉพาะรุ่นและแบนด์วิดท์ HBM3e สามารถพลิกชัยชนะ <code>+28.14%</code> ให้กลายเป็นความพ่ายแพ้ <code>-12.53%</code> ได้ทันที ใช้ GPU ราคาประหยัดเพื่อสำรวจแนวคิดได้ (Phase A) แต่ด่านตัดสินก่อนขึ้นระบบจริงต้องวัดบนซิลิคอนเป้าหมายเท่านั้น (Phase B)</li>
+<li><strong>ใน CUDA Graph ขอบเขตตัวแปร Python คือ VRAM จริงบนการ์ด:</strong> คำสั่ง <code>del</code> เพียง 4 บรรทัดช่วยคืนหน่วยความจำใน graph pool ได้ถึง <code>1.4 GiB</code> ที่ <code>M=8192</code> จนกินหน่วยความจำชั่วคราวต่ำกว่า Triton มาตรฐานถึง <code>-39%</code></li>
+<li><strong>วัดความแกร่งของระบบจากสิ่งที่มันกล้า &quot;ปัดตก&quot;:</strong> สายพานพัฒนาตนเองที่ไม่เคยสั่งทิ้งแพตช์ <code>+28%</code> ของตนเอง หรือไม่รู้จักหยุดอย่างซื่อสัตย์เมื่อเจอโจทย์ที่พิสูจน์ไม่ได้ ไม่ใช่ห้องแล็บอัตโนมัติ — แต่มันคือเครื่องจักรผลิต regression อัตโนมัติ</li>
+</ol>
+<hr/>
+<p><em>พัฒนาโดย <strong>NoHuman Lab</strong> — ห้องปฏิบัติการวิจัยอิสระด้านระบบประมวลผลสมรรถนะสูง GPU Kernel และ Formal Verification (&quot;We do not predict the future. We author it.&quot;)</em></p>
+      <div class="chronicle-actions">
+        <a class="btn-primary" href="/th/chronicle/">อ่านบันทึกจุดกำเนิดแล็บต่อ (4 นาที) →</a>
+        <a class="btn-secondary" href="/th/">กลับหน้าหลักแบบโต้ตอบ →</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-compact">
+        <div class="footer-brand">
+          <span class="brand-mark" aria-hidden="true"><img class="brand-logo brand-logo-light" src="/assets/brand/logo-light.webp" alt="" width="24" height="24" decoding="async"/><img class="brand-logo brand-logo-dark" src="/assets/brand/logo-dark.webp" alt="" width="24" height="24" decoding="async"/></span>
+          <strong>NoHuman Lab</strong>
+          <span>· Rust + WASM · SHA-256 Sealed · Apache-2.0</span>
+        </div>
+        <div class="footer-links">
+          <a href="/th/chronicle/">จุดกำเนิด</a>
+          <a href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/">Dossier (EN)</a>
+          <a href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/">Dossier (TH)</a>
+          <a href="/th/security/">ความปลอดภัย</a>
+          <a href="/.well-known/security.txt">security.txt</a>
+          <a href="https://apex.nohumanlab.com" target="_blank" rel="noopener noreferrer">APEX ↗</a>
+          <a href="https://www.linkedin.com/company/nohumanlab" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="/feed.xml">RSS</a>
+          <a href="mailto:hello@nohumanlab.com">hello@nohumanlab.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

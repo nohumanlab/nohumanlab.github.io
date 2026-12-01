@@ -1,0 +1,10 @@
+[package]
+name = "rehoboam-wasm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "100% safe-Rust WebAssembly 1.0 binary emitter & LUT ring physics kernel for nohumanlab.com"
+
+[lints]
+workspace = true

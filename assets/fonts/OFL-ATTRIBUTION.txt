@@ -1,0 +1,8 @@
+Self-Hosted Open-Source Typography (SIL Open Font License 1.1)
+==============================================================
+1. Instrument Serif (v5.1.0 — Regular & Italic)
+   Copyright (c) Rodrigo Fuenzalida — Licensed under SIL Open Font License 1.1.
+2. Geist Sans & Geist Mono (v1.3.1)
+   Copyright (c) Vercel, Inc. — Licensed under SIL Open Font License 1.1.
+3. Noto Sans Thai Looped (v16 Variable 100–900)
+   Copyright (c) The Noto Project Authors — Licensed under SIL Open Font License 1.1.
