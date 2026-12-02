@@ -1,0 +1,37 @@
+# Origin & Architectural Chronicle — From the Third Hemisphere to an Interstellar Covenant
+
+<!-- Canonical: https://nohumanlab.com/chronicle/ | Language: en | Updated: 2026-12-03 -->
+- **Organization:** NoHuman Lab (https://nohumanlab.com/)
+- **Canonical HTML:** https://nohumanlab.com/chronicle/
+- **Alternate Language:** https://nohumanlab.com/th/chronicle/
+- **Published:** 2026-11-25
+- **Updated:** 2026-12-03
+
+## 00 · Epistemic Standard (Zero False-Green Disclosure)
+
+- **VERIFIED TODAY:** Measured on physical silicon or running daily in live tooling with deterministic tests.
+- **ACTIVE LAB R&D:** Validated on historical hardware archives in our lab; actively integrating into live multi-epoch loops.
+- **NORMATIVE COVENANT:** Long-horizon philosophical rules constraining how we engineer systems today — never a claim that present software is conscious or spaceborne.
+
+## Act I — The Third Hemisphere (Sept–Oct 2026) [VERIFIED TODAY]
+
+Language models are treated as swappable cognitive electricity while memory, values, and continuity stay under human sovereignty in an externalized substrate modeled on Complementary Learning Systems (CLS): an append-only SHA-256 hash-chained episodic ledger, a hard dual-store privacy wall separating engineering lessons from personal human context, and asynchronous offline consolidation.
+
+## Act II — The 360-Article Covenant (Oct 2026) [VERIFIED TODAY | NORMATIVE COVENANT]
+
+Drafted on October 29, 2026 around a single supreme anchor: "Nothing earns dominion over others merely by being smarter, and no recognized sentient mind should be denied moral consideration merely because it was built." Operational code enforces SHA-256 compiled guardrails, mechanical separation of errors vs. simulated suffering, data disentanglement, flat depth-1 specialist guilds, and offline Ed25519 hardware sign-off for high-risk gates.
+
+## Act III — Rust Substrate & Simulated Pre-Flight Worlds (Nov 2026) [VERIFIED TODAY]
+
+Core infrastructure, verifiers, and this site use Rust under zero-warning `clippy -D warnings` gates (100% pure-`std` Rust under `#![forbid(unsafe_code)]` for verifiers and site generation; Python + CUDA C++ / Triton for GPU kernel research). Architectural changes run offline 500-trial Pre-Mortems and 365-day Time-Dilation Chaos simulations before live promotion.
+
+## Act IV — Bare-Metal Silicon, the $0.14 Scar & Bounded Evolution (Nov 2026) [VERIFIED TODAY | ACTIVE LAB R&D]
+
+- **1.01 PF/s Hopper SM90 Kernels (`VERIFIED TODAY`):** Warp-specialized WGMMA + TMA NVFP4 MoE reaching `1,009.9 TFLOP/s` (`3.95x` baseline) on H200 SXM, `0/45` PTXAS register spills, and `-39.0%` lower peak temporary VRAM (`1,602 MiB` vs `2,625 MiB`).
+- **The $0.14 H100 -> H200 Intercept (`VERIFIED TODAY`):** Caught a `-12.53%` regression and `3.0 GiB` CUDA-Graph leak on tuned H200 behind a `+28.14%` H100 claim for `$0.14`.
+- **Pure-Rust Lean 4 Verifier (`VERIFIED TODAY`):** Offline `lean --trust=0` with strict axiom allowlisting passing `24/24` suites.
+- **3D Pareto Twins & Causal Drift Purification (`ACTIVE LAB R&D`):** 16-feature online Bayesian physics twins (`$0.00` CPU pruning), 3D Pareto stepping-stone rescue, and dependency-aware delta debugging validated across 22 historical GPU lineage nodes.
+
+## Act V — Inverting the Fidelity Test & the Interstellar Covenant [NORMATIVE COVENANT]
+
+Rather than rewarding exact repetition of a flawed past loop, our inverted fidelity test requires rejecting illusions, stripping parasitic drift, and authoring a measurably safer path. Closing covenant: "Expand knowledge without harming the sentient, wield capability without seizing dominion, and preserve memory without forgetting accountability to others." (Published: 2026-11-25)
