@@ -1,0 +1,34 @@
+# NoHuman Lab — เราไม่ได้ทำนายอนาคต แต่เราเป็นผู้เขียนมันขึ้นมา
+
+<!-- Canonical: https://nohumanlab.com/th/ | Language: th | Updated: 2026-12-03 -->
+- **Organization:** NoHuman Lab (https://nohumanlab.com/)
+- **Canonical HTML:** https://nohumanlab.com/th/
+- **Alternate Language:** https://nohumanlab.com/
+- **Updated:** 2026-12-03
+
+> แล็บวิจัยอิสระด้านวิศวกรรมระบบ AI และการพิสูจน์ผลอย่างเป็นทางการ (nohumanlab.com) ที่พัฒนา Bounded Recursive Self-Improvement, เคอร์เนล Hopper SM90 GPU, ตัวตรวจ Pure-Std Rust และบทพิสูจน์ Lean 4 (--trust=0)
+
+## 01 · ผลลัพธ์ที่พิสูจน์บนซิลิคอนและคณิตศาสตร์จริง
+
+- **ความเร็วเคอร์เนล SM90 (NVFP4 Grouped MoE เทียบ Marlin บน H200):** `3.95x` (`1,009.9 TFLOP/s · 0/45 Spills`).
+- **ประหยัด Workspace VRAM (M=8192):** `-39.0%` (`1,602 vs 2,625 MiB · max_err=0.0`).
+- **พิสูจน์คณิตศาสตร์แท้ 100%:** `100%` (`24/24` ชุดทดสอบ Lean 4.36 ภายใต้ `lean --trust=0`).
+- **เกราะสกัดความพังก่อนขึ้นงานจริง:** จับภาพลวงตาได้ `10/10` (`0` False-Green, งบด่านตรวจ `$0.14`).
+
+## 02 · เส้นทางวิวัฒนาการ Bounded RSI ข้าม 5 รุ่น (Hopper H200 SXM)
+
+| รุ่น | ขั้นวิวัฒนาการ | ผลวัดบนซิลิคอนจริง | คำตัดสินด่านตรวจและการกู้ Pareto |
+| --- | --- | --- | --- |
+| Gen 0 | Marlin W4A16 Baseline | 256.0 TFLOP/s (EP=1 M=8192) | 2,624.5 MiB Scratch · 0.000% Qwen3 PPL Δ |
+| Gen 1 | แพตช์ลวงจาก H100 [สกัดทิ้ง] | -12.53% H200 Rejected ($0.14 Gate) | กู้กิ่ง Pareto: ลด Scratch VRAM -39.0% (1,602.1 MiB) |
+| Gen 2 | SM90 W4A16 Grouped MoE [ผ่านด่าน] | 631.9 TFLOP/s (2.47× vs Marlin) | +0.030% Qwen3 PPL Δ · 0/45 PTXAS Spills |
+| Gen 3 | SM90 Per-Token W4A8 [ติดธง PPL] | 1,009.9 TFLOP/s (3.95× vs Marlin) | 0/45 Spills · จับอาการ PPL เบี่ยง +1.481% ส่งต่อรุ่น 4 |
+| Gen 4 | SM90 1x256 Blockwise W4A8 [BOUNDED PARETO] | 1.16× Qwen3 Prefill · +0.774% PPL Δ | ผ่านเกณฑ์ความแม่นยำ <=1.0% · 0/45 Spills · GSM8K เร็วขึ้น 3.94x |
+
+## 03 · สถาปัตยกรรม 4 ชั้นและบทที่ 5 (Horizons I–V)
+
+- **บทที่ I — ม้า (`VERIFIED TODAY`):** เคอร์เนล Hopper SM90 ระดับ `1.01 PF/s` คู่กับสมองซีกที่สามที่ร้อยประวัติด้วย SHA-256 และแยกกำแพงความเป็นส่วนตัวจากชีวิตมนุษย์อย่างเด็ดขาด
+- **บทที่ II — ไบซัน (`VERIFIED + LAB R&D`):** โลกจำลองออฟไลน์รัน Pre-Mortem 500 รอบและเร่งเวลา 365 วัน ควบคู่แบบจำลองฟิสิกส์จำเพาะและเส้นขอบ 3D Pareto
+- **บทที่ III — นกอินทรี (`VERIFIED TODAY`):** รัฐธรรมนูญ 360 มาตราคอมไพล์ผูก SHA-256 ล็อกโซนเสี่ยงด้วยลายเซ็นออฟไลน์ Ed25519 และตัวตรวจ Lean 4 (`--trust=0`)
+- **บทที่ IV — แมลงวัน (`R&D + COVENANT`):** กิลด์แนวราบความลึก 1 ชั้นในแซนด์บ็อกซ์ไร้เครือข่าย การผ่าตัดโค้ดแฝง [Lab R&D] และกฎ Zero False-Green
+- **บทที่ V — บทที่ยังไม่ถูกเขียน (`NORMATIVE COVENANT`):** พลิก Fidelity Test จากการลอกซ้ำอดีต 100% เป็นการเขียนเส้นทางที่ปลอดภัยและรับผิดชอบกว่าเดิม ติดต่อวิจัย: hello@nohumanlab.com
