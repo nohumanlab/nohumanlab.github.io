@@ -1,0 +1,212 @@
+// Copyright 2026 nohumanlab. SPDX-License-Identifier: Apache-2.0
+//! SEO & AI Search (GEO) integrity suite: `/llms.txt`, `/llms-full.txt`, per-page Markdown mirrors,
+//! unified Schema.org `@graph` JSON-LD, Thai semantic `<h1>`, SERP length budgets, bilingual
+//! `sitemap.xml`/`feed.xml`, OPSEC hygiene, and progressive Horizons tab visibility.
+
+#![forbid(unsafe_code)]
+
+use std::error::Error;
+use std::path::PathBuf;
+use std::sync::OnceLock;
+
+use nhl_site_gen::{build_all, read_utf8, repo_root};
+
+type TestResult = Result<(), Box<dyn Error>>;
+
+static BUILD_ONCE: OnceLock<Result<(), String>> = OnceLock::new();
+
+const FORBIDDEN_INTERNAL_DIGESTS: [&str; 4] = [
+    "487d323cfaa79df6d3b3995de89cedc35d1144b6ff65556fd33d4dc99c7c65d0",
+    "30e1128c56c7099e01f96594f5ec9c61a9968366dd19fddb5292cb3c96982511",
+    "dd6d3e1f2adb0ea21705a036f6abcf9f70549256a83a1e6a6d6dfe983c133c84",
+    "03a8f0dd8edb33781a836ac497800b5f9c5c47c2ddbfd0f89581140589725a85",
+];
+
+fn ensure_built() -> Result<PathBuf, Box<dyn Error>> {
+    let root = repo_root();
+    let res = BUILD_ONCE.get_or_init(|| build_all(&root).map_err(|e| e.to_string()));
+    if let Err(msg) = res {
+        return Err(msg.clone().into());
+    }
+    Ok(root)
+}
+
+fn contains_forbidden_digest(text: &str, digests: &[&str]) -> bool {
+    let mut tok = String::new();
+    for ch in text.chars() {
+        if ch.is_ascii_alphanumeric() || ch == '-' || ch == '_' {
+            tok.push(ch.to_ascii_lowercase());
+        } else if !tok.is_empty() {
+            let h = nhl_site_gen::sha256_manifest::sha256_hex(tok.as_bytes());
+            if digests.iter().any(|d| *d == h) {
+                return true;
+            }
+            tok.clear();
+        }
+    }
+    if !tok.is_empty() {
+        let h = nhl_site_gen::sha256_manifest::sha256_hex(tok.as_bytes());
+        if digests.iter().any(|d| *d == h) {
+            return true;
+        }
+    }
+    false
+}
+
+#[test]
+fn test_seo_geo_llms_markdown_schema_and_horizons_visibility() -> TestResult {
+    let root = ensure_built()?;
+    let legacy_domain = ["nohumanlab", "github", "io"].join(".");
+
+    // 1. Validate /llms.txt, /llms-full.txt, and every per-page Markdown mirror + OPSEC guard.
+    let llms = read_utf8(&root.join("llms.txt"))?;
+    let llms_full = read_utf8(&root.join("llms-full.txt"))?;
+    assert!(llms.starts_with("# NoHuman Lab\n"));
+    assert!(llms.contains("https://nohumanlab.com/llms-full.txt"));
+    assert!(llms_full.len() > 20_000, "llms-full.txt unexpectedly short: {}B", llms_full.len());
+
+    let mut ai_docs: Vec<(String, String)> = vec![
+        ("llms.txt".to_string(), llms),
+        ("llms-full.txt".to_string(), llms_full),
+    ];
+    for r in &nhl_site_gen::ssot::SITE_ROUTES {
+        let rel_md = r.md_path.trim_start_matches('/');
+        let md_txt = read_utf8(&root.join(rel_md))?;
+        assert!(md_txt.len() > 300, "Markdown mirror too short: {rel_md}");
+        assert!(md_txt.contains(&format!("Canonical: https://nohumanlab.com{}", r.canonical_path)));
+        ai_docs.push((rel_md.to_string(), md_txt));
+    }
+    for (name, txt) in &ai_docs {
+        assert!(
+            !contains_forbidden_digest(txt, &FORBIDDEN_INTERNAL_DIGESTS),
+            "OPSEC codename leak in {name}"
+        );
+        assert!(
+            !txt.to_ascii_lowercase().contains(&legacy_domain),
+            "Legacy domain leak in {name}"
+        );
+        assert!(
+            !txt.contains(".db") && !txt.contains(".sqlite"),
+            "Internal DB extension leaked in {name}"
+        );
+    }
+
+    // 2. Validate SERP title/description budgets, Markdown alternate links, rich JSON-LD @graph, and breadcrumbs.
+    for r in &nhl_site_gen::ssot::SITE_ROUTES {
+        let title_chars = r.title.chars().count();
+        let desc_chars = r.description.chars().count();
+        assert!(
+            title_chars <= 75,
+            "SERP title too long ({title_chars}c > 75c) for {}: {}",
+            r.canonical_path,
+            r.title
+        );
+        assert!(
+            (110..=165).contains(&desc_chars),
+            "Meta description out of 110..=165c budget ({desc_chars}c) for {}: {}",
+            r.canonical_path,
+            r.description
+        );
+
+        let html_rel = if r.canonical_path == "/" {
+            "index.html".to_string()
+        } else {
+            format!("{}index.html", r.canonical_path.trim_start_matches('/'))
+        };
+        let html = read_utf8(&root.join(&html_rel))?;
+        assert!(
+            html.contains(&format!(
+                "<link rel=\"alternate\" type=\"text/markdown\" href=\"{}\"/>",
+                r.md_path
+            )),
+            "Missing Markdown alternate link in {html_rel}"
+        );
+        assert!(
+            html.contains("<a href=\"/llms.txt\">llms.txt</a>"),
+            "Missing footer llms.txt link in {html_rel}"
+        );
+        assert!(html.contains("\"@type\":\"ResearchOrganization\""), "Missing ResearchOrganization in {html_rel}");
+        assert!(html.contains("\"@type\":\"WebSite\""), "Missing WebSite in {html_rel}");
+        assert!(html.contains("\"disambiguatingDescription\":"), "Missing disambiguatingDescription in {html_rel}");
+        assert!(html.contains("\"knowsAbout\":["), "Missing knowsAbout in {html_rel}");
+        assert!(html.contains("\"contactPoint\":["), "Missing contactPoint in {html_rel}");
+
+        let is_root = r.canonical_path == "/" || r.canonical_path == "/th/";
+        if is_root {
+            assert!(!html.contains("\"@type\":\"BreadcrumbList\""), "Root {html_rel} should not emit BreadcrumbList");
+        } else {
+            assert!(html.contains("\"@type\":\"BreadcrumbList\""), "Inner page {html_rel} missing BreadcrumbList");
+        }
+        if r.published_date.is_some() {
+            assert!(html.contains("\"mainEntityOfPage\":"), "Article {html_rel} missing mainEntityOfPage");
+            assert!(html.contains("<time datetime=\""), "Article {html_rel} missing semantic <time>");
+        }
+    }
+
+    // 3. Validate Thai Home semantic <h1> and zero static `hidden` on Horizons panels.
+    let en_home = read_utf8(&root.join("index.html"))?;
+    let th_home = read_utf8(&root.join("th/index.html"))?;
+    assert!(en_home.contains("<h1 class=\"hero-display\""));
+    assert!(th_home.contains("<h1 class=\"hero-sub-motto\">เราไม่ได้ทำนายอนาคต"));
+    assert_eq!(th_home.matches("<h1 ").count() + th_home.matches("<h1>").count(), 1);
+    for (label, page) in [("en", &en_home), ("th", &th_home)] {
+        for idx in 1..=4 {
+            assert!(
+                !page.contains(&format!("data-hz-panel=\"{idx}\" hidden")),
+                "Static hidden attribute found on hz-panel-{idx} in {label} home (blocks AI extractors)"
+            );
+        }
+    }
+    let css = read_utf8(&root.join("style.css"))?;
+    assert!(css.contains("html.js-ready .hz-panel:not(.is-active)"));
+
+    // 4. Validate bilingual sitemap.xml (xhtml:link), bilingual Atom feed.xml, and robots.txt.
+    let sitemap = read_utf8(&root.join("sitemap.xml"))?;
+    assert!(sitemap.contains("xmlns:xhtml=\"http://www.w3.org/1999/xhtml\""));
+    assert_eq!(sitemap.matches("<url>").count(), 8);
+    assert_eq!(sitemap.matches("hreflang=\"en\"").count(), 8);
+    assert_eq!(sitemap.matches("hreflang=\"th\"").count(), 8);
+    assert_eq!(sitemap.matches("hreflang=\"x-default\"").count(), 8);
+
+    let feed = read_utf8(&root.join("feed.xml"))?;
+    assert!(feed.contains("xml:lang=\"en\""));
+    assert!(feed.contains("xml:lang=\"th\""));
+    assert_eq!(feed.matches("<entry ").count(), 4);
+    assert!(feed.contains("type=\"text/markdown\""));
+
+    let robots = read_utf8(&root.join("robots.txt"))?;
+    assert!(robots.contains("/llms.txt"));
+    assert!(robots.contains("Allow: /"));
+    Ok(())
+}
+
+#[test]
+fn test_adversarial_ssot_html_js_and_json_escaping() -> TestResult {
+    let xss = "</script><img src=\"x\" onerror='alert(1)'>\\n\r\n\u{00A0}";
+    let escaped_html = nhl_site_gen::ssot::html_text_with_nbsp(xss);
+    assert!(!escaped_html.contains('<'));
+    assert!(!escaped_html.contains('>'));
+    assert!(!escaped_html.contains('"'));
+    assert!(escaped_html.contains("&nbsp;"));
+    assert_eq!(nhl_site_gen::ssot::html_text_with_nbsp(""), "");
+
+    let escaped_js = nhl_site_gen::ssot::js_escape_str(xss);
+    assert!(!escaped_js.contains('<'));
+    assert!(escaped_js.contains("\\u003c/script>"));
+    assert!(escaped_js.contains("\\\""));
+    assert!(escaped_js.contains("\\\\"));
+    assert!(escaped_js.contains("\\r\\n"));
+    assert!(escaped_js.contains("\\u00A0"));
+    assert_eq!(nhl_site_gen::ssot::js_escape_str(""), "");
+
+    let escaped_json = nhl_site_gen::geo_seo::json_escape(xss);
+    assert!(!escaped_json.contains('<'));
+    assert!(!escaped_json.contains('>'));
+    assert!(!escaped_json.contains('&'));
+    assert!(escaped_json.contains("\\u003c/script\\u003e"));
+
+    let canary_hash = nhl_site_gen::sha256_manifest::sha256_hex(b"canary-opsec-token");
+    assert!(contains_forbidden_digest("hello CANARY-OPSEC-TOKEN world", &[canary_hash.as_str()]));
+    assert!(!contains_forbidden_digest("clean public telemetry", &[canary_hash.as_str()]));
+    Ok(())
+}
