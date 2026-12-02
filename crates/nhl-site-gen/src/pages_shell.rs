@@ -1,11 +1,12 @@
 // Copyright 2026 nohumanlab. SPDX-License-Identifier: Apache-2.0
 //! Outer HTML shell (Strict CSP, hreflang, skip-link), 2-column dossier reader, and bilingual security pages.
 
+use crate::geo_seo::build_json_ld_graph;
 use crate::markdown::html_escape;
 use crate::ssot::{
-    nav_labels, render_brand_mark, APEX_URL, BRAND_APPLE_TOUCH, BRAND_FAVICON_64, BRAND_LOGO_DARK,
-    BRAND_LOGO_LIGHT, BRAND_LOGO_MARK_512, CANONICAL_ORIGIN, CONTACT_EMAIL, CSP_SUMMARY_DISPLAY,
-    FOOTER_TAGLINE, GITHUB_ORG_URL, LINKEDIN_COMPANY_URL, SECURITY_EMAIL, SITE_LASTMOD_DATE,
+    nav_labels, render_brand_mark, SiteRoute, APEX_URL, BRAND_APPLE_TOUCH, BRAND_FAVICON_64,
+    BRAND_LOGO_DARK, BRAND_LOGO_LIGHT, CANONICAL_ORIGIN, CONTACT_EMAIL, CSP_SUMMARY_DISPLAY,
+    FOOTER_TAGLINE, GITHUB_ORG_URL, LINKEDIN_COMPANY_URL, POST_PUBLISHED_DATE, SECURITY_EMAIL,
     SITE_NAME,
 };
 
@@ -16,58 +17,35 @@ pub struct PageMeta<'a> {
     pub canonical_path: &'a str,
     pub en_path: &'a str,
     pub th_path: &'a str,
+    pub md_path: Option<&'a str>,
     pub alt_lang_href: &'a str,
     pub alt_lang_label: &'a str,
+    pub breadcrumb_label: &'a str,
     pub include_rehoboam_js: bool,
     pub preload_serif: bool,
     pub is_error_page: bool,
     pub published_date: Option<&'a str>,
 }
 
-fn json_escape(s: &str) -> String {
-    let mut out = String::with_capacity(s.len() + 16);
-    for ch in s.chars() {
-        match ch {
-            '\\' => out.push_str("\\\\"),
-            '"' => out.push_str("\\\""),
-            '\n' => out.push_str("\\n"),
-            '\r' => out.push_str("\\r"),
-            '\t' => out.push_str("\\t"),
-            '<' => out.push_str("\\u003c"),
-            '>' => out.push_str("\\u003e"),
-            '&' => out.push_str("\\u0026"),
-            _ => out.push(ch),
+impl<'a> PageMeta<'a> {
+    pub fn from_route(r: &'a SiteRoute) -> Self {
+        Self {
+            title: r.title,
+            description: r.description,
+            lang: r.lang,
+            canonical_path: r.canonical_path,
+            en_path: r.en_path,
+            th_path: r.th_path,
+            md_path: Some(r.md_path),
+            alt_lang_href: r.alt_lang_href,
+            alt_lang_label: r.alt_lang_label,
+            breadcrumb_label: r.breadcrumb_label,
+            include_rehoboam_js: r.include_rehoboam_js,
+            preload_serif: r.preload_serif,
+            is_error_page: false,
+            published_date: r.published_date,
         }
     }
-    out
-}
-
-fn build_json_ld(meta: &PageMeta<'_>, canonical_url: &str) -> String {
-    if meta.is_error_page {
-        return String::new();
-    }
-    let title_j = json_escape(meta.title);
-    let desc_j = json_escape(meta.description);
-    let lang_j = json_escape(meta.lang);
-    let url_j = json_escape(canonical_url);
-    let img_url = format!("{CANONICAL_ORIGIN}/assets/og-card.png");
-
-    let payload = if let Some(pub_date) = meta.published_date {
-        let date_j = json_escape(pub_date);
-        format!(
-            "{{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"{title_j}\",\"description\":\"{desc_j}\",\"inLanguage\":\"{lang_j}\",\"datePublished\":\"{date_j}\",\"dateModified\":\"{SITE_LASTMOD_DATE}\",\"url\":\"{url_j}\",\"image\":\"{img_url}\",\"author\":{{\"@type\":\"ResearchOrganization\",\"name\":\"{SITE_NAME}\",\"url\":\"{CANONICAL_ORIGIN}/\"}},\"publisher\":{{\"@type\":\"ResearchOrganization\",\"name\":\"{SITE_NAME}\",\"url\":\"{CANONICAL_ORIGIN}/\",\"logo\":{{\"@type\":\"ImageObject\",\"url\":\"{CANONICAL_ORIGIN}{BRAND_LOGO_MARK_512}\"}}}}}}"
-        )
-    } else {
-        let same_as = if let Some(li_url) = LINKEDIN_COMPANY_URL {
-            format!("\"{GITHUB_ORG_URL}\",\"{}\"", json_escape(li_url))
-        } else {
-            format!("\"{GITHUB_ORG_URL}\"")
-        };
-        format!(
-            "{{\"@context\":\"https://schema.org\",\"@graph\":[{{\"@type\":\"ResearchOrganization\",\"@id\":\"{CANONICAL_ORIGIN}/#organization\",\"name\":\"{SITE_NAME}\",\"url\":\"{CANONICAL_ORIGIN}/\",\"logo\":\"{CANONICAL_ORIGIN}{BRAND_LOGO_MARK_512}\",\"sameAs\":[{same_as}]}},{{\"@type\":\"WebPage\",\"url\":\"{url_j}\",\"name\":\"{title_j}\",\"description\":\"{desc_j}\",\"inLanguage\":\"{lang_j}\",\"isPartOf\":{{\"@id\":\"{CANONICAL_ORIGIN}/#organization\"}}}}]}}"
-        )
-    };
-    format!("\n  <script type=\"application/ld+json\">{payload}</script>")
 }
 
 pub fn wrap_shell(meta: &PageMeta<'_>, main_html: &str) -> String {
@@ -86,6 +64,11 @@ pub fn wrap_shell(meta: &PageMeta<'_>, main_html: &str) -> String {
     let sec_label = nav.sec;
     let brand_nav_html = render_brand_mark(BRAND_LOGO_LIGHT, BRAND_LOGO_DARK, 28);
     let brand_footer_html = render_brand_mark(BRAND_LOGO_LIGHT, BRAND_LOGO_DARK, 24);
+    let md_link = if let Some(mp) = meta.md_path {
+        format!("\n  <link rel=\"alternate\" type=\"text/markdown\" href=\"{mp}\"/>")
+    } else {
+        String::new()
+    };
     let seo_links = if meta.is_error_page {
         "\n  <meta name=\"robots\" content=\"noindex, follow\"/>".to_string()
     } else {
@@ -93,7 +76,7 @@ pub fn wrap_shell(meta: &PageMeta<'_>, main_html: &str) -> String {
             "\n  <link rel=\"canonical\" href=\"{canonical_url}\"/>\
              \n  <link rel=\"alternate\" hreflang=\"en\" href=\"{en_url}\"/>\
              \n  <link rel=\"alternate\" hreflang=\"th\" href=\"{th_url}\"/>\
-             \n  <link rel=\"alternate\" hreflang=\"x-default\" href=\"{en_url}\"/>"
+             \n  <link rel=\"alternate\" hreflang=\"x-default\" href=\"{en_url}\"/>{md_link}"
         )
     };
     let (og_locale, og_alt_locale) = if meta.lang == "th" {
@@ -120,7 +103,7 @@ pub fn wrap_shell(meta: &PageMeta<'_>, main_html: &str) -> String {
              \n  <meta property=\"og:locale:alternate\" content=\"{og_alt_locale}\"/>"
         )
     };
-    let json_ld = build_json_ld(meta, &canonical_url);
+    let json_ld = build_json_ld_graph(meta, &canonical_url);
     let serif_preload = if meta.preload_serif {
         "\n  <link rel=\"preload\" href=\"/assets/fonts/instrument-serif-latin-400.woff2\" as=\"font\" type=\"font/woff2\" crossorigin/>"
     } else {
@@ -217,6 +200,7 @@ pub fn wrap_shell(meta: &PageMeta<'_>, main_html: &str) -> String {
           <a href="{sec_href}">{sec_label}</a>
           <a href="/.well-known/security.txt">security.txt</a>
           <a href="{APEX_URL}" target="_blank" rel="noopener noreferrer">APEX ↗</a>{linkedin_footer_link}
+          <a href="/llms.txt">llms.txt</a>
           <a href="/feed.xml">RSS</a>
           <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>
         </div>
@@ -276,7 +260,7 @@ pub fn build_reader_shell(
         {toc_items}
       </ul>
       <div class="toc-meta">
-        <span>DATE: 2026-11-24</span>
+        <span>DATE: <time datetime="{POST_PUBLISHED_DATE}">{POST_PUBLISHED_DATE}</time></span>
         <span>SILICON: H100 &amp; H200 SXM</span>
         <span>AXIOM KERNEL: LEAN 4.36 (--trust=0)</span>
         <a class="toc-switch-link" href="{switch_href}">{switch_lbl}</a>

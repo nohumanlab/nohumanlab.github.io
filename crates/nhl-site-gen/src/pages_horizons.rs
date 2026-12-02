@@ -62,7 +62,6 @@ fn render_horizons_html(copy: &HorizonsPageCopy<'_>, horizons: &[HorizonSpec<'_>
         let active_cls = if h.idx == 0 { " is-active" } else { "" };
         let aria_sel = if h.idx == 0 { "true" } else { "false" };
         let tab_idx_attr = if h.idx == 0 { "0" } else { "-1" };
-        let hidden_attr = if h.idx == 0 { "" } else { " hidden" };
         let next_idx = h.idx + 1;
         let stage_code = format!("0{} / 05 · {}", h.idx + 1, h.plate_code);
 
@@ -95,7 +94,7 @@ fn render_horizons_html(copy: &HorizonsPageCopy<'_>, horizons: &[HorizonSpec<'_>
         ));
 
         panels.push_str(&format!(
-            r##"            <div id="hz-panel-{i}" class="hz-panel{active_cls}" role="tabpanel" aria-labelledby="hz-tab-{i}" data-hz-panel="{i}"{hidden_attr}>
+            r##"            <div id="hz-panel-{i}" class="hz-panel{active_cls}" role="tabpanel" aria-labelledby="hz-tab-{i}" data-hz-panel="{i}">
               <div class="hz-panel-top">
                 <span class="hz-cmd">{cmd}</span>
                 <span class="ep-tag {ep_cls}">{ep_label}</span>
@@ -151,7 +150,7 @@ fn render_horizons_html(copy: &HorizonsPageCopy<'_>, horizons: &[HorizonSpec<'_>
     ));
 
     panels.push_str(&format!(
-        r##"            <div id="hz-panel-4" class="hz-panel" role="tabpanel" aria-labelledby="hz-tab-4" data-hz-panel="4" hidden>
+        r##"            <div id="hz-panel-4" class="hz-panel" role="tabpanel" aria-labelledby="hz-tab-4" data-hz-panel="4">
               <div class="hz-panel-top">
                 <span class="hz-cmd">&gt; inspect --horizon=v --status=unwritten</span>
                 <span class="ep-tag is-covenant">NORMATIVE COVENANT</span>

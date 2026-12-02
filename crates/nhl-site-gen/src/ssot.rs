@@ -23,8 +23,207 @@ pub const CONTACT_EMAIL: &str = "hello@nohumanlab.com";
 pub const SECURITY_EMAIL: &str = "security@nohumanlab.com";
 pub const FOOTER_TAGLINE: &str = "· Rust + WASM · SHA-256 Sealed · Apache-2.0";
 
-pub const SITE_LASTMOD_DATE: &str = "2026-12-02";
+pub const SITE_LASTMOD_DATE: &str = "2026-12-03";
+pub const CHRONICLE_PUBLISHED_DATE: &str = "2026-11-25";
 pub const POST_PUBLISHED_DATE: &str = "2026-11-24";
+
+pub const POST_EN_PATH: &str = "/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/";
+pub const POST_TH_PATH: &str = "/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/";
+
+pub const ENTITY_ALTERNATE_NAMES: [&str; 2] = ["nohumanlab", "nohumanlab.com"];
+pub const ENTITY_DISAMBIGUATION_EN: &str = "Independent AI systems and formal verification research lab (nohumanlab.com) engineering Bounded Recursive Self-Improvement, Hopper SM90 GPU kernels, Pure-Std Rust verifiers, and Lean 4 (--trust=0) proofs.";
+pub const ENTITY_DISAMBIGUATION_TH: &str = "แล็บวิจัยอิสระด้านวิศวกรรมระบบ AI และการพิสูจน์ผลอย่างเป็นทางการ (nohumanlab.com) ที่พัฒนา Bounded Recursive Self-Improvement, เคอร์เนล Hopper SM90 GPU, ตัวตรวจ Pure-Std Rust และบทพิสูจน์ Lean 4 (--trust=0)";
+pub const ENTITY_KNOWS_ABOUT: [&str; 8] = [
+    "Bounded Recursive Self-Improvement",
+    "NVIDIA Hopper SM90 CUDA Kernels",
+    "NVFP4 Mixture-of-Experts Optimization",
+    "Lean 4 Formal Verification",
+    "Pure-Std Rust Systems Engineering",
+    "Split-Trust Evaluation Verifiers",
+    "Simulated Pre-Flight Worlds",
+    "Cryptographic Hash-Chained Memory",
+];
+
+#[derive(Clone, Copy)]
+pub struct SiteRoute {
+    pub canonical_path: &'static str,
+    pub en_path: &'static str,
+    pub th_path: &'static str,
+    pub md_path: &'static str,
+    pub lang: &'static str,
+    pub alt_lang_href: &'static str,
+    pub alt_lang_label: &'static str,
+    pub title: &'static str,
+    pub description: &'static str,
+    pub lastmod: &'static str,
+    pub published_date: Option<&'static str>,
+    pub breadcrumb_label: &'static str,
+    pub include_rehoboam_js: bool,
+    pub preload_serif: bool,
+}
+
+pub const ROUTE_HOME_EN: SiteRoute = SiteRoute {
+    canonical_path: "/",
+    en_path: "/",
+    th_path: "/th/",
+    md_path: "/index.md",
+    lang: "en",
+    alt_lang_href: "/th/",
+    alt_lang_label: "TH ภาษาไทย",
+    title: "NoHuman Lab — We Do Not Predict the Future. We Author It.",
+    description: "We do not predict the future. We author it. Bounded recursive self-improvement verified by bare-metal silicon and Lean 4 (--trust=0) proofs.",
+    lastmod: SITE_LASTMOD_DATE,
+    published_date: None,
+    breadcrumb_label: "Home",
+    include_rehoboam_js: true,
+    preload_serif: true,
+};
+
+pub const ROUTE_HOME_TH: SiteRoute = SiteRoute {
+    canonical_path: "/th/",
+    en_path: "/",
+    th_path: "/th/",
+    md_path: "/th/index.md",
+    lang: "th",
+    alt_lang_href: "/",
+    alt_lang_label: "EN English",
+    title: "NoHuman Lab — เราไม่ได้ทำนายอนาคต แต่เราเป็นผู้เขียนมันขึ้นมา",
+    description: "We do not predict the future. We author it. — สถาปัตยกรรม Bounded Recursive Self-Improvement ที่ล็อกผลลัพธ์ด้วยคณิตศาสตร์และซิลิคอนจริง",
+    lastmod: SITE_LASTMOD_DATE,
+    published_date: None,
+    breadcrumb_label: "หน้าหลัก",
+    include_rehoboam_js: true,
+    preload_serif: false,
+};
+
+pub const ROUTE_CHRONICLE_EN: SiteRoute = SiteRoute {
+    canonical_path: "/chronicle/",
+    en_path: "/chronicle/",
+    th_path: "/th/chronicle/",
+    md_path: "/chronicle/index.md",
+    lang: "en",
+    alt_lang_href: "/th/chronicle/",
+    alt_lang_label: "TH ภาษาไทย",
+    title: "Origin & Architectural Chronicle | NoHuman Lab",
+    description: "Verified origin monograph of NoHuman Lab: SHA-256 exocortex memory, 360-article guardrails, simulated worlds, and 1.01 PF/s Hopper SM90 silicon.",
+    lastmod: SITE_LASTMOD_DATE,
+    published_date: Some(CHRONICLE_PUBLISHED_DATE),
+    breadcrumb_label: "Origin Chronicle",
+    include_rehoboam_js: false,
+    preload_serif: true,
+};
+
+pub const ROUTE_CHRONICLE_TH: SiteRoute = SiteRoute {
+    canonical_path: "/th/chronicle/",
+    en_path: "/chronicle/",
+    th_path: "/th/chronicle/",
+    md_path: "/th/chronicle/index.md",
+    lang: "th",
+    alt_lang_href: "/chronicle/",
+    alt_lang_label: "EN English",
+    title: "จุดกำเนิดและสถาปัตยกรรม | NoHuman Lab",
+    description: "บันทึกจุดกำเนิดจริงของ NoHuman Lab พร้อมป้ายสถานะความจริง 3 ระดับ: สมองซีกที่สาม รัฐธรรมนูญ 360 มาตรา โลกจำลอง และเคอร์เนล 1.01 PF/s",
+    lastmod: SITE_LASTMOD_DATE,
+    published_date: Some(CHRONICLE_PUBLISHED_DATE),
+    breadcrumb_label: "จุดกำเนิดและสถาปัตยกรรม",
+    include_rehoboam_js: false,
+    preload_serif: false,
+};
+
+pub const ROUTE_SECURITY_EN: SiteRoute = SiteRoute {
+    canonical_path: "/security/",
+    en_path: "/security/",
+    th_path: "/th/security/",
+    md_path: "/security/index.md",
+    lang: "en",
+    alt_lang_href: "/th/security/",
+    alt_lang_label: "TH ภาษาไทย",
+    title: "Security & Verification Standards | NoHuman Lab",
+    description: "Cryptographic SHA-256 reproducibility, Pure-Std Rust zero-unsafe verification, strict zero-inline CSP, and RFC 9116 disclosure.",
+    lastmod: SITE_LASTMOD_DATE,
+    published_date: None,
+    breadcrumb_label: "Security & Verification",
+    include_rehoboam_js: false,
+    preload_serif: true,
+};
+
+pub const ROUTE_SECURITY_TH: SiteRoute = SiteRoute {
+    canonical_path: "/th/security/",
+    en_path: "/security/",
+    th_path: "/th/security/",
+    md_path: "/th/security/index.md",
+    lang: "th",
+    alt_lang_href: "/security/",
+    alt_lang_label: "EN English",
+    title: "มาตรฐานความปลอดภัยและการพิสูจน์ผล | NoHuman Lab",
+    description: "การตรวจสอบซ้ำระดับ SHA-256 ด้วย Pure-Std Rust นโยบาย Strict Zero-Inline CSP ไร้ตัวติดตาม และช่องทางแจ้งช่องโหว่ตามมาตรฐาน RFC 9116",
+    lastmod: SITE_LASTMOD_DATE,
+    published_date: None,
+    breadcrumb_label: "ความปลอดภัยและการพิสูจน์ผล",
+    include_rehoboam_js: false,
+    preload_serif: false,
+};
+
+pub const ROUTE_POST_EN: SiteRoute = SiteRoute {
+    canonical_path: POST_EN_PATH,
+    en_path: POST_EN_PATH,
+    th_path: POST_TH_PATH,
+    md_path: "/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/index.md",
+    lang: "en",
+    alt_lang_href: POST_TH_PATH,
+    alt_lang_label: "TH ภาษาไทย",
+    title: "Catching a +28% H100 to -12.5% H200 Trap for $0.14 | NoHuman Lab",
+    description: "Empirical postmortem of Bounded RSI: how our split-trust verifier caught a -12.5% H200 regression and 3 GiB leak behind a +28% H100 claim ($0.14).",
+    lastmod: SITE_LASTMOD_DATE,
+    published_date: Some(POST_PUBLISHED_DATE),
+    breadcrumb_label: "H100 -> H200 Empirical Postmortem",
+    include_rehoboam_js: false,
+    preload_serif: true,
+};
+
+pub const ROUTE_POST_TH: SiteRoute = SiteRoute {
+    canonical_path: POST_TH_PATH,
+    en_path: POST_EN_PATH,
+    th_path: POST_TH_PATH,
+    md_path: "/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/index.md",
+    lang: "th",
+    alt_lang_href: POST_EN_PATH,
+    alt_lang_label: "EN English",
+    title: "จับโป๊ะแพตช์ GPU +28% H100 ที่พัง -12.5% บน H200 ($0.14) | NoHuman Lab",
+    description: "บันทึกวิศวกรรม Bounded RSI: ด่านตรวจอิสระสกัดแพตช์ GPU +28% บน H100 หลังพบอาการช้าลง -12.5% และเมมรั่ว 3 GiB บน H200 ด้วยงบตรวจเพียง $0.14",
+    lastmod: SITE_LASTMOD_DATE,
+    published_date: Some(POST_PUBLISHED_DATE),
+    breadcrumb_label: "แฟ้มพิสูจน์ผล H100 -> H200 ($0.14)",
+    include_rehoboam_js: false,
+    preload_serif: false,
+};
+
+pub const SITE_ROUTES: [SiteRoute; 8] = [
+    ROUTE_HOME_EN,
+    ROUTE_HOME_TH,
+    ROUTE_CHRONICLE_EN,
+    ROUTE_CHRONICLE_TH,
+    ROUTE_SECURITY_EN,
+    ROUTE_SECURITY_TH,
+    ROUTE_POST_EN,
+    ROUTE_POST_TH,
+];
+
+pub const STAGE_TOP_FILES: [&str; 10] = [
+    "404.html",
+    "index.html",
+    "index.md",
+    "llms.txt",
+    "llms-full.txt",
+    "style.css",
+    "favicon.svg",
+    "feed.xml",
+    "robots.txt",
+    "sitemap.xml",
+];
+
+pub const MANIFEST_EXTRA_TOP_FILES: [&str; 3] = ["CNAME", "_headers", "_redirects"];
+pub const MANIFEST_SUBDIRS: [&str; 6] = [".well-known", "assets", "chronicle", "posts", "security", "th"];
 
 pub const BENCH_SPEEDUP_NUM: &str = "3.95";
 pub const BENCH_VRAM_CUT_ABS: &str = "39.0";

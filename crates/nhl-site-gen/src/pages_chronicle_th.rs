@@ -18,7 +18,7 @@ pub fn build_chronicle_th_main() -> &'static str {
         <li><a href="#act-5-fidelity">05 · พันธสัญญาข้ามดวงดาว</a></li>
       </ul>
       <div class="toc-meta">
-        <span>เผยแพร่: 2026-11-25</span>
+        <span>เผยแพร่: <time datetime="2026-11-25">2026-11-25</time></span>
         <span>ปลอดคำเคลมเกินจริง 100%</span>
         <a class="toc-switch-link" href="/chronicle/">Read in English (EN) →</a>
       </div>

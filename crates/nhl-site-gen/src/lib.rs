@@ -5,6 +5,8 @@
 
 pub mod bifurcation_js;
 pub mod error;
+pub mod geo_markdown;
+pub mod geo_seo;
 pub mod horizons_canvas_js;
 pub mod markdown;
 pub mod pages_chronicle_en;
@@ -27,6 +29,8 @@ use std::io;
 use std::path::{Path, PathBuf};
 
 use error::SiteError;
+use geo_markdown::{build_llms_full_txt, build_llms_txt, build_page_markdown};
+use geo_seo::{build_feed_xml, build_robots_txt, build_sitemap_xml};
 use markdown::markdown_to_article_html;
 use pages_chronicle_en::build_chronicle_en_main;
 use pages_chronicle_th::build_chronicle_th_main;
@@ -35,7 +39,9 @@ use pages_shell::{build_404_main, build_reader_shell, build_security_main, wrap_
 use sha256_manifest::emit_manifest_sha256;
 use ssot::{
     preview_origin, CANONICAL_ORIGIN, CSP_HEADER_VALUE, HSTS_HEADER_VALUE, IMMUTABLE_CACHE_VALUE,
-    MIRROR_URL, POST_PUBLISHED_DATE, SECURITY_EMAIL, SITE_LASTMOD_DATE, SITE_NAME, WWW_ORIGIN,
+    MANIFEST_SUBDIRS, MIRROR_URL, POST_EN_PATH, POST_TH_PATH, ROUTE_CHRONICLE_EN,
+    ROUTE_CHRONICLE_TH, ROUTE_HOME_EN, ROUTE_HOME_TH, ROUTE_POST_EN, ROUTE_POST_TH,
+    ROUTE_SECURITY_EN, ROUTE_SECURITY_TH, SECURITY_EMAIL, SITE_ROUTES, STAGE_TOP_FILES, WWW_ORIGIN,
 };
 use svg_assets::{build_arch_svg, build_favicon_svg, build_inversion_svg, build_og_card_svg};
 use theme_js::THEME_AND_REVEAL_JS;
@@ -172,6 +178,15 @@ pub fn build_all(root: &Path) -> Result<(), SiteError> {
              \x20 Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()\n\
              \x20 Content-Security-Policy: {CSP_HEADER_VALUE}\n\
              \n\
+             /llms.txt\n\
+             \x20 Content-Type: text/plain; charset=utf-8\n\
+             \n\
+             /llms-full.txt\n\
+             \x20 Content-Type: text/plain; charset=utf-8\n\
+             \n\
+             /*.md\n\
+             \x20 Content-Type: text/markdown; charset=utf-8\n\
+             \n\
              /assets/fonts/*\n\
              \x20 Cache-Control: {IMMUTABLE_CACHE_VALUE}\n\
              \n\
@@ -198,187 +213,50 @@ pub fn build_all(root: &Path) -> Result<(), SiteError> {
         ),
     )?;
 
-    write_utf8(
-        &root.join("robots.txt"),
-        &format!("User-agent: *\nAllow: /\nSitemap: {CANONICAL_ORIGIN}/sitemap.xml\n"),
-    )?;
-
-    write_utf8(
-        &root.join("sitemap.xml"),
-        &format!(
-            "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\
-             <urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n\
-             \x20 <url><loc>{CANONICAL_ORIGIN}/</loc><lastmod>{SITE_LASTMOD_DATE}</lastmod></url>\n\
-             \x20 <url><loc>{CANONICAL_ORIGIN}/th/</loc><lastmod>{SITE_LASTMOD_DATE}</lastmod></url>\n\
-             \x20 <url><loc>{CANONICAL_ORIGIN}/chronicle/</loc><lastmod>{SITE_LASTMOD_DATE}</lastmod></url>\n\
-             \x20 <url><loc>{CANONICAL_ORIGIN}/th/chronicle/</loc><lastmod>{SITE_LASTMOD_DATE}</lastmod></url>\n\
-             \x20 <url><loc>{CANONICAL_ORIGIN}/security/</loc><lastmod>{SITE_LASTMOD_DATE}</lastmod></url>\n\
-             \x20 <url><loc>{CANONICAL_ORIGIN}/th/security/</loc><lastmod>{SITE_LASTMOD_DATE}</lastmod></url>\n\
-             \x20 <url><loc>{CANONICAL_ORIGIN}/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/</loc><lastmod>{POST_PUBLISHED_DATE}</lastmod></url>\n\
-             \x20 <url><loc>{CANONICAL_ORIGIN}/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/</loc><lastmod>{POST_PUBLISHED_DATE}</lastmod></url>\n\
-             </urlset>\n"
-        ),
-    )?;
-
-    write_utf8(
-        &root.join("feed.xml"),
-        &format!(
-            "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n\
-             <feed xmlns=\"http://www.w3.org/2005/Atom\">\n\
-             \x20 <title>{SITE_NAME} Research</title>\n\
-             \x20 <subtitle>Bounded recursive self-improvement verified by bare-metal silicon and Lean 4 proofs.</subtitle>\n\
-             \x20 <link href=\"{CANONICAL_ORIGIN}/feed.xml\" rel=\"self\"/>\n\
-             \x20 <link href=\"{CANONICAL_ORIGIN}/\"/>\n\
-             \x20 <updated>{SITE_LASTMOD_DATE}T00:00:00Z</updated>\n\
-             \x20 <id>{CANONICAL_ORIGIN}/</id>\n\
-             \x20 <author><name>{SITE_NAME}</name><uri>{CANONICAL_ORIGIN}/</uri></author>\n\
-             \x20 <entry>\n\
-             \x20   <title>From the Third Hemisphere to an Interstellar Covenant — Origin &amp; Architectural Chronicle</title>\n\
-             \x20   <link href=\"{CANONICAL_ORIGIN}/chronicle/\"/>\n\
-             \x20   <id>{CANONICAL_ORIGIN}/chronicle/</id>\n\
-             \x20   <updated>{SITE_LASTMOD_DATE}T00:00:00Z</updated>\n\
-             \x20   <summary>Verified origin monograph with 3-tier epistemic status tags across SHA-256 memory, 360-article guardrails, simulated worlds, and 1.01 PF/s silicon.</summary>\n\
-             \x20 </entry>\n\
-             \x20 <entry>\n\
-             \x20   <title>How Our Bounded Self-Improving Kernel Lab Caught a +28% H100 -> -12.5% H200 Trap for $0.14</title>\n\
-             \x20   <link href=\"{CANONICAL_ORIGIN}/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/\"/>\n\
-             \x20   <id>{CANONICAL_ORIGIN}/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/</id>\n\
-             \x20   <updated>{POST_PUBLISHED_DATE}T00:00:00Z</updated>\n\
-             \x20   <summary>Empirical postmortem of outcome-enforcing RSI across Hopper SM90 CUDA Graphs and Pure-Rust Lean 4.36.</summary>\n\
-             \x20 </entry>\n\
-             </feed>\n"
-        ),
-    )?;
+    write_utf8(&root.join("robots.txt"), &build_robots_txt())?;
+    write_utf8(&root.join("sitemap.xml"), &build_sitemap_xml())?;
+    write_utf8(&root.join("feed.xml"), &build_feed_xml())?;
 
     let en_md = read_utf8(&root.join("content").join("2026-11-24-bounded-rsi-h100-to-h200-trap.md"))?;
     let th_md = read_utf8(&root.join("content").join("2026-11-24-bounded-rsi-h100-to-h200-trap-th.md"))?;
+    write_utf8(&root.join("llms.txt"), &build_llms_txt())?;
+    write_utf8(&root.join("llms-full.txt"), &build_llms_full_txt(&en_md, &th_md))?;
+    for route in &SITE_ROUTES {
+        let rel_md = route.md_path.trim_start_matches('/');
+        write_utf8(&root.join(rel_md), &build_page_markdown(route, &en_md, &th_md))?;
+    }
+
     let (en_body, en_toc) = markdown_to_article_html(&en_md, "en");
     let (th_body, th_toc) = markdown_to_article_html(&th_md, "th");
 
     write_utf8(
         &root.join("index.html"),
-        &wrap_shell(
-            &PageMeta {
-                title: "NoHuman Lab — We Do Not Predict the Future. We Author It.",
-                description: "We do not predict the future. We author it. Bounded recursive self-improvement verified by bare-metal silicon and Lean 4 (--trust=0) proofs.",
-                lang: "en",
-                canonical_path: "/",
-                en_path: "/",
-                th_path: "/th/",
-                alt_lang_href: "/th/",
-                alt_lang_label: "TH ภาษาไทย",
-                include_rehoboam_js: true,
-                preload_serif: true,
-                is_error_page: false,
-                published_date: None,
-            },
-            &build_home_main("en"),
-        ),
+        &wrap_shell(&PageMeta::from_route(&ROUTE_HOME_EN), &build_home_main("en")),
     )?;
 
     write_utf8(
         &root.join("th").join("index.html"),
-        &wrap_shell(
-            &PageMeta {
-                title: "NoHuman Lab — เราไม่ได้ทำนายอนาคต แต่เราเป็นผู้เขียนมันขึ้นมา",
-                description: "We do not predict the future. We author it. — สถาปัตยกรรม Bounded Recursive Self-Improvement ที่ล็อกผลลัพธ์ด้วยคณิตศาสตร์และซิลิคอนจริง",
-                lang: "th",
-                canonical_path: "/th/",
-                en_path: "/",
-                th_path: "/th/",
-                alt_lang_href: "/",
-                alt_lang_label: "EN English",
-                include_rehoboam_js: true,
-                preload_serif: false,
-                is_error_page: false,
-                published_date: None,
-            },
-            &build_home_main("th"),
-        ),
+        &wrap_shell(&PageMeta::from_route(&ROUTE_HOME_TH), &build_home_main("th")),
     )?;
 
     write_utf8(
         &root.join("chronicle").join("index.html"),
-        &wrap_shell(
-            &PageMeta {
-                title: "Origin & Architectural Chronicle — From the Third Hemisphere to an Interstellar Covenant | NoHuman Lab",
-                description: "Verified origin monograph of NoHuman Lab: SHA-256 exocortex memory, 360-article constitutional guardrails, simulated pre-flight worlds, 1.01 PF/s silicon, and explicit epistemic status tags.",
-                lang: "en",
-                canonical_path: "/chronicle/",
-                en_path: "/chronicle/",
-                th_path: "/th/chronicle/",
-                alt_lang_href: "/th/chronicle/",
-                alt_lang_label: "TH ภาษาไทย",
-                include_rehoboam_js: false,
-                preload_serif: true,
-                is_error_page: false,
-                published_date: Some("2026-11-25"),
-            },
-            build_chronicle_en_main(),
-        ),
+        &wrap_shell(&PageMeta::from_route(&ROUTE_CHRONICLE_EN), build_chronicle_en_main()),
     )?;
 
     write_utf8(
         &root.join("th").join("chronicle").join("index.html"),
-        &wrap_shell(
-            &PageMeta {
-                title: "จุดกำเนิดและสถาปัตยกรรม — จากสมองซีกที่สาม สู่พันธสัญญาข้ามดวงดาว | NoHuman Lab",
-                description: "บันทึกจุดกำเนิดจริงของ NoHuman Lab พร้อมป้ายแยกสถานะความจริง 3 ระดับ: สมองซีกที่สาม รัฐธรรมนูญ 360 มาตรา โลกจำลองก่อนลงมือจริง และเคอร์เนล 1.01 PF/s",
-                lang: "th",
-                canonical_path: "/th/chronicle/",
-                en_path: "/chronicle/",
-                th_path: "/th/chronicle/",
-                alt_lang_href: "/chronicle/",
-                alt_lang_label: "EN English",
-                include_rehoboam_js: false,
-                preload_serif: false,
-                is_error_page: false,
-                published_date: Some("2026-11-25"),
-            },
-            build_chronicle_th_main(),
-        ),
+        &wrap_shell(&PageMeta::from_route(&ROUTE_CHRONICLE_TH), build_chronicle_th_main()),
     )?;
 
     write_utf8(
         &root.join("security").join("index.html"),
-        &wrap_shell(
-            &PageMeta {
-                title: "Security & Verification Standards | NoHuman Lab",
-                description: "Cryptographic reproducibility, strict zero-inline CSP policy, and RFC 9116 disclosure.",
-                lang: "en",
-                canonical_path: "/security/",
-                en_path: "/security/",
-                th_path: "/th/security/",
-                alt_lang_href: "/th/security/",
-                alt_lang_label: "TH ภาษาไทย",
-                include_rehoboam_js: false,
-                preload_serif: true,
-                is_error_page: false,
-                published_date: None,
-            },
-            &build_security_main("en"),
-        ),
+        &wrap_shell(&PageMeta::from_route(&ROUTE_SECURITY_EN), &build_security_main("en")),
     )?;
 
     write_utf8(
         &root.join("th").join("security").join("index.html"),
-        &wrap_shell(
-            &PageMeta {
-                title: "มาตรฐานความปลอดภัยและการพิสูจน์ผล | NoHuman Lab",
-                description: "การตรวจสอบซ้ำระดับ SHA-256 นโยบาย Strict Zero-Inline CSP และช่องทางเปิดเผยช่องโหว่ตามมาตรฐาน RFC 9116",
-                lang: "th",
-                canonical_path: "/th/security/",
-                en_path: "/security/",
-                th_path: "/th/security/",
-                alt_lang_href: "/security/",
-                alt_lang_label: "EN English",
-                include_rehoboam_js: false,
-                preload_serif: false,
-                is_error_page: false,
-                published_date: None,
-            },
-            &build_security_main("th"),
-        ),
+        &wrap_shell(&PageMeta::from_route(&ROUTE_SECURITY_TH), &build_security_main("th")),
     )?;
 
     write_utf8(
@@ -391,8 +269,10 @@ pub fn build_all(root: &Path) -> Result<(), SiteError> {
                 canonical_path: "/404.html",
                 en_path: "/",
                 th_path: "/th/",
+                md_path: None,
                 alt_lang_href: "/th/",
                 alt_lang_label: "TH ภาษาไทย",
+                breadcrumb_label: "404",
                 include_rehoboam_js: false,
                 preload_serif: true,
                 is_error_page: true,
@@ -402,30 +282,14 @@ pub fn build_all(root: &Path) -> Result<(), SiteError> {
         ),
     )?;
 
-    let post_en = "/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/";
-    let post_th = "/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/";
-
     write_utf8(
         &root
             .join("posts")
             .join("2026-11-24-bounded-rsi-h100-to-h200-trap")
             .join("index.html"),
         &wrap_shell(
-            &PageMeta {
-                title: "How Our Bounded Self-Improving Kernel Lab Caught a +28% H100 -> -12.5% H200 Trap for $0.14 | NoHuman Lab",
-                description: "Empirical postmortem of outcome-enforcing RSI across Hopper SM90 CUDA Graphs and Pure-Rust Lean 4.36.",
-                lang: "en",
-                canonical_path: post_en,
-                en_path: post_en,
-                th_path: post_th,
-                alt_lang_href: post_th,
-                alt_lang_label: "TH ภาษาไทย",
-                include_rehoboam_js: false,
-                preload_serif: true,
-                is_error_page: false,
-                published_date: Some("2026-11-24"),
-            },
-            &build_reader_shell(&en_body, &en_toc, "en", post_th),
+            &PageMeta::from_route(&ROUTE_POST_EN),
+            &build_reader_shell(&en_body, &en_toc, "en", POST_TH_PATH),
         ),
     )?;
 
@@ -435,21 +299,8 @@ pub fn build_all(root: &Path) -> Result<(), SiteError> {
             .join("2026-11-24-bounded-rsi-h100-to-h200-trap-th")
             .join("index.html"),
         &wrap_shell(
-            &PageMeta {
-                title: "ทำไมตัวตรวจของ NoHuman Lab ถึงสั่งโยนทิ้งแพตช์ GPU +28% บน H100 หลังจับโป๊ะ -12.5% บน H200 ในงบ $0.14 | NoHuman Lab",
-                description: "บันทึกวิศวกรรมเบื้องหลังสถาปัตยกรรมบังคับผลลัพธ์บน H100/H200 และ Lean 4.36",
-                lang: "th",
-                canonical_path: post_th,
-                en_path: post_en,
-                th_path: post_th,
-                alt_lang_href: post_en,
-                alt_lang_label: "EN English",
-                include_rehoboam_js: false,
-                preload_serif: false,
-                is_error_page: false,
-                published_date: Some("2026-11-24"),
-            },
-            &build_reader_shell(&th_body, &th_toc, "th", post_en),
+            &PageMeta::from_route(&ROUTE_POST_TH),
+            &build_reader_shell(&th_body, &th_toc, "th", POST_EN_PATH),
         ),
     )?;
 
@@ -529,21 +380,7 @@ pub fn stage_mockup(root: &Path, stage_dir: &Path, prefix: &str) -> Result<usize
         source,
     })?;
 
-    for item in [
-        "404.html",
-        "index.html",
-        "style.css",
-        "favicon.svg",
-        "feed.xml",
-        "robots.txt",
-        "sitemap.xml",
-        "assets",
-        "th",
-        "chronicle",
-        "security",
-        "posts",
-        ".well-known",
-    ] {
+    for item in STAGE_TOP_FILES.iter().chain(MANIFEST_SUBDIRS.iter()) {
         let s = root.join(item);
         let d = stage_dir.join(item);
         if s.is_dir() {
