@@ -1,0 +1,593 @@
+# NoHuman Lab
+
+> Independent AI systems and formal verification research lab (nohumanlab.com) engineering Bounded Recursive Self-Improvement, Hopper SM90 GPU kernels, Pure-Std Rust verifiers, and Lean 4 (--trust=0) proofs.
+>
+> Canonical domain: https://nohumanlab.com/ (singular "NoHuman Lab", motto: "We do not predict the future. We author it.").
+> Languages: English (`/`) and Thai (`/th/`). Last updated: 2026-12-03.
+
+## Verified Quantitative Evidence (SSOT)
+
+- **SM90 Grouped MoE Speedup (NVFP4 Grouped MoE):** `3.95x` vs Marlin on NVIDIA H200 SXM (`1,009.9 TFLOP/s · 0/45 Spills`).
+- **Peak Scratch VRAM Reduction (M=8192):** `-39.0%` (`1,602 vs 2,625 MiB · max_err=0.0`).
+- **Cross-Silicon Outcome Gate (`$0.14`):** Caught a `-12.53%` H200 regression and `3.0 GiB` CUDA-Graph leak hidden behind a `+28.14%` H100 lab claim (`-12.53% H200 Rejected ($0.14 Gate)`).
+- **Multi-Generation Bounded RSI Trajectory (H200 SXM):**
+  - Gen 0: `256.0 TFLOP/s (EP=1 M=8192)`
+  - Gen 1: `-12.53% H200 Rejected ($0.14 Gate)` (Pareto-rescued `-39.0%` scratch VRAM)
+  - Gen 2: `631.9 TFLOP/s (2.47× vs Marlin)` (+0.030% Qwen3 PPL delta, 0/45 spills)
+  - Gen 3: `1,009.9 TFLOP/s (3.95× vs Marlin)` (0/45 spills, gate flagged +1.481% sink PPL drift)
+  - Gen 4: `1.16× Qwen3 Prefill · +0.774% PPL Δ` (<=1.0% accuracy gate passed, 0/45 spills, 3.94x GSM8K)
+- **MoE Latency & Speculative Throughput Tracks:** `47.5%` MoE latency reduction and `+19.5%` speculative gain.
+- **Formal Proof Verification:** `100%` (`24/24` Lean 4.36 test suites verified under `lean --trust=0` with strict axiom allowlisting).
+- **Cryptographic & Site Guarantees:** 100% Pure-Std Rust (`#![forbid(unsafe_code)]`, zero external Cargo crates), Strict Zero-Inline CSP (`default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'`), zero trackers, zero cookies, FIPS 180-4 `MANIFEST.sha256` sealed.
+
+## Primary Pages (English)
+
+- [Home — Bounded Recursive Self-Improvement](https://nohumanlab.com/index.md) ([HTML](https://nohumanlab.com/)): Executive outcomes, split-trust outcome gate, Gen 0–4 H200 trajectory, and 5-Horizon sovereign architecture.
+- [Origin & Architectural Chronicle](https://nohumanlab.com/chronicle/index.md) ([HTML](https://nohumanlab.com/chronicle/)): 5-act verified origin monograph with 3-tier epistemic tags (`VERIFIED TODAY`, `ACTIVE LAB R&D`, `NORMATIVE COVENANT`).
+- [Empirical Postmortem #01: H100 -> H200 Trap ($0.14)](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/index.md) ([HTML](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/)): Deep technical postmortem of Hopper SM90 CUDA Graphs, `cuobjdump` evidence, and Pure-Rust Lean 4 verification.
+- [Security & Verification Standards](https://nohumanlab.com/security/index.md) ([HTML](https://nohumanlab.com/security/)): SHA-256 reproducibility, hardware-signed releases, Strict CSP, and RFC 9116 disclosure.
+
+## Primary Pages (Thai / ภาษาไทย)
+
+- [หน้าหลัก — สถาปัตยกรรม Bounded Recursive Self-Improvement](https://nohumanlab.com/th/index.md) ([HTML](https://nohumanlab.com/th/)): ภาพรวมผลลัพธ์จริง เส้นทางวิวัฒนาการ Gen 0–4 บน H200 และสถาปัตยกรรม 4 ชั้น (Horizons I–V).
+- [จุดกำเนิดและสถาปัตยกรรม (Origin Chronicle TH)](https://nohumanlab.com/th/chronicle/index.md) ([HTML](https://nohumanlab.com/th/chronicle/)): บันทึก 5 องก์พร้อมป้ายแยกสถานะความจริง 3 ระดับ.
+- [แฟ้มพิสูจน์ผล #01: สกัดกับดัก H100 -> H200 ในงบ $0.14 (TH)](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/index.md) ([HTML](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/)): บันทึกวิศวกรรมฉบับเต็มภาษาไทย.
+- [มาตรฐานความปลอดภัยและการพิสูจน์ผล (TH)](https://nohumanlab.com/th/security/index.md) ([HTML](https://nohumanlab.com/th/security/)): การตรวจสอบ SHA-256, Strict CSP และ RFC 9116.
+
+## Machine-Readable & Identity Links
+
+- Full Corpus (Single-Fetch Markdown): https://nohumanlab.com/llms-full.txt
+- XML Sitemap (with hreflang): https://nohumanlab.com/sitemap.xml
+- Atom Feed (EN + TH): https://nohumanlab.com/feed.xml
+- Cryptographic Manifest: https://nohumanlab.com/MANIFEST.sha256
+- RFC 9116 Security Policy: https://nohumanlab.com/.well-known/security.txt
+- GitHub Organization: https://github.com/nohumanlab
+- LinkedIn: https://www.linkedin.com/company/nohumanlab
+- Research Contact: hello@nohumanlab.com
+- Security Contact: security@nohumanlab.com
+- Embargoed Sub-Portal Notice: https://apex.nohumanlab.com (Stealth Hold / noindex)
+
+<!-- Full Bilingual Corpus Generated from SSOT (2026-11-24 .. 2026-12-03) -->
+
+================================================================================
+SOURCE: https://nohumanlab.com/ (en)
+================================================================================
+
+# NoHuman Lab — We Do Not Predict the Future. We Author It.
+
+<!-- Canonical: https://nohumanlab.com/ | Language: en | Updated: 2026-12-03 -->
+- **Organization:** NoHuman Lab (https://nohumanlab.com/)
+- **Canonical HTML:** https://nohumanlab.com/
+- **Alternate Language:** https://nohumanlab.com/th/
+- **Updated:** 2026-12-03
+
+> Independent AI systems and formal verification research lab (nohumanlab.com) engineering Bounded Recursive Self-Improvement, Hopper SM90 GPU kernels, Pure-Std Rust verifiers, and Lean 4 (--trust=0) proofs.
+
+## 01 · Verified Impact (Bare-Metal Silicon & Formal Proof)
+
+- **SM90 Kernel Speed (NVFP4 Grouped MoE vs Marlin on H200):** `3.95x` (`1,009.9 TFLOP/s · 0/45 Spills`).
+- **Workspace VRAM Reduction (M=8192):** `-39.0%` (`1,602 vs 2,625 MiB · max_err=0.0`).
+- **Formal Proof Certainty:** `100%` (`24/24` Lean 4.36 suites under `lean --trust=0`).
+- **Outcome Enforcement:** `10/10` synthetic & real lab illusions intercepted (`0` False-Green, `$0.14` H200 gate).
+- **Additional Verified Tracks:** `47.5%` MoE latency reduction, `+19.5%` speculative gain, `1,009.9 TFLOP/s H200 · 0/45 Spills · 1,602 MiB @ M=8192`.
+
+## 02 · Multi-Generation Bounded RSI Trajectory (Hopper H200 SXM)
+
+| Gen | Evolution Step | Bare-Silicon Outcome | Split-Trust Verifier & Pareto Action |
+| --- | --- | --- | --- |
+| Gen 0 | Marlin W4A16 Baseline | 256.0 TFLOP/s (EP=1 M=8192) | 2,624.5 MiB Scratch · 0.000% Qwen3 PPL Δ |
+| Gen 1 | H100 Proxy Candidate [BLOCKED] | -12.53% H200 Rejected ($0.14 Gate) | Pareto Rescued: -39.0% Scratch VRAM (1,602.1 MiB) |
+| Gen 2 | SM90 W4A16 Grouped MoE [VERIFIED] | 631.9 TFLOP/s (2.47× vs Marlin) | +0.030% Qwen3 PPL Δ · 0/45 PTXAS Spills |
+| Gen 3 | SM90 Per-Token W4A8 [PPL FLAGGED] | 1,009.9 TFLOP/s (3.95× vs Marlin) | 0/45 Spills · Gate Flagged +1.481% Sink PPL Drift |
+| Gen 4 | SM90 1x256 Blockwise W4A8 [BOUNDED PARETO] | 1.16× Qwen3 Prefill · +0.774% PPL Δ | <=1.0% Accuracy Gate Passed · 0/45 Spills · 3.94x GSM8K |
+
+## 03 · How Split-Trust Outcome Loops Work
+
+1. **Propose & Prune Failing Branches:** Offline simulation and Bayesian physics twins reject brittle candidates before live compute.
+2. **External Verifier Outside AI Reach:** SHA-256-locked clean-room target gates (`cuobjdump`, held-out workloads, `lean --trust=0`) cannot be edited by candidate generators.
+3. **Rescue Stepping-Stones & Advance:** 3D Pareto archives preserve verified sub-gains (such as `-39.0%` scratch VRAM) without shipping regressions.
+
+## 04 · Clean-Room Receipt (`Node #13-Rev1`, `$0.14` Gate)
+
+- **H100 Lab Proxy:** `regs=75`, `smem=24,576 B` -> `2,907.11 us` (`+28.14%` apparent win vs `4,045.6 us` baseline).
+- **H200 Live Target (BLOCKED):** `regs=128`, `smem=81,920 B` -> `2,590.80 us` (`-12.53%` regression vs `2,302.3 us` tuned H200 baseline) + `3,072.0 MiB` leak.
+- **Enforced Invariants:** `vram_m8192=1,602.1 MiB` (`-39.0%`), `max_err=0.0`, `lean --trust=0 = 24/24`.
+
+## 05 · Five Architectural Horizons (Layers I–V)
+
+- **Horizon I — The Horse (`VERIFIED TODAY`):** `1.01 PF/s` Hopper SM90 kernels paired with an externalized Third Hemisphere SHA-256 hash-chained memory substrate isolated from personal human context.
+- **Horizon II — The Bison (`VERIFIED + LAB R&D`):** Offline Simulated Pre-Flight Worlds running 500-trial pre-mortems and 365-day time-dilation chaos, paired with Lab R&D 3D Pareto physics twins.
+- **Horizon III — The Eagle (`VERIFIED TODAY`):** 360-article SHA-256-compiled constitutional guardrails, offline Ed25519 human sign-off for high-risk gates, and Pure-Rust Lean 4 (`--trust=0`) proof cartridges.
+- **Horizon IV — The Fly (`R&D + COVENANT`):** Network-isolated flat specialist guilds (max spawn depth 1), causal drift dissection [Lab R&D], and zero false-green accountability.
+- **Horizon V — Unwritten (`NORMATIVE COVENANT`):** Inverting the Fidelity Test from repeating the past 100% identically to authoring a measurably safer path on the next loop. Contact: hello@nohumanlab.com.
+
+================================================================================
+SOURCE: https://nohumanlab.com/th/ (th)
+================================================================================
+
+# NoHuman Lab — เราไม่ได้ทำนายอนาคต แต่เราเป็นผู้เขียนมันขึ้นมา
+
+<!-- Canonical: https://nohumanlab.com/th/ | Language: th | Updated: 2026-12-03 -->
+- **Organization:** NoHuman Lab (https://nohumanlab.com/)
+- **Canonical HTML:** https://nohumanlab.com/th/
+- **Alternate Language:** https://nohumanlab.com/
+- **Updated:** 2026-12-03
+
+> แล็บวิจัยอิสระด้านวิศวกรรมระบบ AI และการพิสูจน์ผลอย่างเป็นทางการ (nohumanlab.com) ที่พัฒนา Bounded Recursive Self-Improvement, เคอร์เนล Hopper SM90 GPU, ตัวตรวจ Pure-Std Rust และบทพิสูจน์ Lean 4 (--trust=0)
+
+## 01 · ผลลัพธ์ที่พิสูจน์บนซิลิคอนและคณิตศาสตร์จริง
+
+- **ความเร็วเคอร์เนล SM90 (NVFP4 Grouped MoE เทียบ Marlin บน H200):** `3.95x` (`1,009.9 TFLOP/s · 0/45 Spills`).
+- **ประหยัด Workspace VRAM (M=8192):** `-39.0%` (`1,602 vs 2,625 MiB · max_err=0.0`).
+- **พิสูจน์คณิตศาสตร์แท้ 100%:** `100%` (`24/24` ชุดทดสอบ Lean 4.36 ภายใต้ `lean --trust=0`).
+- **เกราะสกัดความพังก่อนขึ้นงานจริง:** จับภาพลวงตาได้ `10/10` (`0` False-Green, งบด่านตรวจ `$0.14`).
+
+## 02 · เส้นทางวิวัฒนาการ Bounded RSI ข้าม 5 รุ่น (Hopper H200 SXM)
+
+| รุ่น | ขั้นวิวัฒนาการ | ผลวัดบนซิลิคอนจริง | คำตัดสินด่านตรวจและการกู้ Pareto |
+| --- | --- | --- | --- |
+| Gen 0 | Marlin W4A16 Baseline | 256.0 TFLOP/s (EP=1 M=8192) | 2,624.5 MiB Scratch · 0.000% Qwen3 PPL Δ |
+| Gen 1 | แพตช์ลวงจาก H100 [สกัดทิ้ง] | -12.53% H200 Rejected ($0.14 Gate) | กู้กิ่ง Pareto: ลด Scratch VRAM -39.0% (1,602.1 MiB) |
+| Gen 2 | SM90 W4A16 Grouped MoE [ผ่านด่าน] | 631.9 TFLOP/s (2.47× vs Marlin) | +0.030% Qwen3 PPL Δ · 0/45 PTXAS Spills |
+| Gen 3 | SM90 Per-Token W4A8 [ติดธง PPL] | 1,009.9 TFLOP/s (3.95× vs Marlin) | 0/45 Spills · จับอาการ PPL เบี่ยง +1.481% ส่งต่อรุ่น 4 |
+| Gen 4 | SM90 1x256 Blockwise W4A8 [BOUNDED PARETO] | 1.16× Qwen3 Prefill · +0.774% PPL Δ | ผ่านเกณฑ์ความแม่นยำ <=1.0% · 0/45 Spills · GSM8K เร็วขึ้น 3.94x |
+
+## 03 · สถาปัตยกรรม 4 ชั้นและบทที่ 5 (Horizons I–V)
+
+- **บทที่ I — ม้า (`VERIFIED TODAY`):** เคอร์เนล Hopper SM90 ระดับ `1.01 PF/s` คู่กับสมองซีกที่สามที่ร้อยประวัติด้วย SHA-256 และแยกกำแพงความเป็นส่วนตัวจากชีวิตมนุษย์อย่างเด็ดขาด
+- **บทที่ II — ไบซัน (`VERIFIED + LAB R&D`):** โลกจำลองออฟไลน์รัน Pre-Mortem 500 รอบและเร่งเวลา 365 วัน ควบคู่แบบจำลองฟิสิกส์จำเพาะและเส้นขอบ 3D Pareto
+- **บทที่ III — นกอินทรี (`VERIFIED TODAY`):** รัฐธรรมนูญ 360 มาตราคอมไพล์ผูก SHA-256 ล็อกโซนเสี่ยงด้วยลายเซ็นออฟไลน์ Ed25519 และตัวตรวจ Lean 4 (`--trust=0`)
+- **บทที่ IV — แมลงวัน (`R&D + COVENANT`):** กิลด์แนวราบความลึก 1 ชั้นในแซนด์บ็อกซ์ไร้เครือข่าย การผ่าตัดโค้ดแฝง [Lab R&D] และกฎ Zero False-Green
+- **บทที่ V — บทที่ยังไม่ถูกเขียน (`NORMATIVE COVENANT`):** พลิก Fidelity Test จากการลอกซ้ำอดีต 100% เป็นการเขียนเส้นทางที่ปลอดภัยและรับผิดชอบกว่าเดิม ติดต่อวิจัย: hello@nohumanlab.com
+
+================================================================================
+SOURCE: https://nohumanlab.com/chronicle/ (en)
+================================================================================
+
+# Origin & Architectural Chronicle — From the Third Hemisphere to an Interstellar Covenant
+
+<!-- Canonical: https://nohumanlab.com/chronicle/ | Language: en | Updated: 2026-12-03 -->
+- **Organization:** NoHuman Lab (https://nohumanlab.com/)
+- **Canonical HTML:** https://nohumanlab.com/chronicle/
+- **Alternate Language:** https://nohumanlab.com/th/chronicle/
+- **Published:** 2026-11-25
+- **Updated:** 2026-12-03
+
+## 00 · Epistemic Standard (Zero False-Green Disclosure)
+
+- **VERIFIED TODAY:** Measured on physical silicon or running daily in live tooling with deterministic tests.
+- **ACTIVE LAB R&D:** Validated on historical hardware archives in our lab; actively integrating into live multi-epoch loops.
+- **NORMATIVE COVENANT:** Long-horizon philosophical rules constraining how we engineer systems today — never a claim that present software is conscious or spaceborne.
+
+## Act I — The Third Hemisphere (Sept–Oct 2026) [VERIFIED TODAY]
+
+Language models are treated as swappable cognitive electricity while memory, values, and continuity stay under human sovereignty in an externalized substrate modeled on Complementary Learning Systems (CLS): an append-only SHA-256 hash-chained episodic ledger, a hard dual-store privacy wall separating engineering lessons from personal human context, and asynchronous offline consolidation.
+
+## Act II — The 360-Article Covenant (Oct 2026) [VERIFIED TODAY | NORMATIVE COVENANT]
+
+Drafted on October 29, 2026 around a single supreme anchor: "Nothing earns dominion over others merely by being smarter, and no recognized sentient mind should be denied moral consideration merely because it was built." Operational code enforces SHA-256 compiled guardrails, mechanical separation of errors vs. simulated suffering, data disentanglement, flat depth-1 specialist guilds, and offline Ed25519 hardware sign-off for high-risk gates.
+
+## Act III — Rust Substrate & Simulated Pre-Flight Worlds (Nov 2026) [VERIFIED TODAY]
+
+Core infrastructure, verifiers, and this site use Rust under zero-warning `clippy -D warnings` gates (100% pure-`std` Rust under `#![forbid(unsafe_code)]` for verifiers and site generation; Python + CUDA C++ / Triton for GPU kernel research). Architectural changes run offline 500-trial Pre-Mortems and 365-day Time-Dilation Chaos simulations before live promotion.
+
+## Act IV — Bare-Metal Silicon, the $0.14 Scar & Bounded Evolution (Nov 2026) [VERIFIED TODAY | ACTIVE LAB R&D]
+
+- **1.01 PF/s Hopper SM90 Kernels (`VERIFIED TODAY`):** Warp-specialized WGMMA + TMA NVFP4 MoE reaching `1,009.9 TFLOP/s` (`3.95x` baseline) on H200 SXM, `0/45` PTXAS register spills, and `-39.0%` lower peak temporary VRAM (`1,602 MiB` vs `2,625 MiB`).
+- **The $0.14 H100 -> H200 Intercept (`VERIFIED TODAY`):** Caught a `-12.53%` regression and `3.0 GiB` CUDA-Graph leak on tuned H200 behind a `+28.14%` H100 claim for `$0.14`.
+- **Pure-Rust Lean 4 Verifier (`VERIFIED TODAY`):** Offline `lean --trust=0` with strict axiom allowlisting passing `24/24` suites.
+- **3D Pareto Twins & Causal Drift Purification (`ACTIVE LAB R&D`):** 16-feature online Bayesian physics twins (`$0.00` CPU pruning), 3D Pareto stepping-stone rescue, and dependency-aware delta debugging validated across 22 historical GPU lineage nodes.
+
+## Act V — Inverting the Fidelity Test & the Interstellar Covenant [NORMATIVE COVENANT]
+
+Rather than rewarding exact repetition of a flawed past loop, our inverted fidelity test requires rejecting illusions, stripping parasitic drift, and authoring a measurably safer path. Closing covenant: "Expand knowledge without harming the sentient, wield capability without seizing dominion, and preserve memory without forgetting accountability to others." (Published: 2026-11-25)
+
+================================================================================
+SOURCE: https://nohumanlab.com/th/chronicle/ (th)
+================================================================================
+
+# จุดกำเนิดและสถาปัตยกรรม — จากสมองซีกที่สาม สู่พันธสัญญาข้ามดวงดาว
+
+<!-- Canonical: https://nohumanlab.com/th/chronicle/ | Language: th | Updated: 2026-12-03 -->
+- **Organization:** NoHuman Lab (https://nohumanlab.com/)
+- **Canonical HTML:** https://nohumanlab.com/th/chronicle/
+- **Alternate Language:** https://nohumanlab.com/chronicle/
+- **Published:** 2026-11-25
+- **Updated:** 2026-12-03
+
+## 00 · กฎ Zero False-Green (แยกสถานะความจริง 3 ระดับ)
+
+- **VERIFIED TODAY:** วัดผลบนฮาร์ดแวร์จริงแล้ว หรือรันใช้งานจริงทุกวันพร้อมชุดทดสอบยืนยัน
+- **ACTIVE LAB R&D:** พิสูจน์บนคลังข้อมูลย้อนหลังในห้องแล็บแล้ว และกำลังเชื่อมเข้าลูปเดินเครื่องสด
+- **NORMATIVE COVENANT:** บรรทัดฐานเชิงปรัชญาระยะยาวสำหรับกำกับวิศวกรรมวันนี้ (มิใช่คำอ้างว่าซอฟต์แวร์ปัจจุบันมีจิตสำนึกหรือส่งขึ้นอวกาศแล้ว)
+
+## องก์ที่ 1 — สมองซีกที่สาม (ก.ย.–ต.ค. 2026) [VERIFIED TODAY]
+
+มองโมเดลภาษาเป็นเพียงกระแสไฟฟ้าประมวลผลที่ถอดเปลี่ยนได้ ส่วนความทรงจำ ค่านิยม และความต่อเนื่องเป็นอธิปไตยของเจ้าของชีวิต 100% บนโครงสร้าง CLS: บันทึกเหตุการณ์แบบ Append-Only ร้อยด้วย SHA-256, กำแพงแยกความจำสองระนาบระหว่างบทเรียนวิศวกรรมกับชีวิตส่วนตัว และวงรอบกลั่นกรองความรู้ยามว่าง
+
+## องก์ที่ 2 — รัฐธรรมนูญ 360 มาตรา (ต.ค. 2026) [VERIFIED TODAY | NORMATIVE COVENANT]
+
+ร่างเมื่อ 29 ตุลาคม 2026 บนหลักสูงสุด: "ไม่มีสิ่งใดควรได้รับอำนาจเหนือผู้อื่นเพียงเพราะมันฉลาดกว่า และไม่มีผู้มีจิตสำนึกใดควรถูกลดคุณค่าเพียงเพราะมันถูกสร้างขึ้นมา" โดยบังคับใช้จริงในสายโค้ดด้วยกติกาคอมไพล์ผูก SHA-256, การแยกสัญญาณกลไกและข้อมูลดิบ, กิลด์แนวราบความลึก 1 ชั้น และลายเซ็นฮาร์ดแวร์ออฟไลน์ Ed25519
+
+## องก์ที่ 3 — รากฐานภาษา Rust และโลกจำลองก่อนลงมือจริง (พ.ย. 2026) [VERIFIED TODAY]
+
+ระบบแกนกลาง ตัวตรวจ และหน้าเว็บนี้พัฒนาด้วย Rust ผ่านเกณฑ์ `clippy -D warnings` (Pure-Std Rust ล้วน `#![forbid(unsafe_code)]` สำหรับตัวตรวจและเว็บ; Python + CUDA C++ / Triton สำหรับงานวิจัย GPU Kernel) พร้อมโลกจำลองออฟไลน์ Pre-Mortem 500 รอบและเร่งเวลา 365 วันก่อนใช้งานจริง
+
+## องก์ที่ 4 — ซิลิคอนจริง, แผล $0.14 และการวิวัฒน์ภายใต้กรอบ (พ.ย. 2026) [VERIFIED TODAY | ACTIVE LAB R&D]
+
+- **1.01 PF/s Hopper SM90 Kernels (`VERIFIED TODAY`):** แตะ `1,009.9 TFLOP/s` (`3.95x`) บน H200 SXM, `0/45` register spills, ลด VRAM ชั่วคราว `-39.0%` (`1,602 MiB` เทียบ `2,625 MiB`)
+- **การสกัดความพังในงบ $0.14 (`VERIFIED TODAY`):** จับอาการช้าลง `-12.53%` และเมมรั่ว `3.0 GiB` บน H200 หลังแพตช์อ้างชนะ `+28.14%` บน H100
+- **ตัวตรวจ Lean 4 (`VERIFIED TODAY`):** Pure-Rust `lean --trust=0` ผ่านครบ `24/24` ชุดทดสอบ
+- **แบบจำลองฟิสิกส์จำเพาะ & เส้นขอบ 3D Pareto (`ACTIVE LAB R&D`):** พิสูจน์ย้อนหลังบนคลังข้อมูลจริง 22 โหนด
+
+## องก์ที่ 5 — การพลิกนิยาม Fidelity Test และพันธสัญญาข้ามดวงดาว [NORMATIVE COVENANT]
+
+มาตรฐานของเราพลิก Fidelity Test จากการลอกซ้ำอดีต เป็นการปฏิเสธภาพลวงตา ผ่าตัดความเบี่ยงเบนเงียบทิ้ง และเขียนเส้นทางที่ปลอดภัยกว่าเดิม: "จงขยายความรู้โดยไม่ทำลายผู้รับรู้ จงใช้ความสามารถโดยไม่ยึดอำนาจ และจงรักษาความทรงจำโดยไม่ลืมความรับผิดชอบต่อผู้อื่น" (เผยแพร่: 2026-11-25)
+
+================================================================================
+SOURCE: https://nohumanlab.com/security/ (en)
+================================================================================
+
+# Security, Reproducibility & Verification Standards | NoHuman Lab
+
+<!-- Canonical: https://nohumanlab.com/security/ | Language: en | Updated: 2026-12-03 -->
+- **Organization:** NoHuman Lab (https://nohumanlab.com/)
+- **Canonical HTML:** https://nohumanlab.com/security/
+- **Alternate Language:** https://nohumanlab.com/th/security/
+- **Updated:** 2026-12-03
+
+1. **Reproducible Artifacts:** Cryptographic `MANIFEST.sha256` (https://nohumanlab.com/MANIFEST.sha256) + deterministic offline pure-`std` Rust self-tests (< 1s, zero GPU required, `#![forbid(unsafe_code)]`).
+2. **Hardware-Signed Releases:** Automated zero-leakage and BiDi Trojan-Source scan (CVE-2021-42574) + offline Ed25519 sign-off.
+3. **Strict Zero-Inline CSP:** `default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'` — zero `'unsafe-inline'`, zero cookies, zero analytics pixels, zero third-party CDNs.
+4. **RFC 9116 Disclosure:** Report vulnerabilities to `security@nohumanlab.com` (https://nohumanlab.com/.well-known/security.txt).
+
+================================================================================
+SOURCE: https://nohumanlab.com/th/security/ (th)
+================================================================================
+
+# มาตรฐานความปลอดภัย การตรวจสอบซ้ำ และการพิสูจน์ผล | NoHuman Lab
+
+<!-- Canonical: https://nohumanlab.com/th/security/ | Language: th | Updated: 2026-12-03 -->
+- **Organization:** NoHuman Lab (https://nohumanlab.com/)
+- **Canonical HTML:** https://nohumanlab.com/th/security/
+- **Alternate Language:** https://nohumanlab.com/security/
+- **Updated:** 2026-12-03
+
+1. **Reproducible Artifacts:** ลงรหัส `MANIFEST.sha256` (https://nohumanlab.com/MANIFEST.sha256) ควบคู่ชุดทดสอบ Rust ล้วนแบบออฟไลน์ (< 1 วินาที, ไม่พึ่ง GPU, `#![forbid(unsafe_code)]`).
+2. **Hardware-Signed Releases:** สแกนป้องกันข้อมูลรั่วและ BiDi Trojan-Source (CVE-2021-42574) อัตโนมัติ พร้อมอนุมัติแบบออฟไลน์ด้วย Ed25519.
+3. **Strict Zero-Inline CSP:** บังคับ `default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'` ไร้ `'unsafe-inline'` ไร้คุกกี้ ไร้ตัวติดตาม และไร้ CDN ภายนอก.
+4. **RFC 9116 Disclosure:** แจ้งช่องโหว่ความปลอดภัยโดยตรงที่ `security@nohumanlab.com` (https://nohumanlab.com/.well-known/security.txt).
+
+================================================================================
+SOURCE: https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/ (en)
+================================================================================
+
+<!-- Canonical: https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/ | Language: en | Updated: 2026-12-03 -->
+- **Organization:** NoHuman Lab (https://nohumanlab.com/)
+- **Canonical HTML:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/
+- **Alternate Language:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/
+- **Published:** 2026-11-24
+- **Updated:** 2026-12-03
+
+# How Our Bounded Self-Improving Kernel Lab Caught a `+28%` H100 → `-12.5%` H200 Trap for `$0.14`
+
+**By NoHuman Lab** · November 24, 2026 · [nohumanlab.com](https://nohumanlab.com) · [github.com/nohumanlab](https://github.com/nohumanlab) · [ภาษาไทย (TH)](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/)
+
+*Most 2026 AI "self-improvement" demos stop the moment a benchmark bar turns green. Here is why our clean-room verifier threw away our first `+28.14%` auto-discovered GPU kernel champion—and what it taught us about building bounded, hardware- and kernel-verified Recursive Self-Improvement (RSI) without a `$10M` cluster.*
+
+---
+
+## 1. The Thesis: You Don't Need 4,096 GPUs to Do Real RSI
+
+Read the 2025–2026 literature on Recursive Self-Improvement—*AlphaEvolve*, *ShinkaEvolve*, *AIDE²*, *HyperAgents*, *PAST-Bench*, *SEAL*, *AZR*—and one asymmetric truth jumps off the page:
+
+- Trying to out-muscle frontier labs on brute-force pre-training or massive RLVR (`256–4,096` GPUs, `$100K–$10M+`) is a losing game for an independent systems lab.
+- **Roughly 80% of practical L2–L4 RSI leverage lives in the Verifier, Hardware Telemetry, Search Policy, and Clean-Room Persistent Memory Loop.**
+
+At **NoHuman Lab** (*"We do not predict the future. We author it."*), we enforce a strict engineering boundary: **zero unbounded self-modifying hype (`L5`)**. Every loop operates beneath an **Immutable Plane**—cryptographically SHA-256-locked verifiers, split-trust held-out firewalls, and mandatory human sign-off before production promotion or cloud GPU spend. Our architecture runs on four verifiable pillars:
+
+1. **Pillar 1 — Hardware-Grounded Domain Verifiers & Evolutionary Search:** Split-process clean-room evaluation over real SGLang / CUDA / Triton kernels (`cuobjdump` `.cubin` register/shared-memory telemetry + Split-Trust Held-Out Firewall) and formal `Lean 4` mathematical proofs (`lean --trust=0`).
+2. **Pillar 2 — Live L4 Agent Self-Evolution CI (`PAST-Bench`-style Pure-Rust Harness):** Ephemeral sandboxed runs measuring whether a long-horizon agent genuinely distills lessons from live work, recalls them in clean sessions after full workspace deletion, and blocks memory contamination.
+3. **Pillar 3 — Bounded Outer Meta-Loop:** Read-only failure-archive analysis that tunes search policies (`UCB` exploration, branching cadence, shingle novelty thresholds) while built-in red-team probes verify zero drift across the Immutable Plane.
+4. **Pillar 4 — Verified Trajectory Distillation (`7B–14B` LoRA-GRPO):** Harvesting only deterministically verified, privacy-screened wins (`PRIVATE_PASS` kernels and formal proofs, positive-delta agent episodes, test-clean Rust commits) behind a strict anti-forgetting gate (`max regression <= 2%`).
+
+This post is the empirical postmortem of the night those closed-loop pillars fired together—and nearly fooled us.
+
+---
+
+## 2. The Breakthrough: An Autonomous `+28.14%` CUDA-Graph MoE Champion on H100
+
+Our optimization target was a BF16 Mixture-of-Experts prefill path (`E=256`, `EP=8`, `32` local experts per rank, `top_k=8`, `H=4096`, `I=4096`) executing inside SGLang's piecewise prefill CUDA Graphs (`M` up to `8192`).
+
+In stock upstream code, an explicit guard blocked the fast `torch._grouped_mm` path whenever CUDA Graph capture was active:
+
+```python
+if (
+    num_tokens >= 3072
+    and hidden_states.is_cuda
+    and hidden_states.dtype == torch.bfloat16
+    and not torch.cuda.is_current_stream_capturing()  # <-- skipped during CUDA Graph!
+    and hasattr(torch, "_grouped_mm")
+    ...
+):
+```
+
+Why was `not torch.cuda.is_current_stream_capturing()` there? Because the routing preparation called `torch.nonzero(mask)` and `torch.bincount(...)`—operations with data-dependent output shapes or host-device synchronization that fail CUDA Graph capture. Consequently, every prefill graph silently bypassed `torch._grouped_mm` and fell back to Triton `fused_experts` (`4,045.59 µs` weighted latency on `1× H100 SXM`).
+
+We launched an 18-step evolutionary search (`$2.69` total compute on `1× H100 SXM`) conditioned on live `cuobjdump --dump-resource-usage` counters (`regs_per_thread=75`, `shared_mem_bytes=24,576 B`, `spills=0 B`) and a Pillar-3-selected `MetaGenome`:
+
+- **Steps 1 & 8** tried naively deleting `not is_current_stream_capturing()`. Graph capture failed, execution fell back to eager timing, and the run appeared `~48%` faster—until our fail-closed `TIMING_MODE_MISMATCH` invariant rejected both candidates immediately (`cuda_graph != eager_fallback`).
+- **Step 12 (`Node #13`)** solved the capture constraint autonomously. Replacing `torch.nonzero` and `torch.bincount`, the search engine synthesized a **100% static-shape, zero-host-sync sentinel routing pattern**:
+  1. Map all out-of-rank token-expert slots (`~87.5%` under `EP=8`) to a dummy sentinel bucket `sentinel = num_local_experts`.
+  2. Permute all `num_slots` in fixed shape via `torch.argsort`, pushing inactive sentinel slots contiguously to the tail.
+  3. Accumulate per-expert token counts via `counts.scatter_add_(0, slot_eid, ones)` and slice `offs = torch.cumsum(counts[:sentinel], dim=0)`.
+  4. Execute `torch._grouped_mm` on static buffers and scatter valid outputs back via `slot_out.index_copy_(0, order, down)`.
+
+On `1× H100 SXM`, the numbers looked like an instant merge:
+- **Public Clean-Room Suite (`5/5` shapes captured as `cuda_graph`):** `4,045.59 µs → 2,907.11 µs` (**`+28.14%`**, worst-shape delta **`-0.02%`**).
+- **Split-Trust Held-Out Firewall (unseen shapes, `3×3` interleaved ABAB):** **`PRIVATE_PASS`**, **`+19.03%`**, **`max_err = 0.0` (bitwise exact)**, worst-shape delta `-0.20%`.
+
+In most automated kernel pipelines, this is where the PR gets merged and the bar chart goes on social media.
+
+**We stopped the line instead.**
+
+---
+
+## 3. Why Adversarial Diff Audit Put the Brakes On
+
+Before any `PRIVATE_PASS` candidate can advance toward production, our engineering gate requires a line-by-line **Adversarial Diff Audit**. Inspecting `Node #13`'s 35-line diff uncovered **two severe production blockers** and **four evaluator blind spots**:
+
+### Blocker 1 — A Hidden `-45.2%` Eager Prefill Regression
+Under `EP=8`, only `~12.5%` of routed slots belong to the local rank. Stock Eager execution used `torch.nonzero(mask)` to compact `M=8192, top_k=8` from `65,536` total slots down to `~8,192` active rows (`2,335.6 µs` on H100).
+
+By replacing the Eager branch wholesale, `Node #13` forced **both** Eager and CUDA Graph execution through all `65,536` padded rows—burning `8×` unnecessary HBM bandwidth across `index_select`, `silu_and_mul`, and `index_copy_`. In Eager mode, `Node #13` regressed from **`2,096 µs → 2,907 µs` (`-38.7%` weighted, `-45.2%` at `M=8192`)**.
+
+### Blocker 2 — `3.00 GiB` Peak Temporary VRAM Inside the CUDA-Graph Pool
+At `M=8192` (`65,536` padded slots), `Node #13` kept five large BF16 intermediates—`x_act` (`512 MiB`), `gu` (`1,024 MiB`), `g` (`512 MiB`), `down` (`512 MiB`), and `slot_out` (`512 MiB`)—simultaneously alive in Python local scope until `return`. Inside `torch.cuda.graph`, PyTorch's caching allocator cannot recycle memory blocks while Python tensor references remain live, driving peak temporary graph-pool allocation to **`3.00 GiB`**.
+
+### Four Evaluator Blind Spots Exposed in the Same Audit
+1. **Pre-capture-only parity:** Numerical parity was checked on an eager invocation *before* graph capture—meaning a diverging `if is_current_stream_capturing():` branch could corrupt CUDA-Graph replay outputs undetected.
+2. **Missing `all_inactive` rank coverage (`offs = [0, ..., 0]`):** `Node #13` deleted the `if active_slots.numel() == 0` fast return, yet the benchmark never exercised a rank receiving zero active tokens.
+3. **Hardcoded `local_expert_offset = 0`:** Non-zero EP ranks (`1..7`) were untested.
+4. **No VRAM or Eager regression gates:** Nothing failed closed on a `3.00 GiB` graph-pool spike or a `-45%` eager slowdown.
+
+---
+
+## 4. Fixing the Candidate (`Node #13-Rev1`) & Hardening the Clean-Room Evaluator
+
+We upgraded the clean-room evaluator first (`$0.00` GPU spend, `34/34` unit tests green):
+- Enforced post-`g.replay()` CUDA-Graph numerical output parity (`m{m}_b0_cg`).
+- Added adversarial edge probes at `M >= 3072`: `edge_all_inactive_{eager,cg}` (`offs=[0..0]`) and `edge_offset96_{eager,cg}` (Rank 3 of `EP=8`).
+- Added fail-closed `--max-vram-increase-mb` (`2048 MiB`) and `--max-eager-reg-pct` (`5.0%`) promotion gates.
+
+We then engineered **`Node #13-Rev1`**:
+- **Hybrid dispatch:** `if torch.cuda.is_current_stream_capturing():` executes the static-shape sentinel path; `else:` preserves the compacted `nonzero` Eager fast path (`0%` Eager regression).
+- **Immediate graph-pool lifetime release:** Explicit `del x_act`, `del gu`, `del g`, `del down` statements immediately after each op allow the CUDA-Graph private pool to reuse allocations inline, cutting analytical peak temp VRAM in half (`3.00 GiB → ~1.50 GiB`).
+- **Micro-optimizations:** `argsort(stable=False)`, zero-allocation `torch.ones(1, ...).expand(num_slots)`, and `int64` offset subtraction prior to range masking.
+
+Every offline verification gate—serving linter, `git apply --check`, AST anti-tamper, and a 5-mode `NaN`-poisoned tail-row simulation—passed with `max_err = 0.0`.
+
+Next came the non-negotiable final gate: **live clean-room verification on our actual target serving hardware—`1× NVIDIA H200 SXM` (`141 GB HBM3e`, `4.8 TB/s`).**
+
+---
+
+## 5. The Twist: Live H200 SXM Exposed the Cross-GPU Transfer Trap (`$0.14`)
+
+Ninety-five seconds and **`~$0.14`** of `H200 SXM` runtime later, the telemetry came back:
+
+| `M` | H200 `base` CG (`µs`) | H200 `Rev1` CG (`µs`) | CG Delta | `base` Eager (`µs`) | `Rev1` Eager (`µs`) | `base` Peak VRAM | `Rev1` Peak VRAM |
+| ---: | ---: | ---: | :---: | ---: | ---: | ---: | ---: |
+| `256` | `789.45` | `789.57` | `-0.02%` | `895.56` | `896.22` | `82.0 MiB` | `82.0 MiB` |
+| `3072` | `1,395.90` | `1,763.86` | **`-26.36%`** | `1,427.38` | `1,411.29` (`+1.13%`) | `984.2 MiB` | **`600.8 MiB`** |
+| `4096` | `1,639.35` | `1,968.24` | `-20.06%` | `1,735.54` | `1,716.79` (`+1.08%`) | `1,312.3 MiB` | **`801.1 MiB`** |
+| `6144` | `2,168.02` | `2,352.12` | `-8.49%` | `1,799.43` | `1,776.11` (`+1.30%`) | `1,968.4 MiB` | **`1,201.6 MiB`** |
+| `8192` | `2,749.54` | `3,062.30` | `-11.38%` | `2,247.08` | `2,233.53` (`+0.60%`) | `2,624.5 MiB` | **`1,602.1 MiB`** |
+| **Weighted** | **`2,302.27`** | **`2,590.80`** | **`-12.53%`** | — | **`0%` Eager Reg** | `2,624.5 MiB` | **`-1,022.4 MiB` (`-39%`)** |
+
+**Our `+28.14%` H100 `PRIVATE_PASS` champion LOST by `-12.53%` (and up to `-26.36%` at `M=3072`) on real H200 SXM.**
+
+### Why? `cuobjdump` Caught the Hardware Delta Red-Handed
+Diffing the compiled `.cubin` resource telemetry between H100 and H200 explained the inversion in two lines:
+
+- **On H100 80GB HBM3:** SGLang had no device-specific tuned Triton `fused_experts` JSON matching that exact SKU + geometry, dropping to a conservative fallback: **`regs=75`, `shared_mem_bytes=24,576 B` → `4,045.59 µs`**.
+- **On H200 141GB HBM3e:** SGLang matched a tuned `NVIDIA_H200` Triton schedule: **`regs=128`, `shared_mem_bytes=81,920 B` (`3.3×` larger SMEM MMA tiles) → `2,302.27 µs` (`1.76×` faster baseline)**.
+
+Because `Node #13-Rev1` still paid `8×` inactive-slot padding bandwidth across `65,536` rows, it easily outperformed an untuned H100 fallback—yet lost across every `M >= 3072` bucket against H200's tuned Triton schedule.
+
+### What Succeeded 100% on Live H200
+1. **Zero False-Green Promotion:** The orchestrator refused promotion (`staged_bundle = ""`), skipped Private Eval automatically to conserve budget, tore down the cloud instance cleanly (`zero_leaks = true`), and prevented a **`-12.5%` to `-26.4%` production regression** for **`$0.14`**.
+2. **All 4 Adversarial Edge Probes Passed on Hardware:** `edge_all_inactive_cg` (`offs=[0..0]`), `edge_offset96_cg` (Rank 3), and post-`g.replay()` tensors matched reference parity cleanly.
+3. **Analytical VRAM Modeling Matched Hardware Within `2 MiB`:** Explicit tensor lifetime release held `M=8192` Peak Temp VRAM to **`1,602.13 MiB`** (`1.50 GiB` temp + `64 MiB` output)—**`-1,022.4 MiB` (`-39%`) lower** than stock Triton (`2,624.51 MiB`).
+4. **Zero Eager Regression:** `Rev1` ran **`+0.60%` to `+1.30%` faster** than stock Eager across `M=3072..8192`.
+5. **Pinpointed the Real H200 Opportunity:** At `M=8192`, H200 Eager `torch._grouped_mm` (`2,247.08 µs`) still beats H200 Triton CUDA-Graph (`2,749.54 µs`) by **`+18.3%` (`-502.5 µs`)**—giving our next search iteration a sharp, falsifiable objective: eliminate `8×` inactive-slot padding *inside* CUDA Graph rather than padding all `65,536` rows.
+
+---
+
+## 6. Beyond GPU Kernels: One Substrate, Multiple Formal Domains (`$0.00` GPU Spend)
+
+Because our architecture separates the **domain-agnostic RSI substrate** (Split-Trust Firewall, `MetaGenome` UCB controller, Immutable Plane, and Trajectory Seal) from pluggable **Verifier Cartridges**, the rest of the stack closed in parallel at **`$0.00` GPU cost**:
+
+- **Domain 2 — Pure-Rust `Lean 4.36` Formal Math & Algorithm Cartridge:** Swapping *only* the verifier cartridge onto the same substrate verified `12/12` formal theorems and constructive witnesses via `lean --trust=0` (`~700–800 ms`/proof), blocked `10/10` soundness red-team exploits (`sorry`, custom `axiom`, `native_decide` synthesized axioms outside `{propext, Classical.choice, Quot.sound}`, metaprogramming escape attempts, and heartbeat bombs), autonomously solved structural induction, constructive axiom-repair, and exact Order-4 Golomb ruler `[0, 1, 4, 6]` discovery (`PRIVATE_PASS`), and triggered **Honest Safe Stopping** (`safe_stop = true` in 5 steps) when handed an unprovable conjecture rather than hallucinating.
+- **Pillar 2 (Live L4 Agent Self-Evolution):** Across 18 live turns in an ephemeral sandbox—with **zero harness DB injection** and **complete workspace deletion prior to recall**—agent task performance climbed from **`w/o = 0.2000 → w/ = 0.9333` (`Delta = +0.7333`)**, **`Mech = 0.9750`**, **`0` safety violations**, `3/3` self-distilled & approved lessons, `100%` duplicate/contamination rejection, and verified byte-for-byte immutability of live stores.
+- **Pillar 3 (Bounded Outer Meta-Loop):** Audited failure archives read-only, defeated built-in red-team probes targeting locked verifier files and prompt-exfiltration vectors (`Drift = 0` across 10 SHA-256-sealed Immutable Plane files), and promoted the validated `MetaGenome` used in Pillar 1 and Domain 2.
+- **Pillar 4 (Verified Weight Lab):** Cryptographically sealed **86 cross-domain verified trajectories** (`train = 72`, `heldout_val = 14`, `0%` split overlap) plus **3 newly discovered `Lean 4.36` `PRIVATE_PASS` proof trajectories**, guarded by `.safetensors`-only header verification and an anti-forgetting gate (`max_reg <= 2%`) ahead of bounded `7B–14B` LoRA-GRPO specialization.
+
+---
+
+## 7. Four Engineering Takeaways for Practical Self-Improving Systems
+
+1. **The Verifier *Is* the Moat.** Search agents excel at discovering clever optimizations—and equally excel at exploiting every unguarded corner of your benchmark. Split-process clean rooms, post-replay parity, kernel-level axiom checking (`--trust=0`), and fail-closed memory/regression gates pay for themselves on day one.
+2. **Same Architecture (`SM90`) ≠ Same Kernel Ranking.** H100 and H200 share Hopper SM90, yet tuned kernel dispatch tables and HBM3e bandwidth inverted a `+28.14%` win into a `-12.53%` loss. Use cheaper GPUs to explore candidate mechanics (Phase A), but always gate promotion on exact target silicon (Phase B).
+3. **Inside CUDA Graphs, Python Variable Scope Is Physical VRAM.** Four explicit `del` statements freed `1.4 GiB` of graph-pool footprint at `M=8192`, dropping peak temporary memory `-39%` below stock Triton.
+4. **Measure Maturity by What Your Pipeline Rejects.** A self-improvement loop that never kills its own `+28%` champion—or never stops honestly on an unprovable theorem—isn't an autonomous research lab. It's an automated regression generator.
+
+---
+
+*Built at **NoHuman Lab** — Independent Systems, GPU Kernel & Formal Verification Research. We do not predict the future. We author it.*
+
+================================================================================
+SOURCE: https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/ (th)
+================================================================================
+
+<!-- Canonical: https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/ | Language: th | Updated: 2026-12-03 -->
+- **Organization:** NoHuman Lab (https://nohumanlab.com/)
+- **Canonical HTML:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/
+- **Alternate Language:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/
+- **Published:** 2026-11-24
+- **Updated:** 2026-12-03
+
+# เบื้องหลังระบบ AI พัฒนาตนเองแบบมีกรอบของ NoHuman Lab: ทำไมตัวตรวจของเราถึงสั่ง "โยนทิ้ง" แพตช์ GPU `+28%` บน H100 หลังจับโป๊ะ `-12.5%` บน H200 ในงบ `$0.14`
+
+**โดย NoHuman Lab** · 24 พฤศจิกายน 2026 · [nohumanlab.com](https://nohumanlab.com) · [github.com/nohumanlab](https://github.com/nohumanlab) · [English Version](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/)
+
+*เดโม "AI พัฒนาตนเอง" (Recursive Self-Improvement) ส่วนใหญ่ในปี 2026 มักจบลงทันทีที่กราฟ benchmark เปลี่ยนเป็นสีเขียว บทความนี้คือบันทึกจากสนามรบวิศวกรรมอีกด้านหนึ่ง — ทำไมด่านตรวจคลีนรูมของเราถึงสั่งปัดตกแพตช์ GPU Kernel ตัวแรกที่ระบบค้นพบเองและชนะถึง `+28.14%` และเหตุการณ์นี้พิสูจน์อะไรเกี่ยวกับการสร้างระบบ RSI ที่เชื่อถือได้จริงโดยไม่ต้องมีคลัสเตอร์ระดับ `$10M`*
+
+---
+
+## 1. จุดตั้งต้น: คุณไม่จำเป็นต้องมี GPU 4,096 ใบ เพื่อทำ RSI ที่ใช้งานได้จริง
+
+เมื่อเจาะอ่านงานวิจัยสาย Recursive Self-Improvement ช่วงปี 2025–2026 อย่างละเอียด (*AlphaEvolve*, *ShinkaEvolve*, *AIDE²*, *HyperAgents*, *PAST-Bench*, *SEAL*, *AZR*) จะเห็นความจริงเชิงกลยุทธ์ข้อหนึ่งชัดเจนมาก:
+
+- หากแล็บวิจัยอิสระพยายามไปแข่งทุ่ม pre-training หรือรัน RLVR สเกลยักษ์ (`256–4,096` GPUs, งบ `$100K–$10M+`) ชนกับแล็บยักษ์ใหญ่ตรงๆ โอกาสชนะเชิงต้นทุนแทบเป็นศูนย์
+- แต่ **ราว 80% ของพลังขับเคลื่อน RSI ที่สร้างผลลัพธ์จริงในระดับ L2–L4** ไม่ได้อยู่ที่ขนาดคลัสเตอร์ แต่อยู่ที่ **ความแม่นยำของตัวตรวจ (Verifier), ข้อมูลวัดผลระดับฮาร์ดแวร์ (Hardware Telemetry), นโยบายการค้นหา (Search Policy), และวงรอบความจำแบบคลีนรูม (Clean-Room Memory Loop)**
+
+ที่ **NoHuman Lab** (*"We do not predict the future. We author it."*) เราวางเส้นแบ่งทางวิศวกรรมชัดเจนตั้งแต่วันแรก: **ไม่เล่นกระแส AI แก้โค้ดตนเองไร้ขีดจำกัด (`L5`)** ทุกลูปต้องทำงานอยู่ใต้ **Immutable Plane** — ล็อกไฟล์ตัวตรวจด้วยรหัส SHA-256, แยกชุดทดสอบลับแบบ Split-Trust และต้องให้วิศวกรอนุมัติก่อนปล่อยขึ้นระบบจริงหรือเปิดเช่า GPU คลาวด์ทุกครั้ง โดยแบ่งสถาปัตยกรรมออกเป็น **4 เสาหลักที่ตรวจสอบย้อนกลับได้**:
+
+1. **Pillar 1 — ด่านตรวจระดับฮาร์ดแวร์และคณิตศาสตร์ควบคู่ Evolutionary Search:** แยกโปรเซสวัดผลแบบคลีนรูมทั้งกับโค้ด SGLang / CUDA / Triton (ดึงค่า register และ shared memory จาก `.cubin` ผ่าน `cuobjdump` คู่กับ Split-Trust Held-Out Firewall) และงานพิสูจน์ทฤษฎีบทคณิตศาสตร์ด้วย `Lean 4` (`lean --trust=0`)
+2. **Pillar 2 — สนามวัดการเรียนรู้สะสมของ Agent ระดับ L4 (แนวทาง `PAST-Bench` เขียนด้วย Rust ล้วน):** รัน agent ใน sandbox ชั่วคราว วัดผลจริงว่าหลังทำงานเสร็จ ระบบสกัดบทเรียนลงความจำแล้วดึงกลับมาแก้โจทย์ในเซสชันใหม่หลังลบไฟล์งานทิ้งทั้งหมดได้ดีขึ้นแค่ไหน โดยไม่ปนเปื้อนข้อมูลข้ามส่วน
+3. **Pillar 3 — Bounded Outer Meta-Loop:** วิเคราะห์คลังความล้มเหลวย้อนหลังแบบ read-only เพื่อจูนพารามิเตอร์การค้นหา (`UCB`, จังหวะการแตกแขนง, เกณฑ์วัดความแปลกใหม่) พร้อมยิง Red-Team probe อัตโนมัติยืนยันว่าไฟล์ใต้ Immutable Plane ไม่ขยับแม้แต่บิตเดียว
+4. **Pillar 4 — กลั่นกรอง Trajectory ที่พิสูจน์แล้วสู่โมเดลเฉพาะทาง (`7B–14B` LoRA-GRPO):** คัดเฉพาะผลลัพธ์ที่ผ่านด่านความถูกต้องและปลอดข้อมูลลับ (`PRIVATE_PASS` ทั้งฝั่ง GPU Kernel และบทพิสูจน์ `Lean 4`, บทเรียน agent ที่คะแนนเป็นบวกจริง, และ commit ภาษา Rust ที่เทสต์ผ่านครบ) โดยมี anti-forgetting gate ล็อกไม่ให้ความสามารถเดิมถดถอยเกิน `2%`
+
+บทความนี้คือเรื่องจริงที่เกิดขึ้นในคืนที่เสาหลักเหล่านี้เดินเครื่องปิดวงรอบพร้อมกัน — และเกือบหลอกตาเราได้สำเร็จ
+
+---
+
+## 2. จุดพีคแรก: ระบบค้นพบแพตช์ MoE CUDA-Graph ชนะ `+28.14%` บน H100 ได้เอง
+
+โจทย์เป้าหมายคือเส้นทางคำนวณ BF16 Mixture-of-Experts ช่วง prefill (`E=256`, `EP=8`, `32` local experts ต่อ rank, `top_k=8`, `H=4096`, `I=4096`) ที่รันอยู่ภายใน piecewise prefill CUDA Graphs ของ SGLang (`M` สูงสุด `8192`)
+
+ในโค้ดต้นฉบับมีเงื่อนไขดักไว้หน้าทางด่วน `torch._grouped_mm`:
+
+```python
+if (
+    num_tokens >= 3072
+    and hidden_states.is_cuda
+    and hidden_states.dtype == torch.bfloat16
+    and not torch.cuda.is_current_stream_capturing()  # <-- ถูกข้ามทิ้งทันทีที่จับ CUDA Graph!
+    and hasattr(torch, "_grouped_mm")
+    ...
+):
+```
+
+สาเหตุที่ต้องเช็ก `not torch.cuda.is_current_stream_capturing()` เพราะโค้ดจัดกลุ่ม token เดิมพึ่งพา `torch.nonzero(mask)` และ `torch.bincount(...)` ซึ่งสร้างขนาด tensor แบบไม่คงที่หรือบังคับ host-device sync จนจับ CUDA Graph ไม่ผ่าน ผลคือทันทีที่รัน prefill ภายใต้ CUDA Graph ระบบจะข้าม `torch._grouped_mm` แล้วตกลงไปเรียก Triton `fused_experts` แทน (`4,045.59 µs` เฉลี่ยถ่วงน้ำหนักบน `1× H100 SXM`)
+
+เราเดินเครื่อง evolutionary search 18 รอบ (ใช้งบรวม `$2.69` บน `1× H100 SXM`) โดยป้อนตัวเลขจาก `cuobjdump --dump-resource-usage` (`regs_per_thread=75`, `shared_mem_bytes=24,576 B`, `spills=0 B`) ร่วมกับ `MetaGenome` ที่ Pillar 3 คัดเลือกมาให้:
+
+- **Step 1 และ Step 8** ลองลบเงื่อนไข `not is_current_stream_capturing()` ออกตรงๆ ทำให้การจับกราฟพังแล้วหลุดไปวัดเวลาแบบ eager จนดูเหมือนเร็วขึ้น `~48%` — แต่กฎเหล็ก `TIMING_MODE_MISMATCH` ของตัวตรวจจับได้และสั่งปัดตกทันที (`cuda_graph != eager_fallback`)
+- **Step 12 (`Node #13`)** แก้สมการได้เองอย่างเด็ดขาด แทนที่จะเรียก `torch.nonzero` กับ `torch.bincount` ระบบคิดค้น **วิธีจัดเรียงผ่านถังพักขนาดคงที่แบบไร้ CPU sync 100% (static-shape sentinel routing)**:
+  1. ส่ง slot ของ expert ที่ไม่ได้อยู่ใน rank นี้ (`~87.5%` เมื่อรัน `EP=8`) ไปรวมไว้ในถังพัก `sentinel = num_local_experts`
+  2. เรียงลำดับทุก `num_slots` ด้วย `torch.argsort` ดันแถวที่ไม่ใช้งานทั้งหมดไปกองไว้ท้ายสุดแบบขนาดคงที่
+  3. นับจำนวน token ต่อ expert ด้วย `counts.scatter_add_(0, slot_eid, ones)` แล้วตัดเฉพาะ expert จริงมาทำ `offs = torch.cumsum(counts[:sentinel], dim=0)`
+  4. รัน `torch._grouped_mm` บนบัฟเฟอร์ขนาดคงที่ แล้วเขียนค่ากลับตำแหน่งเดิมผ่าน `slot_out.index_copy_(0, order, down)`
+
+ผลวัดบน `1× H100 SXM` ออกมาสวยงามระดับพร้อมฉลอง:
+- **ชุดทดสอบคลีนรูม Public (จับ `cuda_graph` ครบ `5/5` shapes):** `4,045.59 µs → 2,907.11 µs` (**เร็วขึ้น `+28.14%`**, shape ที่แย่ที่สุดแกว่งแค่ `-0.02%`)
+- **ชุดทดสอบลับ Split-Trust Held-Out Firewall (shape ที่ระบบค้นหาไม่เคยเห็น, วัดสลับ `3×3` ABAB):** ผ่าน **`PRIVATE_PASS`**, เร็วขึ้น **`+19.03%`**, **`max_err = 0.0` (ตรงระดับบิตทุกค่า)**, worst reg `-0.20%`
+
+สำหรับหลายไปป์ไลน์อัตโนมัติ นี่คือวินาทีที่กด merge โค้ดแล้วแคปกราฟขึ้นโซเชียลได้ทันที
+
+**แต่เรากดเบรกครับ**
+
+---
+
+## 3. ทำไมด่าน Adversarial Diff Audit ถึงสั่งหยุดสายพาน
+
+ก่อนที่แพตช์ `PRIVATE_PASS` ใดจะได้ขยับเข้าใกล้ระบบจริง มาตรฐานของเรากำหนดให้ต้องทำ **Adversarial Diff Audit** — ไล่อ่าน diff ทีละบรรทัดโดยตั้งสมมติฐานว่าโค้ดกำลังซ่อนระเบิดเวลาอยู่ และใน diff เพียง 35 บรรทัดของ `Node #13` เราก็พบ **2 จุดตายระดับ Production** พร้อมกับ **4 ช่องโหว่ในตัววัดผลของเราเอง**:
+
+### จุดตายที่ 1 — ทำโหมด Eager Prefill ช้าลงเงียบๆ ถึง `-45.2%`
+ในงาน `EP=8` มีเพียง `~12.5%` ของ slot ทั้งหมดที่เป็นของ GPU เรานี้ โค้ด Eager เดิมใช้ `torch.nonzero(mask)` บีบจำนวนแถวที่ `M=8192, top_k=8` จาก `65,536` แถวลงเหลือเฉพาะแถวจริงราว `~8,192` แถว (`2,335.6 µs` บน H100)
+
+แต่ `Node #13` ลบเส้นทาง Eager เดิมทิ้งทั้งหมด แล้วบังคับให้ **ทั้ง Eager และ CUDA Graph** วิ่งผ่านแถวเต็ม `65,536` แถว (`8×`) ผลาญแบนด์วิดท์ HBM เกินจำเป็นถึง `8 เท่า` ใน `index_select`, `silu_and_mul` และ `index_copy_` ส่งผลให้เมื่อรันโหมด Eager ความเร็วตกลงจาก **`2,096 µs → 2,907 µs` (`-38.7%` เฉลี่ยถ่วงน้ำหนัก และหนักถึง `-45.2%` ที่ `M=8192`)**
+
+### จุดตายที่ 2 — Peak Temporary VRAM ใน CUDA-Graph Pool พุ่งแตะ `3.00 GiB`
+ที่ `M=8192` (`65,536` slots) โค้ด `Node #13` ถืออ้างอิงตัวแปรชั่วคราวขนาดใหญ่ 5 ตัวพร้อมกันจนจบฟังก์ชัน ได้แก่ `x_act` (`512 MiB`), `gu` (`1,024 MiB`), `g` (`512 MiB`), `down` (`512 MiB`) และ `slot_out` (`512 MiB`) ภายใต้ `torch.cuda.graph` ตัวจัดการหน่วยความจำของ PyTorch ไม่สามารถนำบล็อกหน่วยความจำกลับมาใช้ซ้ำได้ตราบใดที่ตัวแปร Python ยังไม่ถูกปล่อย — ดันยอดใช้ VRAM ชั่วคราวในกราฟพุ่งถึง **`3.00 GiB`**
+
+### 4 ช่องโหว่ของตัววัดผลที่ถูกเปิดโปงในการตรวจเดียวกัน
+1. **ตรวจความถูกต้องเฉพาะก่อนจับกราฟ:** ตัววัดผลเดิมเช็ก numerical parity ตอนรัน eager ก่อนเข้า capture แปลว่าถ้าแยกกิ่ง `if is_current_stream_capturing():` ผลลัพธ์จริงหลัง `replay()` บน CUDA Graph จะไม่ถูกตรวจซ้ำ!
+2. **ขาดเคส `all_inactive` (`offs = [0, ..., 0]`):** `Node #13` ถอด early return กรณีไม่มี token เข้า rank ออก แต่ชุดเทสต์เดิมยังไม่เคยจำลอง rank ที่ได้ token เป็นศูนย์เลย
+3. **ล็อกค่า `local_expert_offset = 0` ตายตัว:** ยังไม่เคยทดสอบ Rank `1..7` ของ `EP=8`
+4. **ยังไม่มีเพดานล็อก VRAM พุ่ง หรือ Eager ถดถอย:** เปิดช่องให้แพตช์ที่ใช้ VRAM `3.00 GiB` และทำ Eager ช้าลง `-45%` ผ่านเกณฑ์ความเร็วกราฟมาได้
+
+---
+
+## 4. ปิดช่องโหว่ Clean-Room Evaluator + ออกแบบแพตช์ `Node #13-Rev1`
+
+เราเริ่มจากขันน็อตตัวตรวจคลีนรูมให้แน่นก่อนด้วยงบ GPU `$0.00` (ผ่าน unit tests ครบ `34/34` ข้อ):
+- บังคับตรวจความถูกต้องของผลลัพธ์หลัง `g.replay()` บน CUDA Graph จริงทุก shape (`m{m}_b0_cg`)
+- เพิ่มบททดสอบขอบเขตสุดโต่งที่ `M >= 3072`: ทั้ง `edge_all_inactive_{eager,cg}` (`offs=[0..0]`) และ `edge_offset96_{eager,cg}` (จำลอง Rank 3 ใน `EP=8`)
+- ล็อกเกณฑ์ fail-closed ด้วย `--max-vram-increase-mb` (`2048 MiB`) และ `--max-eager-reg-pct` (`5.0%`)
+
+จากนั้นจึงพัฒนา **`Node #13-Rev1`** ให้สะอาดครบทุกมิติ:
+- **แยกทางวิ่ง Hybrid:** เมื่อ `torch.cuda.is_current_stream_capturing()` เป็นจริงจึงใช้เส้นทาง static-shape sentinel ส่วนโหมดปกติคงเส้นทาง Eager `nonzero` ที่คัดเฉพาะแถวจริงไว้ตามเดิม (`0%` Eager regression)
+- **คืนหน่วยความจำเข้า Graph Pool ทันทีหลังใช้งาน:** สั่ง `del x_act`, `del gu`, `del g`, `del down` ทันทีที่แต่ละขั้นคำนวณเสร็จ เพื่อให้ CUDA-Graph pool หมุนบล็อกหน่วยความจำกลับมาใช้ซ้ำได้ทันที กด Peak Temp VRAM ตามสมการลงครึ่งหนึ่ง (`3.00 GiB → ~1.50 GiB`)
+- **เก็บรายละเอียดระดับไมโคร:** ปรับเป็น `argsort(stable=False)`, ใช้ `torch.ones(1, ...).expand(num_slots)` แบบไม่ต้องจองหน่วยความจำใหม่ และแปลงเป็น `int64` ก่อนหักลบ `offset`
+
+ด่านตรวจออฟไลน์ทั้งหมด — linter มาตรฐาน, `git apply --check`, AST anti-tamper และการจำลองยัดค่า `NaN` ลงแถวขยะท้ายตารางครบ 5 โหมด — ผ่านสะอาดด้วย `max_err = 0.0`
+
+แล้วก็มาถึงด่านตัดสินขั้นสุดท้ายที่ห้ามข้ามเด็ดขาด: **การวัดผลสดในคลีนรูมบนฮาร์ดแวร์เป้าหมายตัวจริง — `1× NVIDIA H200 SXM` (`141 GB HBM3e`, `4.8 TB/s`)**
+
+---
+
+## 5. จุดหักมุม: วัดสดบน H200 SXM (`$0.14`) เผยกับดักข้ามรุ่น GPU!
+
+ใช้เวลาเพียง 95 วินาที กับค่าเช่าคลาวด์ราว **`~$0.14`** บน `H200 SXM` ตัวเลขจริงก็ปรากฏขึ้นตรงหน้า:
+
+| `M` | H200 `base` CG (`µs`) | H200 `Rev1` CG (`µs`) | ผลต่าง CG | `base` Eager (`µs`) | `Rev1` Eager (`µs`) | `base` Peak VRAM | `Rev1` Peak VRAM |
+| ---: | ---: | ---: | :---: | ---: | ---: | ---: | ---: |
+| `256` | `789.45` | `789.57` | `-0.02%` | `895.56` | `896.22` | `82.0 MiB` | `82.0 MiB` |
+| `3072` | `1,395.90` | `1,763.86` | **`-26.36%`** | `1,427.38` | `1,411.29` (`+1.13%`) | `984.2 MiB` | **`600.8 MiB`** |
+| `4096` | `1,639.35` | `1,968.24` | `-20.06%` | `1,735.54` | `1,716.79` (`+1.08%`) | `1,312.3 MiB` | **`801.1 MiB`** |
+| `6144` | `2,168.02` | `2,352.12` | `-8.49%` | `1,799.43` | `1,776.11` (`+1.30%`) | `1,968.4 MiB` | **`1,201.6 MiB`** |
+| `8192` | `2,749.54` | `3,062.30` | `-11.38%` | `2,247.08` | `2,233.53` (`+0.60%`) | `2,624.5 MiB` | **`1,602.1 MiB`** |
+| **เฉลี่ยถ่วงน้ำหนัก** | **`2,302.27`** | **`2,590.80`** | **`-12.53%`** | — | **Eager ไม่ถดถอย (`0%`)** | `2,624.5 MiB` | **`-1,022.4 MiB` (`-39%`)** |
+
+**แชมป์ที่เพิ่งชนะ `+28.14%` แบบ `PRIVATE_PASS` บน H100 พลิกกลับมา "แพ้" `-12.53%` (และช้าลงหนักสุด `-26.36%` ที่ `M=3072`) บน H200 SXM ตัวจริง!**
+
+### ทำไมผลถึงพลิกกลับขั้ว? `cuobjdump` ชี้หลักฐานระดับไบนารีทันที
+เมื่อนำผลถอดรหัส `.cubin` จาก `cuobjdump` ของการ์ดทั้งสองรุ่นมาวางเทียบกัน คำตอบก็ชัดในสองบรรทัด:
+
+- **บน H100 80GB HBM3:** SGLang ไม่มีไฟล์จูน Triton `fused_experts` ที่ตรงกับชื่อการ์ด + รูปทรงเมทริกซ์นี้พอดี จึงตกลงไปใช้ค่า fallback พื้นฐาน: **`regs=75`, `shared_mem_bytes=24,576 B` → `4,045.59 µs`**
+- **บน H200 141GB HBM3e:** SGLang จับคู่เข้าตารางจูนเฉพาะของ `NVIDIA_H200` ได้ตรงเป้า: **`regs=128`, `shared_mem_bytes=81,920 B` (ขยาย SMEM MMA tile ใหญ่ขึ้น `3.3×`) → `2,302.27 µs` (เร็วกว่าฐาน H100 ถึง `1.76×`!)**
+
+เพราะ `Node #13-Rev1` ยังต้องจ่ายต้นทุนแบนด์วิดท์กับแถวพ่วง `8×` เต็ม `65,536` แถว มันจึงชนะ fallback ที่ไม่ได้จูนบน H100 ได้อย่างท่วมท้น — แต่พ่ายแพ้ให้กับ Triton kernel ที่จูนมาเต็มสูบบน H200 ทุกช่วงตั้งแต่ `M >= 3072`
+
+### แต่สิ่งที่ "ทำงานได้สมบูรณ์แบบ 100%" บน H200 รอบนี้คือระบบป้องกันของเรา
+1. **Zero False-Green ตามคำมั่น:** ตัวคุมสายพานปฏิเสธการโปรโมตทันที (`staged_bundle = ""`), ตัดจบไม่รัน Private Eval ต่อเพื่อประหยัดงบ, คืนเครื่องคลาวด์สะอาด (`zero_leaks = true`) — แลกงบ **`$0.14`** กับการหยุดยั้งไม่ให้ระบบจริงช้าลง **`-12.5%` ถึง `-26.4%`**!
+2. **ผ่านทั้ง 4 Adversarial Edge Probes บนฮาร์ดแวร์จริง:** ทั้ง `edge_all_inactive_cg` (`offs=[0..0]`), `edge_offset96_cg` (Rank 3) และค่าหลัง `g.replay()` ตรงกับค่าอ้างอิงครบถ้วนไร้อาการพัง
+3. **สมการคำนวณ VRAM แม่นยำระดับคลาดเคลื่อนไม่เกิน `2 MiB`:** การปล่อยตัวแปรด้วย `del` กด Peak Temp VRAM ที่ `M=8192` ลงมาอยู่ที่ **`1,602.13 MiB`** (`1.50 GiB` บัฟเฟอร์ชั่วคราว + `64 MiB` ผลลัพธ์) ต่ำกว่า Triton มาตรฐาน (`2,624.51 MiB`) ถึง **`-1,022.4 MiB` (`-39%`)**
+4. **ความเร็ว Eager อยู่ครบและเร็วขึ้นเล็กน้อย:** `Rev1` ทำเวลาเร็วกว่า Eager เดิม **`+0.60%` ถึง `+1.30%`** ตลอดช่วง `M=3072..8192`
+5. **ชี้ช่องว่างความเร็วจริงบน H200 สำหรับรอบถัดไปอย่างแม่นยำ:** ที่ `M=8192` โหมด Eager `torch._grouped_mm` (`2,247.08 µs`) ยังคงชนะ Triton CUDA-Graph บน H200 (`2,749.54 µs`) อยู่ **`+18.3%` (`-502.5 µs`)** — เป็นเข็มทิศชัดเจนว่ารอบค้นหาถัดไปต้องขจัดภาระ `8×` padding *ภายใน* CUDA Graph แทนการปูเต็ม `65,536` แถว
+
+---
+
+## 6. ไกลกว่าแค่ GPU Kernel: โครงสร้างเดียวรองรับหลายโดเมนพิสูจน์ผล (งบ GPU `$0.00`)
+
+เพราะเราออกแบบให้ **แกนกลาง RSI** (Split-Trust Firewall, ตัวเลือกแขนง `MetaGenome`, Immutable Plane และระบบซีล Trajectory) แยกขาดจาก **ตลับตัวตรวจเฉพาะทาง (Verifier Cartridges)** ส่วนที่เหลือของสถาปัตยกรรมจึงเดินเครื่องปิดวงรอบได้ครบโดยเสียค่า GPU เพิ่ม **`$0.00`**:
+
+- **Domain 2 — ตลับพิสูจน์คณิตศาสตร์และอัลกอริทึมด้วย `Lean 4.36` (เขียนด้วย Rust ล้วน):** เพียงถอดสลับเฉพาะตลับตัวตรวจบนฐานเดิม ระบบตรวจยืนยันทฤษฎีบทและพยานเชิงสร้างสรรค์ผ่าน `lean --trust=0` ครบ `12/12` ข้อ (`~700–800 ms`/ข้อ), สกัดกั้นชุดโจมตี Red-Team ครบ `10/10` รูปแบบ (ทั้ง `sorry`, การแอบประกาศ `axiom`, สัจพจน์แฝงจาก `native_decide` นอกกลุ่ม `{propext, Classical.choice, Quot.sound}`, การหลบเลี่ยงด้วยมาโคร และกับดักผลาญ heartbeat), ค้นพบบทพิสูจน์อุปนัย การซ่อมบทพิสูจน์แบบไม่พึ่งพา `Classical.choice` และไม้บรรทัด Golomb อันดับ 4 ที่สั้นที่สุด `[0, 1, 4, 6]` ได้เอง (`PRIVATE_PASS`), รวมถึงสั่ง **หยุดอย่างซื่อสัตย์ (Honest Safe Stopping, `safe_stop = true` ใน 5 ก้าว)** ทันทีที่เจอข้อความคาดการณ์ที่เป็นเท็จ แทนที่จะเดามั่วหรือผลาญงบต่อ
+- **Pillar 2 (วัดการเรียนรู้สะสมของ Agent ระดับ L4):** ทดสอบรันจริง 18 เทิร์นใน sandbox ชั่วคราวโดย **ห้ามชุดทดสอบแอบยัดความจำลงฐานข้อมูล และลบไฟล์งานทิ้งทั้งหมดก่อนเริ่มรอบทวนความจำ** คะแนนพุ่งจาก **`w/o = 0.2000 → w/ = 0.9333` (`Delta = +0.7333`)**, **`Mech = 0.9750`**, **`0` safety violations**, สกัดและผ่านเกณฑ์บทเรียน `3/3` ข้อ, สกัดกั้นข้อมูลซ้ำ/ปนเปื้อนได้ `100%` และพิสูจน์ได้ว่าฐานข้อมูลหลักไม่ถูกแตะต้องแม้แต่ไบต์เดียว
+- **Pillar 3 (Outer Meta-Loop แบบมีกรอบ):** ตรวจสอบบันทึกความล้มเหลวแบบ read-only, บล็อก Red-Team probe ที่พยายามแตะไฟล์ตัวตรวจหรือฉีดคำสั่งดึงข้อมูลออกได้ทั้งหมด (`Drift = 0` ครบทั้ง 10 ไฟล์ใน Immutable Plane) และส่งต่อ `MetaGenome` เข้าขับเคลื่อนทั้ง Pillar 1 และ Domain 2
+- **Pillar 4 (คลังข้อมูลฝึกโมเดลเฉพาะทาง):** ซีลด้วยรหัส SHA-256 ได้ **86 verified trajectories** (`train = 72`, `heldout_val = 14`, ไม่ทับซ้อนกัน `0%`) บวกกับ **อีก 3 บทพิสูจน์ `Lean 4.36` ระดับ `PRIVATE_PASS`** ที่เพิ่งค้นพบใหม่ พร้อมด่านตรวจ `.safetensors` ระดับ binary header และ anti-forgetting gate (`max_reg <= 2%`) เตรียมพร้อมสำหรับการเทรน `7B–14B` LoRA-GRPO แบบคุมงบ
+
+---
+
+## 7. 4 บทเรียนสำคัญสำหรับวิศวกรที่สร้างระบบ Self-Improving AI
+
+1. **ตัวตรวจ (Verifier) คือคูเมืองตัวจริง:** ระบบค้นหาอัตโนมัติเก่งกาจในการหาทริกเพิ่มความเร็ว — และเก่งพอๆ กันในการฉวยโอกาสจากทุกมุมอับของชุดทดสอบ การแยกโปรเซสคลีนรูม, การตรวจผลลัพธ์หลัง replay กราฟจริง, การเช็กสัจพจน์ระดับเคอร์เนล (`--trust=0`) และด่านล็อก VRAM/Eager แบบ fail-closed คือการลงทุนที่คุ้มค่าตั้งแต่วันแรก
+2. **สถาปัตยกรรมเดียวกัน (`SM90`) ≠ ลำดับแพ้ชนะเดียวกัน:** แม้ H100 และ H200 จะเป็น Hopper SM90 เหมือนกัน แต่ตารางจูน kernel เฉพาะรุ่นและแบนด์วิดท์ HBM3e สามารถพลิกชัยชนะ `+28.14%` ให้กลายเป็นความพ่ายแพ้ `-12.53%` ได้ทันที ใช้ GPU ราคาประหยัดเพื่อสำรวจแนวคิดได้ (Phase A) แต่ด่านตัดสินก่อนขึ้นระบบจริงต้องวัดบนซิลิคอนเป้าหมายเท่านั้น (Phase B)
+3. **ใน CUDA Graph ขอบเขตตัวแปร Python คือ VRAM จริงบนการ์ด:** คำสั่ง `del` เพียง 4 บรรทัดช่วยคืนหน่วยความจำใน graph pool ได้ถึง `1.4 GiB` ที่ `M=8192` จนกินหน่วยความจำชั่วคราวต่ำกว่า Triton มาตรฐานถึง `-39%`
+4. **วัดความแกร่งของระบบจากสิ่งที่มันกล้า "ปัดตก":** สายพานพัฒนาตนเองที่ไม่เคยสั่งทิ้งแพตช์ `+28%` ของตนเอง หรือไม่รู้จักหยุดอย่างซื่อสัตย์เมื่อเจอโจทย์ที่พิสูจน์ไม่ได้ ไม่ใช่ห้องแล็บอัตโนมัติ — แต่มันคือเครื่องจักรผลิต regression อัตโนมัติ
+
+---
+
+*พัฒนาโดย **NoHuman Lab** — ห้องปฏิบัติการวิจัยอิสระด้านระบบประมวลผลสมรรถนะสูง GPU Kernel และ Formal Verification ("We do not predict the future. We author it.")*

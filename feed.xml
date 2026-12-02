@@ -1,24 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>NoHuman Lab Research</title>
-  <subtitle>Bounded recursive self-improvement verified by bare-metal silicon and Lean 4 proofs.</subtitle>
-  <link href="https://nohumanlab.com/feed.xml" rel="self"/>
-  <link href="https://nohumanlab.com/"/>
-  <updated>2026-12-02T00:00:00Z</updated>
+  <subtitle>Bounded recursive self-improvement verified by bare-metal silicon and Lean 4 (--trust=0) proofs.</subtitle>
+  <link href="https://nohumanlab.com/feed.xml" rel="self" type="application/atom+xml"/>
+  <link href="https://nohumanlab.com/" rel="alternate" type="text/html"/>
+  <updated>2026-12-03T00:00:00Z</updated>
   <id>https://nohumanlab.com/</id>
   <author><name>NoHuman Lab</name><uri>https://nohumanlab.com/</uri></author>
-  <entry>
-    <title>From the Third Hemisphere to an Interstellar Covenant — Origin &amp; Architectural Chronicle</title>
-    <link href="https://nohumanlab.com/chronicle/"/>
+  <entry xml:lang="en">
+    <title>Origin &amp; Architectural Chronicle | NoHuman Lab</title>
+    <link href="https://nohumanlab.com/chronicle/" rel="alternate" type="text/html"/>
+    <link href="https://nohumanlab.com/chronicle/index.md" rel="alternate" type="text/markdown"/>
     <id>https://nohumanlab.com/chronicle/</id>
-    <updated>2026-12-02T00:00:00Z</updated>
-    <summary>Verified origin monograph with 3-tier epistemic status tags across SHA-256 memory, 360-article guardrails, simulated worlds, and 1.01 PF/s silicon.</summary>
+    <published>2026-11-25T00:00:00Z</published>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <summary>Verified origin monograph of NoHuman Lab: SHA-256 exocortex memory, 360-article guardrails, simulated worlds, and 1.01 PF/s Hopper SM90 silicon.</summary>
   </entry>
-  <entry>
-    <title>How Our Bounded Self-Improving Kernel Lab Caught a +28% H100 -> -12.5% H200 Trap for $0.14</title>
-    <link href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/"/>
+  <entry xml:lang="th">
+    <title>จุดกำเนิดและสถาปัตยกรรม | NoHuman Lab</title>
+    <link href="https://nohumanlab.com/th/chronicle/" rel="alternate" type="text/html"/>
+    <link href="https://nohumanlab.com/th/chronicle/index.md" rel="alternate" type="text/markdown"/>
+    <id>https://nohumanlab.com/th/chronicle/</id>
+    <published>2026-11-25T00:00:00Z</published>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <summary>บันทึกจุดกำเนิดจริงของ NoHuman Lab พร้อมป้ายสถานะความจริง 3 ระดับ: สมองซีกที่สาม รัฐธรรมนูญ 360 มาตรา โลกจำลอง และเคอร์เนล 1.01 PF/s</summary>
+  </entry>
+  <entry xml:lang="en">
+    <title>Catching a +28% H100 to -12.5% H200 Trap for $0.14 | NoHuman Lab</title>
+    <link href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/" rel="alternate" type="text/html"/>
+    <link href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/index.md" rel="alternate" type="text/markdown"/>
     <id>https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/</id>
-    <updated>2026-11-24T00:00:00Z</updated>
-    <summary>Empirical postmortem of outcome-enforcing RSI across Hopper SM90 CUDA Graphs and Pure-Rust Lean 4.36.</summary>
+    <published>2026-11-24T00:00:00Z</published>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <summary>Empirical postmortem of Bounded RSI: how our split-trust verifier caught a -12.5% H200 regression and 3 GiB leak behind a +28% H100 claim ($0.14).</summary>
+  </entry>
+  <entry xml:lang="th">
+    <title>จับโป๊ะแพตช์ GPU +28% H100 ที่พัง -12.5% บน H200 ($0.14) | NoHuman Lab</title>
+    <link href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/" rel="alternate" type="text/html"/>
+    <link href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/index.md" rel="alternate" type="text/markdown"/>
+    <id>https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/</id>
+    <published>2026-11-24T00:00:00Z</published>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <summary>บันทึกวิศวกรรม Bounded RSI: ด่านตรวจอิสระสกัดแพตช์ GPU +28% บน H100 หลังพบอาการช้าลง -12.5% และเมมรั่ว 3 GiB บน H200 ด้วยงบตรวจเพียง $0.14</summary>
   </entry>
 </feed>

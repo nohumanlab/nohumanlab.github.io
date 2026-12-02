@@ -6,7 +6,7 @@ Sovereign bilingual static publication and WebAssembly outcome-enforcement instr
 
 - **100% Pure-Std Rust + WebAssembly:** Engineered in Rust (`#![forbid(unsafe_code)]`, `clippy -D warnings`) with **zero external Cargo dependencies**, zero trackers, zero cookies, and zero third-party CDNs.
 - **Self-Contained WASM Compiler (`crates/rehoboam-wasm`):** Deterministic pure-`std` WebAssembly binary emitter (`17.0 KB` `rehoboam_ring.wasm`) verified directly inside V8 during `cargo test`.
-- **Cryptographic Reproducibility (`MANIFEST.sha256`):** Pure-`std` FIPS 180-4 SHA-256 manifest sealing all 42 served artifacts (`HTML`, `CSS`, `JS`, `WASM`, `WOFF2`, `WebP`, `PNG`, `SVG`, `_headers`, `_redirects`, RFC 4287 `feed.xml`, and RFC 9116 `security.txt`).
+- **Cryptographic Reproducibility (`MANIFEST.sha256`):** Pure-`std` FIPS 180-4 SHA-256 manifest sealing all 52 served artifacts (`HTML`, `Markdown` mirrors, `llms.txt`, `llms-full.txt`, `CSS`, `JS`, `WASM`, `WOFF2`, `WebP`, `PNG`, `SVG`, `_headers`, `_redirects`, bilingual RFC 4287 `feed.xml`, and RFC 9116 `security.txt`).
 - **Strict Zero-Inline CSP & HSTS `A+`:** Enforces `default-src 'self'; style-src 'self'; script-src 'self' 'wasm-unsafe-eval'` with zero `'unsafe-inline'`.
 
 ## Build & Verify (Zero GPU / Offline)

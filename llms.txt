@@ -1,0 +1,48 @@
+# NoHuman Lab
+
+> Independent AI systems and formal verification research lab (nohumanlab.com) engineering Bounded Recursive Self-Improvement, Hopper SM90 GPU kernels, Pure-Std Rust verifiers, and Lean 4 (--trust=0) proofs.
+>
+> Canonical domain: https://nohumanlab.com/ (singular "NoHuman Lab", motto: "We do not predict the future. We author it.").
+> Languages: English (`/`) and Thai (`/th/`). Last updated: 2026-12-03.
+
+## Verified Quantitative Evidence (SSOT)
+
+- **SM90 Grouped MoE Speedup (NVFP4 Grouped MoE):** `3.95x` vs Marlin on NVIDIA H200 SXM (`1,009.9 TFLOP/s · 0/45 Spills`).
+- **Peak Scratch VRAM Reduction (M=8192):** `-39.0%` (`1,602 vs 2,625 MiB · max_err=0.0`).
+- **Cross-Silicon Outcome Gate (`$0.14`):** Caught a `-12.53%` H200 regression and `3.0 GiB` CUDA-Graph leak hidden behind a `+28.14%` H100 lab claim (`-12.53% H200 Rejected ($0.14 Gate)`).
+- **Multi-Generation Bounded RSI Trajectory (H200 SXM):**
+  - Gen 0: `256.0 TFLOP/s (EP=1 M=8192)`
+  - Gen 1: `-12.53% H200 Rejected ($0.14 Gate)` (Pareto-rescued `-39.0%` scratch VRAM)
+  - Gen 2: `631.9 TFLOP/s (2.47× vs Marlin)` (+0.030% Qwen3 PPL delta, 0/45 spills)
+  - Gen 3: `1,009.9 TFLOP/s (3.95× vs Marlin)` (0/45 spills, gate flagged +1.481% sink PPL drift)
+  - Gen 4: `1.16× Qwen3 Prefill · +0.774% PPL Δ` (<=1.0% accuracy gate passed, 0/45 spills, 3.94x GSM8K)
+- **MoE Latency & Speculative Throughput Tracks:** `47.5%` MoE latency reduction and `+19.5%` speculative gain.
+- **Formal Proof Verification:** `100%` (`24/24` Lean 4.36 test suites verified under `lean --trust=0` with strict axiom allowlisting).
+- **Cryptographic & Site Guarantees:** 100% Pure-Std Rust (`#![forbid(unsafe_code)]`, zero external Cargo crates), Strict Zero-Inline CSP (`default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'`), zero trackers, zero cookies, FIPS 180-4 `MANIFEST.sha256` sealed.
+
+## Primary Pages (English)
+
+- [Home — Bounded Recursive Self-Improvement](https://nohumanlab.com/index.md) ([HTML](https://nohumanlab.com/)): Executive outcomes, split-trust outcome gate, Gen 0–4 H200 trajectory, and 5-Horizon sovereign architecture.
+- [Origin & Architectural Chronicle](https://nohumanlab.com/chronicle/index.md) ([HTML](https://nohumanlab.com/chronicle/)): 5-act verified origin monograph with 3-tier epistemic tags (`VERIFIED TODAY`, `ACTIVE LAB R&D`, `NORMATIVE COVENANT`).
+- [Empirical Postmortem #01: H100 -> H200 Trap ($0.14)](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/index.md) ([HTML](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/)): Deep technical postmortem of Hopper SM90 CUDA Graphs, `cuobjdump` evidence, and Pure-Rust Lean 4 verification.
+- [Security & Verification Standards](https://nohumanlab.com/security/index.md) ([HTML](https://nohumanlab.com/security/)): SHA-256 reproducibility, hardware-signed releases, Strict CSP, and RFC 9116 disclosure.
+
+## Primary Pages (Thai / ภาษาไทย)
+
+- [หน้าหลัก — สถาปัตยกรรม Bounded Recursive Self-Improvement](https://nohumanlab.com/th/index.md) ([HTML](https://nohumanlab.com/th/)): ภาพรวมผลลัพธ์จริง เส้นทางวิวัฒนาการ Gen 0–4 บน H200 และสถาปัตยกรรม 4 ชั้น (Horizons I–V).
+- [จุดกำเนิดและสถาปัตยกรรม (Origin Chronicle TH)](https://nohumanlab.com/th/chronicle/index.md) ([HTML](https://nohumanlab.com/th/chronicle/)): บันทึก 5 องก์พร้อมป้ายแยกสถานะความจริง 3 ระดับ.
+- [แฟ้มพิสูจน์ผล #01: สกัดกับดัก H100 -> H200 ในงบ $0.14 (TH)](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/index.md) ([HTML](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/)): บันทึกวิศวกรรมฉบับเต็มภาษาไทย.
+- [มาตรฐานความปลอดภัยและการพิสูจน์ผล (TH)](https://nohumanlab.com/th/security/index.md) ([HTML](https://nohumanlab.com/th/security/)): การตรวจสอบ SHA-256, Strict CSP และ RFC 9116.
+
+## Machine-Readable & Identity Links
+
+- Full Corpus (Single-Fetch Markdown): https://nohumanlab.com/llms-full.txt
+- XML Sitemap (with hreflang): https://nohumanlab.com/sitemap.xml
+- Atom Feed (EN + TH): https://nohumanlab.com/feed.xml
+- Cryptographic Manifest: https://nohumanlab.com/MANIFEST.sha256
+- RFC 9116 Security Policy: https://nohumanlab.com/.well-known/security.txt
+- GitHub Organization: https://github.com/nohumanlab
+- LinkedIn: https://www.linkedin.com/company/nohumanlab
+- Research Contact: hello@nohumanlab.com
+- Security Contact: security@nohumanlab.com
+- Embargoed Sub-Portal Notice: https://apex.nohumanlab.com (Stealth Hold / noindex)
