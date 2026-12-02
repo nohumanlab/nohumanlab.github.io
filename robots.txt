@@ -1,3 +1,6 @@
+# NoHuman Lab (https://nohumanlab.com/)
+# LLM-friendly index: https://nohumanlab.com/llms.txt
+# Full LLM corpus:    https://nohumanlab.com/llms-full.txt
 User-agent: *
 Allow: /
 Sitemap: https://nohumanlab.com/sitemap.xml

@@ -18,7 +18,7 @@ pub fn build_chronicle_en_main() -> &'static str {
         <li><a href="#act-5-fidelity">05 · Inverting Fidelity</a></li>
       </ul>
       <div class="toc-meta">
-        <span>Published: 2026-11-25</span>
+        <span>Published: <time datetime="2026-11-25">2026-11-25</time></span>
         <span>Zero Unverified Claims</span>
         <a class="toc-switch-link" href="/th/chronicle/">อ่านฉบับภาษาไทย (TH) →</a>
       </div>

@@ -1713,7 +1713,8 @@ html[data-theme="dark"] .hz-plate-frame img {
   gap: 0.9rem;
 }
 
-.hz-panel[hidden] {
+.hz-panel[hidden],
+html.js-ready .hz-panel:not(.is-active) {
   display: none;
 }
 

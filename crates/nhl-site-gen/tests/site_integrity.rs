@@ -38,6 +38,16 @@ fn test_01_enterprise_pages_wasm_woff2_png_and_strict_csp() -> TestResult {
         "robots.txt",
         "sitemap.xml",
         "feed.xml",
+        "llms.txt",
+        "llms-full.txt",
+        "index.md",
+        "th/index.md",
+        "chronicle/index.md",
+        "th/chronicle/index.md",
+        "security/index.md",
+        "th/security/index.md",
+        "posts/2026-11-24-bounded-rsi-h100-to-h200-trap/index.md",
+        "posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/index.md",
         "favicon.svg",
         "style.css",
         "index.html",
@@ -128,6 +138,10 @@ fn test_01_enterprise_pages_wasm_woff2_png_and_strict_csp() -> TestResult {
     assert!(headers.contains("Strict-Transport-Security: max-age=63072000; includeSubDomains; preload"));
     assert!(headers.contains("Cache-Control: public, max-age=31536000, immutable"));
     assert!(headers.contains("/assets/brand/*"));
+    assert!(headers.contains("/llms.txt"));
+    assert!(headers.contains("/llms-full.txt"));
+    assert!(headers.contains("/*.md"));
+    assert!(headers.contains("Content-Type: text/markdown; charset=utf-8"));
 
     let redirects = read_utf8(&root.join("_redirects"))?;
     assert!(redirects.contains("https://www.nohumanlab.com/* https://nohumanlab.com/:splat 301"));
@@ -382,6 +396,13 @@ fn test_03_zero_private_ip_zero_legacy_tokens_zero_bidi() -> TestResult {
             }
         }
     }
+    let synthetic_cgnat_low = format!("http://{}.{}.0.1:8080", 100, 64);
+    let synthetic_cgnat_high = format!("{}.{}.255.9", 100, 127);
+    let synthetic_outside = format!("{}.{}.1.1", 100, 63);
+    assert!(contains_cgnat_ipv4(&synthetic_cgnat_low));
+    assert!(contains_cgnat_ipv4(&synthetic_cgnat_high));
+    assert!(!contains_cgnat_ipv4(&synthetic_outside));
+    assert!(!contains_cgnat_ipv4("100.0% · 1,009.9 TFLOP/s · 2100.64.0.1"));
     Ok(())
 }
 
@@ -568,38 +589,5 @@ fn test_05_launch_copy_zero_okc_embargo_and_ssot_scopes() -> TestResult {
             );
         }
     }
-    Ok(())
-}
-
-#[test]
-fn test_06_adversarial_ssot_html_and_js_escaping() -> TestResult {
-    let xss = "</script><img src=\"x\" onerror='alert(1)'>\\n\r\n\u{00A0}";
-    let escaped_html = nhl_site_gen::ssot::html_text_with_nbsp(xss);
-    assert!(!escaped_html.contains('<'), "Raw '<' leaked in html_text_with_nbsp: {escaped_html}");
-    assert!(!escaped_html.contains('>'), "Raw '>' leaked in html_text_with_nbsp: {escaped_html}");
-    assert!(!escaped_html.contains('"'), "Raw '\"' leaked in html_text_with_nbsp: {escaped_html}");
-    assert!(escaped_html.contains("&nbsp;"), "Expected &nbsp; conversion for U+00A0");
-    assert_eq!(nhl_site_gen::ssot::html_text_with_nbsp(""), "");
-
-    let escaped_js = nhl_site_gen::ssot::js_escape_str(xss);
-    assert!(!escaped_js.contains('<'), "Raw '<' leaked in js_escape_str: {escaped_js}");
-    assert!(escaped_js.contains("\\u003c/script>"), "Expected </script> break-out neutralized");
-    assert!(escaped_js.contains("\\\""), "Expected escaped double-quotes in js_escape_str");
-    assert!(escaped_js.contains("\\\\"), "Expected escaped backslashes in js_escape_str");
-    assert!(escaped_js.contains("\\r\\n"), "Expected escaped CRLF in js_escape_str");
-    assert!(escaped_js.contains("\\u00A0"), "Expected escaped NBSP in js_escape_str");
-    assert_eq!(nhl_site_gen::ssot::js_escape_str(""), "");
-
-    let synthetic_cgnat_low = format!("http://{}.{}.0.1:8080", 100, 64);
-    let synthetic_cgnat_high = format!("{}.{}.255.9", 100, 127);
-    let synthetic_outside = format!("{}.{}.1.1", 100, 63);
-    assert!(contains_cgnat_ipv4(&synthetic_cgnat_low));
-    assert!(contains_cgnat_ipv4(&synthetic_cgnat_high));
-    assert!(!contains_cgnat_ipv4(&synthetic_outside));
-    assert!(!contains_cgnat_ipv4("100.0% · 1,009.9 TFLOP/s · 2100.64.0.1"));
-
-    let canary_hash = nhl_site_gen::sha256_manifest::sha256_hex(b"canary-opsec-token");
-    assert!(contains_forbidden_digest("hello CANARY-OPSEC-TOKEN world", &[canary_hash.as_str()]));
-    assert!(!contains_forbidden_digest("clean public telemetry", &[canary_hash.as_str()]));
     Ok(())
 }

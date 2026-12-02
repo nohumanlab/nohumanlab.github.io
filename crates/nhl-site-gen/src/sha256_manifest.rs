@@ -5,6 +5,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use crate::error::SiteError;
+use crate::ssot::{MANIFEST_EXTRA_TOP_FILES, MANIFEST_SUBDIRS, STAGE_TOP_FILES};
 use crate::write_utf8;
 
 const K: [u32; 64] = [
@@ -136,23 +137,12 @@ fn collect_tree_files(base: &Path, dir: &Path, out: &mut Vec<String>) -> Result<
 
 pub fn emit_manifest_sha256(root: &Path) -> Result<usize, SiteError> {
     let mut rel_paths: Vec<String> = Vec::new();
-    for top in [
-        "404.html",
-        "CNAME",
-        "_headers",
-        "_redirects",
-        "favicon.svg",
-        "feed.xml",
-        "index.html",
-        "robots.txt",
-        "sitemap.xml",
-        "style.css",
-    ] {
+    for top in STAGE_TOP_FILES.iter().chain(MANIFEST_EXTRA_TOP_FILES.iter()) {
         if root.join(top).is_file() {
-            rel_paths.push(top.to_string());
+            rel_paths.push((*top).to_string());
         }
     }
-    for sub in [".well-known", "assets", "chronicle", "posts", "security", "th"] {
+    for sub in MANIFEST_SUBDIRS {
         collect_tree_files(root, &root.join(sub), &mut rel_paths)?;
     }
     rel_paths.sort();

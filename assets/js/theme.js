@@ -256,6 +256,16 @@
         });
       }
 
+      function syncPanels(idx) {
+        panels.forEach(function(pn, i){
+          var on = i === idx;
+          pn.classList.toggle('is-active', on);
+          pn.setAttribute('aria-hidden', on ? 'false' : 'true');
+          if (on) { pn.removeAttribute('hidden'); } else { pn.setAttribute('hidden', ''); }
+        });
+      }
+
+      syncPanels(activeIdx);
       syncAutoBtn();
       if (autoBtn) {
         autoBtn.addEventListener('click', function(){
@@ -331,11 +341,7 @@
         plates.forEach(function(p, i){
           p.classList.toggle('is-active', i === idx);
         });
-        panels.forEach(function(pn, i){
-          var on = i === idx;
-          pn.classList.toggle('is-active', on);
-          if (on) { pn.removeAttribute('hidden'); } else { pn.setAttribute('hidden', ''); }
-        });
+        syncPanels(idx);
         drawStoryBar(0);
         window.dispatchEvent(new CustomEvent('nhl-horizon-change', { detail: idx }));
         if (doType) typePanel(panels[idx]);

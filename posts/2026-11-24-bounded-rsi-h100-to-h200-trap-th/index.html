@@ -4,19 +4,20 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
   <meta name="theme-color" content="#ffffff"/>
-  <title>ทำไมตัวตรวจของ NoHuman Lab ถึงสั่งโยนทิ้งแพตช์ GPU +28% บน H100 หลังจับโป๊ะ -12.5% บน H200 ในงบ $0.14 | NoHuman Lab</title>
-  <meta name="description" content="บันทึกวิศวกรรมเบื้องหลังสถาปัตยกรรมบังคับผลลัพธ์บน H100/H200 และ Lean 4.36"/>
+  <title>จับโป๊ะแพตช์ GPU +28% H100 ที่พัง -12.5% บน H200 ($0.14) | NoHuman Lab</title>
+  <meta name="description" content="บันทึกวิศวกรรม Bounded RSI: ด่านตรวจอิสระสกัดแพตช์ GPU +28% บน H100 หลังพบอาการช้าลง -12.5% และเมมรั่ว 3 GiB บน H200 ด้วยงบตรวจเพียง $0.14"/>
   <link rel="canonical" href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/"/>
   <link rel="alternate" hreflang="en" href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/"/>
   <link rel="alternate" hreflang="th" href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/"/>
   <link rel="alternate" hreflang="x-default" href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/"/>
+  <link rel="alternate" type="text/markdown" href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/index.md"/>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/brand/favicon-64.png"/>
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png"/>
   <link rel="alternate" type="application/atom+xml" title="NoHuman Lab Research Feed" href="/feed.xml"/>
   <meta property="og:site_name" content="NoHuman Lab"/>
-  <meta property="og:title" content="ทำไมตัวตรวจของ NoHuman Lab ถึงสั่งโยนทิ้งแพตช์ GPU +28% บน H100 หลังจับโป๊ะ -12.5% บน H200 ในงบ $0.14 | NoHuman Lab"/>
-  <meta property="og:description" content="บันทึกวิศวกรรมเบื้องหลังสถาปัตยกรรมบังคับผลลัพธ์บน H100/H200 และ Lean 4.36"/>
+  <meta property="og:title" content="จับโป๊ะแพตช์ GPU +28% H100 ที่พัง -12.5% บน H200 ($0.14) | NoHuman Lab"/>
+  <meta property="og:description" content="บันทึกวิศวกรรม Bounded RSI: ด่านตรวจอิสระสกัดแพตช์ GPU +28% บน H100 หลังพบอาการช้าลง -12.5% และเมมรั่ว 3 GiB บน H200 ด้วยงบตรวจเพียง $0.14"/>
   <meta property="og:type" content="article"/>
   <meta property="article:published_time" content="2026-11-24T00:00:00Z"/>
   <meta property="og:url" content="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/"/>
@@ -27,11 +28,11 @@
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
   <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="ทำไมตัวตรวจของ NoHuman Lab ถึงสั่งโยนทิ้งแพตช์ GPU +28% บน H100 หลังจับโป๊ะ -12.5% บน H200 ในงบ $0.14 | NoHuman Lab"/>
-  <meta name="twitter:description" content="บันทึกวิศวกรรมเบื้องหลังสถาปัตยกรรมบังคับผลลัพธ์บน H100/H200 และ Lean 4.36"/>
+  <meta name="twitter:title" content="จับโป๊ะแพตช์ GPU +28% H100 ที่พัง -12.5% บน H200 ($0.14) | NoHuman Lab"/>
+  <meta name="twitter:description" content="บันทึกวิศวกรรม Bounded RSI: ด่านตรวจอิสระสกัดแพตช์ GPU +28% บน H100 หลังพบอาการช้าลง -12.5% และเมมรั่ว 3 GiB บน H200 ด้วยงบตรวจเพียง $0.14"/>
   <meta name="twitter:image" content="https://nohumanlab.com/assets/og-card.png"/>
   <meta name="twitter:image:alt" content="NoHuman Lab — We do not predict the future. We author it. Outcome-enforcing AI architecture."/>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"ทำไมตัวตรวจของ NoHuman Lab ถึงสั่งโยนทิ้งแพตช์ GPU +28% บน H100 หลังจับโป๊ะ -12.5% บน H200 ในงบ $0.14 | NoHuman Lab","description":"บันทึกวิศวกรรมเบื้องหลังสถาปัตยกรรมบังคับผลลัพธ์บน H100/H200 และ Lean 4.36","inLanguage":"th","datePublished":"2026-11-24","dateModified":"2026-12-02","url":"https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/","image":"https://nohumanlab.com/assets/og-card.png","author":{"@type":"ResearchOrganization","name":"NoHuman Lab","url":"https://nohumanlab.com/"},"publisher":{"@type":"ResearchOrganization","name":"NoHuman Lab","url":"https://nohumanlab.com/","logo":{"@type":"ImageObject","url":"https://nohumanlab.com/assets/brand/logo-mark-512.png"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ResearchOrganization","@id":"https://nohumanlab.com/#organization","name":"NoHuman Lab","alternateName":["nohumanlab","nohumanlab.com"],"url":"https://nohumanlab.com/","logo":{"@type":"ImageObject","url":"https://nohumanlab.com/assets/brand/logo-mark-512.png","width":512,"height":512},"description":"แล็บวิจัยอิสระด้านวิศวกรรมระบบ AI และการพิสูจน์ผลอย่างเป็นทางการ (nohumanlab.com) ที่พัฒนา Bounded Recursive Self-Improvement, เคอร์เนล Hopper SM90 GPU, ตัวตรวจ Pure-Std Rust และบทพิสูจน์ Lean 4 (--trust=0)","disambiguatingDescription":"แล็บวิจัยอิสระด้านวิศวกรรมระบบ AI และการพิสูจน์ผลอย่างเป็นทางการ (nohumanlab.com) ที่พัฒนา Bounded Recursive Self-Improvement, เคอร์เนล Hopper SM90 GPU, ตัวตรวจ Pure-Std Rust และบทพิสูจน์ Lean 4 (--trust=0)","knowsAbout":["Bounded Recursive Self-Improvement","NVIDIA Hopper SM90 CUDA Kernels","NVFP4 Mixture-of-Experts Optimization","Lean 4 Formal Verification","Pure-Std Rust Systems Engineering","Split-Trust Evaluation Verifiers","Simulated Pre-Flight Worlds","Cryptographic Hash-Chained Memory"],"email":"mailto:hello@nohumanlab.com","contactPoint":[{"@type":"ContactPoint","contactType":"research inquiries","email":"hello@nohumanlab.com","availableLanguage":["en","th"]},{"@type":"ContactPoint","contactType":"security","email":"security@nohumanlab.com","url":"https://nohumanlab.com/.well-known/security.txt","availableLanguage":["en","th"]}],"sameAs":["https://github.com/nohumanlab","https://www.linkedin.com/company/nohumanlab"]},{"@type":"WebSite","@id":"https://nohumanlab.com/#website","url":"https://nohumanlab.com/","name":"NoHuman Lab","alternateName":"nohumanlab.com","inLanguage":["en","th"],"publisher":{"@id":"https://nohumanlab.com/#organization"}},{"@type":"TechArticle","@id":"https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/#article","headline":"จับโป๊ะแพตช์ GPU +28% H100 ที่พัง -12.5% บน H200 ($0.14) | NoHuman Lab","description":"บันทึกวิศวกรรม Bounded RSI: ด่านตรวจอิสระสกัดแพตช์ GPU +28% บน H100 หลังพบอาการช้าลง -12.5% และเมมรั่ว 3 GiB บน H200 ด้วยงบตรวจเพียง $0.14","inLanguage":"th","datePublished":"2026-11-24","dateModified":"2026-12-03","url":"https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/","mainEntityOfPage":{"@type":"WebPage","@id":"https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/"},"isPartOf":{"@id":"https://nohumanlab.com/#website"},"image":{"@type":"ImageObject","url":"https://nohumanlab.com/assets/og-card.png","width":1200,"height":630},"author":{"@id":"https://nohumanlab.com/#organization"},"publisher":{"@id":"https://nohumanlab.com/#organization"},"about":["Bounded Recursive Self-Improvement","NVIDIA Hopper SM90 CUDA Kernels","NVFP4 Mixture-of-Experts Optimization","Lean 4 Formal Verification","Pure-Std Rust Systems Engineering","Split-Trust Evaluation Verifiers","Simulated Pre-Flight Worlds","Cryptographic Hash-Chained Memory"],"keywords":"Bounded Recursive Self-Improvement, NVIDIA Hopper SM90 CUDA Kernels, NVFP4 Mixture-of-Experts Optimization, Lean 4 Formal Verification, Pure-Std Rust Systems Engineering, Split-Trust Evaluation Verifiers, Simulated Pre-Flight Worlds, Cryptographic Hash-Chained Memory","breadcrumb":{"@id":"https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"หน้าหลัก","item":"https://nohumanlab.com/th/"},{"@type":"ListItem","position":2,"name":"แฟ้มพิสูจน์ผล H100 -\u003e H200 ($0.14)","item":"https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/"}]}]}</script>
   <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin/>
   <link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin/>
   <link rel="preload" href="/assets/fonts/noto-sans-thai-looped.woff2" as="font" type="font/woff2" crossorigin/>
@@ -79,7 +80,7 @@
 
       </ul>
       <div class="toc-meta">
-        <span>DATE: 2026-11-24</span>
+        <span>DATE: <time datetime="2026-11-24">2026-11-24</time></span>
         <span>SILICON: H100 &amp; H200 SXM</span>
         <span>AXIOM KERNEL: LEAN 4.36 (--trust=0)</span>
         <a class="toc-switch-link" href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/">Read in English (EN) →</a>
@@ -230,6 +231,7 @@
           <a href="/.well-known/security.txt">security.txt</a>
           <a href="https://apex.nohumanlab.com" target="_blank" rel="noopener noreferrer">APEX ↗</a>
           <a href="https://www.linkedin.com/company/nohumanlab" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="/llms.txt">llms.txt</a>
           <a href="/feed.xml">RSS</a>
           <a href="mailto:hello@nohumanlab.com">hello@nohumanlab.com</a>
         </div>

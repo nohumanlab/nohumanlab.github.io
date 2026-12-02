@@ -31,8 +31,8 @@ pub(crate) fn build_home_th_main() -> String {
     <section class="hero-grid" aria-label="ปรัชญาและเครื่องมือควบคุมผลลัพธ์">
       <div class="hero-copy">
         <div class="eyebrow-quiet">NoHuman Lab · Bounded Recursive Self-Improvement</div>
-        <h1 class="hero-display" data-terminal-creed data-terminal-trigger="load" data-lead="We do not predict the future." data-strong="We author it." title="Click to replay terminal typing"><span class="creed-ghost"><span class="creed-prompt" aria-hidden="true">&gt; </span>We do not predict the future. <strong>We author it.</strong></span><span class="creed-live" aria-hidden="true"></span></h1>
-        <p class="hero-sub-motto">เราไม่ได้ทำนายอนาคต แต่เราเป็นผู้เขียน<span class="no-orphan">มันขึ้นมา</span></p>
+        <p class="hero-display" data-terminal-creed data-terminal-trigger="load" data-lead="We do not predict the future." data-strong="We author it." title="Click to replay terminal typing"><span class="creed-ghost"><span class="creed-prompt" aria-hidden="true">&gt; </span>We do not predict the future. <strong>We author it.</strong></span><span class="creed-live" aria-hidden="true"></span></p>
+        <h1 class="hero-sub-motto">เราไม่ได้ทำนายอนาคต แต่เราเป็นผู้เขียน<span class="no-orphan">มันขึ้นมา</span></h1>
         <p class="hero-dek">
           ระบบวิวัฒน์โค้ดและเคอร์เนลอัตโนมัติภายใต้ด่านซิลิคอนจริงและ Lean 4 (--trust=0) ที่ AI แก้กติกาเองไม่ได้ — ทบต้นความเร็ว Hopper SM90 แตะ 1.01 PF/s และลดแรมชั่วคราว 39% <span class="no-orphan">โดยไม่หลอกผลตัวเอง</span>
         </p>

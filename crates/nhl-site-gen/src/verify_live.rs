@@ -14,8 +14,8 @@ use std::process::Command;
 use crate::error::SiteError;
 use crate::read_utf8;
 use crate::ssot::{
-    BRAND_LOGO_LIGHT, CSP_FORBIDDEN_INLINE_TOKEN, CSP_REQUIRED_WASM_TOKEN, FONT_PROBE_PATH,
-    HORIZON_PROBE_PATH, WASM_ASSET_PATH,
+    BRAND_LOGO_LIGHT, CONTACT_EMAIL, CSP_FORBIDDEN_INLINE_TOKEN, CSP_REQUIRED_WASM_TOKEN,
+    FONT_PROBE_PATH, HORIZON_PROBE_PATH, SITE_NAME, WASM_ASSET_PATH,
 };
 
 /// Pure deterministic header auditor for root HTML responses.
@@ -233,6 +233,58 @@ pub fn audit_404_response(raw_http: &str) -> Vec<String> {
     issues
 }
 
+/// Pure deterministic auditor for `/llms.txt` AI Search discovery index.
+pub fn audit_llms_txt(body: &str) -> Vec<String> {
+    let mut issues = Vec::new();
+    let trimmed = body.trim();
+    let expected_heading = format!("# {SITE_NAME}");
+    if !trimmed.starts_with(&expected_heading) {
+        issues.push(format!("llms.txt must start with '{expected_heading}' heading"));
+    }
+    let lower = trimmed.to_ascii_lowercase();
+    if lower.contains("<!doctype html>") || lower.contains("<html") {
+        issues.push("llms.txt returned HTML instead of Markdown/plain-text index".to_string());
+    }
+    if !trimmed.contains("/llms-full.txt") {
+        issues.push("llms.txt missing link to /llms-full.txt corpus".to_string());
+    }
+    issues
+}
+
+/// Pure deterministic auditor for `/llms-full.txt` full bilingual Markdown corpus.
+pub fn audit_llms_full_txt(body: &str) -> Vec<String> {
+    let mut issues = audit_llms_txt(body);
+    let trimmed = body.trim();
+    if trimmed.len() < 10_000 {
+        issues.push(format!(
+            "llms-full.txt unexpectedly short ({}B < 10,000B bilingual corpus minimum)",
+            trimmed.len()
+        ));
+    }
+    if !trimmed.contains("SOURCE: ") {
+        issues.push("llms-full.txt missing per-page SOURCE corpus delimiters".to_string());
+    }
+    issues
+}
+
+/// Pure deterministic auditor checking that Cloudflare Email Obfuscation does not rewrite
+/// raw HTML contact links or inject `/cdn-cgi/scripts/.../email-decode.min.js`.
+pub fn audit_root_html_clean(body: &str) -> Vec<String> {
+    let mut issues = Vec::new();
+    if body.contains("/cdn-cgi/l/email-protection") || body.contains("email-decode.min.js") {
+        issues.push(
+            "Cloudflare Email Address Obfuscation is active (rewrites mailto links to [email protected] and injects /cdn-cgi/ script — disable in Cloudflare Scrape Shield)".to_string(),
+        );
+    }
+    let expected_mailto = format!("mailto:{CONTACT_EMAIL}");
+    if !body.contains(&expected_mailto) {
+        issues.push(format!(
+            "Root HTML missing raw '{expected_mailto}' link (possible edge email obfuscation)"
+        ));
+    }
+    issues
+}
+
 fn curl_fetch(args: &[&str]) -> Result<String, SiteError> {
     let out = Command::new("curl")
         .args(args)
@@ -273,6 +325,32 @@ pub fn verify_live_origin(root: &Path, origin: &str) -> Result<(), SiteError> {
     match curl_fetch(&["-sS", "-f", "-L", "--max-time", "10", &robots_url]) {
         Ok(rbody) => all_issues.extend(audit_robots_txt(&rbody)),
         Err(e) => all_issues.push(format!("robots.txt probe failed ({robots_url}): {e}")),
+    }
+
+    let llms_url = format!("{clean}/llms.txt");
+    match curl_fetch(&["-sS", "-f", "-L", "--max-time", "10", &llms_url]) {
+        Ok(lbody) => all_issues.extend(audit_llms_txt(&lbody)),
+        Err(e) => all_issues.push(format!("llms.txt probe failed ({llms_url}): {e}")),
+    }
+
+    let llms_full_url = format!("{clean}/llms-full.txt");
+    match curl_fetch(&["-sS", "-f", "-L", "--max-time", "10", &llms_full_url]) {
+        Ok(lfbody) => all_issues.extend(audit_llms_full_txt(&lfbody)),
+        Err(e) => all_issues.push(format!("llms-full.txt probe failed ({llms_full_url}): {e}")),
+    }
+
+    let md_home_url = format!("{clean}/index.md");
+    match curl_fetch(&["-sS", "-f", "-L", "--max-time", "10", &md_home_url]) {
+        Ok(mdbody) if mdbody.to_ascii_lowercase().contains("<!doctype html>") || mdbody.trim().len() < 300 => {
+            all_issues.push(format!("Markdown mirror probe invalid ({md_home_url})"));
+        }
+        Ok(_) => {}
+        Err(e) => all_issues.push(format!("Markdown mirror probe failed ({md_home_url}): {e}")),
+    }
+
+    match curl_fetch(&["-sS", "-f", "-L", "--max-time", "10", &root_url]) {
+        Ok(html_body) => all_issues.extend(audit_root_html_clean(&html_body)),
+        Err(e) => all_issues.push(format!("Root HTML body probe failed ({root_url}): {e}")),
     }
 
     let wasm_url = format!("{clean}{WASM_ASSET_PATH}");
@@ -340,8 +418,9 @@ pub fn verify_live_origin(root: &Path, origin: &str) -> Result<(), SiteError> {
 #[cfg(test)]
 mod tests {
     use super::{
-        audit_404_response, audit_edge_headers, audit_immutable_asset_headers, audit_robots_txt,
-        audit_wasm_headers, audit_www_redirect_headers,
+        audit_404_response, audit_edge_headers, audit_immutable_asset_headers, audit_llms_full_txt,
+        audit_llms_txt, audit_robots_txt, audit_root_html_clean, audit_wasm_headers,
+        audit_www_redirect_headers,
     };
 
     #[test]
@@ -407,5 +486,20 @@ content-security-policy: default-src 'self'; connect-src 'self' data:; img-src '
 
         let no_store_hdrs = "HTTP/2 200 \r\ncache-control: no-store, max-age=0\r\n";
         assert!(!audit_immutable_asset_headers(no_store_hdrs, "/assets/horizons/*").is_empty());
+
+        assert!(audit_llms_txt("# NoHuman Lab\n- https://nohumanlab.com/llms-full.txt\n").is_empty());
+        assert!(!audit_llms_txt("<!DOCTYPE html><html>404</html>").is_empty());
+
+        let fake_html_large = format!("<html>{}</html>", "x".repeat(12_000));
+        assert!(!audit_llms_full_txt(&fake_html_large).is_empty());
+        let good_full = format!(
+            "# NoHuman Lab\n- https://nohumanlab.com/llms-full.txt\nSOURCE: https://nohumanlab.com/ (en)\n{}",
+            "verified ".repeat(1_500)
+        );
+        assert!(audit_llms_full_txt(&good_full).is_empty());
+
+        assert!(audit_root_html_clean("<a href=\"mailto:hello@nohumanlab.com\">hello@nohumanlab.com</a>").is_empty());
+        assert!(!audit_root_html_clean("<a href=\"/cdn-cgi/l/email-protection#abc\">[email protected]</a>").is_empty());
+        assert!(!audit_root_html_clean("<html><body>no email link</body></html>").is_empty());
     }
 }
