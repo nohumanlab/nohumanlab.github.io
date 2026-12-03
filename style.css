@@ -1122,12 +1122,18 @@ html[lang="th"] .section-title {
 
 .dossier-catalog-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
   margin-top: 1.35rem;
 }
 
-@media (max-width: 920px) {
+@media (max-width: 1080px) {
+  .dossier-catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
   .dossier-catalog-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -2113,6 +2119,10 @@ html.js-ready [data-reveal].is-visible {
   padding-bottom: 4rem;
   max-width: 920px;
   width: 100%;
+}
+
+.posts-index-main {
+  max-width: 1180px;
 }
 
 .security-title {

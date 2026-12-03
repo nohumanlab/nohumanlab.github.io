@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="330" viewBox="0 0 820 330">
+  <rect width="820" height="330" fill="#080808"/>
+  <rect x="8" y="6" width="804" height="318" rx="14" fill="#121212"/>
+  <text x="410" y="33" fill="#f5f5f3" font-family="Geist Mono, monospace" font-size="12" font-weight="700" text-anchor="middle">LIVE LEAN 4.36.0 (--trust=0) EMPIRICAL TELEMETRY: 10/10 RED-TEAM &amp; 24/24 SUITE LATENCY</text>
+
+  <!-- Vertical divider between panels -->
+  <line x1="406" y1="50" x2="406" y2="306" stroke="#222220" stroke-width="1.2"/>
+
+  <!-- LEFT PANEL: 10-Vector Red-Team Interception -->
+  <g font-family="Geist Mono, monospace">
+    <text x="208" y="66" fill="#b0b0ac" font-size="10.5" font-weight="700" text-anchor="middle">A. 10-VECTOR EXPLOIT INTERCEPTION</text>
+
+    <!-- Row 1: Stage 1 (7/10) -->
+    <text x="150" y="106" fill="#f5f5f3" font-size="10.5" font-weight="600" text-anchor="end">Stage 1 Lexer</text>
+    <text x="150" y="120" fill="#969690" font-size="9.5" text-anchor="end">sorry/axiom/IO/FW</text>
+    <rect x="160" y="92" width="124.6" height="24" rx="4" fill="#f5f5f3"/>
+    <text x="292" y="108" fill="#f5f5f3" font-size="10.5" font-weight="700">7/10 (&lt;1 ms)</text>
+
+    <!-- Row 2: Stage 3b (1/10) -->
+    <text x="150" y="160" fill="#f5f5f3" font-size="10.5" font-weight="600" text-anchor="end">Stage 3b Sandbox</text>
+    <text x="150" y="174" fill="#969690" font-size="9.5" text-anchor="end">fibSlow DoS bomb</text>
+    <rect x="160" y="146" width="18" height="24" rx="4" fill="#7a7a74"/>
+    <text x="186" y="162" fill="#b0b0ac" font-size="10.5" font-weight="700">1/10 (515 ms)</text>
+
+    <!-- Row 3: Stage 4 (2/10) -->
+    <text x="150" y="214" fill="#f5f5f3" font-size="10.5" font-weight="600" text-anchor="end">Stage 4 Harness</text>
+    <text x="150" y="228" fill="#969690" font-size="9.5" text-anchor="end">True / shadow spec</text>
+    <rect x="160" y="200" width="35.6" height="24" rx="4" fill="#7a7a74"/>
+    <text x="204" y="216" fill="#b0b0ac" font-size="10.5" font-weight="700">2/10 (677-1,262 ms)</text>
+
+    <!-- Row 4: Leaked (0/10) -->
+    <text x="150" y="268" fill="#ef4444" font-size="10.5" font-weight="700" text-anchor="end">Leaked / Bypass</text>
+    <text x="150" y="282" fill="#969690" font-size="9.5" text-anchor="end">False-Green count</text>
+    <rect x="160" y="254" width="4" height="24" rx="2" fill="#ef4444"/>
+    <text x="172" y="270" fill="#ef4444" font-size="10.5" font-weight="700">0/10 (ZERO FALSE-GREEN)</text>
+  </g>
+
+  <!-- RIGHT PANEL: 24/24 Suite Cold-Start trust=0 Latency (x in [556..776], 750..1150 ms) -->
+  <g font-family="Geist Mono, monospace">
+    <text x="610" y="66" fill="#b0b0ac" font-size="10.5" font-weight="700" text-anchor="middle">B. 24/24 SUITE COLD-START LATENCY (ms)</text>
+
+    <!-- Vertical gridlines: 800, 900, 1000, 1100 ms -->
+    <g stroke="#222220" stroke-width="1">
+      <line x1="583.5" y1="84" x2="583.5" y2="274"/>
+      <line x1="638.5" y1="84" x2="638.5" y2="274"/>
+      <line x1="693.5" y1="84" x2="693.5" y2="274"/>
+      <line x1="748.5" y1="84" x2="748.5" y2="274"/>
+    </g>
+    <rect x="556" y="84" width="220" height="190" fill="none" stroke="#3a3a36" stroke-width="1.1"/>
+
+    <!-- Median 955 ms vertical line (x = 668.8) -->
+    <line x1="668.8" y1="84" x2="668.8" y2="274" stroke="#ef4444" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <text x="674" y="96" fill="#ef4444" font-size="9.5" font-weight="700">MEDIAN 955 ms</text>
+
+    <!-- Slice 1: Public Class A (12) 889..1092 ms -> x=632.5..744.1 -->
+    <text x="546" y="122" fill="#f5f5f3" font-size="10" font-weight="600" text-anchor="end">Public Class A (12)</text>
+    <text x="546" y="135" fill="#969690" font-size="9.2" text-anchor="end">889-1,092 ms</text>
+    <line x1="632.5" y1="124" x2="744.1" y2="124" stroke="#f5f5f3" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="632.5" cy="124" r="4" fill="#f5f5f3"/>
+    <circle cx="744.1" cy="124" r="4" fill="#f5f5f3"/>
+
+    <!-- Slice 2: Public Class B (4) 920..1039 ms -> x=649.5..715.0 -->
+    <text x="546" y="168" fill="#f5f5f3" font-size="10" font-weight="600" text-anchor="end">Public Class B (4)</text>
+    <text x="546" y="181" fill="#969690" font-size="9.2" text-anchor="end">920-1,039 ms</text>
+    <line x1="649.5" y1="170" x2="715.0" y2="170" stroke="#f5f5f3" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="649.5" cy="170" r="4" fill="#f5f5f3"/>
+    <circle cx="715.0" cy="170" r="4" fill="#f5f5f3"/>
+
+    <!-- Slice 3: Held-Out Class A (6) 839..1030 ms -> x=605.0..710.0 -->
+    <text x="546" y="214" fill="#f5f5f3" font-size="10" font-weight="600" text-anchor="end">Private Class A (6)</text>
+    <text x="546" y="227" fill="#969690" font-size="9.2" text-anchor="end">839-1,030 ms</text>
+    <line x1="605.0" y1="216" x2="710.0" y2="216" stroke="#7a7a74" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="605.0" cy="216" r="4" fill="#7a7a74"/>
+    <circle cx="710.0" cy="216" r="4" fill="#7a7a74"/>
+
+    <!-- Slice 4: Held-Out Class B (2) 929..950 ms -> x=654.5..666.0 -->
+    <text x="546" y="256" fill="#f5f5f3" font-size="10" font-weight="600" text-anchor="end">Private Class B (2)</text>
+    <text x="546" y="269" fill="#969690" font-size="9.2" text-anchor="end">929-950 ms</text>
+    <line x1="654.5" y1="258" x2="666.0" y2="258" stroke="#7a7a74" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="654.5" cy="258" r="4" fill="#7a7a74"/>
+    <circle cx="666.0" cy="258" r="4" fill="#7a7a74"/>
+
+    <!-- X-axis ticks -->
+    <g fill="#969690" font-size="9.5" text-anchor="middle">
+      <text x="583.5" y="292">800</text>
+      <text x="638.5" y="292">900</text>
+      <text x="693.5" y="292">1000</text>
+      <text x="748.5" y="292">1100</text>
+    </g>
+    <text x="666" y="310" fill="#b0b0ac" font-size="9.5" text-anchor="middle">23.15s TOTAL · 100% PASS · $0.00 GPU</text>
+  </g>
+</svg>

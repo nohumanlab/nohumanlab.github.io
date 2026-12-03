@@ -162,7 +162,7 @@ fn test_seo_geo_llms_markdown_schema_and_horizons_visibility() -> TestResult {
 
     // 4. Validate bilingual sitemap.xml (xhtml:link), bilingual Atom feed.xml, and robots.txt.
     let expected_routes = nhl_site_gen::ssot::SITE_ROUTES.len();
-    assert_eq!(expected_routes, 12, "Expected 12 bilingual canonical routes (6 EN + 6 TH)");
+    assert_eq!(expected_routes, 14, "Expected 14 bilingual canonical routes (7 EN + 7 TH)");
     let sitemap = read_utf8(&root.join("sitemap.xml"))?;
     assert!(sitemap.contains("xmlns:xhtml=\"http://www.w3.org/1999/xhtml\""));
     assert_eq!(sitemap.matches("<url>").count(), expected_routes);
@@ -175,11 +175,12 @@ fn test_seo_geo_llms_markdown_schema_and_horizons_visibility() -> TestResult {
         .iter()
         .filter(|r| r.published_date.is_some())
         .count();
-    assert_eq!(expected_feed_entries, 6);
+    assert_eq!(expected_feed_entries, 8);
     assert!(feed.contains("xml:lang=\"en\""));
     assert!(feed.contains("xml:lang=\"th\""));
     assert_eq!(feed.matches("<entry ").count(), expected_feed_entries);
     assert!(feed.contains("type=\"text/markdown\""));
+    assert!(feed.contains("2026-12-03-lean4-trust-zero-7-stage-verifier"));
     assert!(feed.contains("2026-12-03-hopper-sm90-nvfp4-moe-1pfs"));
 
     let robots = read_utf8(&root.join("robots.txt"))?;
@@ -241,14 +242,14 @@ fn test_indexnow_ssot_key_file_manifest_headers_and_payload() -> TestResult {
         manifest.lines().any(|l| l == expected_line),
         "MANIFEST.sha256 missing sealed entry for {key_file}"
     );
-    assert_eq!(manifest.lines().count(), 65, "Expected 65 sealed artifacts including /posts/ archive and Dossier #02");
+    assert_eq!(manifest.lines().count(), 73, "Expected 73 sealed artifacts including /posts/ archive and Dossiers #01–#03");
 
     // 3. Explicit text/plain UTF-8 header rule in _headers.
     let headers = read_utf8(&root.join("_headers"))?;
     let rule = format!("/{key_file}\n  Content-Type: text/plain; charset=utf-8");
     assert!(headers.contains(&rule), "_headers missing explicit UTF-8 text/plain rule for /{key_file}");
 
-    // 4. Payload builder produces RFC 8259 JSON with all 8 canonical bilingual URLs.
+    // 4. Payload builder produces RFC 8259 JSON with all 14 canonical bilingual URLs.
     let urls = nhl_site_gen::indexnow::canonical_indexnow_urls();
     assert_eq!(urls.len(), nhl_site_gen::ssot::SITE_ROUTES.len());
     let payload = nhl_site_gen::indexnow::build_indexnow_payload(
@@ -262,6 +263,8 @@ fn test_indexnow_ssot_key_file_manifest_headers_and_payload() -> TestResult {
     assert!(payload.contains("https://nohumanlab.com/th/"));
     assert!(payload.contains("https://nohumanlab.com/posts/"));
     assert!(payload.contains("https://nohumanlab.com/th/posts/"));
+    assert!(payload.contains("https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/"));
+    assert!(payload.contains("https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/"));
     assert!(payload.contains("https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/"));
     assert!(payload.contains("https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/"));
     assert!(payload.contains("https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/"));
@@ -467,6 +470,57 @@ fn test_dossier_02_investor_safe_zero_recipe_leak() -> TestResult {
         assert!(
             !contains_forbidden_recipe_digest(&body, &FORBIDDEN_RECIPE_DIGESTS),
             "Proprietary kernel recipe digest matched inside public artifact {rel}"
+        );
+    }
+    Ok(())
+}
+
+const FORBIDDEN_DOSSIER_03_DIGESTS: [&str; 12] = [
+    "ead7e8891cf7920fa5615c61c5987d77923eba8ecd1b86132868a614ee8c94ad",
+    "290c16b246e434c9a56f91f9d5e7ad8e9998203603ddb3db1c55b4df1fd35acd",
+    "3db72016ebd48302a21b7b0b611bf9848a36a369961649684aca84284bd5f8d6",
+    "c50eed4fb5a03017fe580719b33fc4a5a313f0ece4c2cff8db99d0820368c42e",
+    "21933c1812a603f225c8a7e3e64ca4c5b636f7b79a1195be7e6691ff4b54d5da",
+    "3ad3a402d04fab49f17a91f68f25ff9aaff19fca9e170dd3fe3ee6e9439510bd",
+    "9a5b700896cd2d080a0e46acff76cfa05fadf7d8096199decdf23d43c387dc4b",
+    "5ff9b11b6aa9f229755edbcd25dcb910766abb592ad55914994dedc10da6bdd7",
+    "6bf48179349a296a33618adf476e317bafa4aa38440fdde7400baed962737360",
+    "810855ba56a942b15fa85730203eed5e1dfd5d97142e71aa9a56392f81013bc2",
+    "7dd1fbf319ee4ce96bbf959a258725a747b0a77bf15a22c1aca5c8c7d73ffdfd",
+    "1a9968a17967d4fd4655bca817f6d283813c21948bd70e74f82e7391cc48989c",
+];
+
+#[test]
+fn test_dossier_03_investor_safe_zero_internal_or_db_leak() -> TestResult {
+    let root = ensure_built()?;
+    let mut targets: Vec<PathBuf> = vec![
+        root.join("llms.txt"),
+        root.join("llms-full.txt"),
+        root.join("assets/lean4-7stage-pipeline.svg"),
+        root.join("assets/lean4-7stage-pipeline-dark.svg"),
+        root.join("assets/lean4-redteam-latency.svg"),
+        root.join("assets/lean4-redteam-latency-dark.svg"),
+    ];
+    collect_files_by_ext(&root, "html", &mut targets)?;
+    collect_files_by_ext(&root, "md", &mut targets)?;
+
+    for path in targets {
+        let rel = path
+            .strip_prefix(&root)
+            .unwrap_or(&path)
+            .to_string_lossy()
+            .replace('\\', "/");
+        if rel == "README.md" {
+            continue;
+        }
+        let body = read_utf8(&path)?;
+        assert!(
+            !contains_forbidden_digest(&body, &FORBIDDEN_DOSSIER_03_DIGESTS),
+            "Proprietary verifier/discovery digest matched inside public artifact {rel}"
+        );
+        assert!(
+            !body.contains(".db") && !body.contains(".sqlite"),
+            "Internal DB extension leaked inside public artifact {rel}"
         );
     }
     Ok(())

@@ -6,8 +6,18 @@ Sovereign bilingual static publication and WebAssembly outcome-enforcement instr
 
 - **100% Pure-Std Rust + WebAssembly:** Engineered in Rust (`#![forbid(unsafe_code)]`, `clippy -D warnings`) with **zero external Cargo dependencies**, zero trackers, zero cookies, and zero third-party CDNs.
 - **Self-Contained WASM Compiler (`crates/rehoboam-wasm`):** Deterministic pure-`std` WebAssembly binary emitter (`17.0 KB` `rehoboam_ring.wasm`) verified directly inside V8 during `cargo test`.
-- **Cryptographic Reproducibility (`MANIFEST.sha256`):** Pure-`std` FIPS 180-4 SHA-256 manifest sealing all 53 served artifacts (`HTML`, `Markdown` mirrors, `llms.txt`, `llms-full.txt`, IndexNow key file, `CSS`, `JS`, `WASM`, `WOFF2`, `WebP`, `PNG`, `SVG`, `_headers`, `_redirects`, bilingual RFC 4287 `feed.xml`, and RFC 9116 `security.txt`).
+- **Cryptographic Reproducibility (`MANIFEST.sha256`):** Pure-`std` FIPS 180-4 SHA-256 manifest sealing all 73 served artifacts (`HTML`, `Markdown` mirrors, `llms.txt`, `llms-full.txt`, IndexNow key file, `CSS`, `JS`, `WASM`, `WOFF2`, `WebP`, `PNG`, `SVG`, `_headers`, `_redirects`, bilingual RFC 4287 `feed.xml`, and RFC 9116 `security.txt`).
 - **Strict Zero-Inline CSP & HSTS `A+`:** Enforces `default-src 'self'; style-src 'self'; script-src 'self' 'wasm-unsafe-eval'` with zero `'unsafe-inline'`.
+
+## Published Research Dossiers (EN / TH)
+
+Browse the complete bilingual archive at **[nohumanlab.com/posts/](https://nohumanlab.com/posts/)** ([คลังวิจัยภาษาไทย](https://nohumanlab.com/th/posts/)) or fetch the LLM-friendly index at **[llms.txt](https://nohumanlab.com/llms.txt)** ([llms-full.txt](https://nohumanlab.com/llms-full.txt)):
+
+| Dossier | Topic & Verified Outcome | English | Thai (ภาษาไทย) | Markdown |
+| :---: | :--- | :---: | :---: | :---: |
+| **`#2026-03`** | **7-Stage Pure-Rust `Lean 4.36 (--trust=0)` Verifier** (`10/10` Red-Team Blocked · `24/24` Pass, `955 ms` median) | [Read EN](https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/) | [อ่าน TH](https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/) | [index.md](https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/index.md) |
+| **`#2026-02`** | **`1.01 PF/s` Hopper SM90 NVFP4 MoE & E4M3FN Sink Physics** (`1,009.9 TF` · `3.95×` Marlin · `0/45` Spills) | [Read EN](https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/) | [อ่าน TH](https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/) | [index.md](https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/index.md) |
+| **`#2026-01`** | **Catching a `+28%` H100 → `-12.5%` H200 Trap for `$0.14`** (`-39.0%` Scratch VRAM · Clean-Room Gate) | [Read EN](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/) | [อ่าน TH](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/) | [index.md](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/index.md) |
 
 ## Build & Verify (Zero GPU / Offline)
 

@@ -29,69 +29,39 @@ fn test_01_enterprise_pages_wasm_woff2_png_and_strict_csp() -> TestResult {
     let root = ensure_built()?;
 
     let required = [
-        ".nojekyll",
-        "404.html",
-        "CNAME",
-        "MANIFEST.sha256",
-        "_headers",
-        "_redirects",
-        "robots.txt",
-        "sitemap.xml",
-        "feed.xml",
-        "llms.txt",
-        "llms-full.txt",
+        ".nojekyll", "404.html", "CNAME", "MANIFEST.sha256", "_headers", "_redirects",
+        "robots.txt", "sitemap.xml", "feed.xml", "llms.txt", "llms-full.txt",
         nhl_site_gen::ssot::INDEXNOW_KEY_FILE,
-        "index.md",
-        "th/index.md",
-        "posts/index.md",
-        "th/posts/index.md",
-        "chronicle/index.md",
-        "th/chronicle/index.md",
-        "security/index.md",
-        "th/security/index.md",
+        "index.md", "th/index.md", "posts/index.md", "th/posts/index.md",
+        "chronicle/index.md", "th/chronicle/index.md", "security/index.md", "th/security/index.md",
+        "posts/2026-12-03-lean4-trust-zero-7-stage-verifier/index.md",
+        "posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/index.md",
         "posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/index.md",
         "posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/index.md",
         "posts/2026-11-24-bounded-rsi-h100-to-h200-trap/index.md",
         "posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/index.md",
-        "favicon.svg",
-        "style.css",
-        "index.html",
-        "th/index.html",
-        "posts/index.html",
-        "th/posts/index.html",
-        "chronicle/index.html",
-        "th/chronicle/index.html",
-        "security/index.html",
-        "th/security/index.html",
-        ".well-known/security.txt",
-        "assets/og-card.svg",
-        "assets/og-card.png",
-        "assets/brand/logo-light.webp",
-        "assets/brand/logo-dark.webp",
-        "assets/brand/logo-mark-512.png",
-        "assets/brand/favicon-64.png",
-        "assets/brand/apple-touch-icon.png",
-        "assets/js/theme.js",
-        "assets/js/rehoboam.js",
-        "assets/wasm/rehoboam_ring.wasm",
-        "assets/horizons/horizon-01-horse.webp",
-        "assets/horizons/horizon-02-bison.webp",
-        "assets/horizons/horizon-03-eagle.webp",
-        "assets/horizons/horizon-04-fly.webp",
-        "assets/rsi-4pillar-architecture.svg",
-        "assets/rsi-4pillar-architecture-dark.svg",
-        "assets/h100-vs-h200-inversion.svg",
-        "assets/h100-vs-h200-inversion-dark.svg",
-        "assets/nvfp4-sm90-pareto.svg",
-        "assets/nvfp4-sm90-pareto-dark.svg",
-        "assets/nvfp4-sm90-roofline.svg",
-        "assets/nvfp4-sm90-roofline-dark.svg",
+        "favicon.svg", "style.css", "index.html", "th/index.html",
+        "posts/index.html", "th/posts/index.html", "chronicle/index.html", "th/chronicle/index.html",
+        "security/index.html", "th/security/index.html", ".well-known/security.txt",
+        "assets/og-card.svg", "assets/og-card.png",
+        "assets/brand/logo-light.webp", "assets/brand/logo-dark.webp",
+        "assets/brand/logo-mark-512.png", "assets/brand/favicon-64.png", "assets/brand/apple-touch-icon.png",
+        "assets/js/theme.js", "assets/js/rehoboam.js", "assets/wasm/rehoboam_ring.wasm",
+        "assets/horizons/horizon-01-horse.webp", "assets/horizons/horizon-02-bison.webp",
+        "assets/horizons/horizon-03-eagle.webp", "assets/horizons/horizon-04-fly.webp",
+        "assets/rsi-4pillar-architecture.svg", "assets/rsi-4pillar-architecture-dark.svg",
+        "assets/h100-vs-h200-inversion.svg", "assets/h100-vs-h200-inversion-dark.svg",
+        "assets/nvfp4-sm90-pareto.svg", "assets/nvfp4-sm90-pareto-dark.svg",
+        "assets/nvfp4-sm90-roofline.svg", "assets/nvfp4-sm90-roofline-dark.svg",
+        "assets/lean4-7stage-pipeline.svg", "assets/lean4-7stage-pipeline-dark.svg",
+        "assets/lean4-redteam-latency.svg", "assets/lean4-redteam-latency-dark.svg",
         "assets/fonts/OFL-ATTRIBUTION.txt",
         "assets/fonts/instrument-serif-latin-400.woff2",
         "assets/fonts/instrument-serif-latin-400-italic.woff2",
-        "assets/fonts/geist-latin.woff2",
-        "assets/fonts/geist-mono-latin.woff2",
+        "assets/fonts/geist-latin.woff2", "assets/fonts/geist-mono-latin.woff2",
         "assets/fonts/noto-sans-thai-looped.woff2",
+        "posts/2026-12-03-lean4-trust-zero-7-stage-verifier/index.html",
+        "posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/index.html",
         "posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/index.html",
         "posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/index.html",
         "posts/2026-11-24-bounded-rsi-h100-to-h200-trap/index.html",
@@ -200,13 +170,26 @@ fn test_01_enterprise_pages_wasm_woff2_png_and_strict_csp() -> TestResult {
         }
     }
 
-    // Verify every emitted SVG is strictly well-formed XML (zero raw '<' inside text nodes).
+    // Verify every emitted SVG is strictly well-formed XML (zero raw '<' inside text nodes,
+    // zero illegal '--' inside XML comments per XML 1.0 §2.5).
     let mut svg_files = vec![root.join("favicon.svg")];
     collect_files_by_ext(&root.join("assets"), "svg", &mut svg_files)?;
-    assert!(svg_files.len() >= 10, "Expected >=10 SVG assets, got {}", svg_files.len());
+    assert!(svg_files.len() >= 14, "Expected >=14 SVG assets, got {}", svg_files.len());
     for sf in &svg_files {
         let raw = read_utf8(sf)?;
         assert!(raw.contains("<svg ") && raw.trim_end().ends_with("</svg>"), "Malformed SVG envelope: {}", sf.display());
+        let mut c_rest = raw.as_str();
+        while let Some(cpos) = c_rest.find("<!--") {
+            let after_open = &c_rest[cpos + 4..];
+            let cend = after_open.find("-->").ok_or("Unclosed XML comment in SVG")?;
+            let comment_body = &after_open[..cend];
+            assert!(
+                !comment_body.contains("--"),
+                "Illegal '--' inside XML comment breaks browser SVG parser in {}: {comment_body}",
+                sf.display()
+            );
+            c_rest = &after_open[cend + 3..];
+        }
         let mut rest = raw.as_str();
         while let Some(pos) = rest.find("<text ") {
             let after_tag = &rest[pos..];
@@ -323,6 +306,10 @@ fn test_02_internal_links_hreflang_zero_inline_and_toc() -> TestResult {
             } else if rel_posix.contains("hopper-sm90-nvfp4-moe-1pfs") {
                 assert!(txt.contains("nvfp4-sm90-pareto.svg\" width=\"820\" height=\"340\""));
                 assert!(txt.contains("nvfp4-sm90-roofline.svg\" width=\"820\" height=\"330\""));
+                assert!(txt.contains("<blockquote class=\"chronicle-quote\">"));
+            } else if rel_posix.contains("lean4-trust-zero-7-stage-verifier") {
+                assert!(txt.contains("lean4-7stage-pipeline.svg\" width=\"820\" height=\"340\""));
+                assert!(txt.contains("lean4-redteam-latency.svg\" width=\"820\" height=\"330\""));
                 assert!(txt.contains("<blockquote class=\"chronicle-quote\">"));
             }
         }

@@ -16,6 +16,15 @@
     <updated>2026-12-03T00:00:00Z</updated>
     <summary>How our Hopper SM90 NVFP4 MoE architecture hit 1,009.9 TFLOP/s (0/45 spills) on H200 and why bounded sub-row W4A8 scaling resolves E4M3FN sink drift.</summary>
   </entry>
+  <entry xml:lang="en">
+    <title>Stopping Lean 4 Proof Hacking: 7-Stage --trust=0 Verifier | NoHuman Lab</title>
+    <link href="https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/" rel="alternate" type="text/html"/>
+    <link href="https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/index.md" rel="alternate" type="text/markdown"/>
+    <id>https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/</id>
+    <published>2026-12-03T00:00:00Z</published>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <summary>How our 7-stage pure-Rust Lean 4.36 (--trust=0) verifier blocks 10/10 proof-hacking exploits and certifies 24/24 formal suites in ~955 ms.</summary>
+  </entry>
   <entry xml:lang="th">
     <title>ทะลุ 1.01 PF/s Hopper SM90 NVFP4 MoE &amp; ฟิสิกส์ E4M3FN | NoHuman Lab</title>
     <link href="https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/" rel="alternate" type="text/html"/>
@@ -24,6 +33,15 @@
     <published>2026-12-03T00:00:00Z</published>
     <updated>2026-12-03T00:00:00Z</updated>
     <summary>เบื้องหลังสถาปัตยกรรม Hopper SM90 NVFP4 MoE ที่แตะ 1,009.9 TFLOP/s (0/45 spills) บน H200 และการสกัดอาการเพี้ยน E4M3FN sink drift ภายใต้กรอบความแม่นยำ</summary>
+  </entry>
+  <entry xml:lang="th">
+    <title>หยุด AI โกงบทพิสูจน์: ตัวตรวจ Lean 4 (--trust=0) 7 ด่าน | NoHuman Lab</title>
+    <link href="https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/" rel="alternate" type="text/html"/>
+    <link href="https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/index.md" rel="alternate" type="text/markdown"/>
+    <id>https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/</id>
+    <published>2026-12-03T00:00:00Z</published>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <summary>ผ่าสถาปัตยกรรมตัวตรวจ Pure-Rust Lean 4.36 (--trust=0) 7 ด่าน สกัด 10/10 ช่องโหว่โกงบทพิสูจน์ และรับรองผลครบ 24/24 ชุดเฉลี่ย 955 ms</summary>
   </entry>
   <entry xml:lang="en">
     <title>Origin &amp; Architectural Chronicle | NoHuman Lab</title>

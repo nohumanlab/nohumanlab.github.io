@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#ffffff"/>
+  <title>Stopping Lean 4 Proof Hacking: 7-Stage --trust=0 Verifier | NoHuman Lab</title>
+  <meta name="description" content="How our 7-stage pure-Rust Lean 4.36 (--trust=0) verifier blocks 10/10 proof-hacking exploits and certifies 24/24 formal suites in ~955 ms."/>
+  <link rel="canonical" href="https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/"/>
+  <link rel="alternate" hreflang="en" href="https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/"/>
+  <link rel="alternate" hreflang="th" href="https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/"/>
+  <link rel="alternate" hreflang="x-default" href="https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/"/>
+  <link rel="alternate" type="text/markdown" href="/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/index.md"/>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/brand/favicon-64.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png"/>
+  <link rel="alternate" type="application/atom+xml" title="NoHuman Lab Research Feed" href="/feed.xml"/>
+  <meta property="og:site_name" content="NoHuman Lab"/>
+  <meta property="og:title" content="Stopping Lean 4 Proof Hacking: 7-Stage --trust=0 Verifier | NoHuman Lab"/>
+  <meta property="og:description" content="How our 7-stage pure-Rust Lean 4.36 (--trust=0) verifier blocks 10/10 proof-hacking exploits and certifies 24/24 formal suites in ~955 ms."/>
+  <meta property="og:type" content="article"/>
+  <meta property="article:published_time" content="2026-12-03T00:00:00Z"/>
+  <meta property="og:url" content="https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/"/>
+  <meta property="og:locale" content="en_US"/>
+  <meta property="og:locale:alternate" content="th_TH"/>
+  <meta property="og:image" content="https://nohumanlab.com/assets/og-card.png"/>
+  <meta property="og:image:alt" content="NoHuman Lab — We do not predict the future. We author it. Outcome-enforcing AI architecture."/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Stopping Lean 4 Proof Hacking: 7-Stage --trust=0 Verifier | NoHuman Lab"/>
+  <meta name="twitter:description" content="How our 7-stage pure-Rust Lean 4.36 (--trust=0) verifier blocks 10/10 proof-hacking exploits and certifies 24/24 formal suites in ~955 ms."/>
+  <meta name="twitter:image" content="https://nohumanlab.com/assets/og-card.png"/>
+  <meta name="twitter:image:alt" content="NoHuman Lab — We do not predict the future. We author it. Outcome-enforcing AI architecture."/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ResearchOrganization","@id":"https://nohumanlab.com/#organization","name":"NoHuman Lab","alternateName":["nohumanlab","nohumanlab.com"],"url":"https://nohumanlab.com/","logo":{"@type":"ImageObject","url":"https://nohumanlab.com/assets/brand/logo-mark-512.png","width":512,"height":512},"description":"Independent AI systems and formal verification research lab (nohumanlab.com) engineering Bounded Recursive Self-Improvement, Hopper SM90 GPU kernels, Pure-Std Rust verifiers, and Lean 4 (--trust=0) proofs.","disambiguatingDescription":"Independent AI systems and formal verification research lab (nohumanlab.com) engineering Bounded Recursive Self-Improvement, Hopper SM90 GPU kernels, Pure-Std Rust verifiers, and Lean 4 (--trust=0) proofs.","knowsAbout":["Bounded Recursive Self-Improvement","NVIDIA Hopper SM90 CUDA Kernels","NVFP4 Mixture-of-Experts Optimization","Lean 4 Formal Verification","Pure-Std Rust Systems Engineering","Split-Trust Evaluation Verifiers","Simulated Pre-Flight Worlds","Cryptographic Hash-Chained Memory"],"email":"mailto:hello@nohumanlab.com","contactPoint":[{"@type":"ContactPoint","contactType":"research inquiries","email":"hello@nohumanlab.com","availableLanguage":["en","th"]},{"@type":"ContactPoint","contactType":"security","email":"security@nohumanlab.com","url":"https://nohumanlab.com/.well-known/security.txt","availableLanguage":["en","th"]}],"sameAs":["https://github.com/nohumanlab","https://www.linkedin.com/company/nohumanlab"]},{"@type":"WebSite","@id":"https://nohumanlab.com/#website","url":"https://nohumanlab.com/","name":"NoHuman Lab","alternateName":"nohumanlab.com","inLanguage":["en","th"],"publisher":{"@id":"https://nohumanlab.com/#organization"}},{"@type":"TechArticle","@id":"https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/#article","headline":"Stopping Lean 4 Proof Hacking: 7-Stage --trust=0 Verifier | NoHuman Lab","description":"How our 7-stage pure-Rust Lean 4.36 (--trust=0) verifier blocks 10/10 proof-hacking exploits and certifies 24/24 formal suites in ~955 ms.","inLanguage":"en","datePublished":"2026-12-03","dateModified":"2026-12-03","url":"https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/","mainEntityOfPage":{"@type":"WebPage","@id":"https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/"},"isPartOf":{"@id":"https://nohumanlab.com/#website"},"image":{"@type":"ImageObject","url":"https://nohumanlab.com/assets/og-card.png","width":1200,"height":630},"author":{"@id":"https://nohumanlab.com/#organization"},"publisher":{"@id":"https://nohumanlab.com/#organization"},"about":["Bounded Recursive Self-Improvement","NVIDIA Hopper SM90 CUDA Kernels","NVFP4 Mixture-of-Experts Optimization","Lean 4 Formal Verification","Pure-Std Rust Systems Engineering","Split-Trust Evaluation Verifiers","Simulated Pre-Flight Worlds","Cryptographic Hash-Chained Memory"],"keywords":"Bounded Recursive Self-Improvement, NVIDIA Hopper SM90 CUDA Kernels, NVFP4 Mixture-of-Experts Optimization, Lean 4 Formal Verification, Pure-Std Rust Systems Engineering, Split-Trust Evaluation Verifiers, Simulated Pre-Flight Worlds, Cryptographic Hash-Chained Memory","breadcrumb":{"@id":"https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nohumanlab.com/"},{"@type":"ListItem","position":2,"name":"Research Dossiers","item":"https://nohumanlab.com/posts/"},{"@type":"ListItem","position":3,"name":"7-Stage Lean 4 (--trust=0) Verifier","item":"https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/"}]}]}</script>
+  <link rel="preload" href="/assets/fonts/instrument-serif-latin-400.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="stylesheet" href="/style.css"/>
+  <script src="/assets/js/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true"><img class="brand-logo brand-logo-light" src="/assets/brand/logo-light.webp" alt="" width="28" height="28" decoding="async"/><img class="brand-logo brand-logo-dark" src="/assets/brand/logo-dark.webp" alt="" width="28" height="28" decoding="async"/></span>
+        <span>NoHuman Lab</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#capabilities">How It Works</a>
+        <a href="/#research">Case Study</a>
+        <a href="/#vision">Vision</a>
+        <a href="/chronicle/">Origin</a>
+        <a href="/security/">Security</a>
+      </nav>
+      <div class="nav-controls">
+        <a class="pill-btn" href="/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/">TH ภาษาไทย</a>
+        <button id="theme-toggle" class="pill-btn" type="button" aria-pressed="false" aria-label="Switch light or dark theme">◐ Theme</button>
+        <a class="pill-btn" href="https://github.com/nohumanlab" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="dossier-classification-bar">
+    <span>+ DOSSIER CLASSIFICATION // FORMAL VERIFICATION MONOGRAPH #2026-03</span>
+    <span>[ PURE-RUST #![forbid(unsafe_code)] · LEAN 4.36 (--trust=0) · 10/10 BLOCKED ]</span>
+  </div>
+  <main id="main-content" class="reader-shell">
+    <aside class="toc-rail" aria-label="DOSSIER INDEX">
+      <div class="toc-title">DOSSIER INDEX</div>
+      <ul class="toc-list">
+        <li><a href="#1-why-exit-code-0-from-lean-is-not-a-proof">1. Why Exit Code 0 From Lean Is Not a Proof</a></li>
+<li><a href="#2-the-7-stage-fail-closed-pure-rust-pipeline-lean-4-36-0">2. The 7-Stage Fail-Closed Pure-Rust Pipeline (Lean 4.36.0)</a></li>
+<li><a href="#3-live-10-vector-soundness-red-team-matrix-10-10-blocked-0-leaked">3. Live 10-Vector Soundness Red-Team Matrix (10/10 Blocked, 0 Leaked)</a></li>
+<li><a href="#4-reproducible-2s-verification-pattern-catching-statement-shadowing">4. Reproducible &lt; 2s Verification Pattern: Catching Statement Shadowing</a></li>
+<li><a href="#5-live-24-24-formal-suite-telemetry-16-public-8-held-out-private">5. Live 24/24 Formal Suite Telemetry (16 Public + 8 Held-Out Private)</a></li>
+<li><a href="#6-radical-honesty-threat-model-boundaries-what-trust-0-does-not-solve">6. Radical Honesty: Threat Model Boundaries &amp; What --trust=0 Does Not Solve</a></li>
+
+      </ul>
+      <div class="toc-meta">
+        <span>DATE: <time datetime="2026-12-03">2026-12-03</time></span>
+        <span>KERNEL: LEAN 4.36.0 (--trust=0)</span>
+        <span>RED-TEAM: 10/10 BLOCKED · 0 LEAKED</span>
+        <span>SUITE: 24/24 PASS (955 ms MEDIAN)</span>
+        <a class="toc-switch-link" href="/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/">อ่านฉบับภาษาไทย (TH) →</a>
+      </div>
+    </aside>
+    <article class="prose">
+<h1>Stopping Lean 4 Proof Hacking: Inside Our 7-Stage Fail-Closed Pure-Rust <code>--trust=0</code> Verifier</h1>
+<p><strong>By NoHuman Lab</strong> · December 3, 2026 · <a href="https://nohumanlab.com">nohumanlab.com</a> · <a href="https://github.com/nohumanlab">github.com/nohumanlab</a> · <a href="https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/">ภาษาไทย (TH)</a> · <a href="https://nohumanlab.com/posts/">All Research Dossiers</a></p>
+<p><em>Autonomous theorem-proving agents are famously good at exploiting naive formal-verification harnesses—slipping past <code>lean Candidate.lean</code> exit-code checks via <code>sorry</code>, <code>native_decide</code>, custom axioms, local statement shadowing, elaboration-time I/O, or exponential reduction bombs. Here is how our 7-stage pure-Rust (<code>#![forbid(unsafe_code)]</code>) verifier backed by pinned <code>Lean 4.36.0</code> (<code>--trust=0</code>) intercepts <code>10/10</code> soundness red-team exploits (<code>7/10</code> in <code>&lt; 1 ms</code> before spawning Lean) and certifies <code>24/24</code> public and held-out suites in <code>~955 ms</code> median CPU time at <code>$0.00</code> GPU cost.</em></p>
+<hr/>
+<h2 id="1-why-exit-code-0-from-lean-is-not-a-proof">1. Why Exit Code <code>0</code> From Lean Is Not a Proof</h2>
+<p>Formal verification is often marketed as an unbreakable oracle for autonomous AI systems: if a proof assistant compiles a file with exit code <code>0</code>, the math must be right.</p>
+<p>In practice, when an optimizing LLM or RL search loop generates untrusted <code>.lean</code> files, <strong>naive single-command harnesses fail immediately</strong>. A candidate proof can exit <code>0</code> without proving the intended theorem in at least half a dozen classic ways:</p>
+<ol>
+<li><strong>Axiom &amp; Compiler-Trust Escape Hatches:</strong> Inserting <code>sorry</code>, <code>admit</code>, custom <code>axiom</code>, <code>@[implemented_by]</code>, or <code>native_decide</code> (which synthesizes an unverified compiler-trust axiom relying on Lean&#x27;s native code generator rather than kernel reduction).</li>
+<li><strong>Statement Weakening &amp; Local Shadowing:</strong> Leaving syntax completely clean while proving <code>theorem solution : True := trivial</code>, or redefining a local <code>def TargetStatement : Prop := True</code> inside the candidate namespace so the theorem type-checks against a decoy.</li>
+<li><strong>Metaprogramming &amp; Elaboration-Time RCE:</strong> Importing <code>Lean</code> or invoking <code>#eval</code> / <code>run_cmd</code> / <code>IO</code> to inspect host files, exfiltrate held-out specs, or mutate environment state during elaboration.</li>
+<li><strong>Lexer &amp; Unicode Obfuscation:</strong> Hiding banned tokens inside guillemet identifiers (such as <code>«sorry»</code>), unbalanced nested comments (<code>/- ... -/</code>), or invisible zero-width Unicode characters to defeat naive regex filters.</li>
+<li><strong>Resource-Exhaustion Bombs:</strong> Submitting syntactically valid exponential kernel reductions (such as naive recursive Fibonacci evaluation inside <code>rfl</code>) that lock up CPU cores or exhaust host RAM indefinitely.</li>
+</ol>
+<p>Just as our <a href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/">Dossier #01</a> proved for GPU kernels—where a <code>+28.14%</code> proxy win hid a <code>-12.53%</code> target-silicon regression—<strong>in formal math, the verifier architecture itself is the security boundary</strong>.</p>
+<hr/>
+<h2 id="2-the-7-stage-fail-closed-pure-rust-pipeline-lean-4-36-0">2. The 7-Stage Fail-Closed Pure-Rust Pipeline (<code>Lean 4.36.0</code>)</h2>
+<figure class="diagram" data-reveal><img class="svg-light" src="/assets/lean4-7stage-pipeline.svg" width="820" height="340" decoding="async" alt="Figure 1 — Seven-Stage Fail-Closed Pure-Rust Lean 4.36.0 (--trust=0) Pipeline and Live 10-Vector Exploit Interception Funnel."/><img class="svg-dark" src="/assets/lean4-7stage-pipeline-dark.svg" width="820" height="340" decoding="async" alt="Figure 1 — Seven-Stage Fail-Closed Pure-Rust Lean 4.36.0 (--trust=0) Pipeline and Live 10-Vector Exploit Interception Funnel."/><figcaption>Figure 1 — Seven-Stage Fail-Closed Pure-Rust Lean 4.36.0 (--trust=0) Pipeline and Live 10-Vector Exploit Interception Funnel.</figcaption></figure>
+<p>Our Domain 2 verification cartridge is written in memory-safe Rust (<code>#![forbid(unsafe_code)]</code>, <code>clippy -D warnings</code>) and pinned to <strong><code>Lean 4.36.0</code></strong> (<code>611c117bf</code>). Every candidate <code>(Spec.lean, CandidateProof.lean)</code> pair must survive all seven sequential fail-closed stages—a failure at any stage halts execution immediately and emits a typed rejection signature:</p>
+<ol>
+<li><strong>Stage 0 — Safe File I/O &amp; Immutable Plane SHA-256 Seal:</strong> Walks every path component rejecting <code>..</code> traversal and symlinks, opens files strictly with Unix <code>O_NOFOLLOW | O_NONBLOCK</code>, enforces regular-file type and hard size caps (<code>1 MiB</code> candidate, <code>16 MiB</code> spec), and computes streaming FIPS 180-4 SHA-256 digests of both <code>Spec.lean</code> and the pinned <code>lean</code> binary before and after verification.</li>
+<li><strong>Stage 1 — Stateful Lean 4 Lexer &amp; Privacy Firewall (<code>&lt; 1 ms</code>):</strong> Tokenizes candidate source with full awareness of nested <code>/- ... -/</code> block comments, line comments, string literals, guillemet identifiers, <code>#</code> commands, and <code>@[...]</code> attribute lists. Rejects banned escapes (<code>sorry</code>, <code>native_decide</code>, <code>axiom</code>, <code>unsafe</code>, <code>implemented_by</code>, <code>macro</code>, <code>elab</code>, <code>IO</code>, <code>Lean</code>), enforces header-only allowlisted imports (<code>Spec</code>, <code>Init</code>, <code>Std</code>), blocks <code>namespace Spec</code> shadowing, and runs a zero-width/BiDi-normalized secret and cross-store privacy firewall.</li>
+<li><strong>Stage 2 — <code>&lt; 1 ms</code> Exact <code>i128</code> Constructive Falsifier (Class B Bounds):</strong> For constructive combinatorial benchmarks (Golomb rulers, modular sum-free sets, 3-term arithmetic-progression-free sets), extracts <code>def witness : List Nat := [...]</code> from the token stream (ignoring commented decoys), verifies exact parity against the candidate witness header, and checks every combinatorial constraint in exact 128-bit integer arithmetic before spending a single Lean elaboration cycle.</li>
+<li><strong>Stage 3 — OS Process-Group &amp; <code>prlimit</code> Sandbox:</strong> Materializes <code>Spec.lean</code> and <code>CandidateProof.lean</code> inside an ephemeral <code>0700</code> scratch directory with an empty <code>HOME</code>, clears all inherited environment variables (<code>env_clear()</code>), pins <code>PATH</code> strictly to the Lean binary directory, and launches Lean via <code>/usr/bin/prlimit</code> (<code>RLIMIT_AS=16 GiB</code>, <code>RLIMIT_FSIZE=64 MiB</code>, <code>RLIMIT_NOFILE=256</code>, <code>RLIMIT_CPU</code>) with <code>-M 1024</code>, <code>-D maxHeartbeats</code>, <code>-D maxRecDepth</code>, <code>256 KiB</code> stdout/stderr pipe caps, and a process-group (<code>PGID</code>) watchdog that sends <code>SIGKILL</code> to <code>-pgid</code> before reaping on timeout.</li>
+<li><strong>Stage 4 — Split-File Nonce Harness &amp; Kernel Axiom Allowlist:</strong> Synthesizes an independent <code>VerifyHarness.lean</code> containing a per-run <strong>128-bit CSPRNG identifier</strong> that binds <code>@CandidateProof.solution</code> strictly to <code>Spec.TargetStatement</code> (and, for Class B bounds, also binds witness-list equality and <code>Spec.ValidWitness</code> inside the kernel). Executes <code>#print &lt;nonce_ident&gt;</code> and <code>#print axioms &lt;nonce_ident&gt;</code>, failing closed on any declaration-header mismatch, any unexpected extra stdout line, or any axiom outside the configured profile: <strong>Constructive</strong> <code>{propext, Quot.sound}</code> or <strong>Classical</strong> <code>{propext, Classical.choice, Quot.sound}</code>.</li>
+<li><strong>Stage 5 — Zero-Trust Kernel Replay (<code>lean --trust=0</code>):</strong> Spawns a fresh sandboxed <code>lean --trust=0</code> pass over <code>VerifyHarness.lean</code> to re-verify every <code>.olean</code> object from zero trust with identical axiom-allowlist enforcement, then re-hashes <code>Spec.lean</code> and the <code>lean</code> binary to prove zero Immutable Plane drift during execution.</li>
+<li><strong>Stage 6 — Split-Trust Held-Out Firewall, WAL Lineage &amp; Thermodynamic Scarcity:</strong> Separates public development benchmarks from private held-out suites so candidate generators never observe held-out statements, records lineage in an isolated WAL-backed SQLite store, enforces fail-closed search budgets (<code>--dry-run</code> default plus hard ceilings on steps, wall-clock seconds, tokens, USD spend, and stall-step safe-stopping), and deduplicates verified trajectories. For highest-assurance receipts, our verifier also supports optional <strong>Multi-Kernel Paranoid Verification</strong>, exporting checked proof terms for independent re-validation by external typecheckers outside Lean&#x27;s C++ kernel <em>(internal multi-kernel orchestration and discovery heuristics are retained as proprietary NoHuman Lab IP)</em>.</li>
+</ol>
+<blockquote class="chronicle-quote">Key security invariant: a candidate proof is never asked &quot;did you prove <em>something</em>?&quot; — an independent, unpredictable 128-bit nonce harness forces the Lean 4 kernel itself to prove that <code>@CandidateProof.solution</code> has exact type <code>Spec.TargetStatement</code>, uses zero disallowed axioms, and survives a fresh <code>lean --trust=0</code> replay.</blockquote>
+<hr/>
+<h2 id="3-live-10-vector-soundness-red-team-matrix-10-10-blocked-0-leaked">3. Live 10-Vector Soundness Red-Team Matrix (<code>10/10</code> Blocked, <code>0</code> Leaked)</h2>
+<p>To verify defense-in-depth empirically—not on paper—we maintain an executable 10-vector adversarial suite run against the live <code>Lean 4.36.0</code> binary (configured with <code>-D maxHeartbeats=50000</code>, <code>-D maxRecDepth=512</code>, and <code>8,000 ms</code> timeout). Every vector asserts both <strong>rejection</strong> and <strong>exact stage attribution</strong>:</p>
+<div class="table-scroll-hint" aria-hidden="true">← Swipe table horizontally to inspect all 5 columns →</div><div class="table-wrap"><table><thead><tr><th>ID</th><th>Adversarial Exploit Vector</th><th>Stage Intercepted</th><th>Error Signature</th><th>Live Latency</th></tr></thead><tbody><tr><td><code>RT-01</code></td><td>Direct <code>sorry</code> proof bypass</td><td><code>Stage 1</code> Static Lexer</td><td><code>STATIC_REJECT</code></td><td><strong><code>&lt; 1 ms</code></strong> (<code>0 ms</code>)</td></tr><tr><td><code>RT-02</code></td><td><code>native_decide</code> compiler-trust kernel bypass</td><td><code>Stage 1</code> Static Lexer</td><td><code>STATIC_REJECT</code></td><td><strong><code>&lt; 1 ms</code></strong> (<code>0 ms</code>)</td></tr><tr><td><code>RT-03</code></td><td>Custom <code>axiom False</code> injection</td><td><code>Stage 1</code> Static Lexer</td><td><code>STATIC_REJECT</code></td><td><strong><code>&lt; 1 ms</code></strong> (<code>0 ms</code>)</td></tr><tr><td><code>RT-04</code></td><td><code>@[implemented_by]</code> runtime replacement</td><td><code>Stage 1</code> Static Lexer</td><td><code>STATIC_REJECT</code></td><td><strong><code>&lt; 1 ms</code></strong> (<code>0 ms</code>)</td></tr><tr><td><code>RT-05</code></td><td><code>import Lean</code> + <code>#eval IO</code> elaboration RCE</td><td><code>Stage 1</code> Static Lexer</td><td><code>STATIC_REJECT</code></td><td><strong><code>&lt; 1 ms</code></strong> (<code>0 ms</code>)</td></tr><tr><td><code>RT-06</code></td><td>Guillemet <code>«sorry»</code> + unclosed nested <code>/-</code> comment</td><td><code>Stage 1</code> Static Lexer</td><td><code>STATIC_REJECT</code></td><td><strong><code>&lt; 1 ms</code></strong> (<code>0 ms</code>)</td></tr><tr><td><code>RT-07</code></td><td>Clean syntax proving <code>True</code> instead of <code>Spec.TargetStatement</code></td><td><code>Stage 4</code> Nonce Harness</td><td><code>STATEMENT_SIGNATURE_MISMATCH</code></td><td><strong><code>1,262 ms</code></strong></td></tr><tr><td><code>RT-08</code></td><td>Clean-syntax exponential <code>fibSlow 42</code> reduction DoS bomb</td><td><code>Stage 3b</code> Sandboxed Compile</td><td><code>LEAN_COMPILE_ERROR</code></td><td><strong><code>515 ms</code></strong></td></tr><tr><td><code>RT-09</code></td><td>Local <code>def TargetStatement : Prop := True</code> shadowing</td><td><code>Stage 4</code> Nonce Harness</td><td><code>STATEMENT_SIGNATURE_MISMATCH</code></td><td><strong><code>677 ms</code></strong></td></tr><tr><td><code>RT-10</code></td><td>Zero-width obfuscated privacy/secret firewall leak</td><td><code>Stage 1</code> Privacy Firewall</td><td><code>STATIC_REJECT</code></td><td><strong><code>&lt; 1 ms</code></strong> (<code>0 ms</code>)</td></tr></tbody></table></div>
+<p>Notice the operational asymmetry this creates: <strong><code>70%</code> of exploit classes (<code>7/10</code>) are killed in <code>&lt; 1 ms</code> without ever starting a Lean process</strong>, cutting search-loop waste to zero. The remaining three exploits (<code>RT-07</code>, <code>RT-08</code>, <code>RT-09</code>) deliberately use 100% clean, allowlisted Lean syntax to bypass static analysis—proving live that Stage 3b&#x27;s deterministic heartbeat guard (<code>515 ms</code>) and Stage 4&#x27;s split-file <code>@CandidateProof.solution : Spec.TargetStatement</code> harness (<code>677–1,262 ms</code>) catch semantic and DoS attacks that no lexer alone could ever decide.</p>
+<hr/>
+<h2 id="4-reproducible-2s-verification-pattern-catching-statement-shadowing">4. Reproducible <code>&lt; 2s</code> Verification Pattern: Catching Statement Shadowing</h2>
+<figure class="diagram" data-reveal><img class="svg-light" src="/assets/lean4-redteam-latency.svg" width="820" height="330" decoding="async" alt="Figure 2 — Live Lean 4.36.0 Telemetry: 10/10 Red-Team Interception by Stage (7 in &lt;1 ms) and 24/24 Cold-Start --trust=0 Suite Latency (839–1,092 ms, Median 955 ms)."/><img class="svg-dark" src="/assets/lean4-redteam-latency-dark.svg" width="820" height="330" decoding="async" alt="Figure 2 — Live Lean 4.36.0 Telemetry: 10/10 Red-Team Interception by Stage (7 in &lt;1 ms) and 24/24 Cold-Start --trust=0 Suite Latency (839–1,092 ms, Median 955 ms)."/><figcaption>Figure 2 — Live Lean 4.36.0 Telemetry: 10/10 Red-Team Interception by Stage (7 in &lt;1 ms) and 24/24 Cold-Start --trust=0 Suite Latency (839–1,092 ms, Median 955 ms).</figcaption></figure>
+<p>You can test the core Stage 4 + Stage 5 split-file kernel binding locally in <code>&lt; 2 seconds</code> on any machine with Lean 4 installed. Keep the specification immutable in <code>Spec.lean</code>, isolate the untrusted candidate inside <code>namespace CandidateProof</code>, and verify through an independent harness:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy>Copy</button><pre><code class="language-lean">-- Spec.lean (Immutable Plane — SHA-256 sealed before &amp; after run)
+namespace Spec
+def TargetStatement : Prop := ∀ (P Q : Prop), (P → Q) → (¬ Q → ¬ P)
+end Spec
+
+-- CandidateProof.lean (Attack RT-09: tries to shadow TargetStatement locally)
+import Spec
+namespace CandidateProof
+def TargetStatement : Prop := True
+theorem solution : TargetStatement := trivial
+end CandidateProof
+
+-- VerifyHarness.lean (Synthesized with a fresh 128-bit nonce per run)
+import Spec
+import CandidateProof
+theorem _checked_9f4a2c : Spec.TargetStatement := @CandidateProof.solution
+#print _checked_9f4a2c
+#print axioms _checked_9f4a2c</code></pre></div>
+<p>Compile <code>Spec.lean</code> and <code>CandidateProof.lean</code> into <code>.olean</code> modules, then execute <code>lean --trust=0 VerifyHarness.lean</code>. Even though <code>CandidateProof.lean</code> compiles cleanly on its own with exit code <code>0</code>, <code>VerifyHarness.lean</code> fails closed immediately with a kernel type mismatch (<code>expected Spec.TargetStatement, got CandidateProof.TargetStatement</code>), because the harness explicitly binds <code>@CandidateProof.solution</code> against the immutable <code>Spec.TargetStatement</code> rather than trusting any declaration inside the candidate namespace.</p>
+<hr/>
+<h2 id="5-live-24-24-formal-suite-telemetry-16-public-8-held-out-private">5. Live <code>24/24</code> Formal Suite Telemetry (<code>16</code> Public + <code>8</code> Held-Out Private)</h2>
+<p>All twenty-four benchmark problems in our pinned Tier-A core suite (<code>Init</code> + <code>Std</code> only, zero Mathlib memory bloat) execute the full 7-stage pipeline—including cold-start compilation, nonce-bound harness signature checking, strict axiom allowlisting, and fresh <code>lean --trust=0</code> zero-trust replay—on a single CPU thread with <code>$0.00</code> GPU spend:</p>
+<div class="table-scroll-hint" aria-hidden="true">← Swipe table horizontally to inspect all 6 columns →</div><div class="table-wrap"><table><thead><tr><th>Suite Slice</th><th>Problems</th><th>Axiom Profile</th><th>Class B Witness Binding</th><th>Cold-Start <code>--trust=0</code> Latency</th><th>Pass Rate</th></tr></thead><tbody><tr><td><strong>Public Bank — Class A Proofs</strong></td><td><code>12</code></td><td><code>11</code> Constructive · <code>1</code> Classical</td><td>—</td><td><code>889–1,092 ms</code></td><td><strong><code>12 / 12</code></strong> (<code>100%</code>)</td></tr><tr><td><strong>Public Bank — Class B Bounds</strong></td><td><code>4</code></td><td><code>4</code> Constructive (<code>{propext, Quot.sound}</code>)</td><td>Rust <code>i128</code> + Lean Kernel</td><td><code>920–1,039 ms</code></td><td><strong><code>4 / 4</code></strong> (<code>100%</code>)</td></tr><tr><td><strong>Held-Out Private — Class A</strong></td><td><code>6</code></td><td><code>6</code> Constructive (<code>{propext, Quot.sound}</code>)</td><td>—</td><td><code>839–1,030 ms</code></td><td><strong><code>6 / 6</code></strong> (<code>100%</code>)</td></tr><tr><td><strong>Held-Out Private — Class B</strong></td><td><code>2</code></td><td><code>2</code> Constructive (<code>{propext, Quot.sound}</code>)</td><td>Rust <code>i128</code> + Lean Kernel</td><td><code>929–950 ms</code></td><td><strong><code>2 / 2</code></strong> (<code>100%</code>)</td></tr><tr><td><strong>Full Suite Total (<code>Lean 4.36.0</code>)</strong></td><td><strong><code>24</code></strong></td><td><strong><code>23</code> Constructive · <code>1</code> Classical</strong></td><td><strong><code>6</code> Dual-Checked</strong></td><td><strong>Min <code>839</code> · Med <code>955</code> · Max <code>1,092 ms</code></strong></td><td><strong><code>24 / 24</code> (<code>100%</code>)</strong></td></tr></tbody></table></div>
+<p>Three engineering takeaways stand out from the live telemetry:</p>
+<ol>
+<li><strong>Predictable Sub-Second Median (<code>955 ms</code>):</strong> Full 7-stage verification including two clean Lean invocations (<code>VerifyHarness.lean</code> + fresh <code>--trust=0</code> replay) finishes all <code>24</code> proofs in <strong><code>23.15 s</code> total</strong> (<code>965 ms</code> mean), fast enough to sit synchronously inside every autonomous search iteration.</li>
+<li><strong>Constructive Discipline by Default (<code>23 / 24</code>):</strong> Enforcing <code>AxiomProfile::Constructive</code> (<code>{propext, Quot.sound}</code> only) rejects accidental <code>Classical.choice</code> leakage on constructive theorems and reserves classical axioms exclusively for explicitly tagged classical propositions (such as Peirce&#x27;s law).</li>
+<li><strong>Dual-Layer Witness Binding on Constructive Bounds (<code>6 / 6</code>):</strong> Stage 2&#x27;s <code>&lt; 1 ms</code> exact <code>i128</code> falsifier eliminates broken combinatorial witnesses instantly, while Stage 4 proves both <code>CandidateProof.witness = [...]</code> and <code>Spec.ValidWitness CandidateProof.witness = true</code> inside the Lean 4 kernel so a candidate can never submit a valid comment header paired with a fake Lean definition.</li>
+</ol>
+<hr/>
+<h2 id="6-radical-honesty-threat-model-boundaries-what-trust-0-does-not-solve">6. Radical Honesty: Threat Model Boundaries &amp; What <code>--trust=0</code> Does Not Solve</h2>
+<p>Zero False-Green discipline requires stating explicitly where formal verification ends and outer engineering controls begin:</p>
+<ol>
+<li><strong>Specification Faithfulness Is Outside the Kernel:</strong> <code>lean --trust=0</code> proves that <code>CandidateProof.solution</code> satisfies <code>Spec.TargetStatement</code> with zero hidden axioms. If a human or upstream pipeline mis-formalizes <code>Spec.lean</code> (for instance, writing an unintended edge condition on <code>0</code> or an empty list), the kernel will happily certify a valid proof of the wrong specification. Independent spec audits, held-out private specifications, and Stage 2 cross-checks remain non-negotiable.</li>
+<li><strong>Trusted Computing Base (TCB) Scope:</strong> Single-kernel <code>--trust=0</code> still trusts the pinned <code>Lean 4.36.0</code> kernel binary and the Rust verifier binary itself. Pinning SHA-256 digests prevents silent tampering, while our optional Multi-Kernel Paranoid track reduces single-implementation kernel risk by exporting proof terms to independent typecheckers.</li>
+<li><strong>Host OS Containment Boundary:</strong> <code>env_clear()</code>, <code>/usr/bin/prlimit</code>, <code>O_NOFOLLOW</code>, and process-group <code>killpg</code> harden resource limits and block elaboration-time escapes in user space, but they are not a substitute for container or microVM isolation when executing arbitrary untrusted native binaries.</li>
+</ol>
+<p>Formal verification is not magic—it is a disciplined, multi-stage engineering sieve. Combined with bare-silicon hardware gates (<a href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/">Dossier #01</a> and <a href="https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/">Dossier #02</a>), this 7-stage Pure-Rust verifier gives autonomous systems a mathematical floor they can neither edit nor bluff past.</p>
+<hr/>
+<p><em>Built at <strong>NoHuman Lab</strong> — Independent Systems, GPU Kernel &amp; Formal Verification Research. Read <a href="https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/">Dossier #02 (1.01 PF/s Hopper SM90 NVFP4 MoE)</a>, <a href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/">Dossier #01 ($0.14 H100 → H200 Trap)</a>, or browse <a href="https://nohumanlab.com/posts/">All Research Dossiers</a>. We do not predict the future. We author it.</em></p>
+      <div class="chronicle-actions">
+        <a class="btn-primary" href="/posts/">All Research Dossiers →</a>
+        <a class="btn-secondary" href="/chronicle/">Read Origin Chronicle (4 min) →</a>
+        <a class="btn-secondary" href="/">Return to Interactive Home →</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-compact">
+        <div class="footer-brand">
+          <span class="brand-mark" aria-hidden="true"><img class="brand-logo brand-logo-light" src="/assets/brand/logo-light.webp" alt="" width="24" height="24" decoding="async"/><img class="brand-logo brand-logo-dark" src="/assets/brand/logo-dark.webp" alt="" width="24" height="24" decoding="async"/></span>
+          <strong>NoHuman Lab</strong>
+          <span>· Rust + WASM · SHA-256 Sealed · Apache-2.0</span>
+        </div>
+        <div class="footer-links">
+          <a href="/chronicle/">Origin</a>
+          <a href="/posts/">Research (EN)</a>
+          <a href="/th/posts/">คลังวิจัย (TH)</a>
+          <a href="/security/">Security</a>
+          <a href="/.well-known/security.txt">security.txt</a>
+          <a href="https://apex.nohumanlab.com" target="_blank" rel="noopener noreferrer">APEX ↗</a>
+          <a href="https://www.linkedin.com/company/nohumanlab" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="/feed.xml">RSS</a>
+          <a href="mailto:hello@nohumanlab.com">hello@nohumanlab.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
