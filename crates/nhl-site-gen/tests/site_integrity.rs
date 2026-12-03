@@ -40,6 +40,7 @@ fn test_01_enterprise_pages_wasm_woff2_png_and_strict_csp() -> TestResult {
         "feed.xml",
         "llms.txt",
         "llms-full.txt",
+        nhl_site_gen::ssot::INDEXNOW_KEY_FILE,
         "index.md",
         "th/index.md",
         "chronicle/index.md",
