@@ -126,6 +126,8 @@ fn test_seo_geo_llms_markdown_schema_and_horizons_visibility() -> TestResult {
             "Missing footer llms.txt link in {html_rel}"
         );
         assert!(html.contains("\"@type\":\"ResearchOrganization\""), "Missing ResearchOrganization in {html_rel}");
+        assert!(html.contains("\"addressLocality\":\"Bangkok\""), "Missing Bangkok addressLocality in {html_rel}");
+        assert!(html.contains("\"addressCountry\":\"TH\""), "Missing TH addressCountry in {html_rel}");
         assert!(html.contains("\"@type\":\"WebSite\""), "Missing WebSite in {html_rel}");
         assert!(html.contains("\"disambiguatingDescription\":"), "Missing disambiguatingDescription in {html_rel}");
         assert!(html.contains("\"knowsAbout\":["), "Missing knowsAbout in {html_rel}");
@@ -146,6 +148,58 @@ fn test_seo_geo_llms_markdown_schema_and_horizons_visibility() -> TestResult {
     // 3. Validate Thai Home semantic <h1> and zero static `hidden` on Horizons panels.
     let en_home = read_utf8(&root.join("index.html"))?;
     let th_home = read_utf8(&root.join("th/index.html"))?;
+    let en_chr = read_utf8(&root.join("chronicle/index.html"))?;
+    let th_chr = read_utf8(&root.join("th/chronicle/index.html"))?;
+    let en_md = read_utf8(&root.join("index.md"))?;
+    let th_md = read_utf8(&root.join("th/index.md"))?;
+    let en_chr_md = read_utf8(&root.join("chronicle/index.md"))?;
+    let th_chr_md = read_utf8(&root.join("th/chronicle/index.md"))?;
+    let llms_check = read_utf8(&root.join("llms.txt"))?;
+    let llms_full_check = read_utf8(&root.join("llms-full.txt"))?;
+    for (label, doc) in [
+        ("index.html", &en_home),
+        ("chronicle/index.html", &en_chr),
+        ("index.md", &en_md),
+        ("chronicle/index.md", &en_chr_md),
+        ("llms.txt", &llms_check),
+        ("llms-full.txt", &llms_full_check),
+    ] {
+        assert!(doc.contains(nhl_site_gen::ssot::LAB_LOCATION_EN), "Missing LAB_LOCATION_EN in {label}");
+        assert!(doc.contains("Split-Trust Reality Engine"), "Missing Split-Trust Reality Engine in {label}");
+        assert!(doc.contains("Rehoboam"), "Missing Rehoboam in {label}");
+        assert!(doc.contains("1 · 6 · 1"), "Missing 1 · 6 · 1 topology in {label}");
+    }
+    for (label, doc) in [
+        ("th/index.html", &th_home),
+        ("th/chronicle/index.html", &th_chr),
+        ("th/index.md", &th_md),
+        ("th/chronicle/index.md", &th_chr_md),
+        ("llms-full.txt", &llms_full_check),
+    ] {
+        assert!(doc.contains(nhl_site_gen::ssot::LAB_LOCATION_TH), "Missing LAB_LOCATION_TH in {label}");
+        assert!(doc.contains("Split-Trust Reality Engine"), "Missing Split-Trust Reality Engine in {label}");
+        assert!(doc.contains("Rehoboam"), "Missing Rehoboam in {label}");
+        assert!(doc.contains("1 · 6 · 1"), "Missing 1 · 6 · 1 topology in {label}");
+    }
+    for (label, doc) in [("index.html", &en_home), ("th/index.html", &th_home), ("chronicle/index.html", &en_chr), ("th/chronicle/index.html", &th_chr)] {
+        assert!(doc.contains(nhl_site_gen::ssot::FOOTER_TAGLINE), "Missing FOOTER_TAGLINE in {label}");
+    }
+    for (label, doc) in [("chronicle/index.html", &en_chr), ("th/chronicle/index.html", &th_chr)] {
+        assert!(doc.contains("id=\"why-nohuman\""), "Missing #why-nohuman anchor in {label}");
+        assert!(doc.contains("href=\"#why-nohuman\""), "Missing #why-nohuman TOC link in {label}");
+    }
+    for (label, doc) in [
+        ("chronicle/index.html", &en_chr),
+        ("th/chronicle/index.html", &th_chr),
+        ("chronicle/index.md", &en_chr_md),
+        ("th/chronicle/index.md", &th_chr_md),
+    ] {
+        assert!(doc.contains("226–230"), "Missing Articles 226–230 reference in {label}");
+        assert!(
+            doc.to_ascii_lowercase().contains("fail-closed"),
+            "Missing fail-closed continuity invariant in {label}"
+        );
+    }
     assert!(en_home.contains("<h1 class=\"hero-display\""));
     assert!(th_home.contains("<h1 class=\"hero-sub-motto\">เราไม่ได้ทำนายอนาคต"));
     assert_eq!(th_home.matches("<h1 ").count() + th_home.matches("<h1>").count(), 1);

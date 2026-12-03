@@ -1,9 +1,9 @@
-<!-- Canonical: https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/ | Language: en | Updated: 2026-12-03 -->
+<!-- Canonical: https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/ | Language: en | Updated: 2026-12-04 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/
 - **Alternate Language:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/
 - **Published:** 2026-12-03
-- **Updated:** 2026-12-03
+- **Updated:** 2026-12-04
 
 # Stopping Lean 4 Proof Hacking: Inside Our 7-Stage Fail-Closed Pure-Rust `--trust=0` Verifier
 

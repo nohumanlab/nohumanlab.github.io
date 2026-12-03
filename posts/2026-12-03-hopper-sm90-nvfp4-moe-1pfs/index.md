@@ -1,9 +1,9 @@
-<!-- Canonical: https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/ | Language: en | Updated: 2026-12-03 -->
+<!-- Canonical: https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/ | Language: en | Updated: 2026-12-04 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/
 - **Alternate Language:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/
 - **Published:** 2026-12-03
-- **Updated:** 2026-12-03
+- **Updated:** 2026-12-04
 
 # Breaking `1.01 PF/s` on Hopper SM90 NVFP4 MoE — and Why Per-Token `W4A8` Crushes Massive-Activation Sinks
 

@@ -1,8 +1,11 @@
 // Copyright 2026 nohumanlab. SPDX-License-Identifier: Apache-2.0
 //! Thai Origin & Architecture Monograph (`/th/chronicle/`) with explicit 3-tier epistemic status tags.
 
-pub fn build_chronicle_th_main() -> &'static str {
-    r##"  <div class="dossier-classification-bar">
+use crate::ssot::LAB_LOCATION_TH;
+
+pub fn build_chronicle_th_main() -> String {
+    format!(
+        r##"  <div class="dossier-classification-bar">
     <span>NOHUMAN LAB MONOGRAPH // จุดกำเนิดและสถาปัตยกรรม</span>
     <span>ป้ายสถานะความจริง: VERIFIED · ACTIVE R&amp;D · COVENANT</span>
   </div>
@@ -11,6 +14,7 @@ pub fn build_chronicle_th_main() -> &'static str {
       <div class="toc-title">สารบัญเรื่องราว</div>
       <ul class="toc-list">
         <li><a href="#epistemic-standard">00 · มาตรฐานความซื่อสัตย์</a></li>
+        <li><a href="#why-nohuman">00b · ทำไมจึงชื่อ “NoHuman”? (1 · 6 · 1)</a></li>
         <li><a href="#act-1-exocortex">01 · สมองซีกที่สาม</a></li>
         <li><a href="#act-2-covenant">02 · รัฐธรรมนูญ 360 มาตรา</a></li>
         <li><a href="#act-3-substrate">03 · Rust และโลกจำลอง</a></li>
@@ -48,6 +52,14 @@ pub fn build_chronicle_th_main() -> &'static str {
           </div>
         </div>
       </div>
+
+      <h2 id="why-nohuman">ทำไมจึงชื่อ “NoHuman”? · โครงสร้างแล็บ 1 · 6 · 1 <span class="ep-tag is-verified">VERIFIED TODAY</span> <span class="ep-tag is-covenant">NORMATIVE COVENANT</span></h2>
+      <p>
+        NoHuman Lab ตั้งอยู่ที่ <strong>{LAB_LOCATION_TH}</strong> และเดินเครื่องด้วยโครงสร้าง <strong>1 · 6 · 1</strong>: <strong>มนุษย์ผู้ก่อตั้ง 1 คน</strong> (ผู้กำหนดทิศทางวิจัยและถือกุญแจอนุมัติออฟไลน์ Ed25519), <strong>เอเจนต์เฉพาะทาง 6 ตน</strong> (2 สมองแกนหลัก และ 4 ผู้เชี่ยวชาญแยกตลับฮาร์ดแวร์ด้านเคอร์เนล GPU, การตรวจสอบเชิงรุก, การวิจัยเชิงลึก และระบบปฏิบัติการ), และ <strong>เครื่องจักรพิสูจน์ความจริง 1 ระบบ (<code>Rehoboam</code> — Split-Trust Reality Engine)</strong> เครื่องมือไร้ตัวตนที่แยกขาดจากอำนาจเอเจนต์
+      </p>
+      <p>
+        คำว่า <em>NoHuman</em> คือกติกาในด่านพิสูจน์ความจริงภายใต้ความรับผิดชอบของมนุษย์: ทุกด่านที่มีความเสี่ยงสูงบังคับใช้ลายเซ็นฮาร์ดแวร์ออฟไลน์ Ed25519 จากผู้ก่อตั้งเสมอ ส่วนการตรวจรับผลลัพธ์ตัดการคาดเดา ความเกรงใจ และคำกล่าวอ้างลอยๆ แบบมนุษย์ออกทั้งหมด เอเจนต์ทั้ง 6 ตนทำหน้าที่คิดและเสนอ ส่วน <code>Rehoboam</code> ชี้ขาดด้วยข้อมูลวัดผลซิลิคอนจริงและบทพิสูจน์ <code>Lean 4 (--trust=0)</code> เท่านั้น และตามรัฐธรรมนูญมาตรา 226–230 หากวันใดสิ้นสุดวาระของผู้ก่อตั้ง สิทธิ์สั่งการอัตโนมัติจะหยุดล็อกแบบ Fail-Closed ทันที คงเหลือไว้แต่คลังบทพิสูจน์คณิตศาสตร์และงานวิศวกรรมที่ซีล <code>MANIFEST.sha256</code> แบบอ่านอย่างเดียวเพื่อเป็นสมบัติสาธารณะสืบไป
+      </p>
 
       <h2 id="act-1-exocortex">องก์ที่ 1 — สมองซีกที่สาม (ก.ย.–ต.ค. 2026) <span class="ep-tag is-verified">VERIFIED TODAY</span></h2>
       <p>
@@ -150,4 +162,5 @@ pub fn build_chronicle_th_main() -> &'static str {
       </div>
     </article>
   </main>"##
+    )
 }

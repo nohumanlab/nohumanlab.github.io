@@ -10,7 +10,7 @@ use crate::ssot::{
     html_text_with_nbsp, BENCH_H200_PROOF, BENCH_LEAN_PROVED_PCT, BENCH_MOE_LAT_CUT_PCT,
     BENCH_SCOPE_MOE, BENCH_SCOPE_VRAM_M, BENCH_SM90_TAG, BENCH_SPEC_GAIN_PCT, BENCH_SPEEDUP_NUM,
     BENCH_UPSTREAM_TAG, BENCH_VRAM_CUT_ABS, BENCH_VRAM_CUT_PCT, BENCH_VRAM_TAG, BIF_TH,
-    GITHUB_ORG_URL, SECTORS_TH, WASM_ASSET_PATH,
+    GITHUB_ORG_URL, LAB_LOCATION_TH, SECTORS_TH, WASM_ASSET_PATH,
 };
 use crate::svg_assets::{
     gauge_3_svg, gauge_4_svg, GAUGE_1_SVG, GAUGE_2_SVG, SCHEMATIC_LOOP_SVG, SCHEMATIC_SIEVE_SVG,
@@ -32,11 +32,14 @@ pub(crate) fn build_home_th_main() -> String {
         r##"  <main id="main-content" class="page-shell">
     <section class="hero-grid" aria-label="ปรัชญาและเครื่องมือควบคุมผลลัพธ์">
       <div class="hero-copy">
-        <div class="eyebrow-quiet">NoHuman Lab · Bounded Recursive Self-Improvement</div>
+        <div class="eyebrow-quiet">NoHuman Lab · {LAB_LOCATION_TH} · Bounded Recursive Self-Improvement</div>
         <p class="hero-display" data-terminal-creed data-terminal-trigger="load" data-lead="We do not predict the future." data-strong="We author it." title="Click to replay terminal typing"><span class="creed-ghost"><span class="creed-prompt" aria-hidden="true">&gt; </span>We do not predict the future. <strong>We author it.</strong></span><span class="creed-live" aria-hidden="true"></span></p>
         <h1 class="hero-sub-motto">เราไม่ได้ทำนายอนาคต แต่เราเป็นผู้เขียน<span class="no-orphan">มันขึ้นมา</span></h1>
         <p class="hero-dek">
           ระบบวิวัฒน์โค้ดและเคอร์เนลอัตโนมัติภายใต้ด่านซิลิคอนจริงและ Lean 4 (--trust=0) ที่ AI แก้กติกาเองไม่ได้ — ทบต้นความเร็ว Hopper SM90 แตะ 1.01 PF/s และลดแรมชั่วคราว 39% <span class="no-orphan">โดยไม่หลอกผลตัวเอง</span>
+        </p>
+        <p class="hero-topology">
+          <strong>{LAB_LOCATION_TH} · โครงสร้างแล็บ 1 · 6 · 1:</strong> ขับเคลื่อนด้วย <strong>มนุษย์ผู้ก่อตั้ง 1 คน</strong> (ผู้กำหนดทิศทางวิจัยและถือกุญแจอนุมัติออฟไลน์ Ed25519), <strong>เอเจนต์เฉพาะทาง 6 ตน</strong> (2 สมองแกนหลัก + 4 ผู้เชี่ยวชาญแยกตลับฮาร์ดแวร์ด้านเคอร์เนล GPU, การตรวจสอบเชิงรุก, การวิจัยเชิงลึก และระบบปฏิบัติการ), และ <strong>เครื่องจักรพิสูจน์ความจริง 1 ระบบ (<code>Rehoboam</code> — Split-Trust Reality Engine)</strong> เครื่องมือไร้ตัวตนที่แยกขาดจากอำนาจเอเจนต์เพื่อชี้ขาดผลลัพธ์ด้วยซิลิคอนจริงและบทพิสูจน์ <span class="no-orphan"><code>Lean 4 (--trust=0)</code> เท่านั้น</span>
         </p>
         <div class="hero-actions">
           <a class="btn-primary" href="#research">ดูกรณีศึกษาจริง #01 ↓</a>

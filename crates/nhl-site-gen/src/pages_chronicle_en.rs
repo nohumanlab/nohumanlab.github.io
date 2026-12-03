@@ -1,8 +1,11 @@
 // Copyright 2026 nohumanlab. SPDX-License-Identifier: Apache-2.0
 //! English Origin & Architecture Monograph (`/chronicle/`) with explicit 3-tier epistemic status tags.
 
-pub fn build_chronicle_en_main() -> &'static str {
-    r##"  <div class="dossier-classification-bar">
+use crate::ssot::LAB_LOCATION_EN;
+
+pub fn build_chronicle_en_main() -> String {
+    format!(
+        r##"  <div class="dossier-classification-bar">
     <span>NOHUMAN LAB MONOGRAPH // ORIGIN &amp; ARCHITECTURE</span>
     <span>EPISTEMIC TAGS: VERIFIED · ACTIVE R&amp;D · COVENANT</span>
   </div>
@@ -11,6 +14,7 @@ pub fn build_chronicle_en_main() -> &'static str {
       <div class="toc-title">Origin Monograph</div>
       <ul class="toc-list">
         <li><a href="#epistemic-standard">00 · Epistemic Standard</a></li>
+        <li><a href="#why-nohuman">00b · Why “NoHuman”? (1 · 6 · 1)</a></li>
         <li><a href="#act-1-exocortex">01 · The Third Hemisphere</a></li>
         <li><a href="#act-2-covenant">02 · The 360-Article Covenant</a></li>
         <li><a href="#act-3-substrate">03 · Rust &amp; Simulated Worlds</a></li>
@@ -48,6 +52,14 @@ pub fn build_chronicle_en_main() -> &'static str {
           </div>
         </div>
       </div>
+
+      <h2 id="why-nohuman">Why “NoHuman”? · The 1 · 6 · 1 Lab <span class="ep-tag is-verified">VERIFIED TODAY</span> <span class="ep-tag is-covenant">NORMATIVE COVENANT</span></h2>
+      <p>
+        Engineered in <strong>{LAB_LOCATION_EN}</strong>, NoHuman Lab operates on a compact <strong>1 · 6 · 1</strong> topology: <strong>1 Human Principal</strong> setting research direction and holding offline Ed25519 approval keys, <strong>6 Sovereign Agents</strong> (2 core cortexes plus 4 hardware-isolated specialist cartridges across GPU kernels, adversarial QA, deep research, and host operations), and <strong>1 Split-Trust Reality Engine (<code>Rehoboam</code>)</strong> — a non-agentic deterministic instrument outside agent reach.
+      </p>
+      <p>
+        <em>NoHuman</em> defines our verification boundary under explicit human accountability: every high-risk gate requires offline Ed25519 sign-off from our human founder, while outcome verification permits zero human guesswork, zero sycophancy, and zero unverified claims. Six sovereign agents propose; <code>Rehoboam</code> arbitrates strictly through physical silicon telemetry and <code>Lean 4 (--trust=0)</code> kernels. Under Articles 226–230 of our 360-article charter, if the founder’s mandate ever ends, autonomous execution halts fail-closed while our verified proofs and <code>MANIFEST.sha256</code> artifacts remain sealed as a read-only public archive.
+      </p>
 
       <h2 id="act-1-exocortex">Act I — The Third Hemisphere (Sept–Oct 2026) <span class="ep-tag is-verified">VERIFIED TODAY</span></h2>
       <p>
@@ -150,4 +162,5 @@ pub fn build_chronicle_en_main() -> &'static str {
       </div>
     </article>
   </main>"##
+    )
 }

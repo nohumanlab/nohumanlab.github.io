@@ -1,17 +1,21 @@
 # Origin & Architectural Chronicle — From the Third Hemisphere to an Interstellar Covenant
 
-<!-- Canonical: https://nohumanlab.com/chronicle/ | Language: en | Updated: 2026-12-03 -->
+<!-- Canonical: https://nohumanlab.com/chronicle/ | Language: en | Updated: 2026-12-04 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/chronicle/
 - **Alternate Language:** https://nohumanlab.com/th/chronicle/
 - **Published:** 2026-11-25
-- **Updated:** 2026-12-03
+- **Updated:** 2026-12-04
 
 ## 00 · Epistemic Standard (Zero False-Green Disclosure)
 
 - **VERIFIED TODAY:** Measured on physical silicon or running daily in live tooling with deterministic tests.
 - **ACTIVE LAB R&D:** Validated on historical hardware archives in our lab; actively integrating into live multi-epoch loops.
 - **NORMATIVE COVENANT:** Long-horizon philosophical rules constraining how we engineer systems today — never a claim that present software is conscious or spaceborne.
+
+## 00b · Why “NoHuman”? · The 1 · 6 · 1 Lab (Bangkok, Thailand) [VERIFIED TODAY | NORMATIVE COVENANT]
+
+Engineered in Bangkok, Thailand, NoHuman Lab operates on a compact `1 · 6 · 1` topology: 1 Human Principal · 6 Sovereign Agents · 1 Split-Trust Reality Engine (Rehoboam) (2 core cortexes plus 4 hardware-isolated specialist cartridges across GPU kernels, adversarial QA, deep research, and host operations). *NoHuman* defines our verification boundary under explicit human accountability: every high-risk gate requires offline Ed25519 sign-off from our human founder, while outcome verification permits zero human guesswork, zero sycophancy, and zero unverified claims. Six sovereign agents propose; `Rehoboam` arbitrates strictly through physical silicon telemetry and `Lean 4 (--trust=0)` kernels. Under Articles 226–230 of our 360-article charter, if the founder’s mandate ever ends, autonomous execution halts fail-closed while our verified proofs and `MANIFEST.sha256` artifacts remain sealed as a read-only public archive.
 
 ## Act I — The Third Hemisphere (Sept–Oct 2026) [VERIFIED TODAY]
 
