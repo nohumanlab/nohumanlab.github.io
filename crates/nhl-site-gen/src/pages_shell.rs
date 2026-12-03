@@ -3,11 +3,11 @@
 
 use crate::geo_seo::build_json_ld_graph;
 use crate::markdown::html_escape;
+use crate::posts_catalog::{PostEntry, POSTS_INDEX_EN_PATH, POSTS_INDEX_TH_PATH};
 use crate::ssot::{
     nav_labels, render_brand_mark, SiteRoute, APEX_URL, BRAND_APPLE_TOUCH, BRAND_FAVICON_64,
     BRAND_LOGO_DARK, BRAND_LOGO_LIGHT, CANONICAL_ORIGIN, CONTACT_EMAIL, CSP_SUMMARY_DISPLAY,
-    FOOTER_TAGLINE, GITHUB_ORG_URL, LINKEDIN_COMPANY_URL, POST_PUBLISHED_DATE, SECURITY_EMAIL,
-    SITE_NAME,
+    FOOTER_TAGLINE, GITHUB_ORG_URL, LINKEDIN_COMPANY_URL, SECURITY_EMAIL, SITE_NAME,
 };
 
 pub struct PageMeta<'a> {
@@ -195,8 +195,8 @@ pub fn wrap_shell(meta: &PageMeta<'_>, main_html: &str) -> String {
         </div>
         <div class="footer-links">
           <a href="{chr_href}">{chr_label}</a>
-          <a href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/">Dossier (EN)</a>
-          <a href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/">Dossier (TH)</a>
+          <a href="{POSTS_INDEX_EN_PATH}">Research (EN)</a>
+          <a href="{POSTS_INDEX_TH_PATH}">คลังวิจัย (TH)</a>
           <a href="{sec_href}">{sec_label}</a>
           <a href="/.well-known/security.txt">security.txt</a>
           <a href="{APEX_URL}" target="_blank" rel="noopener noreferrer">APEX ↗</a>{linkedin_footer_link}
@@ -217,41 +217,58 @@ pub fn wrap_shell(meta: &PageMeta<'_>, main_html: &str) -> String {
 }
 
 pub fn build_reader_shell(
+    post: &PostEntry,
     article_html: &str,
     toc: &[(String, String)],
     lang: &str,
-    switch_href: &str,
 ) -> String {
-    let toc_title = if lang == "en" { "DOSSIER INDEX" } else { "สารบัญแฟ้มรายงาน" };
+    let is_en = lang == "en";
+    let toc_title = if is_en { "DOSSIER INDEX" } else { "สารบัญแฟ้มรายงาน" };
     let mut toc_items = String::new();
     for (sid, lbl) in toc {
         toc_items.push_str(&format!("<li><a href=\"#{sid}\">{}</a></li>\n", html_escape(lbl)));
     }
-    let switch_lbl = if lang == "en" {
+    let switch_href = if is_en {
+        post.route_th.canonical_path
+    } else {
+        post.route_en.canonical_path
+    };
+    let switch_lbl = if is_en {
         "อ่านฉบับภาษาไทย (TH) →"
     } else {
         "Read in English (EN) →"
     };
-    let banner_left = if lang == "en" {
-        "+ DOSSIER CLASSIFICATION // EMPIRICAL POSTMORTEM #2026-01"
+    let banner_left = if is_en {
+        post.banner_title_en
     } else {
-        "+ DOSSIER CLASSIFICATION // แฟ้มบันทึกพิสูจน์ผลเชิงประจักษ์ #2026-01"
+        post.banner_title_th
     };
-    let next_nav = if lang == "en" {
-        r##"      <div class="chronicle-actions">
-        <a class="btn-primary" href="/chronicle/">Read Origin Chronicle (4 min) →</a>
+    let banner_right = html_escape(post.banner_right);
+    let mut extra_meta = String::new();
+    for line in post.toc_meta_lines {
+        extra_meta.push_str(&format!("\n        <span>{}</span>", html_escape(line)));
+    }
+    let next_nav = if is_en {
+        format!(
+            r##"      <div class="chronicle-actions">
+        <a class="btn-primary" href="{POSTS_INDEX_EN_PATH}">All Research Dossiers →</a>
+        <a class="btn-secondary" href="/chronicle/">Read Origin Chronicle (4 min) →</a>
         <a class="btn-secondary" href="/">Return to Interactive Home →</a>
       </div>"##
+        )
     } else {
-        r##"      <div class="chronicle-actions">
-        <a class="btn-primary" href="/th/chronicle/">อ่านบันทึกจุดกำเนิดแล็บต่อ (4 นาที) →</a>
+        format!(
+            r##"      <div class="chronicle-actions">
+        <a class="btn-primary" href="{POSTS_INDEX_TH_PATH}">ดูคลังแฟ้มวิจัยทั้งหมด →</a>
+        <a class="btn-secondary" href="/th/chronicle/">อ่านบันทึกจุดกำเนิดแล็บต่อ (4 นาที) →</a>
         <a class="btn-secondary" href="/th/">กลับหน้าหลักแบบโต้ตอบ →</a>
       </div>"##
+        )
     };
     format!(
         r##"  <div class="dossier-classification-bar">
     <span>{banner_left}</span>
-    <span>[ SHA-256 IMMUTABLE PLANE · HARDWARE &amp; LEAN 4 VERIFIED ]</span>
+    <span>{banner_right}</span>
   </div>
   <main id="main-content" class="reader-shell">
     <aside class="toc-rail" aria-label="{toc_title}">
@@ -260,9 +277,7 @@ pub fn build_reader_shell(
         {toc_items}
       </ul>
       <div class="toc-meta">
-        <span>DATE: <time datetime="{POST_PUBLISHED_DATE}">{POST_PUBLISHED_DATE}</time></span>
-        <span>SILICON: H100 &amp; H200 SXM</span>
-        <span>AXIOM KERNEL: LEAN 4.36 (--trust=0)</span>
+        <span>DATE: <time datetime="{pub_date}">{pub_date}</time></span>{extra_meta}
         <a class="toc-switch-link" href="{switch_href}">{switch_lbl}</a>
       </div>
     </aside>
@@ -270,7 +285,8 @@ pub fn build_reader_shell(
 {article_html}
 {next_nav}
     </article>
-  </main>"##
+  </main>"##,
+        pub_date = post.published_date,
     )
 }
 

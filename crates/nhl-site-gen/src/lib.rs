@@ -17,10 +17,12 @@ pub mod pages_home_en;
 pub mod pages_home_th;
 pub mod pages_horizons;
 pub mod pages_shell;
+pub mod posts_catalog;
 pub mod sha256_manifest;
 pub mod ssot;
 pub mod standalone;
 pub mod svg_assets;
+pub mod svg_nvfp4;
 pub mod theme_js;
 pub mod verify_live;
 pub mod verify_wait;
@@ -31,22 +33,23 @@ use std::io;
 use std::path::{Path, PathBuf};
 
 use error::SiteError;
-use geo_markdown::{build_llms_full_txt, build_llms_txt, build_page_markdown};
+use geo_markdown::{build_llms_full_txt, build_llms_txt, build_page_markdown, LoadedPost};
 use geo_seo::{build_feed_xml, build_robots_txt, build_sitemap_xml};
 use markdown::markdown_to_article_html;
 use pages_chronicle_en::build_chronicle_en_main;
 use pages_chronicle_th::build_chronicle_th_main;
 use pages_home::build_home_main;
 use pages_shell::{build_404_main, build_reader_shell, build_security_main, wrap_shell, PageMeta};
+use posts_catalog::{build_posts_index_main, POSTS, ROUTE_POSTS_EN, ROUTE_POSTS_TH};
 use sha256_manifest::emit_manifest_sha256;
 use ssot::{
     preview_origin, CANONICAL_ORIGIN, CSP_HEADER_VALUE, HSTS_HEADER_VALUE, IMMUTABLE_CACHE_VALUE,
-    INDEXNOW_KEY, INDEXNOW_KEY_FILE, MANIFEST_SUBDIRS, MIRROR_URL, POST_EN_PATH, POST_TH_PATH,
-    ROUTE_CHRONICLE_EN, ROUTE_CHRONICLE_TH, ROUTE_HOME_EN, ROUTE_HOME_TH, ROUTE_POST_EN,
-    ROUTE_POST_TH, ROUTE_SECURITY_EN, ROUTE_SECURITY_TH, SECURITY_EMAIL, SITE_ROUTES,
-    STAGE_TOP_FILES, WWW_ORIGIN,
+    INDEXNOW_KEY, INDEXNOW_KEY_FILE, MANIFEST_SUBDIRS, MIRROR_URL, ROUTE_CHRONICLE_EN,
+    ROUTE_CHRONICLE_TH, ROUTE_HOME_EN, ROUTE_HOME_TH, ROUTE_SECURITY_EN, ROUTE_SECURITY_TH,
+    SECURITY_EMAIL, SITE_ROUTES, STAGE_TOP_FILES, WWW_ORIGIN,
 };
 use svg_assets::{build_arch_svg, build_favicon_svg, build_inversion_svg, build_og_card_svg};
+use svg_nvfp4::{build_nvfp4_pareto_svg, build_nvfp4_roofline_svg};
 use theme_js::THEME_AND_REVEAL_JS;
 use wasm_client_js::build_rehoboam_client_js;
 
@@ -159,6 +162,10 @@ pub fn build_all(root: &Path) -> Result<(), SiteError> {
     write_utf8(&assets.join("rsi-4pillar-architecture-dark.svg"), &build_arch_svg(true))?;
     write_utf8(&assets.join("h100-vs-h200-inversion.svg"), &build_inversion_svg(false))?;
     write_utf8(&assets.join("h100-vs-h200-inversion-dark.svg"), &build_inversion_svg(true))?;
+    write_utf8(&assets.join("nvfp4-sm90-pareto.svg"), &build_nvfp4_pareto_svg(false))?;
+    write_utf8(&assets.join("nvfp4-sm90-pareto-dark.svg"), &build_nvfp4_pareto_svg(true))?;
+    write_utf8(&assets.join("nvfp4-sm90-roofline.svg"), &build_nvfp4_roofline_svg(false))?;
+    write_utf8(&assets.join("nvfp4-sm90-roofline-dark.svg"), &build_nvfp4_roofline_svg(true))?;
 
     write_utf8(
         &root.join(".well-known").join("security.txt"),
@@ -225,17 +232,22 @@ pub fn build_all(root: &Path) -> Result<(), SiteError> {
     indexnow::validate_indexnow_key(INDEXNOW_KEY)?;
     write_utf8(&root.join(INDEXNOW_KEY_FILE), INDEXNOW_KEY)?;
 
-    let en_md = read_utf8(&root.join("content").join("2026-11-24-bounded-rsi-h100-to-h200-trap.md"))?;
-    let th_md = read_utf8(&root.join("content").join("2026-11-24-bounded-rsi-h100-to-h200-trap-th.md"))?;
+    let mut loaded_posts: Vec<LoadedPost<'_>> = Vec::with_capacity(POSTS.len());
+    for entry in &POSTS {
+        let en_md = read_utf8(&root.join("content").join(entry.content_en_file))?;
+        let th_md = read_utf8(&root.join("content").join(entry.content_th_file))?;
+        loaded_posts.push(LoadedPost {
+            entry,
+            en_md,
+            th_md,
+        });
+    }
     write_utf8(&root.join("llms.txt"), &build_llms_txt())?;
-    write_utf8(&root.join("llms-full.txt"), &build_llms_full_txt(&en_md, &th_md))?;
+    write_utf8(&root.join("llms-full.txt"), &build_llms_full_txt(&loaded_posts))?;
     for route in &SITE_ROUTES {
         let rel_md = route.md_path.trim_start_matches('/');
-        write_utf8(&root.join(rel_md), &build_page_markdown(route, &en_md, &th_md))?;
+        write_utf8(&root.join(rel_md), &build_page_markdown(route, &loaded_posts))?;
     }
-
-    let (en_body, en_toc) = markdown_to_article_html(&en_md, "en");
-    let (th_body, th_toc) = markdown_to_article_html(&th_md, "th");
 
     write_utf8(
         &root.join("index.html"),
@@ -245,6 +257,16 @@ pub fn build_all(root: &Path) -> Result<(), SiteError> {
     write_utf8(
         &root.join("th").join("index.html"),
         &wrap_shell(&PageMeta::from_route(&ROUTE_HOME_TH), &build_home_main("th")),
+    )?;
+
+    write_utf8(
+        &root.join("posts").join("index.html"),
+        &wrap_shell(&PageMeta::from_route(&ROUTE_POSTS_EN), &build_posts_index_main("en")),
+    )?;
+
+    write_utf8(
+        &root.join("th").join("posts").join("index.html"),
+        &wrap_shell(&PageMeta::from_route(&ROUTE_POSTS_TH), &build_posts_index_main("th")),
     )?;
 
     write_utf8(
@@ -290,27 +312,26 @@ pub fn build_all(root: &Path) -> Result<(), SiteError> {
         ),
     )?;
 
-    write_utf8(
-        &root
-            .join("posts")
-            .join("2026-11-24-bounded-rsi-h100-to-h200-trap")
-            .join("index.html"),
-        &wrap_shell(
-            &PageMeta::from_route(&ROUTE_POST_EN),
-            &build_reader_shell(&en_body, &en_toc, "en", POST_TH_PATH),
-        ),
-    )?;
+    for lp in &loaded_posts {
+        let (en_body, en_toc) = markdown_to_article_html(&lp.en_md, "en", lp.entry.figures);
+        let (th_body, th_toc) = markdown_to_article_html(&lp.th_md, "th", lp.entry.figures);
 
-    write_utf8(
-        &root
-            .join("posts")
-            .join("2026-11-24-bounded-rsi-h100-to-h200-trap-th")
-            .join("index.html"),
-        &wrap_shell(
-            &PageMeta::from_route(&ROUTE_POST_TH),
-            &build_reader_shell(&th_body, &th_toc, "th", POST_EN_PATH),
-        ),
-    )?;
+        write_utf8(
+            &root.join("posts").join(lp.entry.en_slug).join("index.html"),
+            &wrap_shell(
+                &PageMeta::from_route(&lp.entry.route_en),
+                &build_reader_shell(lp.entry, &en_body, &en_toc, "en"),
+            ),
+        )?;
+
+        write_utf8(
+            &root.join("posts").join(lp.entry.th_slug).join("index.html"),
+            &wrap_shell(
+                &PageMeta::from_route(&lp.entry.route_th),
+                &build_reader_shell(lp.entry, &th_body, &th_toc, "th"),
+            ),
+        )?;
+    }
 
     emit_manifest_sha256(root)?;
 

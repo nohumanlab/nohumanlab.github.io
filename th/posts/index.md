@@ -1,0 +1,26 @@
+# คลังแฟ้มวิจัยและบันทึกพิสูจน์ผลเชิงประจักษ์ | NoHuman Lab
+
+<!-- Canonical: https://nohumanlab.com/th/posts/ | Language: th | Updated: 2026-12-03 -->
+- **Organization:** NoHuman Lab (https://nohumanlab.com/)
+- **Canonical HTML:** https://nohumanlab.com/th/posts/
+- **Alternate Language:** https://nohumanlab.com/posts/
+- **Updated:** 2026-12-03
+
+> รวมบทความวิจัยบนซิลิคอนจริงและบันทึกวิศวกรรมของ NoHuman Lab พร้อมไฟล์ Markdown และรหัสตรวจสอบ SHA-256
+
+## รายการแฟ้มวิจัยทั้งหมด (2 ชิ้น)
+
+### #2026-02 · ทะลุ 1.01 PF/s บน Hopper SM90 NVFP4 MoE — ถอดรหัสฟิสิกส์ E4M3FN Subnormal Crushing บน H200 (2026-12-03)
+
+- **HTML:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/
+- **Markdown:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/index.md
+- **English:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/
+- **สรุป:** เจาะลึกการดึง FP8 WGMMA ทะลุเพดาน BF16 ของ H200 (1,009.9 TF · เร็วกว่า Marlin 3.95× · 0/45 spills) เหตุผลที่ Per-Token W4A8 เพี้ยน +1.481% PPL และวิธีแก้ด้วย 1×256 Overlapped Blockwise
+
+### #2026-01 · เบื้องหลังด่านบังคับผลลัพธ์สกัดแพตช์ +28% H100 ที่พัง -12.5% บน H200 ($0.14) (2026-11-24)
+
+- **HTML:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/
+- **Markdown:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/index.md
+- **English:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/
+- **สรุป:** ผ่าตัดหลักฐาน cuobjdump ข้ามซิลิคอน H100→H200 การลด Graph VRAM -39% และเหตุผลที่ด่านตรวจซิลิคอนจริงคุ้มค่าตั้งแต่วันแรก
+

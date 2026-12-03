@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#ffffff"/>
+  <title>1.01 PF/s Hopper SM90 NVFP4 MoE &amp; E4M3FN Sink Physics | NoHuman Lab</title>
+  <meta name="description" content="How our warp-specialized Hopper SM90 NVFP4 MoE kernel hit 1,009.9 TFLOP/s (0/45 spills) and why 1×256 blockwise W4A8 rescues E4M3FN sink drift."/>
+  <link rel="canonical" href="https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/"/>
+  <link rel="alternate" hreflang="en" href="https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/"/>
+  <link rel="alternate" hreflang="th" href="https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/"/>
+  <link rel="alternate" hreflang="x-default" href="https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/"/>
+  <link rel="alternate" type="text/markdown" href="/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/index.md"/>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/brand/favicon-64.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png"/>
+  <link rel="alternate" type="application/atom+xml" title="NoHuman Lab Research Feed" href="/feed.xml"/>
+  <meta property="og:site_name" content="NoHuman Lab"/>
+  <meta property="og:title" content="1.01 PF/s Hopper SM90 NVFP4 MoE &amp; E4M3FN Sink Physics | NoHuman Lab"/>
+  <meta property="og:description" content="How our warp-specialized Hopper SM90 NVFP4 MoE kernel hit 1,009.9 TFLOP/s (0/45 spills) and why 1×256 blockwise W4A8 rescues E4M3FN sink drift."/>
+  <meta property="og:type" content="article"/>
+  <meta property="article:published_time" content="2026-12-03T00:00:00Z"/>
+  <meta property="og:url" content="https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/"/>
+  <meta property="og:locale" content="en_US"/>
+  <meta property="og:locale:alternate" content="th_TH"/>
+  <meta property="og:image" content="https://nohumanlab.com/assets/og-card.png"/>
+  <meta property="og:image:alt" content="NoHuman Lab — We do not predict the future. We author it. Outcome-enforcing AI architecture."/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="1.01 PF/s Hopper SM90 NVFP4 MoE &amp; E4M3FN Sink Physics | NoHuman Lab"/>
+  <meta name="twitter:description" content="How our warp-specialized Hopper SM90 NVFP4 MoE kernel hit 1,009.9 TFLOP/s (0/45 spills) and why 1×256 blockwise W4A8 rescues E4M3FN sink drift."/>
+  <meta name="twitter:image" content="https://nohumanlab.com/assets/og-card.png"/>
+  <meta name="twitter:image:alt" content="NoHuman Lab — We do not predict the future. We author it. Outcome-enforcing AI architecture."/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ResearchOrganization","@id":"https://nohumanlab.com/#organization","name":"NoHuman Lab","alternateName":["nohumanlab","nohumanlab.com"],"url":"https://nohumanlab.com/","logo":{"@type":"ImageObject","url":"https://nohumanlab.com/assets/brand/logo-mark-512.png","width":512,"height":512},"description":"Independent AI systems and formal verification research lab (nohumanlab.com) engineering Bounded Recursive Self-Improvement, Hopper SM90 GPU kernels, Pure-Std Rust verifiers, and Lean 4 (--trust=0) proofs.","disambiguatingDescription":"Independent AI systems and formal verification research lab (nohumanlab.com) engineering Bounded Recursive Self-Improvement, Hopper SM90 GPU kernels, Pure-Std Rust verifiers, and Lean 4 (--trust=0) proofs.","knowsAbout":["Bounded Recursive Self-Improvement","NVIDIA Hopper SM90 CUDA Kernels","NVFP4 Mixture-of-Experts Optimization","Lean 4 Formal Verification","Pure-Std Rust Systems Engineering","Split-Trust Evaluation Verifiers","Simulated Pre-Flight Worlds","Cryptographic Hash-Chained Memory"],"email":"mailto:hello@nohumanlab.com","contactPoint":[{"@type":"ContactPoint","contactType":"research inquiries","email":"hello@nohumanlab.com","availableLanguage":["en","th"]},{"@type":"ContactPoint","contactType":"security","email":"security@nohumanlab.com","url":"https://nohumanlab.com/.well-known/security.txt","availableLanguage":["en","th"]}],"sameAs":["https://github.com/nohumanlab","https://www.linkedin.com/company/nohumanlab"]},{"@type":"WebSite","@id":"https://nohumanlab.com/#website","url":"https://nohumanlab.com/","name":"NoHuman Lab","alternateName":"nohumanlab.com","inLanguage":["en","th"],"publisher":{"@id":"https://nohumanlab.com/#organization"}},{"@type":"TechArticle","@id":"https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/#article","headline":"1.01 PF/s Hopper SM90 NVFP4 MoE \u0026 E4M3FN Sink Physics | NoHuman Lab","description":"How our warp-specialized Hopper SM90 NVFP4 MoE kernel hit 1,009.9 TFLOP/s (0/45 spills) and why 1×256 blockwise W4A8 rescues E4M3FN sink drift.","inLanguage":"en","datePublished":"2026-12-03","dateModified":"2026-12-03","url":"https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/","mainEntityOfPage":{"@type":"WebPage","@id":"https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/"},"isPartOf":{"@id":"https://nohumanlab.com/#website"},"image":{"@type":"ImageObject","url":"https://nohumanlab.com/assets/og-card.png","width":1200,"height":630},"author":{"@id":"https://nohumanlab.com/#organization"},"publisher":{"@id":"https://nohumanlab.com/#organization"},"about":["Bounded Recursive Self-Improvement","NVIDIA Hopper SM90 CUDA Kernels","NVFP4 Mixture-of-Experts Optimization","Lean 4 Formal Verification","Pure-Std Rust Systems Engineering","Split-Trust Evaluation Verifiers","Simulated Pre-Flight Worlds","Cryptographic Hash-Chained Memory"],"keywords":"Bounded Recursive Self-Improvement, NVIDIA Hopper SM90 CUDA Kernels, NVFP4 Mixture-of-Experts Optimization, Lean 4 Formal Verification, Pure-Std Rust Systems Engineering, Split-Trust Evaluation Verifiers, Simulated Pre-Flight Worlds, Cryptographic Hash-Chained Memory","breadcrumb":{"@id":"https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nohumanlab.com/"},{"@type":"ListItem","position":2,"name":"Research Dossiers","item":"https://nohumanlab.com/posts/"},{"@type":"ListItem","position":3,"name":"1.01 PF/s Hopper SM90 NVFP4 MoE","item":"https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/"}]}]}</script>
+  <link rel="preload" href="/assets/fonts/instrument-serif-latin-400.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="stylesheet" href="/style.css"/>
+  <script src="/assets/js/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true"><img class="brand-logo brand-logo-light" src="/assets/brand/logo-light.webp" alt="" width="28" height="28" decoding="async"/><img class="brand-logo brand-logo-dark" src="/assets/brand/logo-dark.webp" alt="" width="28" height="28" decoding="async"/></span>
+        <span>NoHuman Lab</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#capabilities">How It Works</a>
+        <a href="/#research">Case Study</a>
+        <a href="/#vision">Vision</a>
+        <a href="/chronicle/">Origin</a>
+        <a href="/security/">Security</a>
+      </nav>
+      <div class="nav-controls">
+        <a class="pill-btn" href="/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/">TH ภาษาไทย</a>
+        <button id="theme-toggle" class="pill-btn" type="button" aria-pressed="false" aria-label="Switch light or dark theme">◐ Theme</button>
+        <a class="pill-btn" href="https://github.com/nohumanlab" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="dossier-classification-bar">
+    <span>+ DOSSIER CLASSIFICATION // SILICON MONOGRAPH #2026-02</span>
+    <span>[ 1× H200 SXM · 1,009.9 TFLOP/s · 0/45 PTXAS SPILLS ]</span>
+  </div>
+  <main id="main-content" class="reader-shell">
+    <aside class="toc-rail" aria-label="DOSSIER INDEX">
+      <div class="toc-title">DOSSIER INDEX</div>
+      <ul class="toc-list">
+        <li><a href="#1-the-hopper-nvfp4-gap-leaving-3-4-of-silicon-peak-on-the-table">1. The Hopper NVFP4 Gap: Leaving 3×–4× of Silicon Peak on the Table</a></li>
+<li><a href="#2-the-verified-1-nvidia-h200-sxm-4-point-pareto-frontier">2. The Verified 1× NVIDIA H200 SXM 4-Point Pareto Frontier</a></li>
+<li><a href="#3-first-principles-physics-why-per-token-w4a8-crushes-massive-activation-sinks">3. First-Principles Physics: Why Per-Token W4A8 Crushes Massive-Activation Sinks</a></li>
+<li><a href="#4-warp-specialized-sm90a-engineering-zero-register-spills-overlapped-1-256-blockwise">4. Warp-Specialized SM90a Engineering: Zero Register Spills &amp; Overlapped 1×256 Blockwise</a></li>
+<li><a href="#5-end-to-end-qwen3-30b-a3b-nvfp4-proof-6-144-real-experts">5. End-to-End Qwen3-30B-A3B-NVFP4 Proof (6,144 Real Experts)</a></li>
+<li><a href="#6-radical-honesty-when-to-choose-each-mode-and-hardware-scope">6. Radical Honesty: When to Choose Each Mode (and Hardware Scope)</a></li>
+
+      </ul>
+      <div class="toc-meta">
+        <span>DATE: <time datetime="2026-12-03">2026-12-03</time></span>
+        <span>SILICON: 1× NVIDIA H200 SXM (SM90a)</span>
+        <span>PTXAS AUDIT: 0/45 SPILLS · 0 WARNINGS</span>
+        <span>CHECKPOINT: Qwen3-30B-A3B-NVFP4 (6,144 Experts)</span>
+        <a class="toc-switch-link" href="/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/">อ่านฉบับภาษาไทย (TH) →</a>
+      </div>
+    </aside>
+    <article class="prose">
+<h1>Breaking <code>1.01 PF/s</code> on Hopper SM90 NVFP4 MoE — and Why Per-Token <code>W4A8</code> Crushes Massive-Activation Sinks</h1>
+<p><strong>By NoHuman Lab</strong> · December 3, 2026 · <a href="https://nohumanlab.com">nohumanlab.com</a> · <a href="https://github.com/nohumanlab">github.com/nohumanlab</a> · <a href="https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/">ภาษาไทย (TH)</a> · <a href="https://nohumanlab.com/posts/">All Research Dossiers</a></p>
+<p><em>Hopper (<code>H100</code> / <code>H200</code>) has no native FP4 Tensor Cores, leaving stock <code>NVFP4</code> Mixture-of-Experts serving trapped on Marlin <code>W4A16</code> at <code>255.8 TFLOP/s</code>. Here is how our warp-specialized <code>SM90a</code> <code>W4A8</code> <code>WGMMA</code> kernel broke <code>1,009.9 TFLOP/s</code> (<code>1.01 PF/s</code>, surpassing H200&#x27;s <code>989.4 TF</code> dense BF16 peak) with <code>0/45</code> register spills—why our real-weight accuracy gate still flagged its <code>+1.481%</code> perplexity drift—and how overlapped <code>1×256</code> blockwise scaling resolved the E4M3FN subnormal crushing trap.</em></p>
+<hr/>
+<h2 id="1-the-hopper-nvfp4-gap-leaving-3-4-of-silicon-peak-on-the-table">1. The Hopper NVFP4 Gap: Leaving <code>3×–4×</code> of Silicon Peak on the Table</h2>
+<p>NVIDIA ModelOpt <code>NVFP4</code> Mixture-of-Experts checkpoints—such as <code>nvidia/Qwen3-30B-A3B-NVFP4</code> (<code>48</code> MoE layers × <code>128</code> experts = <code>6,144</code> FP4 experts) and <code>DeepSeek</code> / <code>Mixtral</code>-class sparse models—pack weights down to 4-bit micro-scaled <code>E2M1</code> blocks (<code>16</code> elements per <code>E4M3FN</code> scale factor plus a per-tensor FP32 <code>s2</code> scale).</p>
+<p>On Blackwell (<code>SM100</code>, <code>B200</code>), native <code>tcgen05</code> FP4 Tensor Cores execute those weights directly. On <strong>Hopper (<code>SM90a</code>, <code>H100</code> / <code>H200</code>)</strong>, native FP4 Tensor Cores do not exist. Stock serving engines fall back to <strong>Marlin <code>W4A16</code></strong>, dequantizing weights into <code>BF16</code> and running against Hopper&#x27;s <code>989.4 TFLOP/s</code> BF16 ceiling:</p>
+<ul>
+<li><strong>Marlin <code>W4A16</code> on <code>1× NVIDIA H200 SXM</code> (<code>EP=1 Dense M=8192</code>, <code>H=4096</code>, <code>I=4096</code>, <code>top_k=8</code>, <code>E_local=32</code>):</strong> <code>25,785 µs</code> → <strong><code>255.8 TFLOP/s</code></strong>.</li>
+<li><strong>Hopper <code>H200 SXM</code> FP8 Tensor Core peak:</strong> <strong><code>1,978.8 TFLOP/s</code></strong> (<code>2×</code> BF16 dense peak across <code>132</code> SMs and <code>4.8 TB/s</code> HBM3e).</li>
+</ul>
+<p>Between Marlin&#x27;s <code>255.8 TF</code> and Hopper&#x27;s <code>1,978.8 TF</code> FP8 peak sits a massive engineering gap. Bridging it cleanly requires answering two tightly coupled questions:</p>
+<ol>
+<li><strong>Silicon Efficiency:</strong> Can a warp-specialized <code>SM90a</code> <code>TMA</code> + <code>WGMMA</code> Grouped MoE kernel dequantize <code>NVFP4</code> weights directly into <code>FP8 E4M3FN</code> operand registers (<code>W4A8</code>) with <strong>zero register spills</strong> across every compiled template?</li>
+<li><strong>Numerical Physics:</strong> When activations are quantized dynamically to <code>FP8 E4M3FN</code>, what happens when a real LLM emits <strong>massive-activation outlier spikes</strong> (<code>x[:, 0] ≈ 8,192.0</code>) alongside normal channels (<code>std ≈ 0.05</code>)?</li>
+</ol>
+<p>Our bounded evolution loop (<code>Gen 2 → Gen 3 → Gen 4</code>) answered both on bare <code>NVIDIA H200 SXM</code> silicon—and proved why celebrating peak TFLOP/s without a real-weight accuracy gate ships silent model degradation.</p>
+<hr/>
+<h2 id="2-the-verified-1-nvidia-h200-sxm-4-point-pareto-frontier">2. The Verified <code>1× NVIDIA H200 SXM</code> 4-Point Pareto Frontier</h2>
+<figure class="diagram" data-reveal><img class="svg-light" src="/assets/nvfp4-sm90-pareto.svg" width="820" height="340" decoding="async" alt="Figure 1 — Hopper SM90 NVFP4 MoE Pareto Frontier (1× H200 SXM): Effective TFLOP/s vs. Real-Weight Qwen3-30B-A3B-NVFP4 PPL Delta."/><img class="svg-dark" src="/assets/nvfp4-sm90-pareto-dark.svg" width="820" height="340" decoding="async" alt="Figure 1 — Hopper SM90 NVFP4 MoE Pareto Frontier (1× H200 SXM): Effective TFLOP/s vs. Real-Weight Qwen3-30B-A3B-NVFP4 PPL Delta."/><figcaption>Figure 1 — Hopper SM90 NVFP4 MoE Pareto Frontier (1× H200 SXM): Effective TFLOP/s vs. Real-Weight Qwen3-30B-A3B-NVFP4 PPL Delta.</figcaption></figure>
+<p>All measurements below were captured on a single <code>NVIDIA H200 SXM</code> (<code>132</code> SMs, <code>141 GB</code> HBM3e, <code>4.8 TB/s</code>) inside CUDA Graphs (<code>5</code> warmup runs, <code>15</code> replay iterations, <code>5</code> median repetitions; <code>5</code> replay iterations at dense <code>EP=1 M=8192</code>). Kernel geometry is <code>H = 4096</code>, <code>I = 4096</code>, <code>top_k = 8</code>, <code>E_local = 32</code> (<code>EP=8</code> global <code>E = 256</code>; <code>EP=1</code> dense <code>E = 32</code>, <code>65,536</code> routed token-expert pairs, <code>6.597 TFLOP</code> exact GEMM1+GEMM2 work). End-to-end serving accuracy and throughput were measured on real <code>nvidia/Qwen3-30B-A3B-NVFP4</code> weights (<code>6,144</code> NVFP4 experts, <code>4,224</code> scored perplexity tokens, <code>4,232</code>-token batched prefill).</p>
+<div class="table-scroll-hint" aria-hidden="true">← Swipe table horizontally to inspect all 11 columns →</div><div class="table-wrap"><table><thead><tr><th>Mode</th><th>PTXAS Spills / Warn</th><th><code>EP=8 M=512</code></th><th><code>EP=8 M=2048</code></th><th><code>EP=8 M=4096</code></th><th><code>EP=8 M=8192</code></th><th><code>EP=1 M=8192</code></th><th><code>8192×</code> Sink <code>rel_l2</code></th><th><code>Qwen3</code> PPL Δ</th><th><code>Qwen3</code> Prefill</th><th><code>Qwen3</code> GSM8K</th></tr></thead><tbody><tr><td><strong>Marlin <code>W4A16</code></strong></td><td>—</td><td><code>499.7 µs</code></td><td><code>1,175.2 µs</code></td><td><code>1,849.9 µs</code></td><td><code>3,421.7 µs</code></td><td><code>25,785 µs</code> (<code>255.8 TF</code>)</td><td><code>0.0000</code></td><td><code>+0.000%</code> (<code>19.2634</code>)</td><td><code>27,827 tok/s</code> (<code>1.00×</code>)</td><td><code>8/8</code> (<code>7.68s</code>)</td></tr><tr><td><strong>SM90 <code>W4A16</code></strong> (<code>MIN_M=0</code>)</td><td><code>0/45</code> · <code>0</code></td><td><code>503.0 µs</code></td><td><code>807.7 µs</code></td><td><code>1,032.7 µs</code></td><td><code>1,522.0 µs</code></td><td><code>10,440 µs</code> (<code>631.9 TF</code>)</td><td><code>0.0000</code></td><td><strong><code>+0.030%</code></strong> (<code>19.3239</code>)</td><td><code>33,095 tok/s</code> (<code>1.18×</code>)</td><td><code>8/8</code> (<code>1.99s</code>)</td></tr><tr><td><strong><code>v14.1</code> <code>1×128</code> Blockwise</strong></td><td><code>0/45</code> · <code>0</code></td><td><code>650.2 µs</code></td><td><code>771.4 µs</code></td><td><code>1,113.1 µs</code></td><td><code>1,763.5 µs</code></td><td><code>11,394 µs</code> (<code>579.0 TF</code>)</td><td><strong><code>0.0768</code></strong></td><td><strong><code>+0.108%</code></strong> (<code>19.3131</code>)</td><td><code>31,324 tok/s</code> (<code>1.12×</code>)</td><td><code>8/8</code> (<code>2.22s</code>)</td></tr><tr><td><strong><code>v14.2</code> <code>1×256</code> Overlapped (Default)</strong></td><td><strong><code>0/45</code> · <code>0</code></strong></td><td><strong><code>473.5 µs</code></strong></td><td><strong><code>729.6 µs</code></strong></td><td><strong><code>981.5 µs</code></strong></td><td><code>1,646.0 µs</code></td><td><strong><code>10,931 µs</code> (<code>603.5 TF</code>)</strong></td><td><strong><code>0.0925</code></strong></td><td><strong><code>+0.774%</code></strong> (<code>19.4126</code>)</td><td><strong><code>32,315 tok/s</code> (<code>1.16×</code>)</strong></td><td><strong><code>8/8</code> (<code>1.95s</code>)</strong></td></tr><tr><td><strong><code>v14</code> Per-Token <code>W4A8</code></strong> (<code>BLK=0</code>)</td><td><strong><code>0/45</code> · <code>0</code></strong></td><td><strong><code>470.7 µs</code></strong></td><td><strong><code>587.5 µs</code></strong></td><td><strong><code>715.5 µs</code></strong></td><td><strong><code>1,067.5 µs</code> (<code>774.0 TF</code>)</strong></td><td><strong><code>6,532.6 µs</code> (<code>1,009.9 TF</code>)</strong></td><td><code>0.2958</code></td><td><code>+1.481%</code> (<code>19.5488</code>)</td><td><strong><code>34,286 tok/s</code> (<code>1.23×</code>)</strong></td><td><strong><code>8/8</code> (<code>1.73s</code>)</strong></td></tr></tbody></table></div>
+<p>Three headline numbers jump out immediately:</p>
+<ol>
+<li><strong><code>v14</code> Per-Token <code>W4A8</code> reached <code>1,009.9 TFLOP/s</code> (<code>1.01 PF/s</code>, <code>3.95×</code> Marlin)</strong> on a single H200 SXM, crossing H200&#x27;s theoretical dense BF16 peak (<code>989.4 TF</code>) on real grouped-MoE execution (<code>EP=1 M=8192</code>) and reaching <code>774.0 TF</code> (<code>3.21×</code> Marlin) under sparse <code>EP=8 M=8192</code>.</li>
+<li><strong>Our Split-Trust Real-Weight Gate Flagged <code>v14</code> Immediately:</strong> Despite passing <code>8/8</code> GSM8K in <code>1.73s</code> (<code>4.44×</code> faster than Marlin&#x27;s <code>7.68s</code>), <code>v14</code> Per-Token drifted <strong><code>+1.481%</code> perplexity</strong> on <code>Qwen3-30B-A3B-NVFP4</code>—exceeding our strict <strong><code>&lt;= 1.0%</code> production accuracy ceiling</strong>.</li>
+<li><strong>Every Single Compiled Template Passed <code>0 / 45</code> PTXAS Register Spills:</strong> Cold JIT compilation completed in <strong><code>35.11s</code></strong> with <strong><code>0</code> compiler warnings</strong> and <strong><code>0</code> spill stores / <code>0</code> spill loads</strong> across all <code>45</code> emitted <code>sm_90a</code> entry points.</li>
+</ol>
+<hr/>
+<h2 id="3-first-principles-physics-why-per-token-w4a8-crushes-massive-activation-sinks">3. First-Principles Physics: Why Per-Token <code>W4A8</code> Crushes Massive-Activation Sinks</h2>
+<p>Why did a kernel running bitwise-clean <code>W4A8</code> matrix math suddenly lose <code>+1.481%</code> perplexity on real <code>Qwen3-30B-A3B-NVFP4</code> weights when synthetic unit tests with Gaussian inputs <code>N(0, 1)</code> looked almost lossless?</p>
+<p>Because modern LLMs do not have Gaussian activations. Attention-sink tokens routinely carry <strong>massive-activation outlier spikes</strong> in a handful of channels (<code>x[:, 0] ≈ 8,192.0</code>) whose weight columns lie near the null space (<code>W[:, 0] ≈ 0</code>), while the remaining <code>4,095</code> signal-bearing channels live at <code>std ≈ 0.05</code>.</p>
+<p>Now compute what happens under <strong>symmetric per-token <code>FP8 E4M3FN</code> quantization</strong> (<code>bias = 7</code>, no <code>Inf</code>, <code>0x7F = NaN</code>, max finite magnitude <code>E4M3FN_MAX = 448.0</code>, smallest positive subnormal <code>2^-9 = 1/512</code>):</p>
+<blockquote class="chronicle-quote">Per-token scale: <code>scale = amax / 448.0 = 8192.0 / 448.0 = 18.285714</code>. Minimum non-zero E4M3FN subnormal step: <code>2^-9 × scale = 18.285714 / 512 = 0.035714</code> — <code>71%</code> of an entire standard deviation (<code>0.05</code>) of the real signal channels!</blockquote>
+<p>Every normal activation value below <code>0.01786</code> is <strong>crushed to exact zero</strong>, and every surviving channel is quantized onto a handful of coarse subnormal rungs. Even worse, inside Hopper&#x27;s FP8 <code>wgmma.mma_async</code> tensor instruction, internal K-dimension accumulation uses a <strong>14-bit mantissa (<code>FP22</code>)</strong> before promoting to FP32 registers—compounding quantization error across a <code>4096</code>-wide hidden reduction.</p>
+<p>You can reproduce the exact E4M3FN subnormal crushing math in <code>&lt; 2 seconds</code> on any CPU with pure Python:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy>Copy</button><pre><code class="language-python">E4M3FN_MAX = 448.0
+sink_val, std = 8192.0, 0.05
+pertok_scale = sink_val / E4M3FN_MAX        # 18.285714
+min_subnormal_step = pertok_scale * (2**-9) # 0.035714 (~0.71 * std!)</code></pre></div>
+<p>Running our deterministic 1D E4M3FN codebook simulation (<code>H = 4096</code>, <code>x[:, 0] = 8192.0</code>, <code>x[:, 1:] ~ N(0, 0.05^2)</code>) exposes the exact scaling physics before touching a GPU:</p>
+<div class="table-scroll-hint" aria-hidden="true">← Swipe table horizontally to inspect all 7 columns →</div><div class="table-wrap"><table><thead><tr><th>Quantization Granularity</th><th>Isolated 1D <code>cos</code></th><th>Isolated 1D <code>rel_l2</code></th><th>Error Reduction (1D)</th><th>Live H200 Full Kernel <code>cos</code></th><th>Live H200 Full Kernel <code>rel_l2</code></th><th>Live Error Reduction</th></tr></thead><tbody><tr><td><strong>Per-Token (<code>1×4096</code>)</strong></td><td><code>0.979439</code></td><td><code>0.20603</code></td><td><code>1.00×</code></td><td><code>0.958126</code></td><td><code>0.29577</code></td><td><code>1.00×</code></td></tr><tr><td><strong><code>v14.2</code> Blockwise (<code>1×256</code>)</strong></td><td><strong><code>0.998365</code></strong></td><td><strong><code>0.05722</code></strong></td><td><strong><code>3.60×</code> lower</strong></td><td><strong><code>0.995714</code></strong></td><td><strong><code>0.09252</code></strong></td><td><strong><code>3.20×</code> lower</strong></td></tr><tr><td><strong><code>v14.1</code> Blockwise (<code>1×128</code>)</strong></td><td><strong><code>0.999022</code></strong></td><td><strong><code>0.04424</code></strong></td><td><strong><code>4.66×</code> lower</strong></td><td>—</td><td><strong><code>0.07680</code></strong></td><td><strong><code>3.85×</code> lower</strong></td></tr></tbody></table></div>
+<p>Partitioning the <code>4,096</code>-channel row into <code>1×256</code> blocks traps the <code>8,192.0</code> spike inside <strong>1 block out of 16</strong>, leaving the other <strong><code>93.75%</code> of channels (<code>3,840</code> dimensions)</strong> free to use tight local E4M3FN scales with zero subnormal collapse.</p>
+<hr/>
+<h2 id="4-warp-specialized-sm90a-engineering-zero-register-spills-overlapped-1-256-blockwise">4. Warp-Specialized <code>SM90a</code> Engineering: Zero Register Spills &amp; Overlapped <code>1×256</code> Blockwise</h2>
+<figure class="diagram" data-reveal><img class="svg-light" src="/assets/nvfp4-sm90-roofline.svg" width="820" height="330" decoding="async" alt="Figure 2 — Sustained Effective TFLOP/s Across EP=8 &amp; EP=1 Batch Regimes on H200 SXM (0/45 PTXAS Register Spills), Surpassing H200 Dense BF16 Peak (989.4 TF)."/><img class="svg-dark" src="/assets/nvfp4-sm90-roofline-dark.svg" width="820" height="330" decoding="async" alt="Figure 2 — Sustained Effective TFLOP/s Across EP=8 &amp; EP=1 Batch Regimes on H200 SXM (0/45 PTXAS Register Spills), Surpassing H200 Dense BF16 Peak (989.4 TF)."/><figcaption>Figure 2 — Sustained Effective TFLOP/s Across EP=8 &amp; EP=1 Batch Regimes on H200 SXM (0/45 PTXAS Register Spills), Surpassing H200 Dense BF16 Peak (989.4 TF).</figcaption></figure>
+<p>Knowing that blockwise <code>FP8</code> rescues accuracy is only half the problem. Naive blockwise scaling forces an FP32 promotion (<code>final_acc += block_scale * acc</code>) every <code>K = 128</code> elements—stalling Hopper&#x27;s <code>WGMMA</code> pipeline and blowing past the <code>255</code>-register-per-thread hardware cliff into local-memory register spills.</p>
+<p>We solved both bottlenecks simultaneously across <code>Gen 2 → Gen 4</code>:</p>
+<ol>
+<li><strong>Strict Producer/Consumer Warp-Specialization Register Split:</strong> Dedicating a thin TMA producer warp group capped at <strong><code>24</code> registers</strong> (<code>producer_reg_cap = 24</code>) frees the SM register file so consumer MMA warp groups operate cleanly up to <strong><code>240</code> registers</strong> (<code>consumer_reg_cap = 240</code>) with zero spill traffic.</li>
+<li><strong>Double-Buffered Operand &amp; Accumulator Pipeline (<code>0 / 45</code> Spills):</strong> Pairing double-buffered <code>a_buf0</code> / <code>a_buf1</code> shared-memory stages with <code>acc[64]</code> inner WGMMA accumulators and <code>final_acc[64]</code> FP32 promoted accumulators lets <code>v14.2</code> (<code>1×256</code> blockwise) double the K-interval between FP32 promotions relative to <code>v14.1</code> (<code>1×128</code>), overlapping FP32 promotion with the next TMA load and <code>WGMMA</code> issue.</li>
+<li><strong>Fail-Closed PTXAS Audit Gate:</strong> Every kernel build parses <code>nvcc -Xptxas -v</code> output across all <code>45</code> compiled <code>sm_90a</code> kernel reports and fails closed if <strong>any</strong> entry reports <code>spill stores &gt; 0</code>, <code>spill loads &gt; 0</code>, or compiler warnings <code>&gt; 0</code>.</li>
+</ol>
+<p>That single architectural difference (<code>1×256</code> overlapped vs <code>1×128</code>) is why <strong><code>v14.2</code> beats <code>SM90 W4A16</code> across the entire real-world <code>EP=8 M=512..4096</code> serving curve</strong>:</p>
+<ul>
+<li><code>EP=8 M=512</code>: <strong><code>473.5 µs</code></strong> vs <code>503.0 µs</code> (<code>SM90 W4A16</code>) and <code>650.2 µs</code> (<code>v14.1 1×128</code>)</li>
+<li><code>EP=8 M=2048</code>: <strong><code>729.6 µs</code></strong> vs <code>807.7 µs</code> (<code>SM90 W4A16</code>) and <code>771.4 µs</code> (<code>v14.1 1×128</code>)</li>
+<li><code>EP=8 M=4096</code>: <strong><code>981.5 µs</code></strong> vs <code>1,032.7 µs</code> (<code>SM90 W4A16</code>) and <code>1,113.1 µs</code> (<code>v14.1 1×128</code>)</li>
+</ul>
+<hr/>
+<h2 id="5-end-to-end-qwen3-30b-a3b-nvfp4-proof-6-144-real-experts">5. End-to-End <code>Qwen3-30B-A3B-NVFP4</code> Proof (<code>6,144</code> Real Experts)</h2>
+<p>Microbenchmarks can hide framework overhead, routing jitter, or weight-scale mismatches. We verified all five arms end-to-end inside <code>sglang.Engine</code> on <code>nvidia/Qwen3-30B-A3B-NVFP4</code> (<code>tp_size=1</code>, <code>quantization=&quot;modelopt_fp4&quot;</code>, <code>context_length=4096</code>, <code>chunked_prefill_size=8192</code>, <code>cuda_graph_bs=[1, 2, 4, 8]</code>, <code>disable_radix_cache=True</code>):</p>
+<ul>
+<li><strong>Identical Memory Footprint (<code>17.05 GB</code> vs <code>17.06 GB</code> Marlin):</strong> Zero extra weight VRAM overhead across all <code>6,144</code> NVFP4 experts.</li>
+<li><strong><code>SM90 W4A16</code> (<code>Gen 2</code>):</strong> <code>33,095 tok/s</code> prefill (<strong><code>1.18×</code></strong> Marlin), <strong><code>+0.030%</code> PPL Δ</strong> (<code>19.3239</code> vs <code>19.2634</code>), <strong><code>8/8</code> GSM8K in <code>1.99s</code></strong> (<code>3.86×</code> faster than Marlin&#x27;s <code>7.68s</code>).</li>
+<li><strong><code>v14.2</code> <code>1×256</code> Overlapped (<code>Gen 4</code>, Default):</strong> <code>32,315 tok/s</code> prefill (<strong><code>1.16×</code></strong> Marlin), <strong><code>+0.774%</code> PPL Δ</strong> (<code>19.4126</code>, passing our <code>&lt;= 1.0%</code> real-weight gate cleanly), <strong><code>8/8</code> GSM8K in <code>1.95s</code></strong> (<strong><code>3.94×</code></strong> faster than Marlin).</li>
+<li><strong><code>v14</code> Per-Token <code>W4A8</code> (<code>Gen 3</code>):</strong> <code>34,286 tok/s</code> prefill (<strong><code>1.23×</code></strong> Marlin), <strong><code>8/8</code> GSM8K in <code>1.73s</code></strong> (<code>4.44×</code> faster), but <strong><code>+1.481%</code> PPL Δ</strong> (<code>19.5488</code>), intentionally kept opt-in behind an explicit environment flag rather than forced as default.</li>
+</ul>
+<p>Notice a crucial serving lesson in those numbers: <strong>all four <code>SM90</code> arms cut GSM8K wall-clock latency by <code>3.46×–4.44×</code></strong> (<code>7.68s → 1.73s–2.22s</code>) because our fused <code>SM90</code> MoE path removes the severe Marlin decode/graph overhead across <code>48</code> layers!</p>
+<hr/>
+<h2 id="6-radical-honesty-when-to-choose-each-mode-and-hardware-scope">6. Radical Honesty: When to Choose Each Mode (and Hardware Scope)</h2>
+<p>No single kernel mode wins every workload. Rather than hiding trade-offs behind a cherry-picked bar chart, our serving switchboard exposes the exact Pareto frontier cleanly:</p>
+<ol>
+<li><strong>Choose <code>SM90 W4A16</code> (<code>SGLANG_SM90_NVFP4_W4A8_MIN_M=0</code>)</strong> when your priority is <strong>near-exact BF16 activation fidelity (<code>+0.030%</code> PPL Δ)</strong> on sensitive reasoning/code workloads—you still get <strong><code>2.47×</code> kernel throughput</strong> (<code>631.9 TF</code>), <strong><code>1.18×</code> Qwen3 prefill</strong>, and <strong><code>3.86×</code> faster GSM8K</strong> at <code>1.000×</code> VRAM.</li>
+<li><strong>Choose <code>v14.2</code> <code>1×256</code> Overlapped Blockwise (<code>SGLANG_SM90_NVFP4_W4A8_BLOCKWISE=1</code>, Default)</strong> for <strong>balanced production <code>EP=8</code> serving</strong>: passes the <code>&lt;= 1.0%</code> real-weight PPL gate (<code>+0.774%</code>), cuts <code>8192×</code> sink error <strong><code>3.20×</code></strong> vs per-token, beats <code>W4A16</code> across <code>EP=8 M=512..4096</code>, and delivers <strong><code>3.94×</code> GSM8K speedup</strong>.</li>
+<li><strong>Choose <code>v14</code> Per-Token <code>W4A8</code> (<code>SGLANG_SM90_NVFP4_W4A8_BLOCKWISE=0</code>)</strong> strictly for <strong>throughput-first batch prefill or synthetic pipelines</strong> (<code>1,009.9 TFLOP/s</code> / <code>1.01 PF/s</code>, <code>3.95×</code> Marlin, <code>1.23×</code> E2E prefill) where <code>+1.48%</code> perplexity drift is explicitly budgeted and validated on your downstream eval suite.</li>
+<li><strong>Explicit Hardware Scope (<code>SM90</code> Only):</strong> These kernels are engineered specifically for <strong>NVIDIA Hopper <code>SM90</code> (<code>H100</code> / <code>H200</code>)</strong>, where native FP4 Tensor Cores do not exist. On <strong>Blackwell (<code>SM100</code>, <code>B200</code>)</strong>, you should dispatch to native <code>tcgen05</code> FP4 instructions instead.</li>
+</ol>
+<hr/>
+<p><em>Built at <strong>NoHuman Lab</strong> — Independent Systems, GPU Kernel &amp; Formal Verification Research. Read <a href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/">Dossier #01 ($0.14 H100 → H200 Trap)</a> or browse <a href="https://nohumanlab.com/posts/">All Research Dossiers</a>. We do not predict the future. We author it.</em></p>
+      <div class="chronicle-actions">
+        <a class="btn-primary" href="/posts/">All Research Dossiers →</a>
+        <a class="btn-secondary" href="/chronicle/">Read Origin Chronicle (4 min) →</a>
+        <a class="btn-secondary" href="/">Return to Interactive Home →</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-compact">
+        <div class="footer-brand">
+          <span class="brand-mark" aria-hidden="true"><img class="brand-logo brand-logo-light" src="/assets/brand/logo-light.webp" alt="" width="24" height="24" decoding="async"/><img class="brand-logo brand-logo-dark" src="/assets/brand/logo-dark.webp" alt="" width="24" height="24" decoding="async"/></span>
+          <strong>NoHuman Lab</strong>
+          <span>· Rust + WASM · SHA-256 Sealed · Apache-2.0</span>
+        </div>
+        <div class="footer-links">
+          <a href="/chronicle/">Origin</a>
+          <a href="/posts/">Research (EN)</a>
+          <a href="/th/posts/">คลังวิจัย (TH)</a>
+          <a href="/security/">Security</a>
+          <a href="/.well-known/security.txt">security.txt</a>
+          <a href="https://apex.nohumanlab.com" target="_blank" rel="noopener noreferrer">APEX ↗</a>
+          <a href="https://www.linkedin.com/company/nohumanlab" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="/feed.xml">RSS</a>
+          <a href="mailto:hello@nohumanlab.com">hello@nohumanlab.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

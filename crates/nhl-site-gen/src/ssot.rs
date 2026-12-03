@@ -3,6 +3,15 @@
 //! interactive instrument specifications, and shared brand markup.
 
 use crate::markdown::html_escape;
+use crate::posts_catalog::{
+    POST_01, POST_02, ROUTE_POSTS_EN, ROUTE_POSTS_TH,
+};
+
+pub use crate::posts_catalog::{
+    POSTS_INDEX_EN_PATH, POSTS_INDEX_TH_PATH, POST_01_EN_PATH as POST_EN_PATH,
+    POST_01_PUBLISHED_DATE as POST_PUBLISHED_DATE, POST_01_TH_PATH as POST_TH_PATH,
+    POST_02_EN_PATH, POST_02_PUBLISHED_DATE, POST_02_TH_PATH,
+};
 
 pub const CANONICAL_ORIGIN: &str = "https://nohumanlab.com";
 pub const WWW_ORIGIN: &str = "https://www.nohumanlab.com";
@@ -25,10 +34,6 @@ pub const FOOTER_TAGLINE: &str = "· Rust + WASM · SHA-256 Sealed · Apache-2.0
 
 pub const SITE_LASTMOD_DATE: &str = "2026-12-03";
 pub const CHRONICLE_PUBLISHED_DATE: &str = "2026-11-25";
-pub const POST_PUBLISHED_DATE: &str = "2026-11-24";
-
-pub const POST_EN_PATH: &str = "/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/";
-pub const POST_TH_PATH: &str = "/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/";
 
 pub const ENTITY_ALTERNATE_NAMES: [&str; 2] = ["nohumanlab", "nohumanlab.com"];
 pub const ENTITY_DISAMBIGUATION_EN: &str = "Independent AI systems and formal verification research lab (nohumanlab.com) engineering Bounded Recursive Self-Improvement, Hopper SM90 GPU kernels, Pure-Std Rust verifiers, and Lean 4 (--trust=0) proofs.";
@@ -164,49 +169,22 @@ pub const ROUTE_SECURITY_TH: SiteRoute = SiteRoute {
     preload_serif: false,
 };
 
-pub const ROUTE_POST_EN: SiteRoute = SiteRoute {
-    canonical_path: POST_EN_PATH,
-    en_path: POST_EN_PATH,
-    th_path: POST_TH_PATH,
-    md_path: "/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/index.md",
-    lang: "en",
-    alt_lang_href: POST_TH_PATH,
-    alt_lang_label: "TH ภาษาไทย",
-    title: "Catching a +28% H100 to -12.5% H200 Trap for $0.14 | NoHuman Lab",
-    description: "Empirical postmortem of Bounded RSI: how our split-trust verifier caught a -12.5% H200 regression and 3 GiB leak behind a +28% H100 claim ($0.14).",
-    lastmod: SITE_LASTMOD_DATE,
-    published_date: Some(POST_PUBLISHED_DATE),
-    breadcrumb_label: "H100 -> H200 Empirical Postmortem",
-    include_rehoboam_js: false,
-    preload_serif: true,
-};
+pub const ROUTE_POST_EN: SiteRoute = POST_01.route_en;
+pub const ROUTE_POST_TH: SiteRoute = POST_01.route_th;
 
-pub const ROUTE_POST_TH: SiteRoute = SiteRoute {
-    canonical_path: POST_TH_PATH,
-    en_path: POST_EN_PATH,
-    th_path: POST_TH_PATH,
-    md_path: "/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/index.md",
-    lang: "th",
-    alt_lang_href: POST_EN_PATH,
-    alt_lang_label: "EN English",
-    title: "จับโป๊ะแพตช์ GPU +28% H100 ที่พัง -12.5% บน H200 ($0.14) | NoHuman Lab",
-    description: "บันทึกวิศวกรรม Bounded RSI: ด่านตรวจอิสระสกัดแพตช์ GPU +28% บน H100 หลังพบอาการช้าลง -12.5% และเมมรั่ว 3 GiB บน H200 ด้วยงบตรวจเพียง $0.14",
-    lastmod: SITE_LASTMOD_DATE,
-    published_date: Some(POST_PUBLISHED_DATE),
-    breadcrumb_label: "แฟ้มพิสูจน์ผล H100 -> H200 ($0.14)",
-    include_rehoboam_js: false,
-    preload_serif: false,
-};
-
-pub const SITE_ROUTES: [SiteRoute; 8] = [
+pub const SITE_ROUTES: [SiteRoute; 12] = [
     ROUTE_HOME_EN,
     ROUTE_HOME_TH,
+    ROUTE_POSTS_EN,
+    ROUTE_POSTS_TH,
     ROUTE_CHRONICLE_EN,
     ROUTE_CHRONICLE_TH,
     ROUTE_SECURITY_EN,
     ROUTE_SECURITY_TH,
-    ROUTE_POST_EN,
-    ROUTE_POST_TH,
+    POST_02.route_en,
+    POST_02.route_th,
+    POST_01.route_en,
+    POST_01.route_th,
 ];
 
 pub const STAGE_TOP_FILES: [&str; 10] = [

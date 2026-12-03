@@ -5,6 +5,7 @@ use crate::pages_home::{
     build_audit_receipt, build_bif_hud_html, build_rsi_trajectory_table, INVERSION_TWIN_HTML,
 };
 use crate::pages_horizons::build_horizons_section;
+use crate::posts_catalog::{build_home_dossier_strip, POST_02_TH_PATH};
 use crate::ssot::{
     html_text_with_nbsp, BENCH_H200_PROOF, BENCH_LEAN_PROVED_PCT, BENCH_MOE_LAT_CUT_PCT,
     BENCH_SCOPE_MOE, BENCH_SCOPE_VRAM_M, BENCH_SM90_TAG, BENCH_SPEC_GAIN_PCT, BENCH_SPEEDUP_NUM,
@@ -25,6 +26,7 @@ pub(crate) fn build_home_th_main() -> String {
     let s3_href = SECTORS_TH[2].href;
     let bif_hud_html = build_bif_hud_html(&BIF_TH);
     let rsi_trajectory_table = build_rsi_trajectory_table("th");
+    let dossier_strip = build_home_dossier_strip("th");
 
     format!(
         r##"  <main id="main-content" class="page-shell">
@@ -205,6 +207,7 @@ pub(crate) fn build_home_th_main() -> String {
           {audit_receipt}
         </div>
       </div>
+{dossier_strip}
     </section>
 
     <section id="open-source" class="open-section">
@@ -232,7 +235,7 @@ pub(crate) fn build_home_th_main() -> String {
             <td class="okc-name">hopper-nvfp4-moe-bench <span class="ep-tag is-verified">H200 SM90 · พิสูจน์แล้ว</span></td>
             <td class="okc-impact">เคอร์เนล NVFP4 MoE เร็วกว่า Marlin {BENCH_SPEEDUP_NUM}× · ลด Scratch VRAM {BENCH_VRAM_CUT_PCT}</td>
             <td class="okc-proof">{BENCH_H200_PROOF}</td>
-            <td><a class="pill-btn" href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/">แฟ้มพิสูจน์ →</a></td>
+            <td><a class="pill-btn" href="{POST_02_TH_PATH}">แฟ้ม #02 →</a></td>
           </tr>
           <tr>
             <td class="okc-idx">02</td>
@@ -259,8 +262,9 @@ pub(crate) fn build_home_th_main() -> String {
       <blockquote class="epigraph-quote reveal-d1" data-reveal data-terminal-creed data-terminal-trigger="view" data-lead="We do not predict the future." data-strong="We author it." title="Click to replay terminal typing"><span class="creed-ghost"><span class="creed-prompt" aria-hidden="true">&gt; </span>We do not predict the future. <strong>We author it.</strong></span><span class="creed-live" aria-hidden="true"></span></blockquote>
       <p class="epigraph-sub reveal-d2" data-reveal>เราไม่ได้ทำนายอนาคต แต่เราเป็นผู้เขียนมันขึ้นมา</p>
       <nav class="epigraph-next reveal-d3" data-reveal aria-label="อ่านบทความวิจัยและจุดกำเนิดแล็บต่อ">
-        <a class="btn-primary" href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/">อ่านกรณีศึกษา #01 ฉบับเต็ม (6 นาที) →</a>
-        <a class="btn-secondary" href="/th/chronicle/">อ่านบันทึกจุดกำเนิดแล็บ (4 นาที) →</a>
+        <a class="btn-primary" href="{POST_02_TH_PATH}">อ่านแฟ้ม #02: เคอร์เนล 1.01 PF/s NVFP4 (8 นาที) →</a>
+        <a class="btn-secondary" href="/th/posts/">คลังแฟ้มวิจัยทั้งหมด →</a>
+        <a class="btn-secondary" href="/th/chronicle/">บันทึกจุดกำเนิดแล็บ (4 นาที) →</a>
         <a class="btn-secondary" href="{GITHUB_ORG_URL}" target="_blank" rel="noopener noreferrer">ตรวจโค้ดบน GitHub ↗</a>
       </nav>
     </section>

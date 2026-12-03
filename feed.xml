@@ -8,6 +8,24 @@
   <id>https://nohumanlab.com/</id>
   <author><name>NoHuman Lab</name><uri>https://nohumanlab.com/</uri></author>
   <entry xml:lang="en">
+    <title>1.01 PF/s Hopper SM90 NVFP4 MoE &amp; E4M3FN Sink Physics | NoHuman Lab</title>
+    <link href="https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/" rel="alternate" type="text/html"/>
+    <link href="https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/index.md" rel="alternate" type="text/markdown"/>
+    <id>https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/</id>
+    <published>2026-12-03T00:00:00Z</published>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <summary>How our warp-specialized Hopper SM90 NVFP4 MoE kernel hit 1,009.9 TFLOP/s (0/45 spills) and why 1×256 blockwise W4A8 rescues E4M3FN sink drift.</summary>
+  </entry>
+  <entry xml:lang="th">
+    <title>ทะลุ 1.01 PF/s Hopper SM90 NVFP4 MoE &amp; ฟิสิกส์ E4M3FN | NoHuman Lab</title>
+    <link href="https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/" rel="alternate" type="text/html"/>
+    <link href="https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/index.md" rel="alternate" type="text/markdown"/>
+    <id>https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/</id>
+    <published>2026-12-03T00:00:00Z</published>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <summary>ถอดรหัสเคอร์เนล Hopper SM90 NVFP4 MoE ที่แตะ 1,009.9 TFLOP/s (0/45 spills) และเหตุผลที่ 1×256 Blockwise W4A8 แก้อาการ E4M3FN sink drift บน H200</summary>
+  </entry>
+  <entry xml:lang="en">
     <title>Origin &amp; Architectural Chronicle | NoHuman Lab</title>
     <link href="https://nohumanlab.com/chronicle/" rel="alternate" type="text/html"/>
     <link href="https://nohumanlab.com/chronicle/index.md" rel="alternate" type="text/markdown"/>
