@@ -15,7 +15,8 @@ use crate::error::SiteError;
 use crate::read_utf8;
 use crate::ssot::{
     BRAND_LOGO_LIGHT, CONTACT_EMAIL, CSP_FORBIDDEN_INLINE_TOKEN, CSP_REQUIRED_WASM_TOKEN,
-    FONT_PROBE_PATH, HORIZON_PROBE_PATH, SITE_NAME, WASM_ASSET_PATH,
+    FONT_PROBE_PATH, HORIZON_PROBE_PATH, INDEXNOW_KEY, INDEXNOW_KEY_FILE, SITE_NAME,
+    WASM_ASSET_PATH,
 };
 
 /// Pure deterministic header auditor for root HTML responses.
@@ -267,6 +268,30 @@ pub fn audit_llms_full_txt(body: &str) -> Vec<String> {
     issues
 }
 
+/// Pure deterministic auditor for `/<INDEXNOW_KEY>.txt` plain-text ownership key file.
+pub fn audit_indexnow_key_body(body: &str, expected_key: &str) -> Vec<String> {
+    let mut issues = Vec::new();
+    let lower = body.to_ascii_lowercase();
+    if lower.contains("<!doctype html>") || lower.contains("<html") {
+        issues.push(format!(
+            "IndexNow key file returned HTML instead of plain-text key ({expected_key}.txt)"
+        ));
+        return issues;
+    }
+    if body != expected_key {
+        if body.trim() == expected_key {
+            issues.push(format!(
+                "IndexNow key file contains unexpected leading/trailing whitespace ({expected_key}.txt)"
+            ));
+        } else {
+            issues.push(format!(
+                "IndexNow key file body mismatch (expected exact key '{expected_key}')"
+            ));
+        }
+    }
+    issues
+}
+
 /// Pure deterministic auditor checking that Cloudflare Email Obfuscation does not rewrite
 /// raw HTML contact links or inject `/cdn-cgi/scripts/.../email-decode.min.js`.
 pub fn audit_root_html_clean(body: &str) -> Vec<String> {
@@ -348,6 +373,12 @@ pub fn verify_live_origin(root: &Path, origin: &str) -> Result<(), SiteError> {
         Err(e) => all_issues.push(format!("Markdown mirror probe failed ({md_home_url}): {e}")),
     }
 
+    let indexnow_key_url = format!("{clean}/{INDEXNOW_KEY_FILE}");
+    match curl_fetch(&["-sS", "-f", "-L", "--max-time", "10", &indexnow_key_url]) {
+        Ok(kbody) => all_issues.extend(audit_indexnow_key_body(&kbody, INDEXNOW_KEY)),
+        Err(e) => all_issues.push(format!("IndexNow key probe failed ({indexnow_key_url}): {e}")),
+    }
+
     match curl_fetch(&["-sS", "-f", "-L", "--max-time", "10", &root_url]) {
         Ok(html_body) => all_issues.extend(audit_root_html_clean(&html_body)),
         Err(e) => all_issues.push(format!("Root HTML body probe failed ({root_url}): {e}")),
@@ -418,9 +449,9 @@ pub fn verify_live_origin(root: &Path, origin: &str) -> Result<(), SiteError> {
 #[cfg(test)]
 mod tests {
     use super::{
-        audit_404_response, audit_edge_headers, audit_immutable_asset_headers, audit_llms_full_txt,
-        audit_llms_txt, audit_robots_txt, audit_root_html_clean, audit_wasm_headers,
-        audit_www_redirect_headers,
+        audit_404_response, audit_edge_headers, audit_immutable_asset_headers,
+        audit_indexnow_key_body, audit_llms_full_txt, audit_llms_txt, audit_robots_txt,
+        audit_root_html_clean, audit_wasm_headers, audit_www_redirect_headers,
     };
 
     #[test]
@@ -501,5 +532,11 @@ content-security-policy: default-src 'self'; connect-src 'self' data:; img-src '
         assert!(audit_root_html_clean("<a href=\"mailto:hello@nohumanlab.com\">hello@nohumanlab.com</a>").is_empty());
         assert!(!audit_root_html_clean("<a href=\"/cdn-cgi/l/email-protection#abc\">[email protected]</a>").is_empty());
         assert!(!audit_root_html_clean("<html><body>no email link</body></html>").is_empty());
+
+        let k = "f8e74a3e14fa8d690dca13177bf7b5d7";
+        assert!(audit_indexnow_key_body(k, k).is_empty());
+        assert!(!audit_indexnow_key_body(&format!("{k}\n"), k).is_empty());
+        assert!(!audit_indexnow_key_body("<!DOCTYPE html><html>404</html>", k).is_empty());
+        assert!(!audit_indexnow_key_body("00000000000000000000000000000000", k).is_empty());
     }
 }

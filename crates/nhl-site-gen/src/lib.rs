@@ -8,6 +8,7 @@ pub mod error;
 pub mod geo_markdown;
 pub mod geo_seo;
 pub mod horizons_canvas_js;
+pub mod indexnow;
 pub mod markdown;
 pub mod pages_chronicle_en;
 pub mod pages_chronicle_th;
@@ -39,9 +40,10 @@ use pages_shell::{build_404_main, build_reader_shell, build_security_main, wrap_
 use sha256_manifest::emit_manifest_sha256;
 use ssot::{
     preview_origin, CANONICAL_ORIGIN, CSP_HEADER_VALUE, HSTS_HEADER_VALUE, IMMUTABLE_CACHE_VALUE,
-    MANIFEST_SUBDIRS, MIRROR_URL, POST_EN_PATH, POST_TH_PATH, ROUTE_CHRONICLE_EN,
-    ROUTE_CHRONICLE_TH, ROUTE_HOME_EN, ROUTE_HOME_TH, ROUTE_POST_EN, ROUTE_POST_TH,
-    ROUTE_SECURITY_EN, ROUTE_SECURITY_TH, SECURITY_EMAIL, SITE_ROUTES, STAGE_TOP_FILES, WWW_ORIGIN,
+    INDEXNOW_KEY, INDEXNOW_KEY_FILE, MANIFEST_SUBDIRS, MIRROR_URL, POST_EN_PATH, POST_TH_PATH,
+    ROUTE_CHRONICLE_EN, ROUTE_CHRONICLE_TH, ROUTE_HOME_EN, ROUTE_HOME_TH, ROUTE_POST_EN,
+    ROUTE_POST_TH, ROUTE_SECURITY_EN, ROUTE_SECURITY_TH, SECURITY_EMAIL, SITE_ROUTES,
+    STAGE_TOP_FILES, WWW_ORIGIN,
 };
 use svg_assets::{build_arch_svg, build_favicon_svg, build_inversion_svg, build_og_card_svg};
 use theme_js::THEME_AND_REVEAL_JS;
@@ -184,6 +186,9 @@ pub fn build_all(root: &Path) -> Result<(), SiteError> {
              /llms-full.txt\n\
              \x20 Content-Type: text/plain; charset=utf-8\n\
              \n\
+             /{INDEXNOW_KEY_FILE}\n\
+             \x20 Content-Type: text/plain; charset=utf-8\n\
+             \n\
              /*.md\n\
              \x20 Content-Type: text/markdown; charset=utf-8\n\
              \n\
@@ -216,6 +221,8 @@ pub fn build_all(root: &Path) -> Result<(), SiteError> {
     write_utf8(&root.join("robots.txt"), &build_robots_txt())?;
     write_utf8(&root.join("sitemap.xml"), &build_sitemap_xml())?;
     write_utf8(&root.join("feed.xml"), &build_feed_xml())?;
+    indexnow::validate_indexnow_key(INDEXNOW_KEY)?;
+    write_utf8(&root.join(INDEXNOW_KEY_FILE), INDEXNOW_KEY)?;
 
     let en_md = read_utf8(&root.join("content").join("2026-11-24-bounded-rsi-h100-to-h200-trap.md"))?;
     let th_md = read_utf8(&root.join("content").join("2026-11-24-bounded-rsi-h100-to-h200-trap-th.md"))?;

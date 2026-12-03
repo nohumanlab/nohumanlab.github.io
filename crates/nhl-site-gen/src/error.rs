@@ -10,6 +10,7 @@ pub enum SiteError {
     MissingWasm(PathBuf),
     CliUsage(&'static str),
     LiveVerify(String),
+    IndexNow(String),
 }
 
 impl fmt::Display for SiteError {
@@ -23,6 +24,7 @@ impl fmt::Display for SiteError {
             ),
             Self::CliUsage(msg) => f.write_str(msg),
             Self::LiveVerify(msg) => f.write_str(msg),
+            Self::IndexNow(msg) => f.write_str(msg),
         }
     }
 }
