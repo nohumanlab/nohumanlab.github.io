@@ -31,14 +31,23 @@ pub const APEX_URL: &str = "https://apex.nohumanlab.com";
 pub const MIRROR_URL: &str = "https://mirror.nohumanlab.com";
 pub const CONTACT_EMAIL: &str = "hello@nohumanlab.com";
 pub const SECURITY_EMAIL: &str = "security@nohumanlab.com";
-pub const FOOTER_TAGLINE: &str = "· Rust + WASM · SHA-256 Sealed · Apache-2.0";
+pub const LAB_CITY_EN: &str = "Bangkok";
+pub const LAB_COUNTRY_CODE: &str = "TH";
+pub const LAB_LOCATION_EN: &str = "Bangkok, Thailand";
+pub const LAB_LOCATION_TH: &str = "กรุงเทพฯ, ประเทศไทย";
+pub const LAB_TOPOLOGY_SHORT_EN: &str =
+    "1 Human Principal · 6 Sovereign Agents · 1 Split-Trust Reality Engine (Rehoboam)";
+pub const LAB_TOPOLOGY_SHORT_TH: &str =
+    "มนุษย์ผู้ก่อตั้ง 1 คน · เอเจนต์เฉพาะทาง 6 ตน · เครื่องจักรพิสูจน์ความจริง 1 ระบบ (Rehoboam — Split-Trust Reality Engine)";
+pub const FOOTER_TAGLINE: &str =
+    "· Bangkok, TH · 1 Human · 6 Agents · 1 Reality Engine · Rust + WASM · SHA-256 Sealed";
 
-pub const SITE_LASTMOD_DATE: &str = "2026-12-03";
+pub const SITE_LASTMOD_DATE: &str = "2026-12-04";
 pub const CHRONICLE_PUBLISHED_DATE: &str = "2026-11-25";
 
 pub const ENTITY_ALTERNATE_NAMES: [&str; 2] = ["nohumanlab", "nohumanlab.com"];
-pub const ENTITY_DISAMBIGUATION_EN: &str = "Independent AI systems and formal verification research lab (nohumanlab.com) engineering Bounded Recursive Self-Improvement, Hopper SM90 GPU kernels, Pure-Std Rust verifiers, and Lean 4 (--trust=0) proofs.";
-pub const ENTITY_DISAMBIGUATION_TH: &str = "แล็บวิจัยอิสระด้านวิศวกรรมระบบ AI และการพิสูจน์ผลอย่างเป็นทางการ (nohumanlab.com) ที่พัฒนา Bounded Recursive Self-Improvement, เคอร์เนล Hopper SM90 GPU, ตัวตรวจ Pure-Std Rust และบทพิสูจน์ Lean 4 (--trust=0)";
+pub const ENTITY_DISAMBIGUATION_EN: &str = "Independent AI systems and formal verification research lab in Bangkok, Thailand (nohumanlab.com) operated by 1 Human Principal, 6 Sovereign Agents, and 1 non-agentic Split-Trust Reality Engine (Rehoboam) engineering Bounded Recursive Self-Improvement, Hopper SM90 GPU kernels, Pure-Std Rust verifiers, and Lean 4 (--trust=0) proofs.";
+pub const ENTITY_DISAMBIGUATION_TH: &str = "แล็บวิจัยอิสระด้านวิศวกรรมระบบ AI และการพิสูจน์ผลอย่างเป็นทางการในกรุงเทพฯ ประเทศไทย (nohumanlab.com) ขับเคลื่อนด้วยมนุษย์ผู้ก่อตั้ง 1 คน เอเจนต์เฉพาะทาง 6 ตน และเครื่องจักรพิสูจน์ความจริง 1 ระบบ (Rehoboam — Split-Trust Reality Engine) เพื่อพัฒนา Bounded Recursive Self-Improvement, เคอร์เนล Hopper SM90 GPU, ตัวตรวจ Pure-Std Rust และบทพิสูจน์ Lean 4 (--trust=0)";
 pub const ENTITY_KNOWS_ABOUT: [&str; 8] = [
     "Bounded Recursive Self-Improvement",
     "NVIDIA Hopper SM90 CUDA Kernels",

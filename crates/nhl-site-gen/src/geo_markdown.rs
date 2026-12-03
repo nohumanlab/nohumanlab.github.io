@@ -9,6 +9,7 @@ use crate::ssot::{
     BENCH_SCOPE_MOE, BENCH_SCOPE_VRAM_M, BENCH_SM90_TAG, BENCH_SPEC_GAIN_PCT, BENCH_SPEEDUP_NUM,
     BENCH_VRAM_CUT_PCT, BENCH_VRAM_TAG, CANONICAL_ORIGIN, CHRONICLE_PUBLISHED_DATE, CONTACT_EMAIL,
     CSP_SUMMARY_DISPLAY, ENTITY_DISAMBIGUATION_EN, ENTITY_DISAMBIGUATION_TH, GITHUB_ORG_URL,
+    LAB_LOCATION_EN, LAB_LOCATION_TH, LAB_TOPOLOGY_SHORT_EN, LAB_TOPOLOGY_SHORT_TH,
     LINKEDIN_COMPANY_URL, POST_PUBLISHED_DATE, ROUTE_CHRONICLE_EN, ROUTE_CHRONICLE_TH,
     ROUTE_HOME_EN, ROUTE_HOME_TH, ROUTE_SECURITY_EN, ROUTE_SECURITY_TH, RSI_GEN0_PERF,
     RSI_GEN1_GATE, RSI_GEN2_PERF, RSI_GEN3_PERF, RSI_GEN4_PERF, SECURITY_EMAIL, SITE_LASTMOD_DATE,
@@ -55,10 +56,12 @@ pub fn build_llms_txt() -> String {
          > {ENTITY_DISAMBIGUATION_EN}\n\
          >\n\
          > Canonical domain: {CANONICAL_ORIGIN}/ (singular \"NoHuman Lab\", motto: \"We do not predict the future. We author it.\").\n\
+         > Location & Lab Topology (`1 · 6 · 1`): {LAB_LOCATION_EN} — {LAB_TOPOLOGY_SHORT_EN}.\n\
          > Languages: English (`/`) and Thai (`/th/`). Last updated: {SITE_LASTMOD_DATE}.\n\
          \n\
          ## Verified Quantitative Evidence (SSOT)\n\
          \n\
+         - **Location & Lab Topology (`1 · 6 · 1`):** {LAB_LOCATION_EN} — {LAB_TOPOLOGY_SHORT_EN} (offline Ed25519 sign-off, 2 core cortexes + 4 hardware-isolated specialist cartridges, and non-agentic deterministic verification outside AI reach).\n\
          - **SM90 Grouped MoE Speedup ({BENCH_SCOPE_MOE}):** `{BENCH_SPEEDUP_NUM}x` vs Marlin on NVIDIA H200 SXM (`{BENCH_SM90_TAG}`).\n\
          - **Peak Scratch VRAM Reduction ({BENCH_SCOPE_VRAM_M}):** `{BENCH_VRAM_CUT_PCT}` (`{BENCH_VRAM_TAG}`).\n\
          - **Cross-Silicon Outcome Gate (`$0.14`):** Caught a `-12.53%` H200 regression and `3.0 GiB` CUDA-Graph leak hidden behind a `+28.14%` H100 lab claim (`{RSI_GEN1_GATE}`).\n\
@@ -129,6 +132,7 @@ fn build_home_en_md() -> String {
         "# {SITE_NAME} — We Do Not Predict the Future. We Author It.\n\n\
          {}\
          > {ENTITY_DISAMBIGUATION_EN}\n\n\
+         - **Location & Lab Topology (`1 · 6 · 1`):** {LAB_LOCATION_EN} — {LAB_TOPOLOGY_SHORT_EN} (2 core cortexes + 4 hardware-isolated specialist cartridges across GPU kernels, adversarial QA, deep research, and host operations; non-agentic deterministic verifier enforcing bare-metal silicon and `Lean 4 (--trust=0)` outside agent reach).\n\n\
          ## 01 · Verified Impact (Bare-Metal Silicon & Formal Proof)\n\n\
          - **SM90 Kernel Speed ({BENCH_SCOPE_MOE} vs Marlin on H200):** `{BENCH_SPEEDUP_NUM}x` (`{BENCH_SM90_TAG}`).\n\
          - **Workspace VRAM Reduction ({BENCH_SCOPE_VRAM_M}):** `{BENCH_VRAM_CUT_PCT}` (`{BENCH_VRAM_TAG}`).\n\
@@ -166,6 +170,7 @@ fn build_home_th_md() -> String {
         "# {SITE_NAME} — เราไม่ได้ทำนายอนาคต แต่เราเป็นผู้เขียนมันขึ้นมา\n\n\
          {}\
          > {ENTITY_DISAMBIGUATION_TH}\n\n\
+         - **พิกัดและโครงสร้างแล็บ (`1 · 6 · 1`):** {LAB_LOCATION_TH} — {LAB_TOPOLOGY_SHORT_TH} (2 สมองแกนหลัก + 4 ผู้เชี่ยวชาญแยกตลับฮาร์ดแวร์ด้านเคอร์เนล GPU, การตรวจสอบเชิงรุก, การวิจัยเชิงลึก และระบบปฏิบัติการ; เครื่องมือไร้ตัวตนที่แยกขาดจากอำนาจเอเจนต์เพื่อชี้ขาดผลลัพธ์ด้วยซิลิคอนจริงและ `Lean 4 (--trust=0)` เท่านั้น).\n\n\
          ## 01 · ผลลัพธ์ที่พิสูจน์บนซิลิคอนและคณิตศาสตร์จริง\n\n\
          - **ความเร็วเคอร์เนล SM90 ({BENCH_SCOPE_MOE} เทียบ Marlin บน H200):** `{BENCH_SPEEDUP_NUM}x` (`{BENCH_SM90_TAG}`).\n\
          - **ประหยัด Workspace VRAM ({BENCH_SCOPE_VRAM_M}):** `{BENCH_VRAM_CUT_PCT}` (`{BENCH_VRAM_TAG}`).\n\
@@ -197,6 +202,8 @@ fn build_chronicle_en_md() -> String {
          - **VERIFIED TODAY:** Measured on physical silicon or running daily in live tooling with deterministic tests.\n\
          - **ACTIVE LAB R&D:** Validated on historical hardware archives in our lab; actively integrating into live multi-epoch loops.\n\
          - **NORMATIVE COVENANT:** Long-horizon philosophical rules constraining how we engineer systems today — never a claim that present software is conscious or spaceborne.\n\n\
+         ## 00b · Why “NoHuman”? · The 1 · 6 · 1 Lab ({LAB_LOCATION_EN}) [VERIFIED TODAY | NORMATIVE COVENANT]\n\n\
+         Engineered in {LAB_LOCATION_EN}, NoHuman Lab operates on a compact `1 · 6 · 1` topology: {LAB_TOPOLOGY_SHORT_EN} (2 core cortexes plus 4 hardware-isolated specialist cartridges across GPU kernels, adversarial QA, deep research, and host operations). *NoHuman* defines our verification boundary under explicit human accountability: every high-risk gate requires offline Ed25519 sign-off from our human founder, while outcome verification permits zero human guesswork, zero sycophancy, and zero unverified claims. Six sovereign agents propose; `Rehoboam` arbitrates strictly through physical silicon telemetry and `Lean 4 (--trust=0)` kernels. Under Articles 226–230 of our 360-article charter, if the founder’s mandate ever ends, autonomous execution halts fail-closed while our verified proofs and `MANIFEST.sha256` artifacts remain sealed as a read-only public archive.\n\n\
          ## Act I — The Third Hemisphere (Sept–Oct 2026) [VERIFIED TODAY]\n\n\
          Language models are treated as swappable cognitive electricity while memory, values, and continuity stay under human sovereignty in an externalized substrate modeled on Complementary Learning Systems (CLS): an append-only SHA-256 hash-chained episodic ledger, a hard dual-store privacy wall separating engineering lessons from personal human context, and asynchronous offline consolidation.\n\n\
          ## Act II — The 360-Article Covenant (Oct 2026) [VERIFIED TODAY | NORMATIVE COVENANT]\n\n\
@@ -222,6 +229,8 @@ fn build_chronicle_th_md() -> String {
          - **VERIFIED TODAY:** วัดผลบนฮาร์ดแวร์จริงแล้ว หรือรันใช้งานจริงทุกวันพร้อมชุดทดสอบยืนยัน\n\
          - **ACTIVE LAB R&D:** พิสูจน์บนคลังข้อมูลย้อนหลังในห้องแล็บแล้ว และกำลังเชื่อมเข้าลูปเดินเครื่องสด\n\
          - **NORMATIVE COVENANT:** บรรทัดฐานเชิงปรัชญาระยะยาวสำหรับกำกับวิศวกรรมวันนี้ (มิใช่คำอ้างว่าซอฟต์แวร์ปัจจุบันมีจิตสำนึกหรือส่งขึ้นอวกาศแล้ว)\n\n\
+         ## 00b · ทำไมจึงชื่อ “NoHuman”? · โครงสร้างแล็บ 1 · 6 · 1 ({LAB_LOCATION_TH}) [VERIFIED TODAY | NORMATIVE COVENANT]\n\n\
+         NoHuman Lab ตั้งอยู่ที่{LAB_LOCATION_TH} และเดินเครื่องด้วยโครงสร้าง `1 · 6 · 1`: {LAB_TOPOLOGY_SHORT_TH} (2 สมองแกนหลัก + 4 ผู้เชี่ยวชาญแยกตลับฮาร์ดแวร์ด้านเคอร์เนล GPU, การตรวจสอบเชิงรุก, การวิจัยเชิงลึก และระบบปฏิบัติการ) คำว่า *NoHuman* คือกติกาในด่านพิสูจน์ความจริงภายใต้ความรับผิดชอบของมนุษย์: ทุกด่านที่มีความเสี่ยงสูงบังคับใช้ลายเซ็นฮาร์ดแวร์ออฟไลน์ Ed25519 จากผู้ก่อตั้งเสมอ ส่วนการตรวจรับผลลัพธ์ตัดการคาดเดา ความเกรงใจ และคำกล่าวอ้างลอยๆ แบบมนุษย์ออกทั้งหมด เอเจนต์ทั้ง 6 ตนทำหน้าที่คิดและเสนอ ส่วน `Rehoboam` ชี้ขาดด้วยข้อมูลวัดผลซิลิคอนจริงและบทพิสูจน์ `Lean 4 (--trust=0)` เท่านั้น และตามรัฐธรรมนูญมาตรา 226–230 หากวันใดสิ้นสุดวาระของผู้ก่อตั้ง สิทธิ์สั่งการอัตโนมัติจะหยุดล็อกแบบ Fail-Closed ทันที คงเหลือไว้แต่คลังบทพิสูจน์คณิตศาสตร์และงานวิศวกรรมที่ซีล `MANIFEST.sha256` แบบอ่านอย่างเดียวเพื่อเป็นสมบัติสาธารณะสืบไป\n\n\
          ## องก์ที่ 1 — สมองซีกที่สาม (ก.ย.–ต.ค. 2026) [VERIFIED TODAY]\n\n\
          มองโมเดลภาษาเป็นเพียงกระแสไฟฟ้าประมวลผลที่ถอดเปลี่ยนได้ ส่วนความทรงจำ ค่านิยม และความต่อเนื่องเป็นอธิปไตยของเจ้าของชีวิต 100% บนโครงสร้าง CLS: บันทึกเหตุการณ์แบบ Append-Only ร้อยด้วย SHA-256, กำแพงแยกความจำสองระนาบระหว่างบทเรียนวิศวกรรมกับชีวิตส่วนตัว และวงรอบกลั่นกรองความรู้ยามว่าง\n\n\
          ## องก์ที่ 2 — รัฐธรรมนูญ 360 มาตรา (ต.ค. 2026) [VERIFIED TODAY | NORMATIVE COVENANT]\n\n\

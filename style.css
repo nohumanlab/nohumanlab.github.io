@@ -533,6 +533,29 @@ nav.nav-links a:hover {
   font-weight: 600;
 }
 
+.hero-topology {
+  max-width: 44em;
+  margin: -0.75rem 0 1.6rem;
+  padding: 0.85rem 1.05rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  border: 1px solid var(--hair);
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: var(--fg-muted);
+}
+
+.hero-topology strong {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.hero-topology code {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--fg);
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;

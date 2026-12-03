@@ -277,12 +277,12 @@ pub fn build_all(root: &Path) -> Result<(), SiteError> {
 
     write_utf8(
         &root.join("chronicle").join("index.html"),
-        &wrap_shell(&PageMeta::from_route(&ROUTE_CHRONICLE_EN), build_chronicle_en_main()),
+        &wrap_shell(&PageMeta::from_route(&ROUTE_CHRONICLE_EN), &build_chronicle_en_main()),
     )?;
 
     write_utf8(
         &root.join("th").join("chronicle").join("index.html"),
-        &wrap_shell(&PageMeta::from_route(&ROUTE_CHRONICLE_TH), build_chronicle_th_main()),
+        &wrap_shell(&PageMeta::from_route(&ROUTE_CHRONICLE_TH), &build_chronicle_th_main()),
     )?;
 
     write_utf8(

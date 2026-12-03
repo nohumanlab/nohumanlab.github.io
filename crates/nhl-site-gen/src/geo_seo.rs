@@ -7,7 +7,8 @@ use crate::posts_catalog::{POSTS, POSTS_INDEX_EN_PATH, POSTS_INDEX_TH_PATH};
 use crate::ssot::{
     BRAND_LOGO_MARK_512, CANONICAL_ORIGIN, CONTACT_EMAIL, ENTITY_ALTERNATE_NAMES,
     ENTITY_DISAMBIGUATION_EN, ENTITY_DISAMBIGUATION_TH, ENTITY_KNOWS_ABOUT, GITHUB_ORG_URL,
-    LINKEDIN_COMPANY_URL, SECURITY_EMAIL, SITE_LASTMOD_DATE, SITE_NAME, SITE_ROUTES,
+    LAB_CITY_EN, LAB_COUNTRY_CODE, LINKEDIN_COMPANY_URL, SECURITY_EMAIL, SITE_LASTMOD_DATE,
+    SITE_NAME, SITE_ROUTES,
 };
 
 /// Escapes untrusted or structured text for safe embedding inside `<script type="application/ld+json">`.
@@ -80,6 +81,8 @@ pub fn build_json_ld_graph(meta: &PageMeta<'_>, canonical_url: &str) -> String {
     let logo_url_j = json_escape(&format!("{CANONICAL_ORIGIN}{BRAND_LOGO_MARK_512}"));
     let contact_j = json_escape(CONTACT_EMAIL);
     let sec_email_j = json_escape(SECURITY_EMAIL);
+    let city_j = json_escape(LAB_CITY_EN);
+    let country_j = json_escape(LAB_COUNTRY_CODE);
 
     let disambig_j = json_escape(if meta.lang == "th" {
         ENTITY_DISAMBIGUATION_TH
@@ -105,6 +108,7 @@ pub fn build_json_ld_graph(meta: &PageMeta<'_>, canonical_url: &str) -> String {
          \"logo\":{{\"@type\":\"ImageObject\",\"url\":\"{logo_url_j}\",\"width\":512,\"height\":512}},\
          \"description\":\"{disambig_j}\",\
          \"disambiguatingDescription\":\"{disambig_j}\",\
+         \"location\":{{\"@type\":\"Place\",\"address\":{{\"@type\":\"PostalAddress\",\"addressLocality\":\"{city_j}\",\"addressCountry\":\"{country_j}\"}}}},\
          \"knowsAbout\":{knows_about_j},\
          \"email\":\"mailto:{contact_j}\",\
          \"contactPoint\":[\

@@ -10,7 +10,7 @@ use crate::ssot::{
     html_text_with_nbsp, BENCH_H200_PROOF, BENCH_LEAN_PROVED_PCT, BENCH_MOE_LAT_CUT_PCT,
     BENCH_SCOPE_MOE, BENCH_SCOPE_VRAM_M, BENCH_SM90_TAG, BENCH_SPEC_GAIN_PCT, BENCH_SPEEDUP_NUM,
     BENCH_UPSTREAM_TAG, BENCH_VRAM_CUT_ABS, BENCH_VRAM_CUT_PCT, BENCH_VRAM_TAG, BIF_EN,
-    GITHUB_ORG_URL, SECTORS_EN, WASM_ASSET_PATH,
+    GITHUB_ORG_URL, LAB_LOCATION_EN, SECTORS_EN, WASM_ASSET_PATH,
 };
 use crate::svg_assets::{
     gauge_3_svg, gauge_4_svg, GAUGE_1_SVG, GAUGE_2_SVG, SCHEMATIC_LOOP_SVG, SCHEMATIC_SIEVE_SVG,
@@ -32,10 +32,13 @@ pub(crate) fn build_home_en_main() -> String {
         r##"  <main id="main-content" class="page-shell">
     <section class="hero-grid" aria-label="Sovereign Creed and Outcome Instrument">
       <div class="hero-copy">
-        <div class="eyebrow-quiet">NoHuman Lab · Bounded Recursive Self-Improvement</div>
+        <div class="eyebrow-quiet">NoHuman Lab · {LAB_LOCATION_EN} · Bounded Recursive Self-Improvement</div>
         <h1 class="hero-display" data-terminal-creed data-terminal-trigger="load" data-lead="We do not predict the future." data-strong="We author it." title="Click to replay terminal typing"><span class="creed-ghost"><span class="creed-prompt" aria-hidden="true">&gt; </span>We do not predict the future. <strong>We author it.</strong></span><span class="creed-live" aria-hidden="true"></span></h1>
         <p class="hero-dek">
           Autonomous code and kernel evolution locked behind split-trust silicon and Lean 4 (--trust=0) verifiers — compounding 1.01 PF/s Hopper SM90 speed and -39% scratch VRAM without reward hacking.
+        </p>
+        <p class="hero-topology">
+          <strong>{LAB_LOCATION_EN} · 1 · 6 · 1 Lab Topology:</strong> Operated by <strong>1 Human Principal</strong> (research direction &amp; offline Ed25519 sign-off), <strong>6 Sovereign Agents</strong> (2 core cortexes + 4 hardware-isolated specialist cartridges across GPU kernels, adversarial QA, deep research, and host operations), and <strong>1 Split-Trust Reality Engine (<code>Rehoboam</code>)</strong> — a non-agentic deterministic system enforcing bare-metal silicon and <code>Lean 4 (--trust=0)</code> verification outside agent reach.
         </p>
         <div class="hero-actions">
           <a class="btn-primary" href="#research">Read Case Study #01 ↓</a>
