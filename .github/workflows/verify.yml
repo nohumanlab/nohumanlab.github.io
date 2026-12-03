@@ -4,18 +4,25 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   verify:
     name: Pure-Std Rust + V8 WASM + SHA-256 Integrity
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - name: Checkout repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 2
 
       - name: Install stable Rust toolchain
         uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
@@ -36,3 +43,15 @@ jobs:
 
       - name: Assert deterministic zero-diff build output
         run: git diff --exit-code
+
+      - name: Auto-verify live edge & ping IndexNow on production push
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
+        run: |
+          if [ "${{ github.event_name }}" = "push" ] && git rev-parse HEAD~1 >/dev/null 2>&1; then
+            if git diff --quiet HEAD~1 HEAD -- MANIFEST.sha256; then
+              echo "SKIP_INDEXNOW: MANIFEST.sha256 unchanged (non-content commit); verifying live edge only."
+              ./target/release/nhl-site-gen --verify-live https://nohumanlab.com
+              exit 0
+            fi
+          fi
+          ./target/release/nhl-site-gen --verify-live https://nohumanlab.com --wait 180 --ping-indexnow
