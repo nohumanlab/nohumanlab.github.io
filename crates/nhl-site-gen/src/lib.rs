@@ -22,6 +22,7 @@ pub mod sha256_manifest;
 pub mod ssot;
 pub mod standalone;
 pub mod svg_assets;
+pub mod svg_lean4;
 pub mod svg_nvfp4;
 pub mod theme_js;
 pub mod verify_live;
@@ -49,6 +50,7 @@ use ssot::{
     SECURITY_EMAIL, SITE_ROUTES, STAGE_TOP_FILES, WWW_ORIGIN,
 };
 use svg_assets::{build_arch_svg, build_favicon_svg, build_inversion_svg, build_og_card_svg};
+use svg_lean4::{build_lean4_pipeline_svg, build_lean4_redteam_latency_svg};
 use svg_nvfp4::{build_nvfp4_pareto_svg, build_nvfp4_roofline_svg};
 use theme_js::THEME_AND_REVEAL_JS;
 use wasm_client_js::build_rehoboam_client_js;
@@ -166,6 +168,10 @@ pub fn build_all(root: &Path) -> Result<(), SiteError> {
     write_utf8(&assets.join("nvfp4-sm90-pareto-dark.svg"), &build_nvfp4_pareto_svg(true))?;
     write_utf8(&assets.join("nvfp4-sm90-roofline.svg"), &build_nvfp4_roofline_svg(false))?;
     write_utf8(&assets.join("nvfp4-sm90-roofline-dark.svg"), &build_nvfp4_roofline_svg(true))?;
+    write_utf8(&assets.join("lean4-7stage-pipeline.svg"), &build_lean4_pipeline_svg(false))?;
+    write_utf8(&assets.join("lean4-7stage-pipeline-dark.svg"), &build_lean4_pipeline_svg(true))?;
+    write_utf8(&assets.join("lean4-redteam-latency.svg"), &build_lean4_redteam_latency_svg(false))?;
+    write_utf8(&assets.join("lean4-redteam-latency-dark.svg"), &build_lean4_redteam_latency_svg(true))?;
 
     write_utf8(
         &root.join(".well-known").join("security.txt"),

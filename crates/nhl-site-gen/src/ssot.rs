@@ -4,13 +4,14 @@
 
 use crate::markdown::html_escape;
 use crate::posts_catalog::{
-    POST_01, POST_02, ROUTE_POSTS_EN, ROUTE_POSTS_TH,
+    POST_01, POST_02, POST_03, ROUTE_POSTS_EN, ROUTE_POSTS_TH,
 };
 
 pub use crate::posts_catalog::{
     POSTS_INDEX_EN_PATH, POSTS_INDEX_TH_PATH, POST_01_EN_PATH as POST_EN_PATH,
     POST_01_PUBLISHED_DATE as POST_PUBLISHED_DATE, POST_01_TH_PATH as POST_TH_PATH,
-    POST_02_EN_PATH, POST_02_PUBLISHED_DATE, POST_02_TH_PATH,
+    POST_02_EN_PATH, POST_02_PUBLISHED_DATE, POST_02_TH_PATH, POST_03_EN_PATH,
+    POST_03_PUBLISHED_DATE, POST_03_TH_PATH,
 };
 
 pub const CANONICAL_ORIGIN: &str = "https://nohumanlab.com";
@@ -172,7 +173,7 @@ pub const ROUTE_SECURITY_TH: SiteRoute = SiteRoute {
 pub const ROUTE_POST_EN: SiteRoute = POST_01.route_en;
 pub const ROUTE_POST_TH: SiteRoute = POST_01.route_th;
 
-pub const SITE_ROUTES: [SiteRoute; 12] = [
+pub const SITE_ROUTES: [SiteRoute; 14] = [
     ROUTE_HOME_EN,
     ROUTE_HOME_TH,
     ROUTE_POSTS_EN,
@@ -181,6 +182,8 @@ pub const SITE_ROUTES: [SiteRoute; 12] = [
     ROUTE_CHRONICLE_TH,
     ROUTE_SECURITY_EN,
     ROUTE_SECURITY_TH,
+    POST_03.route_en,
+    POST_03.route_th,
     POST_02.route_en,
     POST_02.route_th,
     POST_01.route_en,

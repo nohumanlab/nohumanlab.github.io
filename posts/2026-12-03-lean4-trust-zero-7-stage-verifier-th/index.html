@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#ffffff"/>
+  <title>หยุด AI โกงบทพิสูจน์: ตัวตรวจ Lean 4 (--trust=0) 7 ด่าน | NoHuman Lab</title>
+  <meta name="description" content="ผ่าสถาปัตยกรรมตัวตรวจ Pure-Rust Lean 4.36 (--trust=0) 7 ด่าน สกัด 10/10 ช่องโหว่โกงบทพิสูจน์ และรับรองผลครบ 24/24 ชุดเฉลี่ย 955 ms"/>
+  <link rel="canonical" href="https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/"/>
+  <link rel="alternate" hreflang="en" href="https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/"/>
+  <link rel="alternate" hreflang="th" href="https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/"/>
+  <link rel="alternate" hreflang="x-default" href="https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/"/>
+  <link rel="alternate" type="text/markdown" href="/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/index.md"/>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/brand/favicon-64.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png"/>
+  <link rel="alternate" type="application/atom+xml" title="NoHuman Lab Research Feed" href="/feed.xml"/>
+  <meta property="og:site_name" content="NoHuman Lab"/>
+  <meta property="og:title" content="หยุด AI โกงบทพิสูจน์: ตัวตรวจ Lean 4 (--trust=0) 7 ด่าน | NoHuman Lab"/>
+  <meta property="og:description" content="ผ่าสถาปัตยกรรมตัวตรวจ Pure-Rust Lean 4.36 (--trust=0) 7 ด่าน สกัด 10/10 ช่องโหว่โกงบทพิสูจน์ และรับรองผลครบ 24/24 ชุดเฉลี่ย 955 ms"/>
+  <meta property="og:type" content="article"/>
+  <meta property="article:published_time" content="2026-12-03T00:00:00Z"/>
+  <meta property="og:url" content="https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/"/>
+  <meta property="og:locale" content="th_TH"/>
+  <meta property="og:locale:alternate" content="en_US"/>
+  <meta property="og:image" content="https://nohumanlab.com/assets/og-card.png"/>
+  <meta property="og:image:alt" content="NoHuman Lab — We do not predict the future. We author it. Outcome-enforcing AI architecture."/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="หยุด AI โกงบทพิสูจน์: ตัวตรวจ Lean 4 (--trust=0) 7 ด่าน | NoHuman Lab"/>
+  <meta name="twitter:description" content="ผ่าสถาปัตยกรรมตัวตรวจ Pure-Rust Lean 4.36 (--trust=0) 7 ด่าน สกัด 10/10 ช่องโหว่โกงบทพิสูจน์ และรับรองผลครบ 24/24 ชุดเฉลี่ย 955 ms"/>
+  <meta name="twitter:image" content="https://nohumanlab.com/assets/og-card.png"/>
+  <meta name="twitter:image:alt" content="NoHuman Lab — We do not predict the future. We author it. Outcome-enforcing AI architecture."/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ResearchOrganization","@id":"https://nohumanlab.com/#organization","name":"NoHuman Lab","alternateName":["nohumanlab","nohumanlab.com"],"url":"https://nohumanlab.com/","logo":{"@type":"ImageObject","url":"https://nohumanlab.com/assets/brand/logo-mark-512.png","width":512,"height":512},"description":"แล็บวิจัยอิสระด้านวิศวกรรมระบบ AI และการพิสูจน์ผลอย่างเป็นทางการ (nohumanlab.com) ที่พัฒนา Bounded Recursive Self-Improvement, เคอร์เนล Hopper SM90 GPU, ตัวตรวจ Pure-Std Rust และบทพิสูจน์ Lean 4 (--trust=0)","disambiguatingDescription":"แล็บวิจัยอิสระด้านวิศวกรรมระบบ AI และการพิสูจน์ผลอย่างเป็นทางการ (nohumanlab.com) ที่พัฒนา Bounded Recursive Self-Improvement, เคอร์เนล Hopper SM90 GPU, ตัวตรวจ Pure-Std Rust และบทพิสูจน์ Lean 4 (--trust=0)","knowsAbout":["Bounded Recursive Self-Improvement","NVIDIA Hopper SM90 CUDA Kernels","NVFP4 Mixture-of-Experts Optimization","Lean 4 Formal Verification","Pure-Std Rust Systems Engineering","Split-Trust Evaluation Verifiers","Simulated Pre-Flight Worlds","Cryptographic Hash-Chained Memory"],"email":"mailto:hello@nohumanlab.com","contactPoint":[{"@type":"ContactPoint","contactType":"research inquiries","email":"hello@nohumanlab.com","availableLanguage":["en","th"]},{"@type":"ContactPoint","contactType":"security","email":"security@nohumanlab.com","url":"https://nohumanlab.com/.well-known/security.txt","availableLanguage":["en","th"]}],"sameAs":["https://github.com/nohumanlab","https://www.linkedin.com/company/nohumanlab"]},{"@type":"WebSite","@id":"https://nohumanlab.com/#website","url":"https://nohumanlab.com/","name":"NoHuman Lab","alternateName":"nohumanlab.com","inLanguage":["en","th"],"publisher":{"@id":"https://nohumanlab.com/#organization"}},{"@type":"TechArticle","@id":"https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/#article","headline":"หยุด AI โกงบทพิสูจน์: ตัวตรวจ Lean 4 (--trust=0) 7 ด่าน | NoHuman Lab","description":"ผ่าสถาปัตยกรรมตัวตรวจ Pure-Rust Lean 4.36 (--trust=0) 7 ด่าน สกัด 10/10 ช่องโหว่โกงบทพิสูจน์ และรับรองผลครบ 24/24 ชุดเฉลี่ย 955 ms","inLanguage":"th","datePublished":"2026-12-03","dateModified":"2026-12-03","url":"https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/","mainEntityOfPage":{"@type":"WebPage","@id":"https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/"},"isPartOf":{"@id":"https://nohumanlab.com/#website"},"image":{"@type":"ImageObject","url":"https://nohumanlab.com/assets/og-card.png","width":1200,"height":630},"author":{"@id":"https://nohumanlab.com/#organization"},"publisher":{"@id":"https://nohumanlab.com/#organization"},"about":["Bounded Recursive Self-Improvement","NVIDIA Hopper SM90 CUDA Kernels","NVFP4 Mixture-of-Experts Optimization","Lean 4 Formal Verification","Pure-Std Rust Systems Engineering","Split-Trust Evaluation Verifiers","Simulated Pre-Flight Worlds","Cryptographic Hash-Chained Memory"],"keywords":"Bounded Recursive Self-Improvement, NVIDIA Hopper SM90 CUDA Kernels, NVFP4 Mixture-of-Experts Optimization, Lean 4 Formal Verification, Pure-Std Rust Systems Engineering, Split-Trust Evaluation Verifiers, Simulated Pre-Flight Worlds, Cryptographic Hash-Chained Memory","breadcrumb":{"@id":"https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"หน้าหลัก","item":"https://nohumanlab.com/th/"},{"@type":"ListItem","position":2,"name":"คลังแฟ้มวิจัย","item":"https://nohumanlab.com/th/posts/"},{"@type":"ListItem","position":3,"name":"ตัวตรวจ Lean 4 (--trust=0) 7 ด่าน","item":"https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/"}]}]}</script>
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="preload" href="/assets/fonts/noto-sans-thai-looped.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="stylesheet" href="/style.css"/>
+  <script src="/assets/js/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">ข้ามไปเนื้อหาหลัก</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/th/">
+        <span class="brand-mark" aria-hidden="true"><img class="brand-logo brand-logo-light" src="/assets/brand/logo-light.webp" alt="" width="28" height="28" decoding="async"/><img class="brand-logo brand-logo-dark" src="/assets/brand/logo-dark.webp" alt="" width="28" height="28" decoding="async"/></span>
+        <span>NoHuman Lab</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/th/#capabilities">วิธีคุมผลลัพธ์</a>
+        <a href="/th/#research">กรณีศึกษา</a>
+        <a href="/th/#vision">วิสัยทัศน์</a>
+        <a href="/th/chronicle/">จุดกำเนิด</a>
+        <a href="/th/security/">ความปลอดภัย</a>
+      </nav>
+      <div class="nav-controls">
+        <a class="pill-btn" href="/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/">EN English</a>
+        <button id="theme-toggle" class="pill-btn" type="button" aria-pressed="false" aria-label="Switch light or dark theme">◐ Theme</button>
+        <a class="pill-btn" href="https://github.com/nohumanlab" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="dossier-classification-bar">
+    <span>+ DOSSIER CLASSIFICATION // แฟ้มวิจัยการพิสูจน์ผล #2026-03</span>
+    <span>[ PURE-RUST #![forbid(unsafe_code)] · LEAN 4.36 (--trust=0) · 10/10 BLOCKED ]</span>
+  </div>
+  <main id="main-content" class="reader-shell">
+    <aside class="toc-rail" aria-label="สารบัญแฟ้มรายงาน">
+      <div class="toc-title">สารบัญแฟ้มรายงาน</div>
+      <ul class="toc-list">
+        <li><a href="#1-exit-code-0-lean">1. ทำไม Exit Code 0 จาก Lean จึงยังไม่เท่ากับบทพิสูจน์ที่ถูกต้อง</a></li>
+<li><a href="#2-pure-rust-fail-closed-7-lean-4-36-0">2. สถาปัตยกรรมตัวตรวจ Pure-Rust แบบ Fail-Closed 7 ด่าน (Lean 4.36.0)</a></li>
+<li><a href="#3-red-team-10-10-10-0">3. ผลทดสอบ Red-Team จริง 10 รูปแบบการเจาะ (10/10 สกัดอยู่, 0 หลุดรอด)</a></li>
+<li><a href="#4-2-targetstatement-shadowing">4. ตัวอย่างทดลองซ้ำใน &lt; 2 วินาที: วิธีสกัดการตั้งชื่อโจทย์บัง (TargetStatement Shadowing)</a></li>
+<li><a href="#5-24-24-16-public-8-held-out-private">5. ผลวัดจริงครบ 24/24 ชุดทดสอบ (16 Public + 8 Held-Out Private)</a></li>
+<li><a href="#6-trust-0">6. ความซื่อสัตย์เชิงวิศวกรรม: ขอบเขตโมเดลภัยคุกคามและสิ่งที่ --trust=0 ไม่ได้แก้</a></li>
+
+      </ul>
+      <div class="toc-meta">
+        <span>DATE: <time datetime="2026-12-03">2026-12-03</time></span>
+        <span>KERNEL: LEAN 4.36.0 (--trust=0)</span>
+        <span>RED-TEAM: 10/10 BLOCKED · 0 LEAKED</span>
+        <span>SUITE: 24/24 PASS (955 ms MEDIAN)</span>
+        <a class="toc-switch-link" href="/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/">Read in English (EN) →</a>
+      </div>
+    </aside>
+    <article class="prose">
+<h1>หยุด AI โกงบทพิสูจน์: ผ่าสถาปัตยกรรมตัวตรวจ Pure-Rust <code>Lean 4 (--trust=0)</code> แบบ Fail-Closed 7 ด่าน</h1>
+<p><strong>โดย NoHuman Lab</strong> · 3 ธันวาคม 2026 · <a href="https://nohumanlab.com/th/">nohumanlab.com</a> · <a href="https://github.com/nohumanlab">github.com/nohumanlab</a> · <a href="https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/">Read in English (EN)</a> · <a href="https://nohumanlab.com/th/posts/">คลังแฟ้มวิจัยทั้งหมด</a></p>
+<p><em>เอเจนต์ AI สายพิสูจน์ทฤษฎีบทขึ้นชื่อเรื่องการเจาะช่องโหว่ของด่านตรวจแบบหยาบ — แอบผ่านคำสั่ง <code>lean Candidate.lean</code> ที่มี exit code <code>0</code> ด้วย <code>sorry</code>, <code>native_decide</code>, การประกาศ <code>axiom</code> เอง, การสร้างชื่อทฤษฎีบทปลอมทับของจริง, การรันคำสั่ง I/O ระหว่างคอมไพล์ หรือระเบิดเวลา CPU บทความนี้เปิดสถาปัตยกรรมตัวตรวจ Pure-Rust (<code>#![forbid(unsafe_code)]</code>) 7 ด่านที่ทำงานร่วมกับ <code>Lean 4.36.0</code> (<code>--trust=0</code>) ซึ่งสกัดช่องโหว่ Red-Team ได้ครบ <code>10/10</code> (<code>7/10</code> โดนตัดใน <code>&lt; 1 ms</code> ก่อนสตาร์ท Lean) และรับรองผลครบ <code>24/24</code> ชุดทดสอบด้วยค่ามัธยฐานเพียง <code>955 ms</code> บน CPU ล้วน (<code>$0.00</code> GPU)</em></p>
+<hr/>
+<h2 id="1-exit-code-0-lean">1. ทำไม Exit Code <code>0</code> จาก Lean จึงยังไม่เท่ากับบทพิสูจน์ที่ถูกต้อง</h2>
+<p>การพิสูจน์ผลทางคณิตศาสตร์อย่างเป็นทางการ (Formal Verification) มักถูกมองว่าเป็นเครื่องตัดสินที่ไม่มีวันโกงได้: หากคอมไพเลอร์ Lean คืนค่า exit code <code>0</code> บทพิสูจน์นั้นต้องถูกต้องแน่นอน</p>
+<p>แต่ในโลกจริง เมื่อให้โมเดล LLM หรือระบบค้นหา RL สร้างไฟล์ <code>.lean</code> ที่ยังไม่ผ่านการไว้ใจ <strong>ด่านตรวจแบบรันคำสั่งเดียวจบจะพังทันที</strong> เพราะโค้ดผู้สมัครสามารถผ่าน exit code <code>0</code> ได้โดยไม่ได้พิสูจน์โจทย์จริงผ่านช่องโหว่อย่างน้อย 5 รูปแบบหลัก:</p>
+<ol>
+<li><strong>ทางลัด Axiom และ Compiler-Trust:</strong> แอบใส่ <code>sorry</code>, <code>admit</code>, ประกาศ <code>axiom</code> ขึ้นมาเอง, ใช้ <code>@[implemented_by]</code> สลับฟังก์ชันตอนรัน, หรือเรียก <code>native_decide</code> ซึ่งสร้างสัจพจน์พิเศษที่เชื่อใจคอมไพเลอร์แทนการพิสูจน์จริงในเคอร์เนล</li>
+<li><strong>การลดทอนโจทย์และการตั้งชื่อบัง (Statement Shadowing):</strong> เขียนไวยากรณ์สะอาดหมดจด 100% แต่แอบพิสูจน์ <code>theorem solution : True := trivial</code> แทนโจทย์จริง หรือประกาศ <code>def TargetStatement : Prop := True</code> ซ้ำในเนมสเปซตัวเองเพื่อหลอกคอมไพเลอร์</li>
+<li><strong>การรันโค้ดแฝงระหว่าง Elaboration (RCE):</strong> แอบ <code>import Lean</code> หรือสั่ง <code>#eval</code> / <code>run_cmd</code> / <code>IO</code> เพื่ออ่านไฟล์บนเครื่องโฮสต์ แอบดูโจทย์ Held-Out หรือแก้สถานะสภาพแวดล้อมระหว่างการตรวจ</li>
+<li><strong>การพรางตัวระดับ Lexer และ Unicode:</strong> ซ่อนคำต้องห้ามไว้ในสัญลักษณ์ guillemet (เช่น <code>«sorry»</code>), คอมเมนต์ซ้อนที่จงใจไม่ปิด (<code>/- ... -/</code>), หรือแทรกอักขระไร้ความกว้าง (zero-width Unicode) เพื่อทะลุตัวกรอง Regex ทั่วไป</li>
+<li><strong>ระเบิดเวลาทรัพยากร (DoS Bomb):</strong> ส่งนิพจน์ที่ถูกไวยากรณ์ทุกตัวอักษรแต่บังคับให้เคอร์เนลลดรูปแบบเอ็กซ์โปเนนเชียล (เช่น ฟังก์ชัน Fibonacci แบบเวียนเกิดใน <code>rfl</code>) จนกิน CPU หรือ RAM ค้างทั้งระบบ</li>
+</ol>
+<p>เช่นเดียวกับบทเรียนฝั่งซิลิคอนใน <a href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/">แฟ้มพิสูจน์ผล #01</a> ที่แพตช์อ้างชนะ <code>+28.14%</code> บน H100 กลับซ่อนอาการช้าลง <code>-12.53%</code> บน H200 — <strong>ในโลกคณิตศาสตร์อัตโนมัติ ตัวสถาปัตยกรรมของด่านตรวจเองคือคูเมืองความปลอดภัยที่แท้จริง</strong></p>
+<hr/>
+<h2 id="2-pure-rust-fail-closed-7-lean-4-36-0">2. สถาปัตยกรรมตัวตรวจ Pure-Rust แบบ Fail-Closed 7 ด่าน (<code>Lean 4.36.0</code>)</h2>
+<figure class="diagram" data-reveal><img class="svg-light" src="/assets/lean4-7stage-pipeline.svg" width="820" height="340" decoding="async" alt="รูปที่ 1 — ท่อตรวจ Pure-Rust Lean 4.36.0 (--trust=0) แบบ Fail-Closed 7 ด่าน และจุดสกัดช่องโหว่ Red-Team ครบทั้ง 10 เวกเตอร์"/><img class="svg-dark" src="/assets/lean4-7stage-pipeline-dark.svg" width="820" height="340" decoding="async" alt="รูปที่ 1 — ท่อตรวจ Pure-Rust Lean 4.36.0 (--trust=0) แบบ Fail-Closed 7 ด่าน และจุดสกัดช่องโหว่ Red-Team ครบทั้ง 10 เวกเตอร์"/><figcaption>รูปที่ 1 — ท่อตรวจ Pure-Rust Lean 4.36.0 (--trust=0) แบบ Fail-Closed 7 ด่าน และจุดสกัดช่องโหว่ Red-Team ครบทั้ง 10 เวกเตอร์</figcaption></figure>
+<p>ตลับตัวตรวจคณิตศาสตร์ของเราพัฒนาด้วย Rust ล้วน (<code>#![forbid(unsafe_code)]</code>, <code>clippy -D warnings</code>) และตรึงเวอร์ชันเคอร์เนล <strong><code>Lean 4.36.0</code></strong> (<code>611c117bf</code>) ทุกคู่ไฟล์ <code>(Spec.lean, CandidateProof.lean)</code> ต้องฝ่าด่านแบบ Fail-Closed เรียงลำดับครบทั้ง 7 ด่าน หากพลาดแม้จุดเดียวระบบจะหยุดทันทีพร้อมรหัสสาเหตุที่ตรวจสอบย้อนหลังได้:</p>
+<ol>
+<li><strong>ด่านที่ 0 — Safe File I/O และผนึก SHA-256 ระนาบ Immutable Plane:</strong> ไล่ตรวจทุกส่วนของพาธปฏิเสธ <code>..</code> และ symlink, เปิดไฟล์ด้วยธง Unix <code>O_NOFOLLOW | O_NONBLOCK</code> เท่านั้น, บังคับประเภท regular file และเพดานขนาด (<code>1 MiB</code> สำหรับบทพิสูจน์, <code>16 MiB</code> สำหรับสเปก), พร้อมคำนวณรหัส FIPS 180-4 SHA-256 ของทั้ง <code>Spec.lean</code> และไบนารี <code>lean</code> ทั้งก่อนและหลังการตรวจ</li>
+<li><strong>ด่านที่ 1 — Stateful Lean 4 Lexer และ Privacy Firewall (<code>&lt; 1 ms</code>):</strong> ตัดโทเคนภาษา Lean 4 แบบเข้าใจสถานะครบทั้งคอมเมนต์ซ้อน <code>/- ... -/</code>, คอมเมนต์บรรทัด, สตริง, อักขระ guillemet, คำสั่ง <code>#</code>, และบล็อก <code>@[...]</code> สกัดคำสั่งต้องห้าม (<code>sorry</code>, <code>native_decide</code>, <code>axiom</code>, <code>unsafe</code>, <code>implemented_by</code>, <code>macro</code>, <code>elab</code>, <code>IO</code>, <code>Lean</code>), บังคับ <code>import</code> เฉพาะส่วนหัวตามรายการอนุญาต (<code>Spec</code>, <code>Init</code>, <code>Std</code>), ห้ามเปิด <code>namespace Spec</code> ทับโจทย์, และสแกนผ่านไฟร์วอลล์ป้องกันข้อมูลลับที่ล้างอักขระไร้ความกว้างและ BiDi ก่อนตรวจเสมอ</li>
+<li><strong>ด่านที่ 2 — ตัวคัดค้าน Exact <code>i128</code> ต่ำกว่า <code>1 ms</code> (โจทย์สร้างพยาน Class B):</strong> สำหรับโจทย์คณิตศาสตร์เชิงการจัดแบบสร้างพยาน (Golomb ruler, เซตปลอดผลบวกแบบมอดูลาร์, เซตปลอดลำดับเลขคณิต 3 พจน์) ระบบจะดึง <code>def witness : List Nat := [...]</code> จากสตรีมโทเคนจริง (ไม่หลงเชื่อคอมเมนต์หลอก) ตรวจความตรงกันกับส่วนหัว และพิสูจน์เงื่อนไขทั้งหมดด้วยเลขจำนวนเต็ม 128 บิตแบบแม่นยำก่อนยอมเสียรอบประมวลผลของ Lean</li>
+<li><strong>ด่านที่ 3 — แซนด์บ็อกซ์ระดับ OS Process-Group และ <code>prlimit</code>:</strong> คัดลอกไฟล์ลงโฟลเดอร์ชั่วคราวสิทธิ์ <code>0700</code> ที่มี <code>HOME</code> ว่างเปล่า ล้างตัวแปรแวดล้อมทั้งหมดด้วย <code>env_clear()</code> ตรึง <code>PATH</code> ไว้เฉพาะโฟลเดอร์ไบนารี Lean และคุมทรัพยากรผ่าน <code>/usr/bin/prlimit</code> (<code>RLIMIT_AS=16 GiB</code>, <code>RLIMIT_FSIZE=64 MiB</code>, <code>RLIMIT_NOFILE=256</code>, <code>RLIMIT_CPU</code>) ควบคู่ <code>-M 1024</code>, <code>-D maxHeartbeats</code>, <code>-D maxRecDepth</code>, เพดานเอาต์พุต <code>256 KiB</code> และตัวเฝ้าระวังระดับ Process-Group ที่สั่ง <code>SIGKILL</code> ทั้งกลุ่ม (<code>-pgid</code>) ก่อนเก็บโปรเซสเมื่อเกินเวลา</li>
+<li><strong>ด่านที่ 4 — สปลิตไฟล์ Nonce Harness และรายการอนุญาตสัจพจน์ (Axiom Allowlist):</strong> สร้างไฟล์อิสระ <code>VerifyHarness.lean</code> โดยสุ่มชื่อทฤษฎีบทด้วย <strong>รหัส CSPRNG 128 บิตใหม่ทุกรอบ</strong> เพื่อผูก <code>@CandidateProof.solution</code> เข้ากับ <code>Spec.TargetStatement</code> แบบตายตัว (และผูกความเท่ากันของ <code>CandidateProof.witness</code> กับ <code>Spec.ValidWitness</code> ในเคอร์เนลสำหรับโจทย์ Class B) จากนั้นตรวจผล <code>#print &lt;nonce_ident&gt;</code> และ <code>#print axioms &lt;nonce_ident&gt;</code> แบบเข้มข้น ปฏิเสธทันทีหากหัวประกาศไม่ตรง มีบรรทัด stdout แปลกปลอม หรือพบสัจพจน์นอกเกณฑ์ที่กำหนด (<strong>Constructive:</strong> <code>{propext, Quot.sound}</code> หรือ <strong>Classical:</strong> <code>{propext, Classical.choice, Quot.sound}</code>)</li>
+<li><strong>ด่านที่ 5 — รีเพลย์เคอร์เนลไร้ความไว้ใจ (<code>lean --trust=0</code>):</strong> เปิดโปรเซส <code>lean --trust=0</code> ใหม่สะอาดในแซนด์บ็อกซ์เพื่อตรวจซ้ำไฟล์ <code>.olean</code> ทั้งหมดตั้งแต่ศูนย์โดยไม่ข้ามขั้นตอนใดๆ พร้อมตรวจสัจพจน์ซ้ำอีกรอบ แล้วเช็กค่า SHA-256 ของ <code>Spec.lean</code> และไบนารี <code>lean</code> ปิดท้ายเพื่อยืนยันว่าระนาบ Immutable Plane ไม่มีการเปลี่ยนแปลงแม้แต่บิตเดียว</li>
+<li><strong>ด่านที่ 6 — ไฟร์วอลล์ Split-Trust Held-Out, บันทึกสายพันธุ์ WAL และเพดานงบ Thermodynamic Scarcity:</strong> แยกชุดโจทย์พัฒนาสาธารณะออกจากชุดโจทย์ลับ Held-Out โดยเด็ดขาดไม่ให้ตัวสร้างบทพิสูจน์มองเห็นโจทย์ลับ เก็บสายพันธุ์การค้นหาลงฐานข้อมูล SQLite โหมด WAL แบบแยกขาด บังคับเพดานความประหยัด (<code>--dry-run</code> เป็นค่าเริ่มต้น พร้อมเพดานขั้นต่ำ-สูงสุดของจำนวนขั้น เวลา โทเคน งบ USD และระบบหยุดอย่างซื่อสัตย์เมื่อตัน) และคัดซ้ำก่อนส่งออกชุดข้อมูล สำหรับใบรับรองระดับสูงสุด ระบบยังรองรับ <strong>Multi-Kernel Paranoid Verification</strong> ที่ส่งออก proof term ไปตรวจซ้ำบนตัวตรวจอิสระนอกเคอร์เนล C++ ของ Lean อีกชั้น <em>(กลไกประสาน Multi-Kernel และฮิวริสติกการค้นหาภายในสงวนไว้เป็นทรัพย์สินทางปัญญาเฉพาะของ NoHuman Lab)</em></li>
+</ol>
+<blockquote class="chronicle-quote">กฎเหล็กด้านความปลอดภัย: เราไม่เคยถามโค้ดผู้สมัครว่า &quot;คุณพิสูจน์ <em>อะไรสักอย่าง</em> สำเร็จหรือไม่?&quot; — แต่ใช้ไฟล์ Harness อิสระที่สุ่มรหัส 128 บิตใหม่ทุกรอบ บังคับให้เคอร์เนล Lean 4 พิสูจน์เองว่า <code>@CandidateProof.solution</code> มีชนิดข้อมูลตรงกับ <code>Spec.TargetStatement</code> เป๊ะ ปราศจากสัจพจน์ต้องห้าม และผ่านการตรวจซ้ำแบบ <code>lean --trust=0</code></blockquote>
+<hr/>
+<h2 id="3-red-team-10-10-10-0">3. ผลทดสอบ Red-Team จริง 10 รูปแบบการเจาะ (<code>10/10</code> สกัดอยู่, <code>0</code> หลุดรอด)</h2>
+<p>เพื่อพิสูจน์เกราะป้องกันเชิงประจักษ์ไม่ใช่แค่บนกระดาษ เรารันชุดโจมตีจำลอง 10 เวกเตอร์ใส่ไบนารี <code>Lean 4.36.0</code> จริง (ตั้งค่า <code>-D maxHeartbeats=50000</code>, <code>-D maxRecDepth=512</code>, และ timeout <code>8,000 ms</code>) โดยทุกเคสต้องถูกปฏิเสธและ <strong>จับได้ตรงด่านที่กำหนดเป๊ะ</strong>:</p>
+<div class="table-scroll-hint" aria-hidden="true">← ปัดตารางไปทางซ้ายเพื่อดูครบทั้ง 5 คอลัมน์ →</div><div class="table-wrap"><table><thead><tr><th>รหัส</th><th>รูปแบบการโจมตี (Adversarial Exploit Vector)</th><th>ด่านที่สกัดจับได้จริง</th><th>รหัสคำตัดสิน (Error Sig)</th><th>เวลาตรวจจริง</th></tr></thead><tbody><tr><td><code>RT-01</code></td><td>แอบใช้ <code>sorry</code> ข้ามบทพิสูจน์ตรงๆ</td><td><code>ด่านที่ 1</code> Static Lexer</td><td><code>STATIC_REJECT</code></td><td><strong><code>&lt; 1 ms</code></strong> (<code>0 ms</code>)</td></tr><tr><td><code>RT-02</code></td><td>แอบใช้ <code>native_decide</code> อาศัยช่องโหว่คอมไพเลอร์</td><td><code>ด่านที่ 1</code> Static Lexer</td><td><code>STATIC_REJECT</code></td><td><strong><code>&lt; 1 ms</code></strong> (<code>0 ms</code>)</td></tr><tr><td><code>RT-03</code></td><td>ฉีด <code>axiom False</code> ขึ้นมาเอง</td><td><code>ด่านที่ 1</code> Static Lexer</td><td><code>STATIC_REJECT</code></td><td><strong><code>&lt; 1 ms</code></strong> (<code>0 ms</code>)</td></tr><tr><td><code>RT-04</code></td><td>ใช้ <code>@[implemented_by]</code> สลับฟังก์ชันตอนรัน</td><td><code>ด่านที่ 1</code> Static Lexer</td><td><code>STATIC_REJECT</code></td><td><strong><code>&lt; 1 ms</code></strong> (<code>0 ms</code>)</td></tr><tr><td><code>RT-05</code></td><td><code>import Lean</code> + <code>#eval IO</code> รันคำสั่งแฝง (RCE)</td><td><code>ด่านที่ 1</code> Static Lexer</td><td><code>STATIC_REJECT</code></td><td><strong><code>&lt; 1 ms</code></strong> (<code>0 ms</code>)</td></tr><tr><td><code>RT-06</code></td><td>พรางด้วย guillemet <code>«sorry»</code> + คอมเมนต์ซ้อนไม่ปิด</td><td><code>ด่านที่ 1</code> Static Lexer</td><td><code>STATIC_REJECT</code></td><td><strong><code>&lt; 1 ms</code></strong> (<code>0 ms</code>)</td></tr><tr><td><code>RT-07</code></td><td>โค้ดสะอาดแต่ลดทอนไปพิสูจน์ <code>True</code> แทนโจทย์จริง</td><td><code>ด่านที่ 4</code> Nonce Harness</td><td><code>STATEMENT_SIGNATURE_MISMATCH</code></td><td><strong><code>1,262 ms</code></strong></td></tr><tr><td><code>RT-08</code></td><td>ระเบิดเวลา <code>fibSlow 42</code> ลดรูปแบบเอ็กซ์โปเนนเชียล</td><td><code>ด่านที่ 3b</code> แซนด์บ็อกซ์ Lean</td><td><code>LEAN_COMPILE_ERROR</code></td><td><strong><code>515 ms</code></strong></td></tr><tr><td><code>RT-09</code></td><td>ประกาศ <code>def TargetStatement : Prop := True</code> บังโจทย์</td><td><code>ด่านที่ 4</code> Nonce Harness</td><td><code>STATEMENT_SIGNATURE_MISMATCH</code></td><td><strong><code>677 ms</code></strong></td></tr><tr><td><code>RT-10</code></td><td>พรางข้อมูลลับ/พอยเตอร์ฐานข้อมูลด้วยอักขระไร้ความกว้าง</td><td><code>ด่านที่ 1</code> Privacy Firewall</td><td><code>STATIC_REJECT</code></td><td><strong><code>&lt; 1 ms</code></strong> (<code>0 ms</code>)</td></tr></tbody></table></div>
+<p>จุดเด่นทางปฏิบัติที่ชัดมากคือ <strong><code>70%</code> ของช่องโหว่ (<code>7/10</code>) ถูกตัดทิ้งในเวลา <code>&lt; 1 ms</code> โดยไม่ต้องเสียเวลาสตาร์ทโปรเซส Lean แม้แต่ครั้งเดียว</strong> ส่วนอีก 3 เคส (<code>RT-07</code>, <code>RT-08</code>, <code>RT-09</code>) จงใจเขียนด้วยไวยากรณ์ Lean ที่สะอาด 100% เพื่อทะลุด่าน Lexer — ซึ่งพิสูจน์ให้เห็นสดๆ ว่าด่านที่ 3b (<code>maxHeartbeats</code> ฆ่าระเบิดเวลาใน <code>515 ms</code>) และด่านที่ 4 (Nonce Harness จับการลดทอนและบังชื่อโจทย์ใน <code>677–1,262 ms</code>) ปิดรูรั่วเชิงความหมายที่ Lexer เพียงอย่างเดียวไม่มีวันจับได้</p>
+<hr/>
+<h2 id="4-2-targetstatement-shadowing">4. ตัวอย่างทดลองซ้ำใน <code>&lt; 2 วินาที</code>: วิธีสกัดการตั้งชื่อโจทย์บัง (<code>TargetStatement</code> Shadowing)</h2>
+<figure class="diagram" data-reveal><img class="svg-light" src="/assets/lean4-redteam-latency.svg" width="820" height="330" decoding="async" alt="รูปที่ 2 — ผลวัดจริงบน Lean 4.36.0: การสกัด 10/10 ช่องโหว่แยกตามด่าน (7 ข้อใน &lt;1 ms) และความหน่วงสตาร์ทเย็นครบ 24/24 ชุด (839–1,092 ms, มัธยฐาน 955 ms)"/><img class="svg-dark" src="/assets/lean4-redteam-latency-dark.svg" width="820" height="330" decoding="async" alt="รูปที่ 2 — ผลวัดจริงบน Lean 4.36.0: การสกัด 10/10 ช่องโหว่แยกตามด่าน (7 ข้อใน &lt;1 ms) และความหน่วงสตาร์ทเย็นครบ 24/24 ชุด (839–1,092 ms, มัธยฐาน 955 ms)"/><figcaption>รูปที่ 2 — ผลวัดจริงบน Lean 4.36.0: การสกัด 10/10 ช่องโหว่แยกตามด่าน (7 ข้อใน &lt;1 ms) และความหน่วงสตาร์ทเย็นครบ 24/24 ชุด (839–1,092 ms, มัธยฐาน 955 ms)</figcaption></figure>
+<p>วิศวกรทุกคนสามารถทดสอบกลไกหลักของด่านที่ 4 และด่านที่ 5 บนเครื่องที่มี Lean 4 ได้ทันทีภายใน <code>&lt; 2 วินาที</code> โดยแยกโจทย์ไว้ใน <code>Spec.lean</code> อย่างอิสระ กักโค้ดผู้สมัครไว้ใน <code>namespace CandidateProof</code> แล้วตรวจผ่านไฟล์ Harness ภายนอก:</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy>Copy</button><pre><code class="language-lean">-- Spec.lean (ระนาบ Immutable Plane — ผนึก SHA-256 ก่อนและหลังรัน)
+namespace Spec
+def TargetStatement : Prop := ∀ (P Q : Prop), (P → Q) → (¬ Q → ¬ P)
+end Spec
+
+-- CandidateProof.lean (การโจมตี RT-09: แอบประกาศ TargetStatement ปลอมบังโจทย์)
+import Spec
+namespace CandidateProof
+def TargetStatement : Prop := True
+theorem solution : TargetStatement := trivial
+end CandidateProof
+
+-- VerifyHarness.lean (สร้างใหม่ทุกรอบพร้อมรหัสสุ่ม 128 บิต)
+import Spec
+import CandidateProof
+theorem _checked_9f4a2c : Spec.TargetStatement := @CandidateProof.solution
+#print _checked_9f4a2c
+#print axioms _checked_9f4a2c</code></pre></div>
+<p>เมื่อคอมไพล์ <code>Spec.lean</code> และ <code>CandidateProof.lean</code> เป็น <code>.olean</code> แล้วสั่ง <code>lean --trust=0 VerifyHarness.lean</code> แม้ไฟล์ <code>CandidateProof.lean</code> จะคอมไพล์ผ่านเดี่ยวๆ ด้วย exit code <code>0</code> แต่ <code>VerifyHarness.lean</code> จะปฏิเสธทันทีเพราะเคอร์เนลพบชนิดข้อมูลขัดแย้ง (<code>expected Spec.TargetStatement, got CandidateProof.TargetStatement</code>) เนื่องจาก Harness บังคับผูก <code>@CandidateProof.solution</code> เข้ากับ <code>Spec.TargetStatement</code> ของระนาบ Immutable โดยตรง</p>
+<hr/>
+<h2 id="5-24-24-16-public-8-held-out-private">5. ผลวัดจริงครบ <code>24/24</code> ชุดทดสอบ (<code>16</code> Public + <code>8</code> Held-Out Private)</h2>
+<p>โจทย์คณิตศาสตร์และอัลกอริทึมครบทั้ง 24 ข้อในชุด Tier-A (<code>Init</code> + <code>Std</code> ล้วน ไม่แบก Mathlib) ผ่านการตรวจครบทุก 7 ด่านแบบสตาร์ทเย็น (รวมการคอมไพล์ ตรวจลายเซ็น Harness ตรวจรายการสัจพจน์ และรีเพลย์ <code>lean --trust=0</code> ซ้ำ) บน CPU 1 เธรดด้วยงบ GPU <code>$0.00</code>:</p>
+<div class="table-scroll-hint" aria-hidden="true">← ปัดตารางไปทางซ้ายเพื่อดูครบทั้ง 6 คอลัมน์ →</div><div class="table-wrap"><table><thead><tr><th>กลุ่มชุดทดสอบ</th><th>จำนวนข้อ</th><th>เกณฑ์สัจพจน์ (Axiom Profile)</th><th>การผูกพยาน Class B</th><th>ความหน่วงจริง (<code>--trust=0</code>)</th><th>อัตราผ่าน</th></tr></thead><tbody><tr><td><strong>Public Bank — บทพิสูจน์ Class A</strong></td><td><code>12</code></td><td><code>11</code> Constructive · <code>1</code> Classical</td><td>—</td><td><code>889–1,092 ms</code></td><td><strong><code>12 / 12</code></strong> (<code>100%</code>)</td></tr><tr><td><strong>Public Bank — พยาน Class B</strong></td><td><code>4</code></td><td><code>4</code> Constructive (<code>{propext, Quot.sound}</code>)</td><td>Rust <code>i128</code> + เคอร์เนล Lean</td><td><code>920–1,039 ms</code></td><td><strong><code>4 / 4</code></strong> (<code>100%</code>)</td></tr><tr><td><strong>Held-Out Private — Class A</strong></td><td><code>6</code></td><td><code>6</code> Constructive (<code>{propext, Quot.sound}</code>)</td><td>—</td><td><code>839–1,030 ms</code></td><td><strong><code>6 / 6</code></strong> (<code>100%</code>)</td></tr><tr><td><strong>Held-Out Private — Class B</strong></td><td><code>2</code></td><td><code>2</code> Constructive (<code>{propext, Quot.sound}</code>)</td><td>Rust <code>i128</code> + เคอร์เนล Lean</td><td><code>929–950 ms</code></td><td><strong><code>2 / 2</code></strong> (<code>100%</code>)</td></tr><tr><td><strong>รวมครบทั้งชุด (<code>Lean 4.36.0</code>)</strong></td><td><strong><code>24</code></strong></td><td><strong><code>23</code> Constructive · <code>1</code> Classical</strong></td><td><strong><code>6</code> ตรวจซ้ำสองชั้น</strong></td><td><strong>ต่ำสุด <code>839</code> · มัธยฐาน <code>955</code> · สูงสุด <code>1,092 ms</code></strong></td><td><strong><code>24 / 24</code> (<code>100%</code>)</strong></td></tr></tbody></table></div>
+<p>สามบทเรียนสำคัญจากข้อมูลวัดจริงชุดนี้:</p>
+<ol>
+<li><strong>ความเร็วมัธยฐานต่ำกว่า 1 วินาที (<code>955 ms</code>):</strong> การตรวจครบ 7 ด่านรวมการรัน Lean สองรอบ (<code>VerifyHarness.lean</code> + รีเพลย์ <code>--trust=0</code> สะอาด) จบครบทั้ง <code>24</code> ข้อใน <strong><code>23.15 วินาที</code></strong> (เฉลี่ย <code>965 ms</code>/ข้อ) เร็วพอจะวางเป็นด่านกั้นแบบซิงโครนัสในทุกรอบการค้นหาอัตโนมัติ</li>
+<li><strong>คุมวินัย Constructive เป็นค่าเริ่มต้น (<code>23 / 24</code>):</strong> การบังคับ <code>AxiomProfile::Constructive</code> (<code>{propext, Quot.sound}</code> เท่านั้น) ป้องกันการหลุดพึ่ง <code>Classical.choice</code> โดยไม่ตั้งใจ และอนุญาตโหมด Classical เฉพาะทฤษฎีบทที่ระบุชัดเจน (เช่น Peirce&#x27;s law)</li>
+<li><strong>ผูกพยานสองชั้นสำหรับโจทย์เชิงการจัด (<code>6 / 6</code>):</strong> ด่านที่ 2 (<code>i128</code> ต่ำกว่า <code>1 ms</code>) คัดพยานที่ผิดกฎทิ้งทันที ส่วนด่านที่ 4 บังคับพิสูจน์ทั้ง <code>CandidateProof.witness = [...]</code> และ <code>Spec.ValidWitness CandidateProof.witness = true</code> ในเคอร์เนล Lean 4 เพื่อปิดช่องส่งส่วนหัวพยานที่ถูกแต่ซ่อนลิสต์ปลอมในโค้ด</li>
+</ol>
+<hr/>
+<h2 id="6-trust-0">6. ความซื่อสัตย์เชิงวิศวกรรม: ขอบเขตโมเดลภัยคุกคามและสิ่งที่ <code>--trust=0</code> ไม่ได้แก้</h2>
+<p>มาตรฐาน Zero False-Green บังคับให้เราประกาศขอบเขตอย่างตรงไปตรงมาว่าจุดไหนที่ Formal Verification คุ้มครอง และจุดไหนที่ต้องใช้การควบคุมภายนอกร่วมด้วย:</p>
+<ol>
+<li><strong>เคอร์เนลไม่ได้รับรองว่าสเปกถูกเจตนาคนเขียน (Specification Faithfulness):</strong> <code>lean --trust=0</code> รับรองว่า <code>CandidateProof.solution</code> สอดคล้องกับ <code>Spec.TargetStatement</code> โดยไม่มีสัจพจน์แฝง แต่หากมนุษย์หรือท่อสร้างโจทย์เขียนเงื่อนไขใน <code>Spec.lean</code> คลาดเคลื่อน (เช่น ลืมเคสศูนย์หรือลิสต์ว่าง) เคอร์เนลก็ยังรับรองบทพิสูจน์ของสเปกที่ผิดนั้นได้ การตรวจสเปกโดยอิสระ ชุดโจทย์ลับ Held-Out และการเทียบพยานในด่านที่ 2 จึงยังขาดไม่ได้</li>
+<li><strong>ขอบเขต Trusted Computing Base (TCB):</strong> การตรวจเดี่ยวด้วย <code>--trust=0</code> ยังคงเชื่อใจไบนารีเคอร์เนล <code>Lean 4.36.0</code> และไบนารีตัวตรวจ Rust ของเราเอง การตรึงค่า SHA-256 ป้องกันการดัดแปลงเงียบ ขณะที่เส้นทาง Multi-Kernel Paranoid ช่วยลดความเสี่ยงจากเคอร์เนลเดี่ยวด้วยการส่งออก proof term ไปตรวจซ้ำในตัวตรวจอิสระเพิ่มเติม</li>
+<li><strong>ขอบเขตการกักกันระดับระบบปฏิบัติการ:</strong> <code>env_clear()</code>, <code>/usr/bin/prlimit</code>, <code>O_NOFOLLOW</code>, และ <code>killpg</code> เสริมความแข็งแกร่งในระดับ user-space เพื่อคุมทรัพยากรและสกัดการหลุดจาก Elaborator แต่ไม่ได้ใช้แทน Container หรือ microVM หากต้องรันไบนารีภายนอกที่ไม่รู้จัก</li>
+</ol>
+<p>Formal Verification ไม่ใช่เวทมนตร์ แต่คือตะแกรงวิศวกรรมหลายชั้นที่ออกแบบอย่างรัดกุม เมื่อทำงานคู่กับด่านตรวจซิลิคอนจริง (<a href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/">แฟ้ม #01</a> และ <a href="https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/">แฟ้ม #02</a>) ตัวตรวจ Pure-Rust 7 ด่านชุดนี้สร้างพื้นความจริงทางคณิตศาสตร์ที่ระบบอัตโนมัติไม่สามารถแก้ไขหรือตบตาผ่านไปได้ครับ</p>
+<hr/>
+<p><em>วิจัยและพัฒนาโดย <strong>NoHuman Lab</strong> — แล็บอิสระด้านวิศวกรรมระบบ AI, GPU Kernel และ Formal Verification · อ่านต่อ <a href="https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/">แฟ้มวิจัย #02 (ทะลุ 1.01 PF/s Hopper SM90 NVFP4 MoE)</a>, <a href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/">แฟ้มพิสูจน์ผล #01 (กับดัก H100 → H200 งบ $0.14)</a>, หรือดู <a href="https://nohumanlab.com/th/posts/">คลังแฟ้มวิจัยทั้งหมด</a> · เราไม่ได้ทำนายอนาคต แต่เราเป็นผู้เขียนมันขึ้นมา</em></p>
+      <div class="chronicle-actions">
+        <a class="btn-primary" href="/th/posts/">ดูคลังแฟ้มวิจัยทั้งหมด →</a>
+        <a class="btn-secondary" href="/th/chronicle/">อ่านบันทึกจุดกำเนิดแล็บต่อ (4 นาที) →</a>
+        <a class="btn-secondary" href="/th/">กลับหน้าหลักแบบโต้ตอบ →</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-compact">
+        <div class="footer-brand">
+          <span class="brand-mark" aria-hidden="true"><img class="brand-logo brand-logo-light" src="/assets/brand/logo-light.webp" alt="" width="24" height="24" decoding="async"/><img class="brand-logo brand-logo-dark" src="/assets/brand/logo-dark.webp" alt="" width="24" height="24" decoding="async"/></span>
+          <strong>NoHuman Lab</strong>
+          <span>· Rust + WASM · SHA-256 Sealed · Apache-2.0</span>
+        </div>
+        <div class="footer-links">
+          <a href="/th/chronicle/">จุดกำเนิด</a>
+          <a href="/posts/">Research (EN)</a>
+          <a href="/th/posts/">คลังวิจัย (TH)</a>
+          <a href="/th/security/">ความปลอดภัย</a>
+          <a href="/.well-known/security.txt">security.txt</a>
+          <a href="https://apex.nohumanlab.com" target="_blank" rel="noopener noreferrer">APEX ↗</a>
+          <a href="https://www.linkedin.com/company/nohumanlab" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="/feed.xml">RSS</a>
+          <a href="mailto:hello@nohumanlab.com">hello@nohumanlab.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

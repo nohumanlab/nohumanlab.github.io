@@ -397,6 +397,8 @@ mod tests {
         assert!(full.contains("SOURCE: https://nohumanlab.com/th/ (th)"));
         assert!(full.contains("SOURCE: https://nohumanlab.com/posts/ (en)"));
         assert!(full.contains("SOURCE: https://nohumanlab.com/th/posts/ (th)"));
+        assert!(full.contains("# EN Post 03"));
+        assert!(full.contains("# TH Post 03"));
         assert!(full.contains("# EN Post 02"));
         assert!(full.contains("# TH Post 02"));
         assert!(full.contains("# EN Post 01"));

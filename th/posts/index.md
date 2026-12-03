@@ -8,7 +8,14 @@
 
 > รวมบทความวิจัยบนซิลิคอนจริงและบันทึกวิศวกรรมของ NoHuman Lab พร้อมไฟล์ Markdown และรหัสตรวจสอบ SHA-256
 
-## รายการแฟ้มวิจัยทั้งหมด (2 ชิ้น)
+## รายการแฟ้มวิจัยทั้งหมด (3 ชิ้น)
+
+### #2026-03 · หยุด AI โกงบทพิสูจน์: ผ่าตัวตรวจ Pure-Rust Lean 4 (--trust=0) แบบ Fail-Closed 7 ด่าน (2026-12-03)
+
+- **HTML:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/
+- **Markdown:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/index.md
+- **English:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/
+- **สรุป:** เหตุผลที่ exit code 0 ของ Lean ยังโกงได้, การสกัดช่องโหว่ครบ 10/10 ด้วยท่อ Pure-Rust 7 ด่าน (O_NOFOLLOW, Lexer, i128, prlimit, Nonce Harness, --trust=0) และผลรันจริง 24/24 ชุด
 
 ### #2026-02 · ทะลุ 1.01 PF/s บน Hopper SM90 NVFP4 MoE — ถอดรหัสฟิสิกส์ E4M3FN Subnormal Crushing บน H200 (2026-12-03)
 

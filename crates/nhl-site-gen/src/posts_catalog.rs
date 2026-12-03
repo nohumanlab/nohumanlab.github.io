@@ -18,6 +18,10 @@ pub const POST_02_PUBLISHED_DATE: &str = "2026-12-03";
 pub const POST_02_EN_PATH: &str = "/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/";
 pub const POST_02_TH_PATH: &str = "/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/";
 
+pub const POST_03_PUBLISHED_DATE: &str = "2026-12-03";
+pub const POST_03_EN_PATH: &str = "/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/";
+pub const POST_03_TH_PATH: &str = "/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/";
+
 #[derive(Clone, Copy)]
 pub struct FigureSlot {
     pub after_h2: usize,
@@ -131,6 +135,27 @@ const POST_02_FIGURES: [FigureSlot; 2] = [
         height: 330,
         caption_en: "Figure 2 — Sustained Effective TFLOP/s Across EP=8 & EP=1 Batch Regimes on H200 SXM (0/45 PTXAS Register Spills), Surpassing H200 Dense BF16 Peak (989.4 TF).",
         caption_th: "รูปที่ 2 — ประสิทธิภาพ TFLOP/s จริงข้ามช่วงแบตช์ EP=8 และ EP=1 บน H200 SXM (0/45 Register Spills) ทะลุเพดาน BF16 Dense Peak ของ H200 ที่ 989.4 TF",
+    },
+];
+
+const POST_03_FIGURES: [FigureSlot; 2] = [
+    FigureSlot {
+        after_h2: 2,
+        light_src: "/assets/lean4-7stage-pipeline.svg",
+        dark_src: "/assets/lean4-7stage-pipeline-dark.svg",
+        width: 820,
+        height: 340,
+        caption_en: "Figure 1 — Seven-Stage Fail-Closed Pure-Rust Lean 4.36.0 (--trust=0) Pipeline and Live 10-Vector Exploit Interception Funnel.",
+        caption_th: "รูปที่ 1 — ท่อตรวจ Pure-Rust Lean 4.36.0 (--trust=0) แบบ Fail-Closed 7 ด่าน และจุดสกัดช่องโหว่ Red-Team ครบทั้ง 10 เวกเตอร์",
+    },
+    FigureSlot {
+        after_h2: 4,
+        light_src: "/assets/lean4-redteam-latency.svg",
+        dark_src: "/assets/lean4-redteam-latency-dark.svg",
+        width: 820,
+        height: 330,
+        caption_en: "Figure 2 — Live Lean 4.36.0 Telemetry: 10/10 Red-Team Interception by Stage (7 in <1 ms) and 24/24 Cold-Start --trust=0 Suite Latency (839–1,092 ms, Median 955 ms).",
+        caption_th: "รูปที่ 2 — ผลวัดจริงบน Lean 4.36.0: การสกัด 10/10 ช่องโหว่แยกตามด่าน (7 ข้อใน <1 ms) และความหน่วงสตาร์ทเย็นครบ 24/24 ชุด (839–1,092 ms, มัธยฐาน 955 ms)",
     },
 ];
 
@@ -257,8 +282,70 @@ pub const POST_02: PostEntry = PostEntry {
     figures: &POST_02_FIGURES,
 };
 
+pub const POST_03: PostEntry = PostEntry {
+    id: "03",
+    dossier_code: "#2026-03",
+    published_date: POST_03_PUBLISHED_DATE,
+    en_slug: "2026-12-03-lean4-trust-zero-7-stage-verifier",
+    th_slug: "2026-12-03-lean4-trust-zero-7-stage-verifier-th",
+    content_en_file: "2026-12-03-lean4-trust-zero-7-stage-verifier.md",
+    content_th_file: "2026-12-03-lean4-trust-zero-7-stage-verifier-th.md",
+    route_en: SiteRoute {
+        canonical_path: POST_03_EN_PATH,
+        en_path: POST_03_EN_PATH,
+        th_path: POST_03_TH_PATH,
+        md_path: "/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/index.md",
+        lang: "en",
+        alt_lang_href: POST_03_TH_PATH,
+        alt_lang_label: "TH ภาษาไทย",
+        title: "Stopping Lean 4 Proof Hacking: 7-Stage --trust=0 Verifier | NoHuman Lab",
+        description: "How our 7-stage pure-Rust Lean 4.36 (--trust=0) verifier blocks 10/10 proof-hacking exploits and certifies 24/24 formal suites in ~955 ms.",
+        lastmod: SITE_LASTMOD_DATE,
+        published_date: Some(POST_03_PUBLISHED_DATE),
+        breadcrumb_label: "7-Stage Lean 4 (--trust=0) Verifier",
+        include_rehoboam_js: false,
+        preload_serif: true,
+    },
+    route_th: SiteRoute {
+        canonical_path: POST_03_TH_PATH,
+        en_path: POST_03_EN_PATH,
+        th_path: POST_03_TH_PATH,
+        md_path: "/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/index.md",
+        lang: "th",
+        alt_lang_href: POST_03_EN_PATH,
+        alt_lang_label: "EN English",
+        title: "หยุด AI โกงบทพิสูจน์: ตัวตรวจ Lean 4 (--trust=0) 7 ด่าน | NoHuman Lab",
+        description: "ผ่าสถาปัตยกรรมตัวตรวจ Pure-Rust Lean 4.36 (--trust=0) 7 ด่าน สกัด 10/10 ช่องโหว่โกงบทพิสูจน์ และรับรองผลครบ 24/24 ชุดเฉลี่ย 955 ms",
+        lastmod: SITE_LASTMOD_DATE,
+        published_date: Some(POST_03_PUBLISHED_DATE),
+        breadcrumb_label: "ตัวตรวจ Lean 4 (--trust=0) 7 ด่าน",
+        include_rehoboam_js: false,
+        preload_serif: false,
+    },
+    banner_title_en: "+ DOSSIER CLASSIFICATION // FORMAL VERIFICATION MONOGRAPH #2026-03",
+    banner_title_th: "+ DOSSIER CLASSIFICATION // แฟ้มวิจัยการพิสูจน์ผล #2026-03",
+    banner_right: "[ PURE-RUST #![forbid(unsafe_code)] · LEAN 4.36 (--trust=0) · 10/10 BLOCKED ]",
+    toc_meta_lines: &[
+        "KERNEL: LEAN 4.36.0 (--trust=0)",
+        "RED-TEAM: 10/10 BLOCKED · 0 LEAKED",
+        "SUITE: 24/24 PASS (955 ms MEDIAN)",
+    ],
+    card_title_en: "Stopping Lean 4 Proof Hacking: Inside Our 7-Stage Pure-Rust --trust=0 Verifier",
+    card_title_th: "หยุด AI โกงบทพิสูจน์: ผ่าตัวตรวจ Pure-Rust Lean 4 (--trust=0) แบบ Fail-Closed 7 ด่าน",
+    summary_en: "Why Lean exit code 0 is not a proof, how 7 fail-closed stages (O_NOFOLLOW, lexer, i128 falsifier, prlimit, 128-bit nonce harness, --trust=0) block 10/10 exploits, and 24/24 live telemetry.",
+    summary_th: "เหตุผลที่ exit code 0 ของ Lean ยังโกงได้, การสกัดช่องโหว่ครบ 10/10 ด้วยท่อ Pure-Rust 7 ด่าน (O_NOFOLLOW, Lexer, i128, prlimit, Nonce Harness, --trust=0) และผลรันจริง 24/24 ชุด",
+    badge_primary_en: "24/24 (--trust=0)",
+    badge_primary_th: "24/24 พิสูจน์แท้",
+    badge_primary_is_alert: false,
+    badge_secondary_en: "10/10 Exploits Blocked",
+    badge_secondary_th: "สกัด 10/10 ช่องโหว่",
+    read_time_en: "8 min read",
+    read_time_th: "อ่าน 8 นาที",
+    figures: &POST_03_FIGURES,
+};
+
 /// Canonical bilingual dossier catalog ordered newest-first for `/posts/`, `feed.xml`, and `llms.txt`.
-pub const POSTS: [PostEntry; 2] = [POST_02, POST_01];
+pub const POSTS: [PostEntry; 3] = [POST_03, POST_02, POST_01];
 
 /// Finds a registered dossier by either its English or Thai canonical path.
 pub fn find_post_by_path(canonical_path: &str) -> Option<&'static PostEntry> {
@@ -346,10 +433,11 @@ fn render_dossier_card(post: &PostEntry, lang: &str) -> String {
 /// Renders the Research Dossiers catalog strip embedded under Home `#research`.
 pub fn build_home_dossier_strip(lang: &str) -> String {
     let is_th = lang == "th";
+    let count = POSTS.len();
     let heading = if is_th {
-        "คลังแฟ้มวิจัยล่าสุด (2 ชิ้น · EN / TH)"
+        format!("คลังแฟ้มวิจัยล่าสุด ({count} ชิ้น · EN / TH)")
     } else {
-        "Published Research Dossiers (2 · EN / TH)"
+        format!("Published Research Dossiers ({count} · EN / TH)")
     };
     let all_href = if is_th {
         POSTS_INDEX_TH_PATH
@@ -390,7 +478,7 @@ pub fn build_posts_index_main(lang: &str) -> String {
     <span>NOHUMAN LAB ARCHIVE // คลังแฟ้มวิจัยและบันทึกพิสูจน์ผลจริง</span>
     <span>VERIFIED SILICON · LEAN 4 (--trust=0) · SHA-256 SEALED</span>
   </div>
-  <main id="main-content" class="container security-main">
+  <main id="main-content" class="container security-main posts-index-main">
     <div data-reveal>
       <div class="eyebrow">+ RESEARCH DOSSIERS · BILINGUAL EN / TH</div>
       <h1 class="security-title">คลังแฟ้มวิจัยและบันทึกพิสูจน์ผลเชิงประจักษ์</h1>
@@ -412,7 +500,7 @@ pub fn build_posts_index_main(lang: &str) -> String {
     <span>NOHUMAN LAB ARCHIVE // EMPIRICAL RESEARCH DOSSIERS</span>
     <span>VERIFIED SILICON · LEAN 4 (--trust=0) · SHA-256 SEALED</span>
   </div>
-  <main id="main-content" class="container security-main">
+  <main id="main-content" class="container security-main posts-index-main">
     <div data-reveal>
       <div class="eyebrow">+ RESEARCH DOSSIERS · BILINGUAL EN / TH</div>
       <h1 class="security-title">Research Dossiers &amp; Empirical Postmortems</h1>
@@ -433,7 +521,10 @@ pub fn build_posts_index_main(lang: &str) -> String {
 mod tests {
     use std::collections::HashSet;
 
-    use super::{build_posts_index_main, find_post_by_path, POSTS, POST_01_EN_PATH, POST_02_TH_PATH};
+    use super::{
+        build_posts_index_main, find_post_by_path, POSTS, POST_01_EN_PATH, POST_02_TH_PATH,
+        POST_03_EN_PATH,
+    };
     use crate::ssot::SITE_ROUTES;
 
     #[test]
@@ -446,16 +537,19 @@ mod tests {
         }
         assert_eq!(find_post_by_path(POST_01_EN_PATH).map(|p| p.id), Some("01"));
         assert_eq!(find_post_by_path(POST_02_TH_PATH).map(|p| p.id), Some("02"));
+        assert_eq!(find_post_by_path(POST_03_EN_PATH).map(|p| p.id), Some("03"));
         assert!(find_post_by_path("/nonexistent/").is_none());
-        assert_eq!(POSTS.len(), 2);
+        assert_eq!(POSTS.len(), 3);
     }
 
     #[test]
     fn posts_index_renders_both_languages_with_all_dossiers() {
         let en = build_posts_index_main("en");
         let th = build_posts_index_main("th");
-        assert!(en.contains("#2026-02") && en.contains("#2026-01"));
-        assert!(th.contains("#2026-02") && th.contains("#2026-01"));
+        assert!(en.contains("#2026-03") && en.contains("#2026-02") && en.contains("#2026-01"));
+        assert!(th.contains("#2026-03") && th.contains("#2026-02") && th.contains("#2026-01"));
+        assert!(en.contains("/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/index.md"));
+        assert!(th.contains("/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/index.md"));
         assert!(en.contains("/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/index.md"));
         assert!(th.contains("/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/index.md"));
     }
