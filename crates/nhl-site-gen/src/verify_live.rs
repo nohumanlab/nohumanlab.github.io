@@ -11,6 +11,11 @@
 use std::path::Path;
 use std::process::Command;
 
+pub use crate::verify_wait::{
+    parse_wait_seconds, retry_until_verified, verify_live_with_wait, DEFAULT_POLL_INTERVAL_SECS,
+    MAX_WAIT_SECS,
+};
+
 use crate::error::SiteError;
 use crate::read_utf8;
 use crate::ssot::{

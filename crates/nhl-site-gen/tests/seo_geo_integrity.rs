@@ -273,5 +273,17 @@ fn test_indexnow_ssot_key_file_manifest_headers_and_payload() -> TestResult {
     assert!(nhl_site_gen::verify_live::audit_indexnow_key_body(key, key).is_empty());
     assert!(!nhl_site_gen::verify_live::audit_indexnow_key_body("<!DOCTYPE html>404", key).is_empty());
     assert!(!nhl_site_gen::verify_live::audit_indexnow_key_body("wrongkey1234", key).is_empty());
+
+    // 6. Post-deploy wait parser and GitHub Actions auto-IndexNow guardrails.
+    assert_eq!(nhl_site_gen::verify_live::parse_wait_seconds("180")?, 180);
+    assert!(nhl_site_gen::verify_live::parse_wait_seconds("601").is_err());
+    assert!(nhl_site_gen::verify_live::parse_wait_seconds("abc").is_err());
+
+    let workflow = read_utf8(&root.join(".github/workflows/verify.yml"))?;
+    assert!(workflow.contains("workflow_dispatch:"));
+    assert!(workflow.contains("contents: read"));
+    assert!(workflow.contains("refs/heads/main"));
+    assert!(workflow.contains("MANIFEST.sha256"));
+    assert!(workflow.contains("--verify-live https://nohumanlab.com --wait 180 --ping-indexnow"));
     Ok(())
 }

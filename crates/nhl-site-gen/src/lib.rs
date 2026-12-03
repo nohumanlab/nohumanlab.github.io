@@ -23,6 +23,7 @@ pub mod standalone;
 pub mod svg_assets;
 pub mod theme_js;
 pub mod verify_live;
+pub mod verify_wait;
 pub mod wasm_client_js;
 
 use std::fs;

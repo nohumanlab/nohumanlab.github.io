@@ -24,9 +24,10 @@ sha256sum -c MANIFEST.sha256
 #    HSTS, immutable font Cache-Control, live IndexNow key parity, and remote MANIFEST.sha256 parity):
 cargo run --release -p nhl-site-gen -- --verify-live https://nohumanlab.com
 
-# 4. Preview or submit IndexNow URL update batch (Bing, Yandex, Naver, Seznam, Yep):
+# 4. Preview or submit IndexNow URL update batch (runs automatically in GitHub Actions on every
+#    content push to main after remote MANIFEST.sha256 matches, or run manually below):
 cargo run --release -p nhl-site-gen -- --ping-indexnow --dry-run
-cargo run --release -p nhl-site-gen -- --ping-indexnow
+cargo run --release -p nhl-site-gen -- --verify-live https://nohumanlab.com --wait 180 --ping-indexnow
 ```
 
 > **Cloudflare Edge Cutover Note:** Ensure no Cloudflare Response Header Transform Rule overrides `_headers` with `script-src 'self'` (without `'wasm-unsafe-eval'`) or `Cache-Control: no-store`. Either let Cloudflare Pages serve `_headers` natively or set the Transform Rule CSP to match `_headers` exactly.
