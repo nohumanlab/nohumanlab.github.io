@@ -3,11 +3,11 @@
 //! `robots.txt`, bilingual `sitemap.xml` (`xhtml:link`), and bilingual RFC 4287 `feed.xml`.
 
 use crate::pages_shell::PageMeta;
+use crate::posts_catalog::{POSTS, POSTS_INDEX_EN_PATH, POSTS_INDEX_TH_PATH};
 use crate::ssot::{
     BRAND_LOGO_MARK_512, CANONICAL_ORIGIN, CONTACT_EMAIL, ENTITY_ALTERNATE_NAMES,
     ENTITY_DISAMBIGUATION_EN, ENTITY_DISAMBIGUATION_TH, ENTITY_KNOWS_ABOUT, GITHUB_ORG_URL,
-    LINKEDIN_COMPANY_URL, ROUTE_CHRONICLE_EN, ROUTE_CHRONICLE_TH, ROUTE_POST_EN, ROUTE_POST_TH,
-    SECURITY_EMAIL, SITE_LASTMOD_DATE, SITE_NAME, SITE_ROUTES,
+    LINKEDIN_COMPANY_URL, SECURITY_EMAIL, SITE_LASTMOD_DATE, SITE_NAME, SITE_ROUTES,
 };
 
 /// Escapes untrusted or structured text for safe embedding inside `<script type="application/ld+json">`.
@@ -128,6 +128,9 @@ pub fn build_json_ld_graph(meta: &PageMeta<'_>, canonical_url: &str) -> String {
     );
 
     let is_root = meta.canonical_path == "/" || meta.canonical_path == "/th/";
+    let is_collection = meta.canonical_path == POSTS_INDEX_EN_PATH
+        || meta.canonical_path == POSTS_INDEX_TH_PATH;
+    let is_post_detail = meta.canonical_path.starts_with("/posts/") && !is_collection;
     let breadcrumb_ref = if is_root {
         String::new()
     } else {
@@ -156,6 +159,39 @@ pub fn build_json_ld_graph(meta: &PageMeta<'_>, canonical_url: &str) -> String {
              \"keywords\":\"{keywords_j}\"{breadcrumb_ref}\
              }}"
         )
+    } else if is_collection {
+        let mut items = String::new();
+        for (idx, post) in POSTS.iter().enumerate() {
+            if idx > 0 {
+                items.push(',');
+            }
+            let r = if meta.lang == "th" {
+                &post.route_th
+            } else {
+                &post.route_en
+            };
+            let item_url = json_escape(&format!("{CANONICAL_ORIGIN}{}", r.canonical_path));
+            let item_name = json_escape(r.title);
+            items.push_str(&format!(
+                "{{\"@type\":\"ListItem\",\"position\":{},\"name\":\"{item_name}\",\"url\":\"{item_url}\"}}",
+                idx + 1
+            ));
+        }
+        format!(
+            "{{\
+             \"@type\":\"CollectionPage\",\
+             \"@id\":\"{url_j}#collection\",\
+             \"url\":\"{url_j}\",\
+             \"name\":\"{title_j}\",\
+             \"description\":\"{desc_j}\",\
+             \"inLanguage\":\"{lang_j}\",\
+             \"dateModified\":\"{SITE_LASTMOD_DATE}\",\
+             \"isPartOf\":{{\"@id\":\"{origin_j}/#website\"}},\
+             \"about\":{{\"@id\":\"{origin_j}/#organization\"}},\
+             \"primaryImageOfPage\":{{\"@type\":\"ImageObject\",\"url\":\"{og_img_j}\",\"width\":1200,\"height\":630}},\
+             \"mainEntity\":{{\"@type\":\"ItemList\",\"itemListElement\":[{items}]}}{breadcrumb_ref}\
+             }}"
+        )
     } else {
         format!(
             "{{\
@@ -176,24 +212,50 @@ pub fn build_json_ld_graph(meta: &PageMeta<'_>, canonical_url: &str) -> String {
     let breadcrumb_node = if is_root {
         String::new()
     } else {
-        let (home_name, home_url) = if meta.lang == "th" {
-            ("หน้าหลัก", format!("{CANONICAL_ORIGIN}/th/"))
+        let (home_name, home_url, posts_name, posts_url) = if meta.lang == "th" {
+            (
+                "หน้าหลัก",
+                format!("{CANONICAL_ORIGIN}/th/"),
+                "คลังแฟ้มวิจัย",
+                format!("{CANONICAL_ORIGIN}{POSTS_INDEX_TH_PATH}"),
+            )
         } else {
-            ("Home", format!("{CANONICAL_ORIGIN}/"))
+            (
+                "Home",
+                format!("{CANONICAL_ORIGIN}/"),
+                "Research Dossiers",
+                format!("{CANONICAL_ORIGIN}{POSTS_INDEX_EN_PATH}"),
+            )
         };
         let home_name_j = json_escape(home_name);
         let home_url_j = json_escape(&home_url);
         let cur_name_j = json_escape(meta.breadcrumb_label);
-        format!(
-            ",{{\
-             \"@type\":\"BreadcrumbList\",\
-             \"@id\":\"{url_j}#breadcrumb\",\
-             \"itemListElement\":[\
-               {{\"@type\":\"ListItem\",\"position\":1,\"name\":\"{home_name_j}\",\"item\":\"{home_url_j}\"}},\
-               {{\"@type\":\"ListItem\",\"position\":2,\"name\":\"{cur_name_j}\",\"item\":\"{url_j}\"}}\
-             ]\
-             }}"
-        )
+        if is_post_detail {
+            let posts_name_j = json_escape(posts_name);
+            let posts_url_j = json_escape(&posts_url);
+            format!(
+                ",{{\
+                 \"@type\":\"BreadcrumbList\",\
+                 \"@id\":\"{url_j}#breadcrumb\",\
+                 \"itemListElement\":[\
+                   {{\"@type\":\"ListItem\",\"position\":1,\"name\":\"{home_name_j}\",\"item\":\"{home_url_j}\"}},\
+                   {{\"@type\":\"ListItem\",\"position\":2,\"name\":\"{posts_name_j}\",\"item\":\"{posts_url_j}\"}},\
+                   {{\"@type\":\"ListItem\",\"position\":3,\"name\":\"{cur_name_j}\",\"item\":\"{url_j}\"}}\
+                 ]\
+                 }}"
+            )
+        } else {
+            format!(
+                ",{{\
+                 \"@type\":\"BreadcrumbList\",\
+                 \"@id\":\"{url_j}#breadcrumb\",\
+                 \"itemListElement\":[\
+                   {{\"@type\":\"ListItem\",\"position\":1,\"name\":\"{home_name_j}\",\"item\":\"{home_url_j}\"}},\
+                   {{\"@type\":\"ListItem\",\"position\":2,\"name\":\"{cur_name_j}\",\"item\":\"{url_j}\"}}\
+                 ]\
+                 }}"
+            )
+        }
     };
 
     format!(
@@ -255,12 +317,19 @@ pub fn build_feed_xml() -> String {
          \x20 <author><name>{SITE_NAME}</name><uri>{CANONICAL_ORIGIN}/</uri></author>\n"
     ));
 
-    for r in [
-        &ROUTE_CHRONICLE_EN,
-        &ROUTE_CHRONICLE_TH,
-        &ROUTE_POST_EN,
-        &ROUTE_POST_TH,
-    ] {
+    let mut entries: Vec<&crate::ssot::SiteRoute> = SITE_ROUTES
+        .iter()
+        .filter(|r| r.published_date.is_some())
+        .collect();
+    entries.sort_by(|a, b| {
+        b.published_date
+            .unwrap_or("")
+            .cmp(a.published_date.unwrap_or(""))
+            .then_with(|| a.lang.cmp(b.lang))
+            .then_with(|| a.canonical_path.cmp(b.canonical_path))
+    });
+
+    for r in entries {
         let pub_d = r.published_date.unwrap_or(SITE_LASTMOD_DATE);
         let url = format!("{CANONICAL_ORIGIN}{}", r.canonical_path);
         let md_url = format!("{CANONICAL_ORIGIN}{}", r.md_path);
@@ -288,6 +357,7 @@ pub fn build_feed_xml() -> String {
 #[cfg(test)]
 mod tests {
     use super::{build_feed_xml, build_robots_txt, build_sitemap_xml, json_escape};
+    use crate::ssot::SITE_ROUTES;
 
     #[test]
     fn json_escape_neutralizes_script_breakout() {
@@ -301,19 +371,22 @@ mod tests {
     #[test]
     fn sitemap_emits_bidirectional_xhtml_hreflang_for_all_routes() {
         let xml = build_sitemap_xml();
+        let expected = SITE_ROUTES.len();
         assert!(xml.contains("xmlns:xhtml=\"http://www.w3.org/1999/xhtml\""));
-        assert_eq!(xml.matches("<url>").count(), 8);
-        assert_eq!(xml.matches("hreflang=\"en\"").count(), 8);
-        assert_eq!(xml.matches("hreflang=\"th\"").count(), 8);
-        assert_eq!(xml.matches("hreflang=\"x-default\"").count(), 8);
+        assert_eq!(xml.matches("<url>").count(), expected);
+        assert_eq!(xml.matches("hreflang=\"en\"").count(), expected);
+        assert_eq!(xml.matches("hreflang=\"th\"").count(), expected);
+        assert_eq!(xml.matches("hreflang=\"x-default\"").count(), expected);
     }
 
     #[test]
     fn feed_and_robots_cover_bilingual_endpoints() {
         let feed = build_feed_xml();
+        let expected_entries = SITE_ROUTES.iter().filter(|r| r.published_date.is_some()).count();
         assert!(feed.contains("xml:lang=\"en\""));
         assert!(feed.contains("xml:lang=\"th\""));
-        assert_eq!(feed.matches("<entry ").count(), 4);
+        assert_eq!(feed.matches("<entry ").count(), expected_entries);
+        assert!(feed.contains("type=\"text/markdown\""));
 
         let robots = build_robots_txt();
         assert!(robots.contains("Allow: /"));

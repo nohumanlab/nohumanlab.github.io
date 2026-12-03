@@ -5,6 +5,7 @@ use crate::pages_home::{
     build_audit_receipt, build_bif_hud_html, build_rsi_trajectory_table, INVERSION_TWIN_HTML,
 };
 use crate::pages_horizons::build_horizons_section;
+use crate::posts_catalog::{build_home_dossier_strip, POST_02_EN_PATH};
 use crate::ssot::{
     html_text_with_nbsp, BENCH_H200_PROOF, BENCH_LEAN_PROVED_PCT, BENCH_MOE_LAT_CUT_PCT,
     BENCH_SCOPE_MOE, BENCH_SCOPE_VRAM_M, BENCH_SM90_TAG, BENCH_SPEC_GAIN_PCT, BENCH_SPEEDUP_NUM,
@@ -25,6 +26,7 @@ pub(crate) fn build_home_en_main() -> String {
     let s3_href = SECTORS_EN[2].href;
     let bif_hud_html = build_bif_hud_html(&BIF_EN);
     let rsi_trajectory_table = build_rsi_trajectory_table("en");
+    let dossier_strip = build_home_dossier_strip("en");
 
     format!(
         r##"  <main id="main-content" class="page-shell">
@@ -204,6 +206,7 @@ pub(crate) fn build_home_en_main() -> String {
           {audit_receipt}
         </div>
       </div>
+{dossier_strip}
     </section>
 
     <section id="open-source" class="open-section">
@@ -231,7 +234,7 @@ pub(crate) fn build_home_en_main() -> String {
             <td class="okc-name">hopper-nvfp4-moe-bench <span class="ep-tag is-verified">H200 SM90 · VERIFIED</span></td>
             <td class="okc-impact">{BENCH_SPEEDUP_NUM}× NVFP4 MoE Kernel vs Marlin · {BENCH_VRAM_CUT_PCT} Scratch VRAM</td>
             <td class="okc-proof">{BENCH_H200_PROOF}</td>
-            <td><a class="pill-btn" href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/">Dossier →</a></td>
+            <td><a class="pill-btn" href="{POST_02_EN_PATH}">Dossier #02 →</a></td>
           </tr>
           <tr>
             <td class="okc-idx">02</td>
@@ -257,8 +260,9 @@ pub(crate) fn build_home_en_main() -> String {
       <div class="epigraph-kicker" data-reveal>NoHuman Lab · Sovereign Creed</div>
       <blockquote class="epigraph-quote reveal-d1" data-reveal data-terminal-creed data-terminal-trigger="view" data-lead="We do not predict the future." data-strong="We author it." title="Click to replay terminal typing"><span class="creed-ghost"><span class="creed-prompt" aria-hidden="true">&gt; </span>We do not predict the future. <strong>We author it.</strong></span><span class="creed-live" aria-hidden="true"></span></blockquote>
       <nav class="epigraph-next reveal-d2" data-reveal aria-label="Continue reading verified monographs">
-        <a class="btn-primary" href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/">Read Case Study #01 (6 min) →</a>
-        <a class="btn-secondary" href="/chronicle/">Read Origin Chronicle (4 min) →</a>
+        <a class="btn-primary" href="{POST_02_EN_PATH}">Read Dossier #02: 1.01 PF/s NVFP4 (8 min) →</a>
+        <a class="btn-secondary" href="/posts/">All Research Dossiers →</a>
+        <a class="btn-secondary" href="/chronicle/">Origin Chronicle (4 min) →</a>
         <a class="btn-secondary" href="{GITHUB_ORG_URL}" target="_blank" rel="noopener noreferrer">Audit GitHub Proofs ↗</a>
       </nav>
     </section>

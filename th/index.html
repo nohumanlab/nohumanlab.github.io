@@ -300,7 +300,7 @@
           </tr>
           <tr>
             <td class="okc-idx">Gen 4</td>
-            <td class="okc-name">SM90 1×256 Blockwise W4A8 <span class="ep-tag is-verified">BOUNDED PARETO</span></td>
+            <td class="okc-name">SM90 Sub-Row Blockwise W4A8 <span class="ep-tag is-verified">BOUNDED PARETO</span></td>
             <td class="okc-impact">1.16× Qwen3 Prefill · +0.774% PPL Δ</td>
             <td class="okc-proof">ผ่านเกณฑ์ความแม่นยำ &lt;=1.0% · 0/45 Spills · GSM8K เร็วขึ้น 3.94×</td>
           </tr>
@@ -388,6 +388,44 @@
         </div>
         </div>
       </div>
+      <div class="dossier-catalog-head" data-reveal>
+        <span class="audit-receipt-kicker">คลังแฟ้มวิจัยล่าสุด (2 ชิ้น · EN / TH)</span>
+        <a class="pill-btn" href="/th/posts/">เปิดคลังแฟ้มวิจัยทั้งหมด →</a>
+      </div>
+      <div class="dossier-catalog-grid">
+      <article class="dossier-card" data-reveal>
+        <div class="post-meta">
+          <span>#2026-02</span>
+          <span><time datetime="2026-12-03">2026-12-03</time></span>
+          <span>อ่าน 8 นาที</span>
+          <span class="badge-sealed">1,009.9 TF · เร็วขึ้น 3.95×</span>
+          <span class="badge-sealed">0/45 Register Spills</span>
+        </div>
+        <h3><a href="/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/">ทะลุ 1.01 PF/s บน Hopper SM90 NVFP4 MoE — ถอดรหัสฟิสิกส์ E4M3FN Subnormal Crushing บน H200</a></h3>
+        <p class="dossier-exec-note">เจาะลึกการปลดล็อก FP8 WGMMA ทะลุเพดาน BF16 ของ H200 (1,009.9 TF · เร็วกว่า Marlin 3.95× · 0/45 spills) เหตุผลที่ Per-Token W4A8 เพี้ยน +1.481% PPL และการคุมความแม่นยำด้วย Sub-Row Blockwise</p>
+        <div class="dossier-actions">
+          <a class="btn-primary" href="/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/">อ่านแฟ้มวิจัยฉบับเต็ม →</a>
+          <a class="btn-secondary" href="/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/">English →</a>
+          <a class="pill-btn" href="/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/index.md">Markdown</a>
+        </div>
+      </article>
+      <article class="dossier-card" data-reveal>
+        <div class="post-meta">
+          <span>#2026-01</span>
+          <span><time datetime="2026-11-24">2026-11-24</time></span>
+          <span>อ่าน 6 นาที</span>
+          <span class="badge-intercept">สกัดความพัง -12.5%</span>
+          <span class="badge-sealed">งบตรวจ $0.14</span>
+        </div>
+        <h3><a href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/">เบื้องหลังด่านบังคับผลลัพธ์สกัดแพตช์ +28% H100 ที่พัง -12.5% บน H200 ($0.14)</a></h3>
+        <p class="dossier-exec-note">ผ่าตัดหลักฐาน cuobjdump ข้ามซิลิคอน H100→H200 การลด Graph VRAM -39% และเหตุผลที่ด่านตรวจซิลิคอนจริงคุ้มค่าตั้งแต่วันแรก</p>
+        <div class="dossier-actions">
+          <a class="btn-primary" href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/">อ่านแฟ้มวิจัยฉบับเต็ม →</a>
+          <a class="btn-secondary" href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/">English →</a>
+          <a class="pill-btn" href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/index.md">Markdown</a>
+        </div>
+      </article>
+      </div>
     </section>
 
     <section id="open-source" class="open-section">
@@ -415,7 +453,7 @@
             <td class="okc-name">hopper-nvfp4-moe-bench <span class="ep-tag is-verified">H200 SM90 · พิสูจน์แล้ว</span></td>
             <td class="okc-impact">เคอร์เนล NVFP4 MoE เร็วกว่า Marlin 3.95× · ลด Scratch VRAM -39.0%</td>
             <td class="okc-proof">1,009.9 TFLOP/s H200 · 0/45 Spills · 1,602 MiB @ M=8192</td>
-            <td><a class="pill-btn" href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/">แฟ้มพิสูจน์ →</a></td>
+            <td><a class="pill-btn" href="/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/">แฟ้ม #02 →</a></td>
           </tr>
           <tr>
             <td class="okc-idx">02</td>
@@ -617,8 +655,9 @@
       <blockquote class="epigraph-quote reveal-d1" data-reveal data-terminal-creed data-terminal-trigger="view" data-lead="We do not predict the future." data-strong="We author it." title="Click to replay terminal typing"><span class="creed-ghost"><span class="creed-prompt" aria-hidden="true">&gt; </span>We do not predict the future. <strong>We author it.</strong></span><span class="creed-live" aria-hidden="true"></span></blockquote>
       <p class="epigraph-sub reveal-d2" data-reveal>เราไม่ได้ทำนายอนาคต แต่เราเป็นผู้เขียนมันขึ้นมา</p>
       <nav class="epigraph-next reveal-d3" data-reveal aria-label="อ่านบทความวิจัยและจุดกำเนิดแล็บต่อ">
-        <a class="btn-primary" href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/">อ่านกรณีศึกษา #01 ฉบับเต็ม (6 นาที) →</a>
-        <a class="btn-secondary" href="/th/chronicle/">อ่านบันทึกจุดกำเนิดแล็บ (4 นาที) →</a>
+        <a class="btn-primary" href="/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/">อ่านแฟ้ม #02: เคอร์เนล 1.01 PF/s NVFP4 (8 นาที) →</a>
+        <a class="btn-secondary" href="/th/posts/">คลังแฟ้มวิจัยทั้งหมด →</a>
+        <a class="btn-secondary" href="/th/chronicle/">บันทึกจุดกำเนิดแล็บ (4 นาที) →</a>
         <a class="btn-secondary" href="https://github.com/nohumanlab" target="_blank" rel="noopener noreferrer">ตรวจโค้ดบน GitHub ↗</a>
       </nav>
     </section>
@@ -634,8 +673,8 @@
         </div>
         <div class="footer-links">
           <a href="/th/chronicle/">จุดกำเนิด</a>
-          <a href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/">Dossier (EN)</a>
-          <a href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/">Dossier (TH)</a>
+          <a href="/posts/">Research (EN)</a>
+          <a href="/th/posts/">คลังวิจัย (TH)</a>
           <a href="/th/security/">ความปลอดภัย</a>
           <a href="/.well-known/security.txt">security.txt</a>
           <a href="https://apex.nohumanlab.com" target="_blank" rel="noopener noreferrer">APEX ↗</a>

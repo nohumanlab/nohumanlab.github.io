@@ -139,7 +139,7 @@ pub(crate) fn build_rsi_trajectory_table(lang: &str) -> String {
           </tr>
           <tr>
             <td class="okc-idx">Gen 4</td>
-            <td class="okc-name">SM90 1×256 Blockwise W4A8 <span class="ep-tag is-verified">BOUNDED PARETO</span></td>
+            <td class="okc-name">SM90 Sub-Row Blockwise W4A8 <span class="ep-tag is-verified">BOUNDED PARETO</span></td>
             <td class="okc-impact">{RSI_GEN4_PERF}</td>
             <td class="okc-proof">&lt;=1.0% Accuracy Gate Passed · 0/45 Spills · 3.94× GSM8K</td>
           </tr>
@@ -184,7 +184,7 @@ pub(crate) fn build_rsi_trajectory_table(lang: &str) -> String {
           </tr>
           <tr>
             <td class="okc-idx">Gen 4</td>
-            <td class="okc-name">SM90 1×256 Blockwise W4A8 <span class="ep-tag is-verified">BOUNDED PARETO</span></td>
+            <td class="okc-name">SM90 Sub-Row Blockwise W4A8 <span class="ep-tag is-verified">BOUNDED PARETO</span></td>
             <td class="okc-impact">{RSI_GEN4_PERF}</td>
             <td class="okc-proof">ผ่านเกณฑ์ความแม่นยำ &lt;=1.0% · 0/45 Spills · GSM8K เร็วขึ้น 3.94×</td>
           </tr>

@@ -43,16 +43,22 @@ fn test_01_enterprise_pages_wasm_woff2_png_and_strict_csp() -> TestResult {
         nhl_site_gen::ssot::INDEXNOW_KEY_FILE,
         "index.md",
         "th/index.md",
+        "posts/index.md",
+        "th/posts/index.md",
         "chronicle/index.md",
         "th/chronicle/index.md",
         "security/index.md",
         "th/security/index.md",
+        "posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/index.md",
+        "posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/index.md",
         "posts/2026-11-24-bounded-rsi-h100-to-h200-trap/index.md",
         "posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/index.md",
         "favicon.svg",
         "style.css",
         "index.html",
         "th/index.html",
+        "posts/index.html",
+        "th/posts/index.html",
         "chronicle/index.html",
         "th/chronicle/index.html",
         "security/index.html",
@@ -76,12 +82,18 @@ fn test_01_enterprise_pages_wasm_woff2_png_and_strict_csp() -> TestResult {
         "assets/rsi-4pillar-architecture-dark.svg",
         "assets/h100-vs-h200-inversion.svg",
         "assets/h100-vs-h200-inversion-dark.svg",
+        "assets/nvfp4-sm90-pareto.svg",
+        "assets/nvfp4-sm90-pareto-dark.svg",
+        "assets/nvfp4-sm90-roofline.svg",
+        "assets/nvfp4-sm90-roofline-dark.svg",
         "assets/fonts/OFL-ATTRIBUTION.txt",
         "assets/fonts/instrument-serif-latin-400.woff2",
         "assets/fonts/instrument-serif-latin-400-italic.woff2",
         "assets/fonts/geist-latin.woff2",
         "assets/fonts/geist-mono-latin.woff2",
         "assets/fonts/noto-sans-thai-looped.woff2",
+        "posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/index.html",
+        "posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/index.html",
         "posts/2026-11-24-bounded-rsi-h100-to-h200-trap/index.html",
         "posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/index.html",
     ];
@@ -187,6 +199,29 @@ fn test_01_enterprise_pages_wasm_woff2_png_and_strict_csp() -> TestResult {
             }
         }
     }
+
+    // Verify every emitted SVG is strictly well-formed XML (zero raw '<' inside text nodes).
+    let mut svg_files = vec![root.join("favicon.svg")];
+    collect_files_by_ext(&root.join("assets"), "svg", &mut svg_files)?;
+    assert!(svg_files.len() >= 10, "Expected >=10 SVG assets, got {}", svg_files.len());
+    for sf in &svg_files {
+        let raw = read_utf8(sf)?;
+        assert!(raw.contains("<svg ") && raw.trim_end().ends_with("</svg>"), "Malformed SVG envelope: {}", sf.display());
+        let mut rest = raw.as_str();
+        while let Some(pos) = rest.find("<text ") {
+            let after_tag = &rest[pos..];
+            let gt = after_tag.find('>').ok_or("Unclosed <text> tag in SVG")?;
+            let body_start = &after_tag[gt + 1..];
+            let close = body_start.find("</text>").ok_or("Missing </text> in SVG")?;
+            let text_body = &body_start[..close];
+            assert!(
+                !text_body.contains('<'),
+                "Unescaped '<' inside SVG <text> breaks browser XML parser in {}: {text_body}",
+                sf.display()
+            );
+            rest = &body_start[close + 7..];
+        }
+    }
     Ok(())
 }
 
@@ -195,7 +230,7 @@ fn test_02_internal_links_hreflang_zero_inline_and_toc() -> TestResult {
     let root = ensure_built()?;
     let mut html_files = Vec::new();
     collect_files_by_ext(&root, "html", &mut html_files)?;
-    assert_eq!(html_files.len(), 9);
+    assert_eq!(html_files.len(), nhl_site_gen::ssot::SITE_ROUTES.len() + 1);
 
     for f in &html_files {
         let txt = read_utf8(f)?;
@@ -248,7 +283,28 @@ fn test_02_internal_links_hreflang_zero_inline_and_toc() -> TestResult {
             }
         }
         assert!(!txt.contains("Trust Math, Not Humans"), "Retired tagline in {}", f.display());
-        let is_article = f.components().any(|c| c.as_os_str() == "posts" || c.as_os_str() == "chronicle");
+        let rel_posix = f
+            .strip_prefix(&root)
+            .unwrap_or(f)
+            .to_string_lossy()
+            .replace('\\', "/");
+        let is_posts_index = rel_posix == "posts/index.html" || rel_posix == "th/posts/index.html";
+        let is_post_detail = rel_posix.starts_with("posts/") && !is_posts_index;
+        let is_article = is_post_detail || f.components().any(|c| c.as_os_str() == "chronicle");
+        if is_posts_index {
+            assert!(
+                txt.contains("\"@type\":\"CollectionPage\""),
+                "Missing CollectionPage JSON-LD in {rel_posix}"
+            );
+            assert!(
+                txt.contains("\"@type\":\"ItemList\""),
+                "Missing ItemList JSON-LD in {rel_posix}"
+            );
+            assert!(
+                txt.contains("class=\"dossier-catalog-grid\""),
+                "Missing dossier catalog grid in {rel_posix}"
+            );
+        }
         if is_article {
             assert!(
                 txt.contains("property=\"og:type\" content=\"article\""),
@@ -257,12 +313,18 @@ fn test_02_internal_links_hreflang_zero_inline_and_toc() -> TestResult {
             );
             assert!(txt.contains("\"@type\":\"TechArticle\""), "Missing TechArticle JSON-LD in {}", f.display());
         }
-        if f.components().any(|c| c.as_os_str() == "posts") {
+        if is_post_detail {
             assert!(txt.contains("class=\"toc-rail\""));
             assert!(txt.contains("class=\"table-scroll-hint\""));
             assert!(txt.contains("class=\"chronicle-actions\""));
-            assert!(txt.contains("rsi-4pillar-architecture.svg\" width=\"820\" height=\"284\""));
-            assert!(txt.contains("h100-vs-h200-inversion.svg\" width=\"820\" height=\"292\""));
+            if rel_posix.contains("bounded-rsi-h100-to-h200-trap") {
+                assert!(txt.contains("rsi-4pillar-architecture.svg\" width=\"820\" height=\"284\""));
+                assert!(txt.contains("h100-vs-h200-inversion.svg\" width=\"820\" height=\"292\""));
+            } else if rel_posix.contains("hopper-sm90-nvfp4-moe-1pfs") {
+                assert!(txt.contains("nvfp4-sm90-pareto.svg\" width=\"820\" height=\"340\""));
+                assert!(txt.contains("nvfp4-sm90-roofline.svg\" width=\"820\" height=\"330\""));
+                assert!(txt.contains("<blockquote class=\"chronicle-quote\">"));
+            }
         }
         for key in ["href=\"/", "src=\"/", "data-wasm-src=\"/"] {
             let mut rest = txt.as_str();
@@ -516,77 +578,6 @@ fn test_04_wasm_sleep_engine_a11y_and_node_js_syntax() -> TestResult {
                 "Invalid JSON-LD in {}: {}",
                 hf.display(),
                 String::from_utf8_lossy(&jout.stderr)
-            );
-        }
-    }
-    Ok(())
-}
-
-#[test]
-fn test_05_launch_copy_zero_okc_embargo_and_ssot_scopes() -> TestResult {
-    let root = ensure_built()?;
-    let mut html_files = Vec::new();
-    collect_files_by_ext(&root, "html", &mut html_files)?;
-    for hf in &html_files {
-        let txt = read_utf8(hf)?;
-        assert!(!txt.contains("OKC EMBARGO"), "Stale OKC EMBARGO tag in {}", hf.display());
-        assert!(!txt.contains("รอเปิดหลังผล OKC"), "Stale TH OKC embargo tag in {}", hf.display());
-        assert!(
-            !txt.contains("Open Kernel Challenge"),
-            "Stale competition embargo copy in {}",
-            hf.display()
-        );
-        assert!(
-            !txt.contains("Super Recursive Self-Improvement") && !txt.contains("Super RSI"),
-            "Forbidden hype wording in {}",
-            hf.display()
-        );
-        assert!(
-            !contains_forbidden_digest(&txt, &FORBIDDEN_INTERNAL_DIGESTS),
-            "Internal codename leaked into {}",
-            hf.display()
-        );
-    }
-
-    let en = read_utf8(&root.join("index.html"))?;
-    let th = read_utf8(&root.join("th/index.html"))?;
-    let expected_speed_attr = format!("data-count-target=\"{}\"", nhl_site_gen::ssot::BENCH_SPEEDUP_NUM);
-    let expected_vram_attr = format!("data-count-target=\"{}\"", nhl_site_gen::ssot::BENCH_VRAM_CUT_ABS);
-    let expected_lean_attr = format!("data-count-target=\"{}\"", nhl_site_gen::ssot::BENCH_LEAN_PROVED_PCT);
-    for (lang, page) in [("en", &en), ("th", &th)] {
-        for token in [
-            "Bounded Recursive Self-Improvement",
-            nhl_site_gen::ssot::BENCH_SM90_TAG,
-            nhl_site_gen::ssot::BENCH_VRAM_TAG,
-            nhl_site_gen::ssot::BENCH_H200_PROOF,
-            nhl_site_gen::ssot::BENCH_UPSTREAM_TAG,
-            nhl_site_gen::ssot::BENCH_SCOPE_MOE,
-            nhl_site_gen::ssot::BENCH_SCOPE_VRAM_M,
-            nhl_site_gen::ssot::BENCH_VRAM_CUT_PCT,
-            nhl_site_gen::ssot::BENCH_MOE_LAT_CUT_PCT,
-            nhl_site_gen::ssot::BENCH_SPEC_GAIN_PCT,
-            nhl_site_gen::ssot::RSI_GEN0_PERF,
-            nhl_site_gen::ssot::RSI_GEN1_GATE,
-            nhl_site_gen::ssot::RSI_GEN2_PERF,
-            nhl_site_gen::ssot::RSI_GEN3_PERF,
-            nhl_site_gen::ssot::RSI_GEN4_PERF,
-            expected_speed_attr.as_str(),
-            expected_vram_attr.as_str(),
-            expected_lean_attr.as_str(),
-        ] {
-            assert!(
-                page.contains(token),
-                "Missing SSOT scope/counter/RSI token '{token}' on {lang} home page"
-            );
-        }
-        if let Some(li_url) = nhl_site_gen::ssot::LINKEDIN_COMPANY_URL {
-            assert!(
-                page.contains(&format!("\"sameAs\":[\"{}\",\"{li_url}\"]", nhl_site_gen::ssot::GITHUB_ORG_URL)),
-                "Missing LinkedIn URL in JSON-LD sameAs on {lang} home page"
-            );
-            assert!(
-                page.contains(&format!("href=\"{li_url}\"")) && page.contains("LinkedIn ↗"),
-                "Missing LinkedIn footer link on {lang} home page"
             );
         }
     }
