@@ -24,7 +24,7 @@
 | Gen 1 | H100 Proxy Candidate [BLOCKED] | -12.53% H200 Rejected ($0.14 Gate) | Pareto Rescued: -39.0% Scratch VRAM (1,602.1 MiB) |
 | Gen 2 | SM90 W4A16 Grouped MoE [VERIFIED] | 631.9 TFLOP/s (2.47× vs Marlin) | +0.030% Qwen3 PPL Δ · 0/45 PTXAS Spills |
 | Gen 3 | SM90 Per-Token W4A8 [PPL FLAGGED] | 1,009.9 TFLOP/s (3.95× vs Marlin) | 0/45 Spills · Gate Flagged +1.481% Sink PPL Drift |
-| Gen 4 | SM90 1x256 Blockwise W4A8 [BOUNDED PARETO] | 1.16× Qwen3 Prefill · +0.774% PPL Δ | <=1.0% Accuracy Gate Passed · 0/45 Spills · 3.94x GSM8K |
+| Gen 4 | SM90 Sub-Row Blockwise W4A8 [BOUNDED PARETO] | 1.16× Qwen3 Prefill · +0.774% PPL Δ | <=1.0% Accuracy Gate Passed · 0/45 Spills · 3.94x GSM8K |
 
 ## 03 · How Split-Trust Outcome Loops Work
 

@@ -9,7 +9,7 @@ use std::error::Error;
 use std::path::PathBuf;
 use std::sync::OnceLock;
 
-use nhl_site_gen::{build_all, read_utf8, repo_root};
+use nhl_site_gen::{build_all, collect_files_by_ext, read_utf8, repo_root};
 
 type TestResult = Result<(), Box<dyn Error>>;
 
@@ -161,18 +161,26 @@ fn test_seo_geo_llms_markdown_schema_and_horizons_visibility() -> TestResult {
     assert!(css.contains("html.js-ready .hz-panel:not(.is-active)"));
 
     // 4. Validate bilingual sitemap.xml (xhtml:link), bilingual Atom feed.xml, and robots.txt.
+    let expected_routes = nhl_site_gen::ssot::SITE_ROUTES.len();
+    assert_eq!(expected_routes, 12, "Expected 12 bilingual canonical routes (6 EN + 6 TH)");
     let sitemap = read_utf8(&root.join("sitemap.xml"))?;
     assert!(sitemap.contains("xmlns:xhtml=\"http://www.w3.org/1999/xhtml\""));
-    assert_eq!(sitemap.matches("<url>").count(), 8);
-    assert_eq!(sitemap.matches("hreflang=\"en\"").count(), 8);
-    assert_eq!(sitemap.matches("hreflang=\"th\"").count(), 8);
-    assert_eq!(sitemap.matches("hreflang=\"x-default\"").count(), 8);
+    assert_eq!(sitemap.matches("<url>").count(), expected_routes);
+    assert_eq!(sitemap.matches("hreflang=\"en\"").count(), expected_routes);
+    assert_eq!(sitemap.matches("hreflang=\"th\"").count(), expected_routes);
+    assert_eq!(sitemap.matches("hreflang=\"x-default\"").count(), expected_routes);
 
     let feed = read_utf8(&root.join("feed.xml"))?;
+    let expected_feed_entries = nhl_site_gen::ssot::SITE_ROUTES
+        .iter()
+        .filter(|r| r.published_date.is_some())
+        .count();
+    assert_eq!(expected_feed_entries, 6);
     assert!(feed.contains("xml:lang=\"en\""));
     assert!(feed.contains("xml:lang=\"th\""));
-    assert_eq!(feed.matches("<entry ").count(), 4);
+    assert_eq!(feed.matches("<entry ").count(), expected_feed_entries);
     assert!(feed.contains("type=\"text/markdown\""));
+    assert!(feed.contains("2026-12-03-hopper-sm90-nvfp4-moe-1pfs"));
 
     let robots = read_utf8(&root.join("robots.txt"))?;
     assert!(robots.contains("/llms.txt"));
@@ -233,7 +241,7 @@ fn test_indexnow_ssot_key_file_manifest_headers_and_payload() -> TestResult {
         manifest.lines().any(|l| l == expected_line),
         "MANIFEST.sha256 missing sealed entry for {key_file}"
     );
-    assert_eq!(manifest.lines().count(), 53, "Expected 53 sealed artifacts including IndexNow key file");
+    assert_eq!(manifest.lines().count(), 65, "Expected 65 sealed artifacts including /posts/ archive and Dossier #02");
 
     // 3. Explicit text/plain UTF-8 header rule in _headers.
     let headers = read_utf8(&root.join("_headers"))?;
@@ -252,12 +260,17 @@ fn test_indexnow_ssot_key_file_manifest_headers_and_payload() -> TestResult {
     assert!(payload.contains(&format!("\"key\":\"{key}\"")));
     assert!(payload.contains(&format!("\"keyLocation\":\"https://nohumanlab.com/{key_file}\"")));
     assert!(payload.contains("https://nohumanlab.com/th/"));
+    assert!(payload.contains("https://nohumanlab.com/posts/"));
+    assert!(payload.contains("https://nohumanlab.com/th/posts/"));
+    assert!(payload.contains("https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/"));
+    assert!(payload.contains("https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/"));
     assert!(payload.contains("https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/"));
 
     if let Ok(out) = std::process::Command::new("node")
         .arg("-e")
-        .arg("const d = JSON.parse(process.argv[1]); if (d.host !== 'nohumanlab.com' || d.urlList.length !== 8) process.exit(1);")
+        .arg("const d = JSON.parse(process.argv[1]); if (d.host !== 'nohumanlab.com' || d.urlList.length !== Number(process.argv[2])) process.exit(1);")
         .arg(&payload)
+        .arg(nhl_site_gen::ssot::SITE_ROUTES.len().to_string())
         .output()
     {
         if out.status.code().is_some() {
@@ -285,5 +298,129 @@ fn test_indexnow_ssot_key_file_manifest_headers_and_payload() -> TestResult {
     assert!(workflow.contains("refs/heads/main"));
     assert!(workflow.contains("MANIFEST.sha256"));
     assert!(workflow.contains("--verify-live https://nohumanlab.com --wait 180 --ping-indexnow"));
+    Ok(())
+}
+
+#[test]
+fn test_launch_copy_zero_okc_embargo_and_ssot_scopes() -> TestResult {
+    let root = ensure_built()?;
+    let mut html_files = Vec::new();
+    collect_files_by_ext(&root, "html", &mut html_files)?;
+    for hf in &html_files {
+        let txt = read_utf8(hf)?;
+        assert!(!txt.contains("OKC EMBARGO"), "Stale OKC EMBARGO tag in {}", hf.display());
+        assert!(!txt.contains("รอเปิดหลังผล OKC"), "Stale TH OKC embargo tag in {}", hf.display());
+        assert!(
+            !txt.contains("Open Kernel Challenge"),
+            "Stale competition embargo copy in {}",
+            hf.display()
+        );
+        assert!(
+            !txt.contains("Super Recursive Self-Improvement") && !txt.contains("Super RSI"),
+            "Forbidden hype wording in {}",
+            hf.display()
+        );
+        assert!(
+            !contains_forbidden_digest(&txt, &FORBIDDEN_INTERNAL_DIGESTS),
+            "Internal codename leaked into {}",
+            hf.display()
+        );
+    }
+
+    let en = read_utf8(&root.join("index.html"))?;
+    let th = read_utf8(&root.join("th/index.html"))?;
+    let expected_speed_attr = format!("data-count-target=\"{}\"", nhl_site_gen::ssot::BENCH_SPEEDUP_NUM);
+    let expected_vram_attr = format!("data-count-target=\"{}\"", nhl_site_gen::ssot::BENCH_VRAM_CUT_ABS);
+    let expected_lean_attr = format!("data-count-target=\"{}\"", nhl_site_gen::ssot::BENCH_LEAN_PROVED_PCT);
+    for (lang, page) in [("en", &en), ("th", &th)] {
+        for token in [
+            "Bounded Recursive Self-Improvement",
+            nhl_site_gen::ssot::BENCH_SM90_TAG,
+            nhl_site_gen::ssot::BENCH_VRAM_TAG,
+            nhl_site_gen::ssot::BENCH_H200_PROOF,
+            nhl_site_gen::ssot::BENCH_UPSTREAM_TAG,
+            nhl_site_gen::ssot::BENCH_SCOPE_MOE,
+            nhl_site_gen::ssot::BENCH_SCOPE_VRAM_M,
+            nhl_site_gen::ssot::BENCH_VRAM_CUT_PCT,
+            nhl_site_gen::ssot::BENCH_MOE_LAT_CUT_PCT,
+            nhl_site_gen::ssot::BENCH_SPEC_GAIN_PCT,
+            nhl_site_gen::ssot::RSI_GEN0_PERF,
+            nhl_site_gen::ssot::RSI_GEN1_GATE,
+            nhl_site_gen::ssot::RSI_GEN2_PERF,
+            nhl_site_gen::ssot::RSI_GEN3_PERF,
+            nhl_site_gen::ssot::RSI_GEN4_PERF,
+            expected_speed_attr.as_str(),
+            expected_vram_attr.as_str(),
+            expected_lean_attr.as_str(),
+        ] {
+            assert!(
+                page.contains(token),
+                "Missing SSOT scope/counter/RSI token '{token}' on {lang} home page"
+            );
+        }
+        if let Some(li_url) = nhl_site_gen::ssot::LINKEDIN_COMPANY_URL {
+            assert!(
+                page.contains(&format!("\"sameAs\":[\"{}\",\"{li_url}\"]", nhl_site_gen::ssot::GITHUB_ORG_URL)),
+                "Missing LinkedIn URL in JSON-LD sameAs on {lang} home page"
+            );
+            assert!(
+                page.contains(&format!("href=\"{li_url}\"")) && page.contains("LinkedIn ↗"),
+                "Missing LinkedIn footer link on {lang} home page"
+            );
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn test_dossier_02_investor_safe_zero_recipe_leak() -> TestResult {
+    let root = ensure_built()?;
+    let forbidden_recipe_tokens = [
+        "producer_reg_cap",
+        "consumer_reg_cap",
+        "240 registers",
+        "240 รีจิสเตอร์",
+        "a_buf0",
+        "a_buf1",
+        "final_acc",
+        "acc[64]",
+        "1×256",
+        "1x256",
+        "1×128",
+        "1x128",
+        "v14.1",
+        "v14.2",
+        "SGLANG_SM90_NVFP4",
+        "disable_radix_cache",
+    ];
+
+    let mut targets: Vec<PathBuf> = vec![
+        root.join("llms.txt"),
+        root.join("llms-full.txt"),
+        root.join("assets/nvfp4-sm90-pareto.svg"),
+        root.join("assets/nvfp4-sm90-pareto-dark.svg"),
+        root.join("assets/nvfp4-sm90-roofline.svg"),
+        root.join("assets/nvfp4-sm90-roofline-dark.svg"),
+    ];
+    collect_files_by_ext(&root, "html", &mut targets)?;
+    collect_files_by_ext(&root, "md", &mut targets)?;
+
+    for path in targets {
+        let rel = path
+            .strip_prefix(&root)
+            .unwrap_or(&path)
+            .to_string_lossy()
+            .replace('\\', "/");
+        if rel == "README.md" {
+            continue;
+        }
+        let body = read_utf8(&path)?;
+        for token in forbidden_recipe_tokens {
+            assert!(
+                !body.contains(token),
+                "Proprietary kernel recipe token '{token}' leaked into public artifact {rel}"
+            );
+        }
+    }
     Ok(())
 }

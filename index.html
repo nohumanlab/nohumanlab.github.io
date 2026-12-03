@@ -299,7 +299,7 @@
           </tr>
           <tr>
             <td class="okc-idx">Gen 4</td>
-            <td class="okc-name">SM90 1×256 Blockwise W4A8 <span class="ep-tag is-verified">BOUNDED PARETO</span></td>
+            <td class="okc-name">SM90 Sub-Row Blockwise W4A8 <span class="ep-tag is-verified">BOUNDED PARETO</span></td>
             <td class="okc-impact">1.16× Qwen3 Prefill · +0.774% PPL Δ</td>
             <td class="okc-proof">&lt;=1.0% Accuracy Gate Passed · 0/45 Spills · 3.94× GSM8K</td>
           </tr>
@@ -387,6 +387,44 @@
         </div>
         </div>
       </div>
+      <div class="dossier-catalog-head" data-reveal>
+        <span class="audit-receipt-kicker">Published Research Dossiers (2 · EN / TH)</span>
+        <a class="pill-btn" href="/posts/">Browse All Dossiers →</a>
+      </div>
+      <div class="dossier-catalog-grid">
+      <article class="dossier-card" data-reveal>
+        <div class="post-meta">
+          <span>#2026-02</span>
+          <span><time datetime="2026-12-03">2026-12-03</time></span>
+          <span>8 min read</span>
+          <span class="badge-sealed">1,009.9 TF · 3.95× Marlin</span>
+          <span class="badge-sealed">0/45 PTXAS Spills</span>
+        </div>
+        <h3><a href="/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/">Breaking 1.01 PF/s on Hopper SM90 NVFP4 MoE — and Fixing E4M3FN Massive-Activation Crushing</a></h3>
+        <p class="dossier-exec-note">Why Hopper&#x27;s FP8 WGMMA breaks past H200&#x27;s 989.4 TF BF16 ceiling (3.95× Marlin, 0/45 spills), why per-token W4A8 drifts +1.481% PPL under 8192× sinks, and how bounded sub-row scaling passes &lt;=1.0% PPL.</p>
+        <div class="dossier-actions">
+          <a class="btn-primary" href="/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/">Read Full Dossier →</a>
+          <a class="btn-secondary" href="/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/">ภาษาไทย →</a>
+          <a class="pill-btn" href="/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/index.md">Markdown</a>
+        </div>
+      </article>
+      <article class="dossier-card" data-reveal>
+        <div class="post-meta">
+          <span>#2026-01</span>
+          <span><time datetime="2026-11-24">2026-11-24</time></span>
+          <span>6 min read</span>
+          <span class="badge-intercept">Prevented -12.5% Loss</span>
+          <span class="badge-sealed">Audit Cost: $0.14</span>
+        </div>
+        <h3><a href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/">How Our Outcome Gate Caught a +28% H100 → -12.5% H200 Trap for $0.14</a></h3>
+        <p class="dossier-exec-note">Empirical postmortem of Bounded RSI: cuobjdump resource forensics, -39% graph-pool VRAM recovery, and why target-silicon gates prevent silent regressions.</p>
+        <div class="dossier-actions">
+          <a class="btn-primary" href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/">Read Full Dossier →</a>
+          <a class="btn-secondary" href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/">ภาษาไทย →</a>
+          <a class="pill-btn" href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/index.md">Markdown</a>
+        </div>
+      </article>
+      </div>
     </section>
 
     <section id="open-source" class="open-section">
@@ -414,7 +452,7 @@
             <td class="okc-name">hopper-nvfp4-moe-bench <span class="ep-tag is-verified">H200 SM90 · VERIFIED</span></td>
             <td class="okc-impact">3.95× NVFP4 MoE Kernel vs Marlin · -39.0% Scratch VRAM</td>
             <td class="okc-proof">1,009.9 TFLOP/s H200 · 0/45 Spills · 1,602 MiB @ M=8192</td>
-            <td><a class="pill-btn" href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/">Dossier →</a></td>
+            <td><a class="pill-btn" href="/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/">Dossier #02 →</a></td>
           </tr>
           <tr>
             <td class="okc-idx">02</td>
@@ -615,8 +653,9 @@
       <div class="epigraph-kicker" data-reveal>NoHuman Lab · Sovereign Creed</div>
       <blockquote class="epigraph-quote reveal-d1" data-reveal data-terminal-creed data-terminal-trigger="view" data-lead="We do not predict the future." data-strong="We author it." title="Click to replay terminal typing"><span class="creed-ghost"><span class="creed-prompt" aria-hidden="true">&gt; </span>We do not predict the future. <strong>We author it.</strong></span><span class="creed-live" aria-hidden="true"></span></blockquote>
       <nav class="epigraph-next reveal-d2" data-reveal aria-label="Continue reading verified monographs">
-        <a class="btn-primary" href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/">Read Case Study #01 (6 min) →</a>
-        <a class="btn-secondary" href="/chronicle/">Read Origin Chronicle (4 min) →</a>
+        <a class="btn-primary" href="/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/">Read Dossier #02: 1.01 PF/s NVFP4 (8 min) →</a>
+        <a class="btn-secondary" href="/posts/">All Research Dossiers →</a>
+        <a class="btn-secondary" href="/chronicle/">Origin Chronicle (4 min) →</a>
         <a class="btn-secondary" href="https://github.com/nohumanlab" target="_blank" rel="noopener noreferrer">Audit GitHub Proofs ↗</a>
       </nav>
     </section>
@@ -632,8 +671,8 @@
         </div>
         <div class="footer-links">
           <a href="/chronicle/">Origin</a>
-          <a href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/">Dossier (EN)</a>
-          <a href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/">Dossier (TH)</a>
+          <a href="/posts/">Research (EN)</a>
+          <a href="/th/posts/">คลังวิจัย (TH)</a>
           <a href="/security/">Security</a>
           <a href="/.well-known/security.txt">security.txt</a>
           <a href="https://apex.nohumanlab.com" target="_blank" rel="noopener noreferrer">APEX ↗</a>

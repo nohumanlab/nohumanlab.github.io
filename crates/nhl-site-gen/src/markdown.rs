@@ -1,6 +1,8 @@
 // Copyright 2026 nohumanlab. SPDX-License-Identifier: Apache-2.0
 //! Zero-dependency Markdown-to-HTML + TOC renderer for Dossier postmortems.
 
+use crate::posts_catalog::FigureSlot;
+
 pub fn html_escape(s: &str) -> String {
     let mut out = String::with_capacity(s.len() + 16);
     for ch in s.chars() {
@@ -135,7 +137,11 @@ fn is_ordered_item(line: &str) -> Option<&str> {
     None
 }
 
-pub fn markdown_to_article_html(md_text: &str, lang: &str) -> (String, Vec<(String, String)>) {
+pub fn markdown_to_article_html(
+    md_text: &str,
+    lang: &str,
+    figures: &[FigureSlot],
+) -> (String, Vec<(String, String)>) {
     let lines: Vec<&str> = md_text.lines().collect();
     let mut out: Vec<String> = Vec::new();
     let mut toc: Vec<(String, String)> = Vec::new();
@@ -174,6 +180,25 @@ pub fn markdown_to_article_html(md_text: &str, lang: &str) -> (String, Vec<(Stri
             i += 1;
             continue;
         }
+        if stripped.starts_with("> ") || stripped == ">" {
+            let mut q_lines: Vec<&str> = Vec::new();
+            while i < n {
+                let cur = lines[i].trim();
+                if let Some(body) = cur.strip_prefix("> ") {
+                    q_lines.push(body.trim());
+                    i += 1;
+                } else if cur == ">" {
+                    i += 1;
+                } else {
+                    break;
+                }
+            }
+            out.push(format!(
+                "<blockquote class=\"chronicle-quote\">{}</blockquote>",
+                render_inline(&q_lines.join(" "))
+            ));
+            continue;
+        }
         if stripped.starts_with('#') {
             let hashes = stripped.bytes().take_while(|&b| b == b'#').count();
             if (1..=3).contains(&hashes) && stripped[hashes..].starts_with(' ') {
@@ -184,26 +209,15 @@ pub fn markdown_to_article_html(md_text: &str, lang: &str) -> (String, Vec<(Stri
                     let sec_id = slugify(&clean_label, h2_count);
                     toc.push((sec_id.clone(), clean_label));
                     out.push(format!("<h2 id=\"{sec_id}\">{}</h2>", render_inline(raw_heading)));
-                    if h2_count == 1 {
-                        let cap = if lang == "en" {
-                            "Figure 1 — Four-Pillar Bounded Outcome Architecture."
-                        } else {
-                            "รูปที่ 1 — สถาปัตยกรรมควบคุมผลลัพธ์ 4 เสาหลัก"
-                        };
-                        let esc = html_escape(cap);
-                        out.push(format!(
-                            "<figure class=\"diagram\" data-reveal><img class=\"svg-light\" src=\"/assets/rsi-4pillar-architecture.svg\" width=\"820\" height=\"284\" decoding=\"async\" alt=\"{esc}\"/><img class=\"svg-dark\" src=\"/assets/rsi-4pillar-architecture-dark.svg\" width=\"820\" height=\"284\" decoding=\"async\" alt=\"{esc}\"/><figcaption>{esc}</figcaption></figure>"
-                        ));
-                    } else if h2_count == 5 {
-                        let cap = if lang == "en" {
-                            "Figure 2 — Cross-Silicon Inversion & Graph VRAM Containment."
-                        } else {
-                            "รูปที่ 2 — ผลสกัดจับความเพี้ยนข้ามซิลิคอนและเพดาน Graph VRAM"
-                        };
-                        let esc = html_escape(cap);
-                        out.push(format!(
-                            "<figure class=\"diagram\" data-reveal><img class=\"svg-light\" src=\"/assets/h100-vs-h200-inversion.svg\" width=\"820\" height=\"292\" decoding=\"async\" alt=\"{esc}\"/><img class=\"svg-dark\" src=\"/assets/h100-vs-h200-inversion-dark.svg\" width=\"820\" height=\"292\" decoding=\"async\" alt=\"{esc}\"/><figcaption>{esc}</figcaption></figure>"
-                        ));
+                    for fig in figures {
+                        if fig.after_h2 == h2_count {
+                            let cap = if lang == "en" { fig.caption_en } else { fig.caption_th };
+                            let esc = html_escape(cap);
+                            out.push(format!(
+                                "<figure class=\"diagram\" data-reveal><img class=\"svg-light\" src=\"{}\" width=\"{}\" height=\"{}\" decoding=\"async\" alt=\"{esc}\"/><img class=\"svg-dark\" src=\"{}\" width=\"{}\" height=\"{}\" decoding=\"async\" alt=\"{esc}\"/><figcaption>{esc}</figcaption></figure>",
+                                fig.light_src, fig.width, fig.height, fig.dark_src, fig.width, fig.height
+                            ));
+                        }
                     }
                 } else {
                     out.push(format!("<h{hashes}>{}</h{hashes}>", render_inline(raw_heading)));
@@ -220,14 +234,15 @@ pub fn markdown_to_article_html(md_text: &str, lang: &str) -> (String, Vec<(Stri
             }
             if tbl_lines.len() >= 2 {
                 let headers: Vec<&str> = tbl_lines[0].trim_matches('|').split('|').map(str::trim).collect();
-                let hint = if headers.len() >= 5 {
+                let col_count = headers.len();
+                let hint = if col_count >= 5 {
                     if lang == "en" {
-                        "<div class=\"table-scroll-hint\" aria-hidden=\"true\">← Swipe table horizontally to inspect all 8 columns (incl. Peak VRAM -39%) →</div>"
+                        format!("<div class=\"table-scroll-hint\" aria-hidden=\"true\">← Swipe table horizontally to inspect all {col_count} columns →</div>")
                     } else {
-                        "<div class=\"table-scroll-hint\" aria-hidden=\"true\">← ปัดตารางไปทางซ้ายเพื่อดูครบทั้ง 8 คอลัมน์ (รวมผลลด Peak VRAM -39%) →</div>"
+                        format!("<div class=\"table-scroll-hint\" aria-hidden=\"true\">← ปัดตารางไปทางซ้ายเพื่อดูครบทั้ง {col_count} คอลัมน์ →</div>")
                     }
                 } else {
-                    ""
+                    String::new()
                 };
                 let mut tbl_html = format!("{hint}<div class=\"table-wrap\"><table><thead><tr>");
                 for h_cell in headers {
@@ -282,6 +297,8 @@ pub fn markdown_to_article_html(md_text: &str, lang: &str) -> (String, Vec<(Stri
                 || cur.starts_with("```")
                 || cur.starts_with('|')
                 || cur.starts_with("- ")
+                || cur.starts_with("> ")
+                || cur == ">"
                 || cur == "---"
                 || is_ordered_item(cur).is_some()
             {
@@ -294,4 +311,30 @@ pub fn markdown_to_article_html(md_text: &str, lang: &str) -> (String, Vec<(Stri
     }
 
     (out.join("\n"), toc)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::markdown_to_article_html;
+    use crate::posts_catalog::FigureSlot;
+
+    #[test]
+    fn renders_blockquotes_dynamic_table_hint_and_figure_slots() {
+        let figs = [FigureSlot {
+            after_h2: 1,
+            light_src: "/assets/test.svg",
+            dark_src: "/assets/test-dark.svg",
+            width: 820,
+            height: 300,
+            caption_en: "Figure 1 — Test",
+            caption_th: "รูปที่ 1 — ทดสอบ",
+        }];
+        let md = "## 1. Intro\n\n> Quoted physics `x = 8192`.\n\n| A | B | C | D | E | F |\n| - | - | - | - | - | - |\n| 1 | 2 | 3 | 4 | 5 | 6 |\n";
+        let (html, toc) = markdown_to_article_html(md, "en", &figs);
+        assert_eq!(toc.len(), 1);
+        assert!(html.contains("<blockquote class=\"chronicle-quote\">Quoted physics <code>x = 8192</code>.</blockquote>"));
+        assert!(html.contains("all 6 columns"));
+        assert!(html.contains("/assets/test.svg\" width=\"820\" height=\"300\""));
+        assert!(html.contains("/assets/test-dark.svg\" width=\"820\" height=\"300\""));
+    }
 }

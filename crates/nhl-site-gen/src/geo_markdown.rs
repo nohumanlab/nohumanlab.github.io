@@ -1,25 +1,54 @@
 // Copyright 2026 nohumanlab. SPDX-License-Identifier: Apache-2.0
 //! AI Search / GEO Markdown emitter: `/llms.txt`, `/llms-full.txt`, and per-page Markdown mirrors.
 
+use crate::posts_catalog::{
+    PostEntry, POSTS, POSTS_INDEX_EN_PATH, POSTS_INDEX_TH_PATH, ROUTE_POSTS_EN, ROUTE_POSTS_TH,
+};
 use crate::ssot::{
     SiteRoute, APEX_URL, BENCH_H200_PROOF, BENCH_LEAN_PROVED_PCT, BENCH_MOE_LAT_CUT_PCT,
     BENCH_SCOPE_MOE, BENCH_SCOPE_VRAM_M, BENCH_SM90_TAG, BENCH_SPEC_GAIN_PCT, BENCH_SPEEDUP_NUM,
     BENCH_VRAM_CUT_PCT, BENCH_VRAM_TAG, CANONICAL_ORIGIN, CHRONICLE_PUBLISHED_DATE, CONTACT_EMAIL,
     CSP_SUMMARY_DISPLAY, ENTITY_DISAMBIGUATION_EN, ENTITY_DISAMBIGUATION_TH, GITHUB_ORG_URL,
-    LINKEDIN_COMPANY_URL, POST_EN_PATH, POST_PUBLISHED_DATE, POST_TH_PATH, ROUTE_CHRONICLE_EN,
-    ROUTE_CHRONICLE_TH, ROUTE_HOME_EN, ROUTE_HOME_TH, ROUTE_POST_EN, ROUTE_POST_TH,
-    ROUTE_SECURITY_EN, ROUTE_SECURITY_TH, RSI_GEN0_PERF, RSI_GEN1_GATE, RSI_GEN2_PERF,
-    RSI_GEN3_PERF, RSI_GEN4_PERF, SECURITY_EMAIL, SITE_LASTMOD_DATE, SITE_NAME, SITE_ROUTES,
+    LINKEDIN_COMPANY_URL, POST_PUBLISHED_DATE, ROUTE_CHRONICLE_EN, ROUTE_CHRONICLE_TH,
+    ROUTE_HOME_EN, ROUTE_HOME_TH, ROUTE_SECURITY_EN, ROUTE_SECURITY_TH, RSI_GEN0_PERF,
+    RSI_GEN1_GATE, RSI_GEN2_PERF, RSI_GEN3_PERF, RSI_GEN4_PERF, SECURITY_EMAIL, SITE_LASTMOD_DATE,
+    SITE_NAME, SITE_ROUTES,
 };
 
+pub struct LoadedPost<'a> {
+    pub entry: &'a PostEntry,
+    pub en_md: String,
+    pub th_md: String,
+}
+
 /// Emits `/llms.txt` following the llmstxt.org convention with positive entity disambiguation,
-/// verified benchmark SSOT figures, and bilingual Markdown mirror links.
+/// verified benchmark SSOT figures, and bilingual Markdown mirror links for every registered route.
 pub fn build_llms_txt() -> String {
     let li_line = if let Some(li) = LINKEDIN_COMPANY_URL {
         format!("- LinkedIn: {li}\n")
     } else {
         String::new()
     };
+    let mut en_posts_block = String::new();
+    let mut th_posts_block = String::new();
+    for post in &POSTS {
+        en_posts_block.push_str(&format!(
+            "- [Dossier {}: {}]({CANONICAL_ORIGIN}{}) ([HTML]({CANONICAL_ORIGIN}{})): {}\n",
+            post.dossier_code,
+            post.card_title_en,
+            post.route_en.md_path,
+            post.route_en.canonical_path,
+            post.summary_en,
+        ));
+        th_posts_block.push_str(&format!(
+            "- [แฟ้มวิจัย {}: {}]({CANONICAL_ORIGIN}{}) ([HTML]({CANONICAL_ORIGIN}{})): {}\n",
+            post.dossier_code,
+            post.card_title_th,
+            post.route_th.md_path,
+            post.route_th.canonical_path,
+            post.summary_th,
+        ));
+    }
     format!(
         "# {SITE_NAME}\n\
          \n\
@@ -46,15 +75,17 @@ pub fn build_llms_txt() -> String {
          ## Primary Pages (English)\n\
          \n\
          - [Home — Bounded Recursive Self-Improvement]({CANONICAL_ORIGIN}/index.md) ([HTML]({CANONICAL_ORIGIN}/)): Executive outcomes, split-trust outcome gate, Gen 0–4 H200 trajectory, and 5-Horizon sovereign architecture.\n\
+         - [Research Dossiers Archive]({CANONICAL_ORIGIN}/posts/index.md) ([HTML]({CANONICAL_ORIGIN}{POSTS_INDEX_EN_PATH})): Complete index of hardware-grounded monographs and empirical postmortems.\n\
+         {en_posts_block}\
          - [Origin & Architectural Chronicle]({CANONICAL_ORIGIN}/chronicle/index.md) ([HTML]({CANONICAL_ORIGIN}/chronicle/)): 5-act verified origin monograph with 3-tier epistemic tags (`VERIFIED TODAY`, `ACTIVE LAB R&D`, `NORMATIVE COVENANT`).\n\
-         - [Empirical Postmortem #01: H100 -> H200 Trap ($0.14)]({CANONICAL_ORIGIN}{POST_EN_PATH}index.md) ([HTML]({CANONICAL_ORIGIN}{POST_EN_PATH})): Deep technical postmortem of Hopper SM90 CUDA Graphs, `cuobjdump` evidence, and Pure-Rust Lean 4 verification.\n\
          - [Security & Verification Standards]({CANONICAL_ORIGIN}/security/index.md) ([HTML]({CANONICAL_ORIGIN}/security/)): SHA-256 reproducibility, hardware-signed releases, Strict CSP, and RFC 9116 disclosure.\n\
          \n\
          ## Primary Pages (Thai / ภาษาไทย)\n\
          \n\
          - [หน้าหลัก — สถาปัตยกรรม Bounded Recursive Self-Improvement]({CANONICAL_ORIGIN}/th/index.md) ([HTML]({CANONICAL_ORIGIN}/th/)): ภาพรวมผลลัพธ์จริง เส้นทางวิวัฒนาการ Gen 0–4 บน H200 และสถาปัตยกรรม 4 ชั้น (Horizons I–V).\n\
+         - [คลังแฟ้มวิจัยทั้งหมด (TH)]({CANONICAL_ORIGIN}/th/posts/index.md) ([HTML]({CANONICAL_ORIGIN}{POSTS_INDEX_TH_PATH})): รวมแฟ้มวิจัยซิลิคอนและบันทึกพิสูจน์ผลฉบับเต็มภาษาไทย.\n\
+         {th_posts_block}\
          - [จุดกำเนิดและสถาปัตยกรรม (Origin Chronicle TH)]({CANONICAL_ORIGIN}/th/chronicle/index.md) ([HTML]({CANONICAL_ORIGIN}/th/chronicle/)): บันทึก 5 องก์พร้อมป้ายแยกสถานะความจริง 3 ระดับ.\n\
-         - [แฟ้มพิสูจน์ผล #01: สกัดกับดัก H100 -> H200 ในงบ $0.14 (TH)]({CANONICAL_ORIGIN}{POST_TH_PATH}index.md) ([HTML]({CANONICAL_ORIGIN}{POST_TH_PATH})): บันทึกวิศวกรรมฉบับเต็มภาษาไทย.\n\
          - [มาตรฐานความปลอดภัยและการพิสูจน์ผล (TH)]({CANONICAL_ORIGIN}/th/security/index.md) ([HTML]({CANONICAL_ORIGIN}/th/security/)): การตรวจสอบ SHA-256, Strict CSP และ RFC 9116.\n\
          \n\
          ## Machine-Readable & Identity Links\n\
@@ -111,7 +142,7 @@ fn build_home_en_md() -> String {
          | Gen 1 | H100 Proxy Candidate [BLOCKED] | {RSI_GEN1_GATE} | Pareto Rescued: {BENCH_VRAM_CUT_PCT} Scratch VRAM (1,602.1 MiB) |\n\
          | Gen 2 | SM90 W4A16 Grouped MoE [VERIFIED] | {RSI_GEN2_PERF} | +0.030% Qwen3 PPL Δ · 0/45 PTXAS Spills |\n\
          | Gen 3 | SM90 Per-Token W4A8 [PPL FLAGGED] | {RSI_GEN3_PERF} | 0/45 Spills · Gate Flagged +1.481% Sink PPL Drift |\n\
-         | Gen 4 | SM90 1x256 Blockwise W4A8 [BOUNDED PARETO] | {RSI_GEN4_PERF} | <=1.0% Accuracy Gate Passed · 0/45 Spills · 3.94x GSM8K |\n\n\
+         | Gen 4 | SM90 Sub-Row Blockwise W4A8 [BOUNDED PARETO] | {RSI_GEN4_PERF} | <=1.0% Accuracy Gate Passed · 0/45 Spills · 3.94x GSM8K |\n\n\
          ## 03 · How Split-Trust Outcome Loops Work\n\n\
          1. **Propose & Prune Failing Branches:** Offline simulation and Bayesian physics twins reject brittle candidates before live compute.\n\
          2. **External Verifier Outside AI Reach:** SHA-256-locked clean-room target gates (`cuobjdump`, held-out workloads, `lean --trust=0`) cannot be edited by candidate generators.\n\
@@ -147,7 +178,7 @@ fn build_home_th_md() -> String {
          | Gen 1 | แพตช์ลวงจาก H100 [สกัดทิ้ง] | {RSI_GEN1_GATE} | กู้กิ่ง Pareto: ลด Scratch VRAM {BENCH_VRAM_CUT_PCT} (1,602.1 MiB) |\n\
          | Gen 2 | SM90 W4A16 Grouped MoE [ผ่านด่าน] | {RSI_GEN2_PERF} | +0.030% Qwen3 PPL Δ · 0/45 PTXAS Spills |\n\
          | Gen 3 | SM90 Per-Token W4A8 [ติดธง PPL] | {RSI_GEN3_PERF} | 0/45 Spills · จับอาการ PPL เบี่ยง +1.481% ส่งต่อรุ่น 4 |\n\
-         | Gen 4 | SM90 1x256 Blockwise W4A8 [BOUNDED PARETO] | {RSI_GEN4_PERF} | ผ่านเกณฑ์ความแม่นยำ <=1.0% · 0/45 Spills · GSM8K เร็วขึ้น 3.94x |\n\n\
+         | Gen 4 | SM90 Sub-Row Blockwise W4A8 [BOUNDED PARETO] | {RSI_GEN4_PERF} | ผ่านเกณฑ์ความแม่นยำ <=1.0% · 0/45 Spills · GSM8K เร็วขึ้น 3.94x |\n\n\
          ## 03 · สถาปัตยกรรม 4 ชั้นและบทที่ 5 (Horizons I–V)\n\n\
          - **บทที่ I — ม้า (`VERIFIED TODAY`):** เคอร์เนล Hopper SM90 ระดับ `1.01 PF/s` คู่กับสมองซีกที่สามที่ร้อยประวัติด้วย SHA-256 และแยกกำแพงความเป็นส่วนตัวจากชีวิตมนุษย์อย่างเด็ดขาด\n\
          - **บทที่ II — ไบซัน (`VERIFIED + LAB R&D`):** โลกจำลองออฟไลน์รัน Pre-Mortem 500 รอบและเร่งเวลา 365 วัน ควบคู่แบบจำลองฟิสิกส์จำเพาะและเส้นขอบ 3D Pareto\n\
@@ -232,30 +263,96 @@ fn build_security_th_md() -> String {
     )
 }
 
+fn build_posts_index_md(lang: &str) -> String {
+    let is_th = lang == "th";
+    let route = if is_th { &ROUTE_POSTS_TH } else { &ROUTE_POSTS_EN };
+    let mut out = if is_th {
+        format!(
+            "# คลังแฟ้มวิจัยและบันทึกพิสูจน์ผลเชิงประจักษ์ | {SITE_NAME}\n\n{}\
+             > รวมบทความวิจัยบนซิลิคอนจริงและบันทึกวิศวกรรมของ {SITE_NAME} พร้อมไฟล์ Markdown และรหัสตรวจสอบ SHA-256\n\n\
+             ## รายการแฟ้มวิจัยทั้งหมด ({} ชิ้น)\n\n",
+            md_front_header(route),
+            POSTS.len(),
+        )
+    } else {
+        format!(
+            "# Research Dossiers & Empirical Postmortems | {SITE_NAME}\n\n{}\
+             > Hardware-grounded GPU kernel monographs, split-trust failure postmortems, and formal verification studies from {SITE_NAME}.\n\n\
+             ## Published Dossiers ({})\n\n",
+            md_front_header(route),
+            POSTS.len(),
+        )
+    };
+    for post in &POSTS {
+        if is_th {
+            out.push_str(&format!(
+                "### {} · {} ({})\n\n\
+                 - **HTML:** {CANONICAL_ORIGIN}{}\n\
+                 - **Markdown:** {CANONICAL_ORIGIN}{}\n\
+                 - **English:** {CANONICAL_ORIGIN}{}\n\
+                 - **สรุป:** {}\n\n",
+                post.dossier_code,
+                post.card_title_th,
+                post.published_date,
+                post.route_th.canonical_path,
+                post.route_th.md_path,
+                post.route_en.canonical_path,
+                post.summary_th,
+            ));
+        } else {
+            out.push_str(&format!(
+                "### {} · {} ({})\n\n\
+                 - **HTML:** {CANONICAL_ORIGIN}{}\n\
+                 - **Markdown:** {CANONICAL_ORIGIN}{}\n\
+                 - **Thai (TH):** {CANONICAL_ORIGIN}{}\n\
+                 - **Summary:** {}\n\n",
+                post.dossier_code,
+                post.card_title_en,
+                post.published_date,
+                post.route_en.canonical_path,
+                post.route_en.md_path,
+                post.route_th.canonical_path,
+                post.summary_en,
+            ));
+        }
+    }
+    out
+}
+
 /// Emits a clean Markdown mirror for any canonical `SiteRoute`.
-pub fn build_page_markdown(route: &SiteRoute, post_en_md: &str, post_th_md: &str) -> String {
+pub fn build_page_markdown(route: &SiteRoute, loaded_posts: &[LoadedPost<'_>]) -> String {
     match route.canonical_path {
         "/" => build_home_en_md(),
         "/th/" => build_home_th_md(),
+        POSTS_INDEX_EN_PATH => build_posts_index_md("en"),
+        POSTS_INDEX_TH_PATH => build_posts_index_md("th"),
         "/chronicle/" => build_chronicle_en_md(),
         "/th/chronicle/" => build_chronicle_th_md(),
         "/security/" => build_security_en_md(),
         "/th/security/" => build_security_th_md(),
-        POST_EN_PATH => format!("{}{}\n", md_front_header(&ROUTE_POST_EN), post_en_md.trim()),
-        POST_TH_PATH => format!("{}{}\n", md_front_header(&ROUTE_POST_TH), post_th_md.trim()),
-        _ => format!(
-            "# {}\n\n{}{}\n",
-            route.title,
-            md_front_header(route),
-            route.description
-        ),
+        other => {
+            for lp in loaded_posts {
+                if other == lp.entry.route_en.canonical_path {
+                    return format!("{}{}\n", md_front_header(&lp.entry.route_en), lp.en_md.trim());
+                }
+                if other == lp.entry.route_th.canonical_path {
+                    return format!("{}{}\n", md_front_header(&lp.entry.route_th), lp.th_md.trim());
+                }
+            }
+            format!(
+                "# {}\n\n{}{}\n",
+                route.title,
+                md_front_header(route),
+                route.description
+            )
+        }
     }
 }
 
 /// Emits `/llms-full.txt`: single-fetch full Markdown corpus combining `/llms.txt` index
-/// and every canonical English + Thai page mirror.
-pub fn build_llms_full_txt(post_en_md: &str, post_th_md: &str) -> String {
-    let mut out = String::with_capacity(48_000);
+/// and every canonical English + Thai page mirror across all published dossiers.
+pub fn build_llms_full_txt(loaded_posts: &[LoadedPost<'_>]) -> String {
+    let mut out = String::with_capacity(96_000);
     out.push_str(&build_llms_txt());
     out.push_str(&format!(
         "\n<!-- Full Bilingual Corpus Generated from SSOT ({POST_PUBLISHED_DATE} .. {SITE_LASTMOD_DATE}) -->\n"
@@ -267,27 +364,42 @@ pub fn build_llms_full_txt(post_en_md: &str, post_th_md: &str) -> String {
              ================================================================================\n\n",
             r.canonical_path, r.lang
         ));
-        out.push_str(&build_page_markdown(r, post_en_md, post_th_md));
+        out.push_str(&build_page_markdown(r, loaded_posts));
     }
     out
 }
 
 #[cfg(test)]
 mod tests {
-    use super::{build_llms_full_txt, build_llms_txt};
+    use super::{build_llms_full_txt, build_llms_txt, LoadedPost};
+    use crate::posts_catalog::POSTS;
 
     #[test]
     fn llms_and_full_corpus_include_bilingual_mirrors() {
         let llms = build_llms_txt();
         assert!(llms.starts_with("# NoHuman Lab\n"));
         assert!(llms.contains("https://nohumanlab.com/llms-full.txt"));
+        assert!(llms.contains("https://nohumanlab.com/posts/index.md"));
+        assert!(llms.contains("https://nohumanlab.com/th/posts/index.md"));
         assert!(llms.contains("https://nohumanlab.com/chronicle/index.md"));
         assert!(llms.contains("https://nohumanlab.com/th/chronicle/index.md"));
 
-        let full = build_llms_full_txt("# EN Post\nBody", "# TH Post\nเนื้อหา");
+        let samples: Vec<LoadedPost<'_>> = POSTS
+            .iter()
+            .map(|entry| LoadedPost {
+                entry,
+                en_md: format!("# EN Post {}\nBody", entry.id),
+                th_md: format!("# TH Post {}\nเนื้อหา", entry.id),
+            })
+            .collect();
+        let full = build_llms_full_txt(&samples);
         assert!(full.contains("SOURCE: https://nohumanlab.com/ (en)"));
         assert!(full.contains("SOURCE: https://nohumanlab.com/th/ (th)"));
-        assert!(full.contains("# EN Post"));
-        assert!(full.contains("# TH Post"));
+        assert!(full.contains("SOURCE: https://nohumanlab.com/posts/ (en)"));
+        assert!(full.contains("SOURCE: https://nohumanlab.com/th/posts/ (th)"));
+        assert!(full.contains("# EN Post 02"));
+        assert!(full.contains("# TH Post 02"));
+        assert!(full.contains("# EN Post 01"));
+        assert!(full.contains("# TH Post 01"));
     }
 }

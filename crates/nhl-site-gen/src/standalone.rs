@@ -32,6 +32,10 @@ fn rewrite_preview_links(html: &str, preview_base: &str) -> String {
         &format!("target=\"_blank\" rel=\"noopener noreferrer\" href=\"{preview_base}/posts/"),
     )
     .replace(
+        "href=\"/th/posts/",
+        &format!("target=\"_blank\" rel=\"noopener noreferrer\" href=\"{preview_base}/th/posts/"),
+    )
+    .replace(
         "href=\"/chronicle/\"",
         &format!("target=\"_blank\" rel=\"noopener noreferrer\" href=\"{preview_base}/chronicle/\""),
     )
@@ -189,8 +193,8 @@ window.__NHL_WASM_B64__ = "{wasm_b64}";
         </div>
         <div class="footer-links">
           <a id="foot-chr" href="{preview_base}/th/chronicle/" target="_blank" rel="noopener noreferrer">{chr_th}</a>
-          <a href="{preview_base}/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/" target="_blank" rel="noopener noreferrer">Dossier (EN)</a>
-          <a href="{preview_base}/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/" target="_blank" rel="noopener noreferrer">Dossier (TH)</a>
+          <a href="{preview_base}/posts/" target="_blank" rel="noopener noreferrer">Research (EN)</a>
+          <a href="{preview_base}/th/posts/" target="_blank" rel="noopener noreferrer">คลังวิจัย (TH)</a>
           <a id="foot-sec" href="{preview_base}/th/security/" target="_blank" rel="noopener noreferrer">{sec_th}</a>
           <a href="{APEX_URL}" target="_blank" rel="noopener noreferrer">APEX ↗</a>
           <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>
