@@ -222,7 +222,16 @@ pub const STAGE_TOP_FILES: [&str; 10] = [
     "sitemap.xml",
 ];
 
-pub const MANIFEST_EXTRA_TOP_FILES: [&str; 3] = ["CNAME", "_headers", "_redirects"];
+pub const INDEXNOW_ENDPOINT: &str = "https://api.indexnow.org/indexnow";
+pub const INDEXNOW_KEY: &str = "f8e74a3e14fa8d690dca13177bf7b5d7";
+pub const INDEXNOW_KEY_FILE: &str = "f8e74a3e14fa8d690dca13177bf7b5d7.txt";
+
+pub const MANIFEST_EXTRA_TOP_FILES: [&str; 4] = [
+    "CNAME",
+    "_headers",
+    "_redirects",
+    INDEXNOW_KEY_FILE,
+];
 pub const MANIFEST_SUBDIRS: [&str; 6] = [".well-known", "assets", "chronicle", "posts", "security", "th"];
 
 pub const BENCH_SPEEDUP_NUM: &str = "3.95";

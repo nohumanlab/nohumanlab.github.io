@@ -6,7 +6,7 @@ Sovereign bilingual static publication and WebAssembly outcome-enforcement instr
 
 - **100% Pure-Std Rust + WebAssembly:** Engineered in Rust (`#![forbid(unsafe_code)]`, `clippy -D warnings`) with **zero external Cargo dependencies**, zero trackers, zero cookies, and zero third-party CDNs.
 - **Self-Contained WASM Compiler (`crates/rehoboam-wasm`):** Deterministic pure-`std` WebAssembly binary emitter (`17.0 KB` `rehoboam_ring.wasm`) verified directly inside V8 during `cargo test`.
-- **Cryptographic Reproducibility (`MANIFEST.sha256`):** Pure-`std` FIPS 180-4 SHA-256 manifest sealing all 52 served artifacts (`HTML`, `Markdown` mirrors, `llms.txt`, `llms-full.txt`, `CSS`, `JS`, `WASM`, `WOFF2`, `WebP`, `PNG`, `SVG`, `_headers`, `_redirects`, bilingual RFC 4287 `feed.xml`, and RFC 9116 `security.txt`).
+- **Cryptographic Reproducibility (`MANIFEST.sha256`):** Pure-`std` FIPS 180-4 SHA-256 manifest sealing all 53 served artifacts (`HTML`, `Markdown` mirrors, `llms.txt`, `llms-full.txt`, IndexNow key file, `CSS`, `JS`, `WASM`, `WOFF2`, `WebP`, `PNG`, `SVG`, `_headers`, `_redirects`, bilingual RFC 4287 `feed.xml`, and RFC 9116 `security.txt`).
 - **Strict Zero-Inline CSP & HSTS `A+`:** Enforces `default-src 'self'; style-src 'self'; script-src 'self' 'wasm-unsafe-eval'` with zero `'unsafe-inline'`.
 
 ## Build & Verify (Zero GPU / Offline)
@@ -21,8 +21,12 @@ cargo test --workspace
 sha256sum -c MANIFEST.sha256
 
 # 3. Post-deploy live edge verification (asserts 'wasm-unsafe-eval' CSP, zero 'unsafe-inline',
-#    HSTS, immutable font Cache-Control, and remote MANIFEST.sha256 parity):
+#    HSTS, immutable font Cache-Control, live IndexNow key parity, and remote MANIFEST.sha256 parity):
 cargo run --release -p nhl-site-gen -- --verify-live https://nohumanlab.com
+
+# 4. Preview or submit IndexNow URL update batch (Bing, Yandex, Naver, Seznam, Yep):
+cargo run --release -p nhl-site-gen -- --ping-indexnow --dry-run
+cargo run --release -p nhl-site-gen -- --ping-indexnow
 ```
 
 > **Cloudflare Edge Cutover Note:** Ensure no Cloudflare Response Header Transform Rule overrides `_headers` with `script-src 'self'` (without `'wasm-unsafe-eval'`) or `Cache-Control: no-store`. Either let Cloudflare Pages serve `_headers` natively or set the Transform Rule CSP to match `_headers` exactly.

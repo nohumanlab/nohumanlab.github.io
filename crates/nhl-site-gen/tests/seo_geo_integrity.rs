@@ -210,3 +210,68 @@ fn test_adversarial_ssot_html_js_and_json_escaping() -> TestResult {
     assert!(!contains_forbidden_digest("clean public telemetry", &[canary_hash.as_str()]));
     Ok(())
 }
+
+#[test]
+fn test_indexnow_ssot_key_file_manifest_headers_and_payload() -> TestResult {
+    let root = ensure_built()?;
+    let key = nhl_site_gen::ssot::INDEXNOW_KEY;
+    let key_file = nhl_site_gen::ssot::INDEXNOW_KEY_FILE;
+    assert_eq!(key_file, format!("{key}.txt"), "Split-constant drift between INDEXNOW_KEY and INDEXNOW_KEY_FILE");
+    nhl_site_gen::indexnow::validate_indexnow_key(key)?;
+
+    // 1. Key file emitted at site root with exact key bytes (zero trailing prose/newline).
+    let key_path = root.join(key_file);
+    assert!(key_path.is_file(), "Missing IndexNow key file at root: {key_file}");
+    let body = read_utf8(&key_path)?;
+    assert_eq!(body, key, "IndexNow key file must contain ONLY the exact key");
+
+    // 2. Sealed inside MANIFEST.sha256 with matching FIPS 180-4 SHA-256 digest.
+    let manifest = read_utf8(&root.join("MANIFEST.sha256"))?;
+    let expected_digest = nhl_site_gen::sha256_manifest::sha256_hex(body.as_bytes());
+    let expected_line = format!("{expected_digest}  {key_file}");
+    assert!(
+        manifest.lines().any(|l| l == expected_line),
+        "MANIFEST.sha256 missing sealed entry for {key_file}"
+    );
+    assert_eq!(manifest.lines().count(), 53, "Expected 53 sealed artifacts including IndexNow key file");
+
+    // 3. Explicit text/plain UTF-8 header rule in _headers.
+    let headers = read_utf8(&root.join("_headers"))?;
+    let rule = format!("/{key_file}\n  Content-Type: text/plain; charset=utf-8");
+    assert!(headers.contains(&rule), "_headers missing explicit UTF-8 text/plain rule for /{key_file}");
+
+    // 4. Payload builder produces RFC 8259 JSON with all 8 canonical bilingual URLs.
+    let urls = nhl_site_gen::indexnow::canonical_indexnow_urls();
+    assert_eq!(urls.len(), nhl_site_gen::ssot::SITE_ROUTES.len());
+    let payload = nhl_site_gen::indexnow::build_indexnow_payload(
+        nhl_site_gen::ssot::CANONICAL_ORIGIN,
+        key,
+        &urls,
+    )?;
+    assert!(payload.contains("\"host\":\"nohumanlab.com\""));
+    assert!(payload.contains(&format!("\"key\":\"{key}\"")));
+    assert!(payload.contains(&format!("\"keyLocation\":\"https://nohumanlab.com/{key_file}\"")));
+    assert!(payload.contains("https://nohumanlab.com/th/"));
+    assert!(payload.contains("https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/"));
+
+    if let Ok(out) = std::process::Command::new("node")
+        .arg("-e")
+        .arg("const d = JSON.parse(process.argv[1]); if (d.host !== 'nohumanlab.com' || d.urlList.length !== 8) process.exit(1);")
+        .arg(&payload)
+        .output()
+    {
+        if out.status.code().is_some() {
+            assert!(
+                out.status.success(),
+                "IndexNow JSON payload failed V8 JSON.parse validation: {}",
+                String::from_utf8_lossy(&out.stderr)
+            );
+        }
+    }
+
+    // 5. Live key body auditor accepts exact key and rejects HTML/mismatched bodies.
+    assert!(nhl_site_gen::verify_live::audit_indexnow_key_body(key, key).is_empty());
+    assert!(!nhl_site_gen::verify_live::audit_indexnow_key_body("<!DOCTYPE html>404", key).is_empty());
+    assert!(!nhl_site_gen::verify_live::audit_indexnow_key_body("wrongkey1234", key).is_empty());
+    Ok(())
+}

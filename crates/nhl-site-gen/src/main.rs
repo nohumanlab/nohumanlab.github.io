@@ -8,6 +8,7 @@ use std::fs;
 use std::path::Path;
 
 use nhl_site_gen::error::SiteError;
+use nhl_site_gen::indexnow::{ping_site_indexnow, IndexNowOutcome};
 use nhl_site_gen::standalone::emit_standalone_html;
 use nhl_site_gen::verify_live::verify_live_origin;
 use nhl_site_gen::{base64_encode, build_all, repo_root, stage_mockup};
@@ -51,12 +52,42 @@ fn main() -> Result<(), SiteError> {
                     return Err(SiteError::CliUsage("Expected https:// origin after --verify-live"));
                 };
                 verify_live_origin(&root, origin)?;
-                println!("LIVE_CUTOVER_VERIFIED: {origin} (Strict WASM CSP + HSTS + Immutable Fonts + MANIFEST.sha256 OK)");
+                println!("LIVE_CUTOVER_VERIFIED: {origin} (Strict WASM CSP + HSTS + Immutable Fonts + IndexNow Key + MANIFEST.sha256 OK)");
                 i += 2;
+            }
+            "--ping-indexnow" => {
+                let dry_run = args.get(i + 1).map(String::as_str) == Some("--dry-run");
+                let receipt = ping_site_indexnow(dry_run)?;
+                match receipt.outcome {
+                    IndexNowOutcome::DryRun => {
+                        println!(
+                            "INDEXNOW_DRY_RUN: {} URLs ready for {} (keyLocation={})",
+                            receipt.url_count, receipt.endpoint, receipt.key_location
+                        );
+                        println!("{}", receipt.payload);
+                    }
+                    IndexNowOutcome::AcceptedImmediate => {
+                        println!(
+                            "INDEXNOW_PING_OK: HTTP {} AcceptedImmediate ({} URLs -> {})",
+                            receipt.http_status.unwrap_or(200),
+                            receipt.url_count,
+                            receipt.endpoint
+                        );
+                    }
+                    IndexNowOutcome::AcceptedPendingKeyValidation => {
+                        println!(
+                            "INDEXNOW_PING_OK: HTTP {} AcceptedPendingKeyValidation ({} URLs -> {})",
+                            receipt.http_status.unwrap_or(202),
+                            receipt.url_count,
+                            receipt.endpoint
+                        );
+                    }
+                }
+                i += if dry_run { 2 } else { 1 };
             }
             _ => {
                 return Err(SiteError::CliUsage(
-                    "Unknown CLI flag (supported: --stage-mockup <dir>, --emit-standalone <file>, --print-wasm-b64, --verify-live <origin>)",
+                    "Unknown CLI flag (supported: --stage-mockup <dir>, --emit-standalone <file>, --print-wasm-b64, --verify-live <origin>, --ping-indexnow [--dry-run])",
                 ))
             }
         }
