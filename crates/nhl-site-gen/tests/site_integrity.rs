@@ -46,6 +46,8 @@ fn test_01_enterprise_pages_wasm_woff2_png_and_strict_csp() -> TestResult {
         "assets/og-card.svg", "assets/og-card.png",
         "assets/brand/logo-light.webp", "assets/brand/logo-dark.webp",
         "assets/brand/logo-mark-512.png", "assets/brand/favicon-64.png", "assets/brand/apple-touch-icon.png",
+        "assets/brand/nohumanlab-mark-currentColor.svg", "assets/brand/nohumanlab-mark-obsidian.svg",
+        "assets/brand/nohumanlab-mark-light.svg", "assets/brand/nohumanlab-favicon-16.svg",
         "assets/js/theme.js", "assets/js/rehoboam.js", "assets/wasm/rehoboam_ring.wasm",
         "assets/horizons/horizon-01-horse.webp", "assets/horizons/horizon-02-bison.webp",
         "assets/horizons/horizon-03-eagle.webp", "assets/horizons/horizon-04-fly.webp",
@@ -224,8 +226,8 @@ fn test_02_internal_links_hreflang_zero_inline_and_toc() -> TestResult {
         assert!(txt.contains("property=\"og:locale\""));
         assert!(txt.contains("data-theme=\"light\""));
         assert!(txt.contains("id=\"theme-toggle\" class=\"pill-btn\" type=\"button\" aria-pressed=\"false\""));
-        assert!(txt.contains("/assets/brand/logo-light.webp"), "Missing light brand logo in {}", f.display());
-        assert!(txt.contains("/assets/brand/logo-dark.webp"), "Missing dark brand logo in {}", f.display());
+        assert!(txt.contains("class=\"brand-logo-svg\""), "Missing V-Prism SVG mark in {}", f.display());
+        assert!(txt.contains("viewBox=\"0 0 200 200\""), "Missing V-Prism viewBox in {}", f.display());
         assert!(txt.contains("/assets/brand/apple-touch-icon.png"), "Missing apple-touch-icon in {}", f.display());
         if is_404 {
             assert!(
@@ -500,10 +502,18 @@ fn test_04_wasm_sleep_engine_a11y_and_node_js_syntax() -> TestResult {
         assert!(cpage.contains("VERIFIED TODAY"));
         assert!(cpage.contains("ACTIVE LAB R&amp;D"));
         assert!(cpage.contains("NORMATIVE COVENANT"));
+        assert!(cpage.contains("class=\"diagram vprism-topology-card\""));
+        assert!(!cpage.contains("data:image/png;base64"));
+        assert!(!cpage.contains("<mask"));
         assert!(!contains_forbidden_digest(cpage, &FORBIDDEN_INTERNAL_DIGESTS));
         assert!(!cpage.contains(".db"));
         assert!(!cpage.contains(".sqlite"));
     }
+    assert!(!sec_en.contains("vprism-topology-card"));
+    assert!(!sec_th.contains("vprism-topology-card"));
+    let synthetic_digest = nhl_site_gen::sha256_manifest::sha256_hex(b"synthetic_probe_token");
+    assert!(contains_forbidden_digest("prefix synthetic_probe_token suffix", &[synthetic_digest.as_str()]));
+    assert!(!contains_forbidden_digest("clean public narrative text", &[synthetic_digest.as_str()]));
 
     let theme_js = read_utf8(&root.join("assets/js/theme.js"))?;
     assert!(theme_js.contains("prefers-color-scheme: dark"));

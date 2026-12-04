@@ -24,6 +24,7 @@ pub mod standalone;
 pub mod svg_assets;
 pub mod svg_lean4;
 pub mod svg_nvfp4;
+pub mod svg_vprism;
 pub mod theme_js;
 pub mod verify_live;
 pub mod verify_wait;
@@ -148,17 +149,11 @@ pub fn build_all(root: &Path) -> Result<(), SiteError> {
     write_utf8(&root.join("CNAME"), "nohumanlab.com\n")?;
 
     let assets = root.join("assets");
-    let fav_png_path = assets.join("brand").join("favicon-64.png");
-    let fav_png_raw = fs::read(&fav_png_path).map_err(|source| SiteError::Io {
-        path: fav_png_path,
-        source,
-    })?;
-    let fav_png_b64 = base64_encode(&fav_png_raw);
 
-    write_utf8(&root.join("favicon.svg"), &format!("{}\n", build_favicon_svg(&fav_png_b64)))?;
+    write_utf8(&root.join("favicon.svg"), &format!("{}\n", build_favicon_svg()))?;
     write_utf8(&assets.join("js").join("theme.js"), THEME_AND_REVEAL_JS)?;
     write_utf8(&assets.join("js").join("rehoboam.js"), &build_rehoboam_client_js())?;
-    write_utf8(&assets.join("og-card.svg"), &build_og_card_svg(&fav_png_b64))?;
+    write_utf8(&assets.join("og-card.svg"), build_og_card_svg())?;
     emit_og_card_png(root, &assets)?;
     write_utf8(&assets.join("rsi-4pillar-architecture.svg"), &build_arch_svg(false))?;
     write_utf8(&assets.join("rsi-4pillar-architecture-dark.svg"), &build_arch_svg(true))?;

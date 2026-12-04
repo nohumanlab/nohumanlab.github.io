@@ -1,39 +1,40 @@
 // Copyright 2026 nohumanlab. SPDX-License-Identifier: Apache-2.0
 //! Symmetrical, collision-free SVG vector assets and light/dark architectural diagrams.
 
-pub fn build_favicon_svg(favicon_png_b64: &str) -> String {
-    format!(
-        "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\" viewBox=\"0 0 64 64\">\n  <image width=\"64\" height=\"64\" href=\"data:image/png;base64,{favicon_png_b64}\"/>\n</svg>"
-    )
-}
+pub use crate::svg_vprism::build_vprism_favicon_svg as build_favicon_svg;
 
-pub fn build_og_card_svg(favicon_png_b64: &str) -> String {
-    format!(
-        r##"<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#f6f6f3"/>
-  <g stroke="#d4d4ce" stroke-width="1">
-    <line x1="0" y1="84" x2="1200" y2="84"/>
-    <line x1="0" y1="548" x2="1200" y2="548"/>
-    <line x1="68" y1="0" x2="68" y2="630"/>
-    <line x1="650" y1="84" x2="650" y2="548"/>
-    <line x1="1132" y1="0" x2="1132" y2="630"/>
-  </g>
-  <image x="84" y="24" width="38" height="38" href="data:image/png;base64,{favicon_png_b64}"/>
-  <text x="134" y="51" fill="#0a0a0a" font-family="sans-serif" font-size="24" font-weight="700">NoHuman Lab</text>
-  <text x="322" y="50" fill="#767670" font-family="monospace" font-size="16">// OUTCOME ARCHITECTURE</text>
-  <text x="98" y="256" fill="#b91c1c" font-family="monospace" font-size="16" font-weight="700">SOVEREIGN CREED</text>
-  <text x="98" y="316" fill="#0a0a0a" font-family="sans-serif" font-size="38" font-weight="700">We do not predict the future.</text>
-  <text x="98" y="368" fill="#0a0a0a" font-family="sans-serif" font-size="38" font-weight="700">We author it.</text>
-  <text x="98" y="420" fill="#525860" font-family="monospace" font-size="16">Outcome-enforcing AI · Hardware &amp; Lean 4 verified</text>
-  <g transform="translate(890, 316)">
-    <circle cx="-4" cy="0" r="120" fill="none" stroke="#0a0a0a" stroke-width="12" stroke-opacity="0.14"/>
-    <circle cx="0" cy="0" r="112" fill="#f6f6f3" stroke="#0a0a0a" stroke-width="3.5"/>
-    <text x="0" y="-4" fill="#0a0a0a" font-family="monospace" font-size="15" font-weight="700" text-anchor="middle">OUTCOME</text>
-    <text x="0" y="15" fill="#767670" font-family="monospace" font-size="12" text-anchor="middle">ENFORCED</text>
-  </g>
-</svg>
-"##
-    )
+pub const OG_CARD_SVG: &str = concat!(
+    "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1200\" height=\"630\" viewBox=\"0 0 1200 630\">\n",
+    "  <rect width=\"1200\" height=\"630\" fill=\"#f6f6f3\"/>\n",
+    "  <g stroke=\"#d4d4ce\" stroke-width=\"1\">\n",
+    "    <line x1=\"0\" y1=\"84\" x2=\"1200\" y2=\"84\"/>\n",
+    "    <line x1=\"0\" y1=\"548\" x2=\"1200\" y2=\"548\"/>\n",
+    "    <line x1=\"68\" y1=\"0\" x2=\"68\" y2=\"630\"/>\n",
+    "    <line x1=\"650\" y1=\"84\" x2=\"650\" y2=\"548\"/>\n",
+    "    <line x1=\"1132\" y1=\"0\" x2=\"1132\" y2=\"630\"/>\n",
+    "  </g>\n",
+    "  <g transform=\"translate(84, 24) scale(0.19)\">\n",
+    "    <path fill=\"#0a0a0a\" fill-rule=\"evenodd\" d=\"",
+    crate::svg_vprism::vprism_master_path_d!(),
+    "\"/>\n",
+    "  </g>\n",
+    "  <text x=\"134\" y=\"51\" fill=\"#0a0a0a\" font-family=\"sans-serif\" font-size=\"24\" font-weight=\"700\">NoHuman Lab</text>\n",
+    "  <text x=\"322\" y=\"50\" fill=\"#767670\" font-family=\"monospace\" font-size=\"16\">// OUTCOME ARCHITECTURE</text>\n",
+    "  <text x=\"98\" y=\"256\" fill=\"#b91c1c\" font-family=\"monospace\" font-size=\"16\" font-weight=\"700\">SOVEREIGN CREED</text>\n",
+    "  <text x=\"98\" y=\"316\" fill=\"#0a0a0a\" font-family=\"sans-serif\" font-size=\"38\" font-weight=\"700\">We do not predict the future.</text>\n",
+    "  <text x=\"98\" y=\"368\" fill=\"#0a0a0a\" font-family=\"sans-serif\" font-size=\"38\" font-weight=\"700\">We author it.</text>\n",
+    "  <text x=\"98\" y=\"420\" fill=\"#525860\" font-family=\"monospace\" font-size=\"16\">Outcome-enforcing AI · Hardware &amp; Lean 4 verified</text>\n",
+    "  <g transform=\"translate(890, 316)\">\n",
+    "    <circle cx=\"-4\" cy=\"0\" r=\"120\" fill=\"none\" stroke=\"#0a0a0a\" stroke-width=\"12\" stroke-opacity=\"0.14\"/>\n",
+    "    <circle cx=\"0\" cy=\"0\" r=\"112\" fill=\"#f6f6f3\" stroke=\"#0a0a0a\" stroke-width=\"3.5\"/>\n",
+    "    <text x=\"0\" y=\"-4\" fill=\"#0a0a0a\" font-family=\"monospace\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">OUTCOME</text>\n",
+    "    <text x=\"0\" y=\"15\" fill=\"#767670\" font-family=\"monospace\" font-size=\"12\" text-anchor=\"middle\">ENFORCED</text>\n",
+    "  </g>\n",
+    "</svg>\n"
+);
+
+pub const fn build_og_card_svg() -> &'static str {
+    OG_CARD_SVG
 }
 
 pub const GAUGE_1_SVG: &str = r##"<svg class="gauge-viz" viewBox="0 0 220 22" preserveAspectRatio="xMinYMid meet" fill="none" aria-hidden="true">

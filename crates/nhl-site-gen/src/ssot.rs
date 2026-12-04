@@ -448,14 +448,7 @@ pub const SECTORS_EN: [SectorSpec; 4] = [
     },
 ];
 
-pub fn render_brand_mark(light_src: &str, dark_src: &str, size: u32) -> String {
-    format!(
-        "<span class=\"brand-mark\" aria-hidden=\"true\">\
-         <img class=\"brand-logo brand-logo-light\" src=\"{light_src}\" alt=\"\" width=\"{size}\" height=\"{size}\" decoding=\"async\"/>\
-         <img class=\"brand-logo brand-logo-dark\" src=\"{dark_src}\" alt=\"\" width=\"{size}\" height=\"{size}\" decoding=\"async\"/>\
-         </span>"
-    )
-}
+pub use crate::svg_vprism::render_vprism_brand_mark as render_brand_mark;
 
 pub fn html_text_with_nbsp(s: &str) -> String {
     html_escape(s).replace('\u{00A0}', "&nbsp;")

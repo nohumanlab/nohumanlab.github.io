@@ -2,8 +2,10 @@
 //! Thai Origin & Architecture Monograph (`/th/chronicle/`) with explicit 3-tier epistemic status tags.
 
 use crate::ssot::LAB_LOCATION_TH;
+use crate::svg_vprism::{build_vprism_topology_legend, TopologyLang};
 
 pub fn build_chronicle_th_main() -> String {
+    let vprism_legend = build_vprism_topology_legend(TopologyLang::Th);
     format!(
         r##"  <div class="dossier-classification-bar">
     <span>NOHUMAN LAB MONOGRAPH // จุดกำเนิดและสถาปัตยกรรม</span>
@@ -60,6 +62,8 @@ pub fn build_chronicle_th_main() -> String {
       <p>
         คำว่า <em>NoHuman</em> คือกติกาในด่านพิสูจน์ความจริงภายใต้ความรับผิดชอบของมนุษย์: ทุกด่านที่มีความเสี่ยงสูงบังคับใช้ลายเซ็นฮาร์ดแวร์ออฟไลน์ Ed25519 จากผู้ก่อตั้งเสมอ ส่วนการตรวจรับผลลัพธ์ตัดการคาดเดา ความเกรงใจ และคำกล่าวอ้างลอยๆ แบบมนุษย์ออกทั้งหมด เอเจนต์ทั้ง 6 ตนทำหน้าที่คิดและเสนอ ส่วน <code>Rehoboam</code> ชี้ขาดด้วยข้อมูลวัดผลซิลิคอนจริงและบทพิสูจน์ <code>Lean 4 (--trust=0)</code> เท่านั้น และตามรัฐธรรมนูญมาตรา 226–230 หากวันใดสิ้นสุดวาระของผู้ก่อตั้ง สิทธิ์สั่งการอัตโนมัติจะหยุดล็อกแบบ Fail-Closed ทันที คงเหลือไว้แต่คลังบทพิสูจน์คณิตศาสตร์และงานวิศวกรรมที่ซีล <code>MANIFEST.sha256</code> แบบอ่านอย่างเดียวเพื่อเป็นสมบัติสาธารณะสืบไป
       </p>
+
+{vprism_legend}
 
       <h2 id="act-1-exocortex">องก์ที่ 1 — สมองซีกที่สาม (ก.ย.–ต.ค. 2026) <span class="ep-tag is-verified">VERIFIED TODAY</span></h2>
       <p>

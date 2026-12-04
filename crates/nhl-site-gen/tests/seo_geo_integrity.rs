@@ -296,7 +296,7 @@ fn test_indexnow_ssot_key_file_manifest_headers_and_payload() -> TestResult {
         manifest.lines().any(|l| l == expected_line),
         "MANIFEST.sha256 missing sealed entry for {key_file}"
     );
-    assert_eq!(manifest.lines().count(), 73, "Expected 73 sealed artifacts including /posts/ archive and Dossiers #01–#03");
+    assert_eq!(manifest.lines().count(), 77, "Expected 77 sealed artifacts including 4 Pure-Path V-Prism SVGs, /posts/ archive, and Dossiers #01–#03");
 
     // 3. Explicit text/plain UTF-8 header rule in _headers.
     let headers = read_utf8(&root.join("_headers"))?;
