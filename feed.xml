@@ -4,7 +4,7 @@
   <subtitle>Bounded recursive self-improvement verified by bare-metal silicon and Lean 4 (--trust=0) proofs.</subtitle>
   <link href="https://nohumanlab.com/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://nohumanlab.com/" rel="alternate" type="text/html"/>
-  <updated>2026-12-04T00:00:00Z</updated>
+  <updated>2026-12-05T00:00:00Z</updated>
   <id>https://nohumanlab.com/</id>
   <author><name>NoHuman Lab</name><uri>https://nohumanlab.com/</uri></author>
   <entry xml:lang="en">
@@ -13,7 +13,7 @@
     <link href="https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/index.md" rel="alternate" type="text/markdown"/>
     <id>https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/</id>
     <published>2026-12-03T00:00:00Z</published>
-    <updated>2026-12-04T00:00:00Z</updated>
+    <updated>2026-12-05T00:00:00Z</updated>
     <summary>How our Hopper SM90 NVFP4 MoE architecture hit 1,009.9 TFLOP/s (0/45 spills) on H200 and why bounded sub-row W4A8 scaling resolves E4M3FN sink drift.</summary>
   </entry>
   <entry xml:lang="en">
@@ -22,7 +22,7 @@
     <link href="https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/index.md" rel="alternate" type="text/markdown"/>
     <id>https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/</id>
     <published>2026-12-03T00:00:00Z</published>
-    <updated>2026-12-04T00:00:00Z</updated>
+    <updated>2026-12-05T00:00:00Z</updated>
     <summary>How our 7-stage pure-Rust Lean 4.36 (--trust=0) verifier blocks 10/10 proof-hacking exploits and certifies 24/24 formal suites in ~955 ms.</summary>
   </entry>
   <entry xml:lang="th">
@@ -31,7 +31,7 @@
     <link href="https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/index.md" rel="alternate" type="text/markdown"/>
     <id>https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/</id>
     <published>2026-12-03T00:00:00Z</published>
-    <updated>2026-12-04T00:00:00Z</updated>
+    <updated>2026-12-05T00:00:00Z</updated>
     <summary>เบื้องหลังสถาปัตยกรรม Hopper SM90 NVFP4 MoE ที่แตะ 1,009.9 TFLOP/s (0/45 spills) บน H200 และการสกัดอาการเพี้ยน E4M3FN sink drift ภายใต้กรอบความแม่นยำ</summary>
   </entry>
   <entry xml:lang="th">
@@ -40,7 +40,7 @@
     <link href="https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/index.md" rel="alternate" type="text/markdown"/>
     <id>https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/</id>
     <published>2026-12-03T00:00:00Z</published>
-    <updated>2026-12-04T00:00:00Z</updated>
+    <updated>2026-12-05T00:00:00Z</updated>
     <summary>ผ่าสถาปัตยกรรมตัวตรวจ Pure-Rust Lean 4.36 (--trust=0) 7 ด่าน สกัด 10/10 ช่องโหว่โกงบทพิสูจน์ และรับรองผลครบ 24/24 ชุดเฉลี่ย 955 ms</summary>
   </entry>
   <entry xml:lang="en">
@@ -49,7 +49,7 @@
     <link href="https://nohumanlab.com/chronicle/index.md" rel="alternate" type="text/markdown"/>
     <id>https://nohumanlab.com/chronicle/</id>
     <published>2026-11-25T00:00:00Z</published>
-    <updated>2026-12-04T00:00:00Z</updated>
+    <updated>2026-12-05T00:00:00Z</updated>
     <summary>Verified origin monograph of NoHuman Lab: SHA-256 exocortex memory, 360-article guardrails, simulated worlds, and 1.01 PF/s Hopper SM90 silicon.</summary>
   </entry>
   <entry xml:lang="th">
@@ -58,7 +58,7 @@
     <link href="https://nohumanlab.com/th/chronicle/index.md" rel="alternate" type="text/markdown"/>
     <id>https://nohumanlab.com/th/chronicle/</id>
     <published>2026-11-25T00:00:00Z</published>
-    <updated>2026-12-04T00:00:00Z</updated>
+    <updated>2026-12-05T00:00:00Z</updated>
     <summary>บันทึกจุดกำเนิดจริงของ NoHuman Lab พร้อมป้ายสถานะความจริง 3 ระดับ: สมองซีกที่สาม รัฐธรรมนูญ 360 มาตรา โลกจำลอง และเคอร์เนล 1.01 PF/s</summary>
   </entry>
   <entry xml:lang="en">
@@ -67,7 +67,7 @@
     <link href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/index.md" rel="alternate" type="text/markdown"/>
     <id>https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/</id>
     <published>2026-11-24T00:00:00Z</published>
-    <updated>2026-12-04T00:00:00Z</updated>
+    <updated>2026-12-05T00:00:00Z</updated>
     <summary>Empirical postmortem of Bounded RSI: how our split-trust verifier caught a -12.5% H200 regression and 3 GiB leak behind a +28% H100 claim ($0.14).</summary>
   </entry>
   <entry xml:lang="th">
@@ -76,7 +76,7 @@
     <link href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/index.md" rel="alternate" type="text/markdown"/>
     <id>https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/</id>
     <published>2026-11-24T00:00:00Z</published>
-    <updated>2026-12-04T00:00:00Z</updated>
+    <updated>2026-12-05T00:00:00Z</updated>
     <summary>บันทึกวิศวกรรม Bounded RSI: ด่านตรวจอิสระสกัดแพตช์ GPU +28% บน H100 หลังพบอาการช้าลง -12.5% และเมมรั่ว 3 GiB บน H200 ด้วยงบตรวจเพียง $0.14</summary>
   </entry>
 </feed>

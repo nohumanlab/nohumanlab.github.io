@@ -39,7 +39,7 @@ pub(crate) fn build_home_th_main() -> String {
           ระบบวิวัฒน์โค้ดและเคอร์เนลอัตโนมัติภายใต้ด่านซิลิคอนจริงและ Lean 4 (--trust=0) ที่ AI แก้กติกาเองไม่ได้ — ทบต้นความเร็ว Hopper SM90 แตะ 1.01 PF/s และลดแรมชั่วคราว 39% <span class="no-orphan">โดยไม่หลอกผลตัวเอง</span>
         </p>
         <p class="hero-topology">
-          <strong>{LAB_LOCATION_TH} · โครงสร้างแล็บ 1 · 6 · 1:</strong> ขับเคลื่อนด้วย <strong>มนุษย์ผู้ก่อตั้ง 1 คน</strong> (ผู้กำหนดทิศทางวิจัยและถือกุญแจอนุมัติออฟไลน์ Ed25519), <strong>เอเจนต์เฉพาะทาง 6 ตน</strong> (2 สมองแกนหลัก + 4 ผู้เชี่ยวชาญแยกตลับฮาร์ดแวร์ด้านเคอร์เนล GPU, การตรวจสอบเชิงรุก, การวิจัยเชิงลึก และระบบปฏิบัติการ), และ <strong>เครื่องจักรพิสูจน์ความจริง 1 ระบบ (<code>Rehoboam</code> — Split-Trust Reality Engine)</strong> เครื่องมือไร้ตัวตนที่แยกขาดจากอำนาจเอเจนต์เพื่อชี้ขาดผลลัพธ์ด้วยซิลิคอนจริงและบทพิสูจน์ <span class="no-orphan"><code>Lean 4 (--trust=0)</code> เท่านั้น</span>
+          <strong>{LAB_LOCATION_TH} · โครงสร้างแล็บ 1 · 6 · 1:</strong> ขับเคลื่อนด้วย <strong>มนุษย์ผู้ก่อตั้ง 1 คน</strong> (ผู้กำหนดทิศทางวิจัยและถือกุญแจอนุมัติออฟไลน์ Ed25519), <strong>เอเจนต์เฉพาะทาง 6 ตน</strong> (2 สมองแกนหลัก + 4 ผู้เชี่ยวชาญแยกตลับฮาร์ดแวร์ด้านเคอร์เนล GPU, การตรวจสอบเชิงรุก, การวิจัยเชิงลึก และระบบปฏิบัติการ), และ <strong>เครื่องจักรพิสูจน์ความจริง 1 ระบบ (<code>Rehoboam</code> — Split-Trust Reality Engine)</strong> เครื่องมือไร้ตัวตนที่แยกขาดจากอำนาจเอเจนต์เพื่อชี้ขาดผลลัพธ์ด้วยซิลิคอนจริงและบทพิสูจน์ <span class="no-orphan"><code>Lean 4 (--trust=0)</code> เท่านั้น</span> <a class="hero-topology-link" href="/th/chronicle/#why-nohuman">แนวคิดตราสัญลักษณ์ V-Prism (1 · 6 · 1) →</a>
         </p>
         <div class="hero-actions">
           <a class="btn-primary" href="#research">ดูกรณีศึกษาจริง #01 ↓</a>
