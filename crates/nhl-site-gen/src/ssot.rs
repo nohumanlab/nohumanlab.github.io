@@ -26,6 +26,8 @@ pub fn preview_origin() -> String {
 }
 pub const SITE_NAME: &str = "NoHuman Lab";
 pub const GITHUB_ORG_URL: &str = "https://github.com/nohumanlab";
+pub const BENCH_REPO_URL: &str = "https://github.com/nohumanlab/hopper-nvfp4-moe-bench";
+pub const BENCH_PPL_GATE_PCT: &str = "<=1.25%";
 pub const LINKEDIN_COMPANY_URL: Option<&str> = Some("https://www.linkedin.com/company/nohumanlab");
 pub const APEX_URL: &str = "https://apex.nohumanlab.com";
 pub const MIRROR_URL: &str = "https://mirror.nohumanlab.com";

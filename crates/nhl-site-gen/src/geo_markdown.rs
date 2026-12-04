@@ -6,14 +6,14 @@ use crate::posts_catalog::{
 };
 use crate::ssot::{
     SiteRoute, APEX_URL, BENCH_H200_PROOF, BENCH_LEAN_PROVED_PCT, BENCH_MOE_LAT_CUT_PCT,
-    BENCH_SCOPE_MOE, BENCH_SCOPE_VRAM_M, BENCH_SM90_TAG, BENCH_SPEC_GAIN_PCT, BENCH_SPEEDUP_NUM,
-    BENCH_VRAM_CUT_PCT, BENCH_VRAM_TAG, CANONICAL_ORIGIN, CHRONICLE_PUBLISHED_DATE, CONTACT_EMAIL,
-    CSP_SUMMARY_DISPLAY, ENTITY_DISAMBIGUATION_EN, ENTITY_DISAMBIGUATION_TH, GITHUB_ORG_URL,
-    LAB_LOCATION_EN, LAB_LOCATION_TH, LAB_TOPOLOGY_SHORT_EN, LAB_TOPOLOGY_SHORT_TH,
-    LINKEDIN_COMPANY_URL, POST_PUBLISHED_DATE, ROUTE_CHRONICLE_EN, ROUTE_CHRONICLE_TH,
-    ROUTE_HOME_EN, ROUTE_HOME_TH, ROUTE_SECURITY_EN, ROUTE_SECURITY_TH, RSI_GEN0_PERF,
-    RSI_GEN1_GATE, RSI_GEN2_PERF, RSI_GEN3_PERF, RSI_GEN4_PERF, SECURITY_EMAIL, SITE_LASTMOD_DATE,
-    SITE_NAME, SITE_ROUTES,
+    BENCH_PPL_GATE_PCT, BENCH_REPO_URL, BENCH_SCOPE_MOE, BENCH_SCOPE_VRAM_M, BENCH_SM90_TAG,
+    BENCH_SPEC_GAIN_PCT, BENCH_SPEEDUP_NUM, BENCH_VRAM_CUT_PCT, BENCH_VRAM_TAG, CANONICAL_ORIGIN,
+    CHRONICLE_PUBLISHED_DATE, CONTACT_EMAIL, CSP_SUMMARY_DISPLAY, ENTITY_DISAMBIGUATION_EN,
+    ENTITY_DISAMBIGUATION_TH, GITHUB_ORG_URL, LAB_LOCATION_EN, LAB_LOCATION_TH,
+    LAB_TOPOLOGY_SHORT_EN, LAB_TOPOLOGY_SHORT_TH, LINKEDIN_COMPANY_URL, POST_PUBLISHED_DATE,
+    ROUTE_CHRONICLE_EN, ROUTE_CHRONICLE_TH, ROUTE_HOME_EN, ROUTE_HOME_TH, ROUTE_SECURITY_EN,
+    ROUTE_SECURITY_TH, RSI_GEN0_PERF, RSI_GEN1_GATE, RSI_GEN2_PERF, RSI_GEN3_PERF, RSI_GEN4_PERF,
+    SECURITY_EMAIL, SITE_LASTMOD_DATE, SITE_NAME, SITE_ROUTES,
 };
 
 pub struct LoadedPost<'a> {
@@ -70,7 +70,7 @@ pub fn build_llms_txt() -> String {
          \x20 - Gen 1: `{RSI_GEN1_GATE}` (Pareto-rescued `{BENCH_VRAM_CUT_PCT}` scratch VRAM)\n\
          \x20 - Gen 2: `{RSI_GEN2_PERF}` (+0.030% Qwen3 PPL delta, 0/45 spills)\n\
          \x20 - Gen 3: `{RSI_GEN3_PERF}` (0/45 spills, gate flagged +1.481% sink PPL drift)\n\
-         \x20 - Gen 4: `{RSI_GEN4_PERF}` (<=1.0% accuracy gate passed, 0/45 spills, 3.94x GSM8K)\n\
+         \x20 - Gen 4: `{RSI_GEN4_PERF}` ({BENCH_PPL_GATE_PCT} cross-corpus accuracy gate passed, 0/45 spills, 3.94x GSM8K)\n\
          - **MoE Latency & Speculative Throughput Tracks:** `{BENCH_MOE_LAT_CUT_PCT}` MoE latency reduction and `{BENCH_SPEC_GAIN_PCT}` speculative gain.\n\
          - **Formal Proof Verification:** `{BENCH_LEAN_PROVED_PCT}%` (`24/24` Lean 4.36 test suites verified under `lean --trust=0` with strict axiom allowlisting).\n\
          - **Cryptographic & Site Guarantees:** 100% Pure-Std Rust (`#![forbid(unsafe_code)]`, zero external Cargo crates), Strict Zero-Inline CSP (`{CSP_SUMMARY_DISPLAY}`), zero trackers, zero cookies, FIPS 180-4 `MANIFEST.sha256` sealed.\n\
@@ -99,6 +99,7 @@ pub fn build_llms_txt() -> String {
          - Cryptographic Manifest: {CANONICAL_ORIGIN}/MANIFEST.sha256\n\
          - RFC 9116 Security Policy: {CANONICAL_ORIGIN}/.well-known/security.txt\n\
          - GitHub Organization: {GITHUB_ORG_URL}\n\
+         - Tier-1 Benchmark & Ed25519 Verifier Repo: {BENCH_REPO_URL}\n\
          {li_line}\
          - Research Contact: {CONTACT_EMAIL}\n\
          - Security Contact: {SECURITY_EMAIL}\n\
@@ -146,7 +147,7 @@ fn build_home_en_md() -> String {
          | Gen 1 | H100 Proxy Candidate [BLOCKED] | {RSI_GEN1_GATE} | Pareto Rescued: {BENCH_VRAM_CUT_PCT} Scratch VRAM (1,602.1 MiB) |\n\
          | Gen 2 | SM90 W4A16 Grouped MoE [VERIFIED] | {RSI_GEN2_PERF} | +0.030% Qwen3 PPL Δ · 0/45 PTXAS Spills |\n\
          | Gen 3 | SM90 Per-Token W4A8 [PPL FLAGGED] | {RSI_GEN3_PERF} | 0/45 Spills · Gate Flagged +1.481% Sink PPL Drift |\n\
-         | Gen 4 | SM90 Sub-Row Blockwise W4A8 [BOUNDED PARETO] | {RSI_GEN4_PERF} | <=1.0% Accuracy Gate Passed · 0/45 Spills · 3.94x GSM8K |\n\n\
+         | Gen 4 | SM90 Sub-Row Blockwise W4A8 [BOUNDED PARETO] | {RSI_GEN4_PERF} | {BENCH_PPL_GATE_PCT} Accuracy Gate Passed · 0/45 Spills · 3.94x GSM8K |\n\n\
          ## 03 · How Split-Trust Outcome Loops Work\n\n\
          1. **Propose & Prune Failing Branches:** Offline simulation and Bayesian physics twins reject brittle candidates before live compute.\n\
          2. **External Verifier Outside AI Reach:** SHA-256-locked clean-room target gates (`cuobjdump`, held-out workloads, `lean --trust=0`) cannot be edited by candidate generators.\n\
@@ -183,7 +184,7 @@ fn build_home_th_md() -> String {
          | Gen 1 | แพตช์ลวงจาก H100 [สกัดทิ้ง] | {RSI_GEN1_GATE} | กู้กิ่ง Pareto: ลด Scratch VRAM {BENCH_VRAM_CUT_PCT} (1,602.1 MiB) |\n\
          | Gen 2 | SM90 W4A16 Grouped MoE [ผ่านด่าน] | {RSI_GEN2_PERF} | +0.030% Qwen3 PPL Δ · 0/45 PTXAS Spills |\n\
          | Gen 3 | SM90 Per-Token W4A8 [ติดธง PPL] | {RSI_GEN3_PERF} | 0/45 Spills · จับอาการ PPL เบี่ยง +1.481% ส่งต่อรุ่น 4 |\n\
-         | Gen 4 | SM90 Sub-Row Blockwise W4A8 [BOUNDED PARETO] | {RSI_GEN4_PERF} | ผ่านเกณฑ์ความแม่นยำ <=1.0% · 0/45 Spills · GSM8K เร็วขึ้น 3.94x |\n\n\
+         | Gen 4 | SM90 Sub-Row Blockwise W4A8 [BOUNDED PARETO] | {RSI_GEN4_PERF} | ผ่านเกณฑ์ความแม่นยำ {BENCH_PPL_GATE_PCT} · 0/45 Spills · GSM8K เร็วขึ้น 3.94x |\n\n\
          ## 03 · สถาปัตยกรรม 4 ชั้นและบทที่ 5 (Horizons I–V)\n\n\
          - **บทที่ I — ม้า (`VERIFIED TODAY`):** เคอร์เนล Hopper SM90 ระดับ `1.01 PF/s` คู่กับสมองซีกที่สามที่ร้อยประวัติด้วย SHA-256 และแยกกำแพงความเป็นส่วนตัวจากชีวิตมนุษย์อย่างเด็ดขาด\n\
          - **บทที่ II — ไบซัน (`VERIFIED + LAB R&D`):** โลกจำลองออฟไลน์รัน Pre-Mortem 500 รอบและเร่งเวลา 365 วัน ควบคู่แบบจำลองฟิสิกส์จำเพาะและเส้นขอบ 3D Pareto\n\

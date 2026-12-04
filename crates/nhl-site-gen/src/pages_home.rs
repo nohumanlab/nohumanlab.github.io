@@ -4,8 +4,8 @@
 use crate::pages_home_en::build_home_en_main;
 use crate::pages_home_th::build_home_th_main;
 use crate::ssot::{
-    html_text_with_nbsp, BifLabels, BENCH_VRAM_CUT_PCT, RSI_GEN0_PERF, RSI_GEN1_GATE,
-    RSI_GEN2_PERF, RSI_GEN3_PERF, RSI_GEN4_PERF,
+    html_text_with_nbsp, BifLabels, BENCH_PPL_GATE_PCT, BENCH_VRAM_CUT_PCT, RSI_GEN0_PERF,
+    RSI_GEN1_GATE, RSI_GEN2_PERF, RSI_GEN3_PERF, RSI_GEN4_PERF,
 };
 
 pub(crate) const INVERSION_TWIN_HTML: &str = r##"<div class="inversion-twin-grid" role="group" aria-label="H100 lab illusion vs H200 production telemetry comparison">
@@ -141,12 +141,14 @@ pub(crate) fn build_rsi_trajectory_table(lang: &str) -> String {
             <td class="okc-idx">Gen 4</td>
             <td class="okc-name">SM90 Sub-Row Blockwise W4A8 <span class="ep-tag is-verified">BOUNDED PARETO</span></td>
             <td class="okc-impact">{RSI_GEN4_PERF}</td>
-            <td class="okc-proof">&lt;=1.0% Accuracy Gate Passed · 0/45 Spills · 3.94× GSM8K</td>
+            <td class="okc-proof">{ppl_gate} Accuracy Gate Passed · 0/45 Spills · 3.94× GSM8K</td>
           </tr>
         </tbody>
-      </table>"##
+      </table>"##,
+            ppl_gate = html_text_with_nbsp(BENCH_PPL_GATE_PCT),
         );
     }
+    let ppl_gate = html_text_with_nbsp(BENCH_PPL_GATE_PCT);
     format!(
         r##"      <table class="okc-table reveal-d2" data-reveal aria-label="เส้นทางวิวัฒนาการ Bounded RSI ข้าม 5 รุ่นบน Hopper H200 SXM">
         <thead>
@@ -186,7 +188,7 @@ pub(crate) fn build_rsi_trajectory_table(lang: &str) -> String {
             <td class="okc-idx">Gen 4</td>
             <td class="okc-name">SM90 Sub-Row Blockwise W4A8 <span class="ep-tag is-verified">BOUNDED PARETO</span></td>
             <td class="okc-impact">{RSI_GEN4_PERF}</td>
-            <td class="okc-proof">ผ่านเกณฑ์ความแม่นยำ &lt;=1.0% · 0/45 Spills · GSM8K เร็วขึ้น 3.94×</td>
+            <td class="okc-proof">ผ่านเกณฑ์ความแม่นยำ {ppl_gate} · 0/45 Spills · GSM8K เร็วขึ้น 3.94×</td>
           </tr>
         </tbody>
       </table>"##
