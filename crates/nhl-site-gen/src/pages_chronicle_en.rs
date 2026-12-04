@@ -2,8 +2,10 @@
 //! English Origin & Architecture Monograph (`/chronicle/`) with explicit 3-tier epistemic status tags.
 
 use crate::ssot::LAB_LOCATION_EN;
+use crate::svg_vprism::{build_vprism_topology_legend, TopologyLang};
 
 pub fn build_chronicle_en_main() -> String {
+    let vprism_legend = build_vprism_topology_legend(TopologyLang::En);
     format!(
         r##"  <div class="dossier-classification-bar">
     <span>NOHUMAN LAB MONOGRAPH // ORIGIN &amp; ARCHITECTURE</span>
@@ -60,6 +62,8 @@ pub fn build_chronicle_en_main() -> String {
       <p>
         <em>NoHuman</em> defines our verification boundary under explicit human accountability: every high-risk gate requires offline Ed25519 sign-off from our human founder, while outcome verification permits zero human guesswork, zero sycophancy, and zero unverified claims. Six sovereign agents propose; <code>Rehoboam</code> arbitrates strictly through physical silicon telemetry and <code>Lean 4 (--trust=0)</code> kernels. Under Articles 226–230 of our 360-article charter, if the founder’s mandate ever ends, autonomous execution halts fail-closed while our verified proofs and <code>MANIFEST.sha256</code> artifacts remain sealed as a read-only public archive.
       </p>
+
+{vprism_legend}
 
       <h2 id="act-1-exocortex">Act I — The Third Hemisphere (Sept–Oct 2026) <span class="ep-tag is-verified">VERIFIED TODAY</span></h2>
       <p>

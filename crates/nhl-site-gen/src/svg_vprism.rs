@@ -1,0 +1,159 @@
+// Copyright 2026 nohumanlab. SPDX-License-Identifier: Apache-2.0
+//! Pure-Path 8-Node Sovereign V-Prism (`1 · 6 · 1`) SVG brand mark, Nyquist 16px favicon, and bilingual legend.
+
+#![forbid(unsafe_code)]
+
+macro_rules! vprism_master_path_d {
+    () => {
+        "M 10.50 100.00 A 89.50 89.50 0 1 1 189.50 100.00 A 89.50 89.50 0 1 1 10.50 100.00 Z M 22.50 100.00 A 77.50 77.50 0 1 0 177.50 100.00 A 77.50 77.50 0 1 0 22.50 100.00 Z M 87.70 41.80 A 12.30 12.30 0 1 1 112.30 41.80 A 12.30 12.30 0 1 1 87.70 41.80 Z M 95.00 41.80 A 5.00 5.00 0 1 0 105.00 41.80 A 5.00 5.00 0 1 0 95.00 41.80 Z M 71.30 70.50 A 8.20 8.20 0 1 1 87.70 70.50 A 8.20 8.20 0 1 1 71.30 70.50 Z M 76.20 70.50 A 3.30 3.30 0 1 0 82.80 70.50 A 3.30 3.30 0 1 0 76.20 70.50 Z M 112.30 70.50 A 8.20 8.20 0 1 1 128.70 70.50 A 8.20 8.20 0 1 1 112.30 70.50 Z M 117.20 70.50 A 3.30 3.30 0 1 0 123.80 70.50 A 3.30 3.30 0 1 0 117.20 70.50 Z M 45.63 57.98 A 7.70 7.70 0 1 1 61.03 57.98 A 7.70 7.70 0 1 1 45.63 57.98 Z M 50.23 57.98 A 3.10 3.10 0 1 0 56.43 57.98 A 3.10 3.10 0 1 0 50.23 57.98 Z M 138.97 57.98 A 7.70 7.70 0 1 1 154.37 57.98 A 7.70 7.70 0 1 1 138.97 57.98 Z M 143.57 57.98 A 3.10 3.10 0 1 0 149.77 57.98 A 3.10 3.10 0 1 0 143.57 57.98 Z M 91.20 108.50 A 8.80 8.80 0 1 1 108.80 108.50 A 8.80 8.80 0 1 1 91.20 108.50 Z M 96.40 108.50 A 3.60 3.60 0 1 0 103.60 108.50 A 3.60 3.60 0 1 0 96.40 108.50 Z M 55.30 150.64 A 7.90 7.90 0 1 1 71.10 150.64 A 7.90 7.90 0 1 1 55.30 150.64 Z M 60.00 150.64 A 3.20 3.20 0 1 0 66.40 150.64 A 3.20 3.20 0 1 0 60.00 150.64 Z M 128.90 150.64 A 7.90 7.90 0 1 1 144.70 150.64 A 7.90 7.90 0 1 1 128.90 150.64 Z M 133.60 150.64 A 3.20 3.20 0 1 0 140.00 150.64 A 3.20 3.20 0 1 0 133.60 150.64 Z M 96.50 56.08 A 14.70 14.70 0 0 0 103.50 56.08 L 103.50 63.70 A 3.00 3.00 0 0 0 106.50 66.70 L 110.71 66.70 A 10.50 10.50 0 0 0 110.71 74.30 L 89.29 74.30 A 10.50 10.50 0 0 0 89.29 66.70 L 93.50 66.70 A 3.00 3.00 0 0 0 96.50 63.70 Z M 69.02 69.81 L 59.95 65.47 A 10.00 10.00 0 0 0 63.32 58.44 L 72.39 62.77 A 10.50 10.50 0 0 0 69.02 69.81 Z M 127.61 62.77 L 136.68 58.44 A 10.00 10.00 0 0 0 140.05 65.47 L 130.98 69.81 A 10.50 10.50 0 0 0 127.61 62.77 Z M 87.56 77.23 L 98.45 97.41 A 11.20 11.20 0 0 0 91.58 101.11 L 80.70 80.93 A 10.50 10.50 0 0 0 87.56 77.23 Z M 119.30 80.93 L 108.42 101.11 A 11.20 11.20 0 0 0 101.55 97.41 L 112.44 77.23 A 10.50 10.50 0 0 0 119.30 80.93 Z M 96.03 118.97 L 72.34 146.11 A 10.20 10.20 0 0 0 66.46 140.98 L 90.16 113.84 A 11.20 11.20 0 0 0 96.03 118.97 Z M 109.84 113.84 L 133.54 140.98 A 10.20 10.20 0 0 0 127.66 146.11 L 103.97 118.97 A 11.20 11.20 0 0 0 109.84 113.84 Z"
+    };
+}
+pub(crate) use vprism_master_path_d;
+
+macro_rules! vprism_favicon_16_path_d {
+    () => {
+        "M 10.50 100.00 A 89.50 89.50 0 1 1 189.50 100.00 A 89.50 89.50 0 1 1 10.50 100.00 Z M 22.50 100.00 A 77.50 77.50 0 1 0 177.50 100.00 A 77.50 77.50 0 1 0 22.50 100.00 Z M 87.00 42.50 A 13.00 13.00 0 1 1 113.00 42.50 A 13.00 13.00 0 1 1 87.00 42.50 Z M 94.20 42.50 A 5.80 5.80 0 1 0 105.80 42.50 A 5.80 5.80 0 1 0 94.20 42.50 Z M 71.10 71.50 A 8.40 8.40 0 1 1 87.90 71.50 A 8.40 8.40 0 1 1 71.10 71.50 Z M 112.10 71.50 A 8.40 8.40 0 1 1 128.90 71.50 A 8.40 8.40 0 1 1 112.10 71.50 Z M 45.45 58.45 A 8.40 8.40 0 1 1 62.25 58.45 A 8.40 8.40 0 1 1 45.45 58.45 Z M 137.75 58.45 A 8.40 8.40 0 1 1 154.55 58.45 A 8.40 8.40 0 1 1 137.75 58.45 Z M 90.40 108.50 A 9.60 9.60 0 1 1 109.60 108.50 A 9.60 9.60 0 1 1 90.40 108.50 Z M 95.60 108.50 A 4.40 4.40 0 1 0 104.40 108.50 A 4.40 4.40 0 1 0 95.60 108.50 Z M 55.10 150.24 A 8.40 8.40 0 1 1 71.90 150.24 A 8.40 8.40 0 1 1 55.10 150.24 Z M 128.10 150.24 A 8.40 8.40 0 1 1 144.90 150.24 A 8.40 8.40 0 1 1 128.10 150.24 Z M 96.20 58.25 A 16.20 16.20 0 0 0 103.80 58.25 L 103.80 65.00 A 2.40 2.40 0 0 0 106.20 67.40 L 109.86 67.40 A 11.40 11.40 0 0 0 109.86 75.60 L 90.14 75.60 A 11.40 11.40 0 0 0 90.14 67.40 L 93.80 67.40 A 2.40 2.40 0 0 0 96.20 65.00 Z M 68.14 70.54 L 61.31 67.07 A 11.40 11.40 0 0 0 65.21 59.41 L 72.04 62.88 A 11.40 11.40 0 0 0 68.14 70.54 Z M 127.96 62.88 L 134.79 59.41 A 11.40 11.40 0 0 0 138.69 67.07 L 131.86 70.54 A 11.40 11.40 0 0 0 127.96 62.88 Z M 88.38 78.65 L 97.92 95.87 A 12.80 12.80 0 0 0 90.40 100.04 L 80.86 82.82 A 11.40 11.40 0 0 0 88.38 78.65 Z M 119.14 82.82 L 109.60 100.04 A 12.80 12.80 0 0 0 102.08 95.87 L 111.62 78.65 A 11.40 11.40 0 0 0 119.14 82.82 Z M 95.30 120.41 L 73.69 145.12 A 11.40 11.40 0 0 0 67.21 139.46 L 88.83 114.74 A 12.80 12.80 0 0 0 95.30 120.41 Z M 111.17 114.74 L 132.79 139.46 A 11.40 11.40 0 0 0 126.31 145.12 L 104.70 120.41 A 12.80 12.80 0 0 0 111.17 114.74 Z"
+    };
+}
+
+pub const VPRISM_MASTER_PATH_D: &str = vprism_master_path_d!();
+pub const VPRISM_FAVICON_16_PATH_D: &str = vprism_favicon_16_path_d!();
+
+pub const VPRISM_FAVICON_SVG: &str = concat!(
+    "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\" width=\"64\" height=\"64\" role=\"img\" aria-label=\"NoHuman Lab Sovereign V-Prism Favicon\">\n",
+    "  <path fill=\"#09090B\" fill-rule=\"evenodd\" d=\"",
+    vprism_favicon_16_path_d!(),
+    "\"/>\n</svg>"
+);
+
+pub const VPRISM_TOPOLOGY_LEGEND_TH: &str = concat!(
+    "      <figure class=\"diagram vprism-topology-card\" aria-label=\"แผนภาพตราสัญลักษณ์ 8 โหนด V-Prism สอดคล้องโครงสร้างแล็บ 1 · 6 · 1\">\n",
+    "        <div class=\"vprism-topology-head\">ตราสัญลักษณ์ V-PRISM // สมสัณฐานโครงสร้างแล็บ (1 · 6 · 1)</div>\n",
+    "        <div class=\"vprism-topology-body\">\n",
+    "          <div class=\"vprism-mark-stage\">\n",
+    "            <svg class=\"vprism-legend-svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\" width=\"144\" height=\"144\" role=\"img\" aria-label=\"ตราสัญลักษณ์ NoHuman Lab Sovereign V-Prism 8 โหนด\">\n",
+    "              <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"",
+    vprism_master_path_d!(),
+    "\"/>\n",
+    "            </svg>\n",
+    "          </div>\n",
+    "          <div class=\"vprism-legend-list\">\n",
+    "            <div class=\"vprism-legend-item\">\n",
+    "              <span class=\"vprism-slot-tag\">1 · โหนดยอดมงกุฎ (r = 12.3)</span>\n",
+    "              <p><strong>มนุษย์ผู้ก่อตั้ง 1 คน (1 Human Principal):</strong> กำหนดทิศทางวิจัยและถือกุญแจอนุมัติออฟไลน์ Ed25519 ในทุกด่านความเสี่ยงสูง</p>\n",
+    "            </div>\n",
+    "            <div class=\"vprism-legend-item\">\n",
+    "              <span class=\"vprism-slot-tag\">6 · โหนดสมมาตรซ้าย-ขวา (2 × r = 8.2 · 4 × r = 7.7–7.9)</span>\n",
+    "              <p><strong>เอเจนต์เฉพาะทาง 6 ตน (6 Sovereign Agents):</strong> 2 สมองแกนหลัก ประสานกับ 4 ตลับผู้เชี่ยวชาญแยกฮาร์ดแวร์ด้านเคอร์เนล GPU, การตรวจสอบเชิงรุก, การวิจัยเชิงลึก และระบบปฏิบัติการ</p>\n",
+    "            </div>\n",
+    "            <div class=\"vprism-legend-item\">\n",
+    "              <span class=\"vprism-slot-tag\">1 · โหนดแกนกลางปริซึม (r = 8.8)</span>\n",
+    "              <p><strong>เครื่องจักรพิสูจน์ความจริง 1 ระบบ (<code>Rehoboam</code> — Split-Trust Reality Engine):</strong> เครื่องมือไร้ตัวตนที่ชี้ขาดด้วยผลวัดซิลิคอนจริงและบทพิสูจน์ <code>Lean 4 (--trust=0)</code> แยกขาดจากอำนาจเอเจนต์</p>\n",
+    "            </div>\n",
+    "          </div>\n",
+    "        </div>\n",
+    "        <figcaption>PURE-PATH COMPOUND SVG (0 MASK · 0 STROKE · 7.00 PX OPTICAL MARGIN) — 8 โหนดในตราสัญลักษณ์ตรงกับโครงสร้างแล็บ 1 · 6 · 1 ทุกตำแหน่ง</figcaption>\n",
+    "      </figure>"
+);
+
+pub const VPRISM_TOPOLOGY_LEGEND_EN: &str = concat!(
+    "      <figure class=\"diagram vprism-topology-card\" aria-label=\"8-Node Sovereign V-Prism Mark mapping to the 1 · 6 · 1 lab topology\">\n",
+    "        <div class=\"vprism-topology-head\">SOVEREIGN V-PRISM MARK // STRUCTURAL ISOMORPHISM (1 · 6 · 1)</div>\n",
+    "        <div class=\"vprism-topology-body\">\n",
+    "          <div class=\"vprism-mark-stage\">\n",
+    "            <svg class=\"vprism-legend-svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\" width=\"144\" height=\"144\" role=\"img\" aria-label=\"NoHuman Lab 8-Node Sovereign V-Prism Mark\">\n",
+    "              <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"",
+    vprism_master_path_d!(),
+    "\"/>\n",
+    "            </svg>\n",
+    "          </div>\n",
+    "          <div class=\"vprism-legend-list\">\n",
+    "            <div class=\"vprism-legend-item\">\n",
+    "              <span class=\"vprism-slot-tag\">1 · APEX CROWN (r = 12.3)</span>\n",
+    "              <p><strong>1 Human Principal:</strong> Sets research direction and holds offline Ed25519 approval keys for every high-impact gate.</p>\n",
+    "            </div>\n",
+    "            <div class=\"vprism-legend-item\">\n",
+    "              <span class=\"vprism-slot-tag\">6 · BILATERAL NODES (2 × r = 8.2 · 4 × r = 7.7–7.9)</span>\n",
+    "              <p><strong>6 Sovereign Agents:</strong> 2 core cortexes paired with 4 hardware-isolated specialist cartridges across GPU kernels, adversarial QA, deep research, and host operations.</p>\n",
+    "            </div>\n",
+    "            <div class=\"vprism-legend-item\">\n",
+    "              <span class=\"vprism-slot-tag\">1 · PRISM KEYSTONE (r = 8.8)</span>\n",
+    "              <p><strong>1 Split-Trust Reality Engine (<code>Rehoboam</code>):</strong> Non-agentic deterministic instrument enforcing bare-metal silicon telemetry and <code>Lean 4 (--trust=0)</code> verification outside agent reach.</p>\n",
+    "            </div>\n",
+    "          </div>\n",
+    "        </div>\n",
+    "        <figcaption>PURE-PATH COMPOUND SVG (0 MASK · 0 STROKE · 7.00 PX OPTICAL MARGIN) — Each of the 8 geometric nodes maps directly to the 1 · 6 · 1 lab topology.</figcaption>\n",
+    "      </figure>"
+);
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum TopologyLang {
+    En,
+    Th,
+}
+
+pub const fn build_vprism_favicon_svg() -> &'static str {
+    VPRISM_FAVICON_SVG
+}
+
+pub fn render_vprism_brand_mark(size: u32) -> String {
+    format!(
+        "<span class=\"brand-mark\" aria-hidden=\"true\">\
+         <svg class=\"brand-logo-svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\" width=\"{size}\" height=\"{size}\" focusable=\"false\" aria-hidden=\"true\">\
+         <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"{VPRISM_MASTER_PATH_D}\"/>\
+         </svg></span>"
+    )
+}
+
+pub const fn build_vprism_topology_legend(lang: TopologyLang) -> &'static str {
+    match lang {
+        TopologyLang::En => VPRISM_TOPOLOGY_LEGEND_EN,
+        TopologyLang::Th => VPRISM_TOPOLOGY_LEGEND_TH,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn vprism_favicon_is_pure_path_with_zero_raster_or_mask() {
+        let fav = build_vprism_favicon_svg();
+        assert!(fav.contains("fill=\"#09090B\" fill-rule=\"evenodd\""));
+        assert!(fav.contains(VPRISM_FAVICON_16_PATH_D));
+        assert!(fav.len() < 2_500, "Favicon SVG exceeded 2.5KB budget: {}B", fav.len());
+        assert!(!fav.contains("data:image/"));
+        assert!(!fav.contains("<image"));
+        assert!(!fav.contains("<mask"));
+        assert!(!fav.contains("stroke="));
+        assert!(!fav.contains("style="));
+    }
+
+    #[test]
+    fn vprism_brand_mark_respects_size_and_forbids_inline_style_or_raster() {
+        let mark = render_vprism_brand_mark(28);
+        assert!(mark.contains("width=\"28\" height=\"28\""));
+        assert!(mark.contains("fill=\"currentColor\" fill-rule=\"evenodd\""));
+        assert!(mark.contains(VPRISM_MASTER_PATH_D));
+        assert!(!mark.contains("<img"));
+        assert!(!mark.contains("<mask"));
+        assert!(!mark.contains("stroke="));
+        assert!(!mark.contains("style="));
+    }
+
+    #[test]
+    fn vprism_topology_legend_enforces_strict_bilingual_isolation() {
+        let en = build_vprism_topology_legend(TopologyLang::En);
+        let th = build_vprism_topology_legend(TopologyLang::Th);
+        assert!(en.contains("SOVEREIGN V-PRISM MARK"));
+        assert!(!en.chars().any(|c| ('\u{0E00}'..='\u{0E7F}').contains(&c)));
+        assert!(th.contains("ตราสัญลักษณ์ V-PRISM"));
+        assert!(!th.contains("SOVEREIGN V-PRISM MARK"));
+        for html in [en, th] {
+            assert!(html.contains(VPRISM_MASTER_PATH_D));
+            assert!(!html.contains("<mask"));
+            assert!(!html.contains("<image"));
+            assert!(!html.contains("style="));
+        }
+    }
+}

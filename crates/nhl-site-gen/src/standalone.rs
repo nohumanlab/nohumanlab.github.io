@@ -7,8 +7,8 @@ use std::path::Path;
 use crate::error::SiteError;
 use crate::pages_home::build_home_main;
 use crate::ssot::{
-    js_escape_str, preview_origin, render_brand_mark, APEX_URL, BRAND_FAVICON_64, BRAND_LOGO_DARK,
-    BRAND_LOGO_LIGHT, CONTACT_EMAIL, FOOTER_TAGLINE, GITHUB_ORG_URL, NAV_EN, NAV_TH, SITE_NAME,
+    js_escape_str, preview_origin, render_brand_mark, APEX_URL, BRAND_FAVICON_64, CONTACT_EMAIL,
+    FOOTER_TAGLINE, GITHUB_ORG_URL, NAV_EN, NAV_TH, SITE_NAME,
 };
 use crate::theme_js::THEME_AND_REVEAL_JS;
 use crate::wasm_client_js::build_rehoboam_client_js;
@@ -95,17 +95,9 @@ pub fn emit_standalone_html(root: &Path, out_path: &Path) -> Result<usize, SiteE
         html
     };
 
-    let logo_light_uri = format!(
-        "data:image/webp;base64,{}",
-        read_b64(&root.join(BRAND_LOGO_LIGHT.trim_start_matches('/')))?
-    );
-    let logo_dark_uri = format!(
-        "data:image/webp;base64,{}",
-        read_b64(&root.join(BRAND_LOGO_DARK.trim_start_matches('/')))?
-    );
     let fav_b64 = read_b64(&root.join(BRAND_FAVICON_64.trim_start_matches('/')))?;
-    let brand_nav_html = render_brand_mark(&logo_light_uri, &logo_dark_uri, 28);
-    let brand_footer_html = render_brand_mark(&logo_light_uri, &logo_dark_uri, 24);
+    let brand_nav_html = render_brand_mark(28);
+    let brand_footer_html = render_brand_mark(24);
     let preview_orig = preview_origin();
     let preview_base = if preview_orig == crate::ssot::CANONICAL_ORIGIN {
         preview_orig

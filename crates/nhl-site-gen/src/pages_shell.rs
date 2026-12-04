@@ -6,8 +6,8 @@ use crate::markdown::html_escape;
 use crate::posts_catalog::{PostEntry, POSTS_INDEX_EN_PATH, POSTS_INDEX_TH_PATH};
 use crate::ssot::{
     nav_labels, render_brand_mark, SiteRoute, APEX_URL, BRAND_APPLE_TOUCH, BRAND_FAVICON_64,
-    BRAND_LOGO_DARK, BRAND_LOGO_LIGHT, CANONICAL_ORIGIN, CONTACT_EMAIL, CSP_SUMMARY_DISPLAY,
-    FOOTER_TAGLINE, GITHUB_ORG_URL, LINKEDIN_COMPANY_URL, SECURITY_EMAIL, SITE_NAME,
+    CANONICAL_ORIGIN, CONTACT_EMAIL, CSP_SUMMARY_DISPLAY, FOOTER_TAGLINE, GITHUB_ORG_URL,
+    LINKEDIN_COMPANY_URL, SECURITY_EMAIL, SITE_NAME,
 };
 
 pub struct PageMeta<'a> {
@@ -62,8 +62,8 @@ pub fn wrap_shell(meta: &PageMeta<'_>, main_html: &str) -> String {
     let vis_label = nav.vis;
     let chr_label = nav.chr;
     let sec_label = nav.sec;
-    let brand_nav_html = render_brand_mark(BRAND_LOGO_LIGHT, BRAND_LOGO_DARK, 28);
-    let brand_footer_html = render_brand_mark(BRAND_LOGO_LIGHT, BRAND_LOGO_DARK, 24);
+    let brand_nav_html = render_brand_mark(28);
+    let brand_footer_html = render_brand_mark(24);
     let md_link = if let Some(mp) = meta.md_path {
         format!("\n  <link rel=\"alternate\" type=\"text/markdown\" href=\"{mp}\"/>")
     } else {
