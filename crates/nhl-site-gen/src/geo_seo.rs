@@ -2,8 +2,11 @@
 //! Sovereign SEO structured-data & discovery emitter: unified Schema.org `@graph` JSON-LD,
 //! `robots.txt`, bilingual `sitemap.xml` (`xhtml:link`), and bilingual RFC 4287 `feed.xml`.
 
+use crate::markdown::html_escape;
 use crate::pages_shell::PageMeta;
-use crate::posts_catalog::{POSTS, POSTS_INDEX_EN_PATH, POSTS_INDEX_TH_PATH};
+use crate::posts_catalog::{
+    find_post_by_path, post_citation_title, POSTS, POSTS_INDEX_EN_PATH, POSTS_INDEX_TH_PATH,
+};
 use crate::ssot::{
     BRAND_LOGO_MARK_512, CANONICAL_ORIGIN, CONTACT_EMAIL, ENTITY_ALTERNATE_NAMES,
     ENTITY_DISAMBIGUATION_EN, ENTITY_DISAMBIGUATION_TH, ENTITY_KNOWS_ABOUT, GITHUB_ORG_URL,
@@ -59,6 +62,32 @@ fn xml_escape(s: &str) -> String {
         }
     }
     out
+}
+
+/// Emits Google Scholar (Highwire Press) citation `<meta>` tags strictly on Research Dossier pages
+/// (`POSTS` EN + TH). Returns an empty string on non-dossier pages (Home, Archive, Chronicle, Security, 404).
+pub fn build_scholar_meta_tags(meta: &PageMeta<'_>, canonical_url: &str) -> String {
+    if meta.is_error_page {
+        return String::new();
+    }
+    let Some(post) = find_post_by_path(meta.canonical_path) else {
+        return String::new();
+    };
+    let title_esc = html_escape(post_citation_title(post, meta.lang));
+    let author_esc = html_escape(SITE_NAME);
+    let pub_date_scholar = html_escape(&post.published_date.replace('-', "/"));
+    let report_esc = html_escape(post.report_number);
+    let lang_esc = html_escape(meta.lang);
+    let url_esc = html_escape(canonical_url);
+    format!(
+        "\n  <meta name=\"citation_title\" content=\"{title_esc}\"/>\
+         \n  <meta name=\"citation_author\" content=\"{author_esc}\"/>\
+         \n  <meta name=\"citation_publication_date\" content=\"{pub_date_scholar}\"/>\
+         \n  <meta name=\"citation_technical_report_number\" content=\"{report_esc}\"/>\
+         \n  <meta name=\"citation_technical_report_institution\" content=\"{author_esc}\"/>\
+         \n  <meta name=\"citation_language\" content=\"{lang_esc}\"/>\
+         \n  <meta name=\"citation_public_url\" content=\"{url_esc}\"/>"
+    )
 }
 
 /// Emits a unified Schema.org `@graph` JSON-LD block containing:
@@ -144,6 +173,11 @@ pub fn build_json_ld_graph(meta: &PageMeta<'_>, canonical_url: &str) -> String {
     let page_node = if let Some(pub_date) = meta.published_date {
         let date_j = json_escape(pub_date);
         let keywords_j = json_escape(&ENTITY_KNOWS_ABOUT.join(", "));
+        let identifier_field = if let Some(post) = find_post_by_path(meta.canonical_path) {
+            format!(",\"identifier\":\"{}\"", json_escape(post.report_number))
+        } else {
+            String::new()
+        };
         format!(
             "{{\
              \"@type\":\"TechArticle\",\
@@ -160,7 +194,7 @@ pub fn build_json_ld_graph(meta: &PageMeta<'_>, canonical_url: &str) -> String {
              \"author\":{{\"@id\":\"{origin_j}/#organization\"}},\
              \"publisher\":{{\"@id\":\"{origin_j}/#organization\"}},\
              \"about\":{knows_about_j},\
-             \"keywords\":\"{keywords_j}\"{breadcrumb_ref}\
+             \"keywords\":\"{keywords_j}\"{identifier_field}{breadcrumb_ref}\
              }}"
         )
     } else if is_collection {
@@ -360,8 +394,39 @@ pub fn build_feed_xml() -> String {
 
 #[cfg(test)]
 mod tests {
-    use super::{build_feed_xml, build_robots_txt, build_sitemap_xml, json_escape};
-    use crate::ssot::SITE_ROUTES;
+    use super::{
+        build_feed_xml, build_robots_txt, build_scholar_meta_tags, build_sitemap_xml, json_escape,
+    };
+    use crate::pages_shell::PageMeta;
+    use crate::posts_catalog::{POST_01, POST_03};
+    use crate::ssot::{CANONICAL_ORIGIN, ROUTE_CHRONICLE_EN, ROUTE_HOME_EN, SITE_ROUTES};
+
+    #[test]
+    fn scholar_meta_tags_emit_only_on_research_dossiers() {
+        let p3_en = PageMeta::from_route(&POST_03.route_en);
+        let url_en = format!("{CANONICAL_ORIGIN}{}", POST_03.route_en.canonical_path);
+        let tags_en = build_scholar_meta_tags(&p3_en, &url_en);
+        assert!(tags_en.contains("name=\"citation_title\""));
+        assert!(tags_en.contains("name=\"citation_author\" content=\"NoHuman Lab\""));
+        assert!(tags_en.contains("name=\"citation_publication_date\" content=\"2026/12/03\""));
+        assert!(tags_en.contains("name=\"citation_technical_report_number\" content=\"NHL-TR-2026-03\""));
+        assert!(tags_en.contains("name=\"citation_technical_report_institution\" content=\"NoHuman Lab\""));
+        assert!(tags_en.contains("name=\"citation_language\" content=\"en\""));
+        assert!(tags_en.contains(&format!("name=\"citation_public_url\" content=\"{url_en}\"")));
+
+        let p1_th = PageMeta::from_route(&POST_01.route_th);
+        let url_th = format!("{CANONICAL_ORIGIN}{}", POST_01.route_th.canonical_path);
+        let tags_th = build_scholar_meta_tags(&p1_th, &url_th);
+        assert!(tags_th.contains("name=\"citation_publication_date\" content=\"2026/11/24\""));
+        assert!(tags_th.contains("name=\"citation_technical_report_number\" content=\"NHL-TR-2026-01\""));
+        assert!(tags_th.contains("name=\"citation_language\" content=\"th\""));
+
+        let home_meta = PageMeta::from_route(&ROUTE_HOME_EN);
+        assert!(build_scholar_meta_tags(&home_meta, "https://nohumanlab.com/").is_empty());
+
+        let chr_meta = PageMeta::from_route(&ROUTE_CHRONICLE_EN);
+        assert!(build_scholar_meta_tags(&chr_meta, "https://nohumanlab.com/chronicle/").is_empty());
+    }
 
     #[test]
     fn json_escape_neutralizes_script_breakout() {

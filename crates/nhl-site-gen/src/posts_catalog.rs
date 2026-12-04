@@ -2,6 +2,10 @@
 //! Multi-Post SSOT registry (`POSTS`), figure slots, and bilingual Research Index (`/posts/`, `/th/posts/`)
 //! plus Home `#research` dossier cards. Adding a future post requires one `PostEntry` and two Markdown files.
 
+pub use crate::citations::{
+    bibtex_escape, bibtex_month_macro, build_post_bibtex, build_post_cite_html,
+    post_citation_title,
+};
 use crate::markdown::html_escape;
 use crate::ssot::{
     SiteRoute, BENCH_H200_PROOF, BENCH_SPEEDUP_NUM, BENCH_VRAM_CUT_PCT, SITE_LASTMOD_DATE,
@@ -37,6 +41,8 @@ pub struct FigureSlot {
 pub struct PostEntry {
     pub id: &'static str,
     pub dossier_code: &'static str,
+    pub report_number: &'static str,
+    pub bibtex_key: &'static str,
     pub published_date: &'static str,
     pub en_slug: &'static str,
     pub th_slug: &'static str,
@@ -162,6 +168,8 @@ const POST_03_FIGURES: [FigureSlot; 2] = [
 pub const POST_01: PostEntry = PostEntry {
     id: "01",
     dossier_code: "#2026-01",
+    report_number: "NHL-TR-2026-01",
+    bibtex_key: "nohumanlab2026bounded_rsi_h200",
     published_date: POST_01_PUBLISHED_DATE,
     en_slug: "2026-11-24-bounded-rsi-h100-to-h200-trap",
     th_slug: "2026-11-24-bounded-rsi-h100-to-h200-trap-th",
@@ -223,6 +231,8 @@ pub const POST_01: PostEntry = PostEntry {
 pub const POST_02: PostEntry = PostEntry {
     id: "02",
     dossier_code: "#2026-02",
+    report_number: "NHL-TR-2026-02",
+    bibtex_key: "nohumanlab2026hopper_nvfp4_moe",
     published_date: POST_02_PUBLISHED_DATE,
     en_slug: "2026-12-03-hopper-sm90-nvfp4-moe-1pfs",
     th_slug: "2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th",
@@ -285,6 +295,8 @@ pub const POST_02: PostEntry = PostEntry {
 pub const POST_03: PostEntry = PostEntry {
     id: "03",
     dossier_code: "#2026-03",
+    report_number: "NHL-TR-2026-03",
+    bibtex_key: "nohumanlab2026lean4_trust_zero",
     published_date: POST_03_PUBLISHED_DATE,
     en_slug: "2026-12-03-lean4-trust-zero-7-stage-verifier",
     th_slug: "2026-12-03-lean4-trust-zero-7-stage-verifier-th",

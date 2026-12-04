@@ -1,0 +1,203 @@
+// Copyright 2026 nohumanlab. SPDX-License-Identifier: Apache-2.0
+//! Academic citation emitter: LaTeX-safe BibTeX `@techreport` builder and bilingual
+//! "How to Cite" reader section derived from `PostEntry` SSOT fields.
+
+use crate::markdown::html_escape;
+use crate::posts_catalog::PostEntry;
+use crate::ssot::{CANONICAL_ORIGIN, LAB_LOCATION_EN, SITE_NAME};
+
+/// Escapes LaTeX/BibTeX special characters inside text fields so generated `@techreport` entries
+/// compile cleanly under `pdflatex`, `xelatex`, and `biber` without unescaped `$`, `%`, or `&`.
+pub fn bibtex_escape(s: &str) -> String {
+    let mut out = String::with_capacity(s.len() + 16);
+    for ch in s.chars() {
+        match ch {
+            '\\' => out.push_str("\\textbackslash{}"),
+            '$' => out.push_str("\\$"),
+            '%' => out.push_str("\\%"),
+            '&' => out.push_str("\\&"),
+            '#' => out.push_str("\\#"),
+            '_' => out.push_str("\\_"),
+            '{' => out.push_str("\\{"),
+            '}' => out.push_str("\\}"),
+            '^' => out.push_str("\\textasciicircum{}"),
+            '~' => out.push_str("\\textasciitilde{}"),
+            '\u{2192}' => out.push_str("to"),
+            '\u{2014}' => out.push_str("---"),
+            '\u{2013}' => out.push_str("--"),
+            '\u{00D7}' => out.push('x'),
+            _ => out.push(ch),
+        }
+    }
+    out
+}
+
+/// Maps an ISO `YYYY-MM-DD` date string to a standard unbraced BibTeX 3-letter month macro.
+pub fn bibtex_month_macro(iso_date: &str) -> Option<&'static str> {
+    match iso_date.split('-').nth(1) {
+        Some("01") => Some("jan"),
+        Some("02") => Some("feb"),
+        Some("03") => Some("mar"),
+        Some("04") => Some("apr"),
+        Some("05") => Some("may"),
+        Some("06") => Some("jun"),
+        Some("07") => Some("jul"),
+        Some("08") => Some("aug"),
+        Some("09") => Some("sep"),
+        Some("10") => Some("oct"),
+        Some("11") => Some("nov"),
+        Some("12") => Some("dec"),
+        _ => None,
+    }
+}
+
+/// Returns the monograph citation title in the requested language without the SERP site suffix.
+pub fn post_citation_title(post: &PostEntry, lang: &str) -> &'static str {
+    if lang == "th" {
+        post.card_title_th
+    } else {
+        post.card_title_en
+    }
+}
+
+/// Builds a canonical BibTeX `@techreport` entry derived from SSOT fields for a research dossier.
+pub fn build_post_bibtex(post: &PostEntry, lang: &str) -> String {
+    let is_th = lang == "th";
+    let key = if is_th {
+        format!("{}_th", post.bibtex_key)
+    } else {
+        post.bibtex_key.to_string()
+    };
+    let title = bibtex_escape(post_citation_title(post, lang));
+    let author = bibtex_escape(SITE_NAME);
+    let address = bibtex_escape(LAB_LOCATION_EN);
+    let number = bibtex_escape(post.report_number);
+    let year = post.published_date.split('-').next().unwrap_or("2026");
+    let month_line = if let Some(m) = bibtex_month_macro(post.published_date) {
+        format!("  month       = {m},\n")
+    } else {
+        String::new()
+    };
+    let path = if is_th {
+        post.route_th.canonical_path
+    } else {
+        post.route_en.canonical_path
+    };
+    let url = format!("{CANONICAL_ORIGIN}{path}");
+    let bib_lang = if is_th { "th" } else { "en" };
+
+    format!(
+        "@techreport{{{key},\n\
+         \x20 author      = {{{{{author}}}}},\n\
+         \x20 title       = {{{{{title}}}}},\n\
+         \x20 institution = {{{{{author}}}}},\n\
+         \x20 address     = {{{address}}},\n\
+         \x20 type        = {{Research Dossier}},\n\
+         \x20 number      = {{{number}}},\n\
+         \x20 year        = {{{year}}},\n\
+         {month_line}\
+         \x20 language    = {{{bib_lang}}},\n\
+         \x20 url         = {{{url}}}\n\
+         }}"
+    )
+}
+
+/// Renders the bilingual "How to Cite (BibTeX)" section embedded at the end of every dossier page.
+pub fn build_post_cite_html(post: &PostEntry, lang: &str) -> String {
+    let is_th = lang == "th";
+    let bibtex_esc = html_escape(&build_post_bibtex(post, lang));
+    let report_esc = html_escape(post.report_number);
+    let (heading, note, btn_lbl, btn_aria) = if is_th {
+        (
+            "วิธีอ้างอิงเอกสารวิจัย (BibTeX)",
+            "คัดลอกรายการ @techreport ด้านล่างสำหรับ LaTeX, BibLaTeX หรือโปรแกรมจัดการบรรณานุกรม (ฝังเมทาดาทา Google Scholar ครบในส่วนหัวหน้าเว็บแล้ว)",
+            "คัดลอก BibTeX",
+            "คัดลอกรหัสอ้างอิง BibTeX",
+        )
+    } else {
+        (
+            "How to Cite This Monograph",
+            "Cite this technical report directly in LaTeX, BibLaTeX, or reference managers (Google Scholar citation metadata is embedded in the document head).",
+            "Copy BibTeX",
+            "Copy BibTeX citation",
+        )
+    };
+    format!(
+        r##"      <section id="how-to-cite" class="cite-block" aria-labelledby="how-to-cite-heading">
+        <div class="cite-block-head">
+          <div class="cite-head-meta">
+            <span class="cite-kicker">BIBTEX · {report_esc}</span>
+            <h2 id="how-to-cite-heading">{heading}</h2>
+          </div>
+          <button class="pill-btn cite-copy-btn" type="button" data-copy aria-label="{btn_aria}">{btn_lbl}</button>
+        </div>
+        <p class="cite-note">{note}</p>
+        <div class="code-block cite-code-block"><pre><code class="language-bibtex">{bibtex_esc}</code></pre></div>
+      </section>"##
+    )
+}
+
+#[cfg(test)]
+mod tests {
+    use std::collections::HashSet;
+
+    use super::{bibtex_escape, bibtex_month_macro, build_post_bibtex, build_post_cite_html};
+    use crate::posts_catalog::{POSTS, POST_01, POST_02, POST_03};
+
+    #[test]
+    fn bibtex_escape_and_techreport_generation_handle_latex_specials() {
+        let raw = r"Cost $0.14 (+28% & #1_a) {x} ^~ \ H100 → H200 — 3×";
+        let esc = bibtex_escape(raw);
+        assert!(esc.contains(r"\$0.14"));
+        assert!(esc.contains(r"+28\%"));
+        assert!(esc.contains(r"\&"));
+        assert!(esc.contains(r"\#1\_a"));
+        assert!(esc.contains(r"\{x\}"));
+        assert!(esc.contains(r"\textasciicircum{}"));
+        assert!(esc.contains(r"\textasciitilde{}"));
+        assert!(esc.contains(r"\textbackslash{}"));
+        assert!(esc.contains("H100 to H200 --- 3x"));
+
+        assert_eq!(bibtex_month_macro("2026-11-24"), Some("nov"));
+        assert_eq!(bibtex_month_macro("2026-12-03"), Some("dec"));
+        assert_eq!(bibtex_month_macro("2026-99-01"), None);
+        assert_eq!(bibtex_month_macro("invalid"), None);
+
+        let mut seen_keys = HashSet::new();
+        let mut seen_reports = HashSet::new();
+        for post in &POSTS {
+            assert!(seen_keys.insert(post.bibtex_key), "Duplicate bibtex_key: {}", post.bibtex_key);
+            assert!(
+                seen_reports.insert(post.report_number),
+                "Duplicate report_number: {}",
+                post.report_number
+            );
+            for lang in ["en", "th"] {
+                let bib = build_post_bibtex(post, lang);
+                assert!(bib.starts_with("@techreport{"));
+                assert!(bib.contains("author      = {{NoHuman Lab}},"));
+                assert!(bib.contains("address     = {Bangkok, Thailand},"));
+                assert!(bib.contains(&format!("number      = {{{}}},", post.report_number)));
+                assert!(bib.contains(&format!("language    = {{{lang}}},")));
+                let opens = bib.chars().filter(|&c| c == '{').count();
+                let closes = bib.chars().filter(|&c| c == '}').count();
+                assert_eq!(opens, closes, "Unbalanced braces in BibTeX for {} ({lang})", post.id);
+            }
+        }
+
+        let p1_bib = build_post_bibtex(&POST_01, "en");
+        assert!(p1_bib.contains(r"\$0.14"));
+        assert!(p1_bib.contains(r"+28\%"));
+        assert!(p1_bib.contains("month       = nov,"));
+
+        let p2_bib = build_post_bibtex(&POST_02, "th");
+        assert!(p2_bib.contains("@techreport{nohumanlab2026hopper_nvfp4_moe_th,"));
+        assert!(p2_bib.contains("month       = dec,"));
+
+        let p3_html = build_post_cite_html(&POST_03, "en");
+        assert!(p3_html.contains("id=\"how-to-cite\""));
+        assert!(p3_html.contains("data-copy"));
+        assert!(p3_html.contains("language-bibtex"));
+        assert!(p3_html.contains("NHL-TR-2026-03"));
+    }
+}

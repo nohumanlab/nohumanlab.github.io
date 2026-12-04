@@ -4,6 +4,7 @@
 #![forbid(unsafe_code)]
 
 pub mod bifurcation_js;
+pub mod citations;
 pub mod error;
 pub mod geo_markdown;
 pub mod geo_seo;

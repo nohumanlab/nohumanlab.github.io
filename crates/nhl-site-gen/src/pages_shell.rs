@@ -1,9 +1,11 @@
 // Copyright 2026 nohumanlab. SPDX-License-Identifier: Apache-2.0
 //! Outer HTML shell (Strict CSP, hreflang, skip-link), 2-column dossier reader, and bilingual security pages.
 
-use crate::geo_seo::build_json_ld_graph;
+use crate::geo_seo::{build_json_ld_graph, build_scholar_meta_tags};
 use crate::markdown::html_escape;
-use crate::posts_catalog::{PostEntry, POSTS_INDEX_EN_PATH, POSTS_INDEX_TH_PATH};
+use crate::posts_catalog::{
+    build_post_cite_html, PostEntry, POSTS_INDEX_EN_PATH, POSTS_INDEX_TH_PATH,
+};
 use crate::ssot::{
     nav_labels, render_brand_mark, SiteRoute, APEX_URL, BRAND_APPLE_TOUCH, BRAND_FAVICON_64,
     CANONICAL_ORIGIN, CONTACT_EMAIL, CSP_SUMMARY_DISPLAY, FOOTER_TAGLINE, GITHUB_ORG_URL,
@@ -103,6 +105,7 @@ pub fn wrap_shell(meta: &PageMeta<'_>, main_html: &str) -> String {
              \n  <meta property=\"og:locale:alternate\" content=\"{og_alt_locale}\"/>"
         )
     };
+    let scholar_meta = build_scholar_meta_tags(meta, &canonical_url);
     let json_ld = build_json_ld_graph(meta, &canonical_url);
     let serif_preload = if meta.preload_serif {
         "\n  <link rel=\"preload\" href=\"/assets/fonts/instrument-serif-latin-400.woff2\" as=\"font\" type=\"font/woff2\" crossorigin/>"
@@ -154,7 +157,7 @@ pub fn wrap_shell(meta: &PageMeta<'_>, main_html: &str) -> String {
   <meta name="twitter:title" content="{t_esc}"/>
   <meta name="twitter:description" content="{d_esc}"/>
   <meta name="twitter:image" content="{CANONICAL_ORIGIN}/assets/og-card.png"/>
-  <meta name="twitter:image:alt" content="{SITE_NAME} — We do not predict the future. We author it. Outcome-enforcing AI architecture."/>{json_ld}{serif_preload}
+  <meta name="twitter:image:alt" content="{SITE_NAME} — We do not predict the future. We author it. Outcome-enforcing AI architecture."/>{scholar_meta}{json_ld}{serif_preload}
   <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin/>
   <link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin/>{thai_preload}
   <link rel="stylesheet" href="/style.css"/>
@@ -228,6 +231,10 @@ pub fn build_reader_shell(
     for (sid, lbl) in toc {
         toc_items.push_str(&format!("<li><a href=\"#{sid}\">{}</a></li>\n", html_escape(lbl)));
     }
+    let cite_toc_lbl = if is_en { "Cite (BibTeX)" } else { "อ้างอิง (BibTeX)" };
+    toc_items.push_str(&format!("<li><a href=\"#how-to-cite\">{cite_toc_lbl}</a></li>\n"));
+    let report_esc = html_escape(post.report_number);
+    let cite_html = build_post_cite_html(post, lang);
     let switch_href = if is_en {
         post.route_th.canonical_path
     } else {
@@ -277,12 +284,14 @@ pub fn build_reader_shell(
         {toc_items}
       </ul>
       <div class="toc-meta">
+        <span>REPORT: {report_esc}</span>
         <span>DATE: <time datetime="{pub_date}">{pub_date}</time></span>{extra_meta}
         <a class="toc-switch-link" href="{switch_href}">{switch_lbl}</a>
       </div>
     </aside>
     <article class="prose">
 {article_html}
+{cite_html}
 {next_nav}
     </article>
   </main>"##,

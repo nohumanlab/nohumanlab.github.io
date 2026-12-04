@@ -2,7 +2,8 @@
 //! English home page markup with Strict Zero-Inline CSP and explicit zero-CLS image dimensions.
 
 use crate::pages_home::{
-    build_audit_receipt, build_bif_hud_html, build_rsi_trajectory_table, INVERSION_TWIN_HTML,
+    build_audit_receipt, build_bif_hud_html, build_collab_scope_section,
+    build_rsi_trajectory_table, INVERSION_TWIN_HTML,
 };
 use crate::pages_horizons::build_horizons_section;
 use crate::posts_catalog::{build_home_dossier_strip, POST_02_EN_PATH};
@@ -28,6 +29,7 @@ pub(crate) fn build_home_en_main() -> String {
     let bif_hud_html = build_bif_hud_html(&BIF_EN);
     let rsi_trajectory_table = build_rsi_trajectory_table("en");
     let dossier_strip = build_home_dossier_strip("en");
+    let collab_scope = build_collab_scope_section("en");
 
     format!(
         r##"  <main id="main-content" class="page-shell">
@@ -259,6 +261,8 @@ pub(crate) fn build_home_en_main() -> String {
     </section>
 
 {horizons_html}
+
+{collab_scope}
 
     <section class="sovereign-epigraph" aria-label="Sovereign Creed">
       <div class="epigraph-kicker" data-reveal>NoHuman Lab · Sovereign Creed</div>

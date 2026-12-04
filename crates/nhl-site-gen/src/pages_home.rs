@@ -1,11 +1,13 @@
 // Copyright 2026 nohumanlab. SPDX-License-Identifier: Apache-2.0
 //! Shared home page components and EN/TH dispatcher (`pages_home_en` & `pages_home_th`).
 
+use crate::markdown::html_escape;
 use crate::pages_home_en::build_home_en_main;
 use crate::pages_home_th::build_home_th_main;
 use crate::ssot::{
-    html_text_with_nbsp, BifLabels, BENCH_PPL_GATE_PCT, BENCH_VRAM_CUT_PCT, RSI_GEN0_PERF,
-    RSI_GEN1_GATE, RSI_GEN2_PERF, RSI_GEN3_PERF, RSI_GEN4_PERF,
+    html_text_with_nbsp, BifLabels, BENCH_PPL_GATE_PCT, BENCH_VRAM_CUT_PCT, COLLAB_BOUNDARY_EN,
+    COLLAB_BOUNDARY_TH, COLLAB_TRACKS, CONTACT_EMAIL, LAB_LOCATION_EN, LAB_LOCATION_TH,
+    RSI_GEN0_PERF, RSI_GEN1_GATE, RSI_GEN2_PERF, RSI_GEN3_PERF, RSI_GEN4_PERF, SECURITY_EMAIL,
 };
 
 pub(crate) const INVERSION_TWIN_HTML: &str = r##"<div class="inversion-twin-grid" role="group" aria-label="H100 lab illusion vs H200 production telemetry comparison">
@@ -192,6 +194,79 @@ pub(crate) fn build_rsi_trajectory_table(lang: &str) -> String {
           </tr>
         </tbody>
       </table>"##
+    )
+}
+
+pub(crate) fn build_collab_scope_section(lang: &str) -> String {
+    let is_th = lang == "th";
+    let (kicker, title, sub, boundary_kicker, boundary_txt, mail_cta, sec_cta, location) = if is_th
+    {
+        (
+            "07 · Collaboration Scope",
+            "ขอบเขตความร่วมมือวิจัยและทดสอบเชิงประจักษ์",
+            "เปิดรับความร่วมมือทางวิศวกรรมที่วัดผลบนฮาร์ดแวร์และสมการจริงภายใต้กรอบความโปร่งใส Zero False-Green",
+            "LAB BOUNDARY · 1 · 6 · 1",
+            COLLAB_BOUNDARY_TH,
+            "ส่งข้อเสนอความร่วมมือวิจัย →",
+            "แจ้งช่องโหว่ (RFC 9116) →",
+            LAB_LOCATION_TH,
+        )
+    } else {
+        (
+            "07 · Collaboration Scope",
+            "Research Collaboration & Hardware Scope",
+            "Targeted technical partnerships grounded in bare-metal silicon telemetry, Lean 4 (--trust=0) proofs, and open empirical reproducibility.",
+            "LAB BOUNDARY · 1 · 6 · 1",
+            COLLAB_BOUNDARY_EN,
+            "Propose a Research Collaboration →",
+            "Security Disclosure (RFC 9116) →",
+            LAB_LOCATION_EN,
+        )
+    };
+    let mut cards = String::new();
+    for (idx, tr) in COLLAB_TRACKS.iter().enumerate() {
+        let rev_cls = match idx {
+            1 => " reveal-d1",
+            2 => " reveal-d2",
+            _ => "",
+        };
+        let t_esc = html_escape(if is_th { tr.title_th } else { tr.title_en });
+        let b_esc = html_escape(if is_th { tr.body_th } else { tr.body_en });
+        let tag_esc = html_escape(tr.tag);
+        cards.push_str(&format!(
+            r##"        <article class="collab-card{rev_cls}" data-reveal>
+          <span class="collab-tag">{tag_esc}</span>
+          <h3>{t_esc}</h3>
+          <p>{b_esc}</p>
+        </article>
+"##
+        ));
+    }
+    let b_esc = html_escape(boundary_txt);
+    let loc_esc = html_escape(location);
+    format!(
+        r##"    <section id="collaborate" class="open-section" aria-labelledby="collab-heading">
+      <div class="section-head" data-reveal>
+        <div>
+          <div class="section-kicker">{kicker}</div>
+          <h2 id="collab-heading" class="section-title">{title}</h2>
+          <p class="section-sub">{sub}</p>
+        </div>
+        <a class="pill-btn" href="mailto:{CONTACT_EMAIL}?subject=Research%20Collaboration%20%E2%80%94%20NoHuman%20Lab">{CONTACT_EMAIL}</a>
+      </div>
+      <div class="collab-grid">
+{cards}      </div>
+      <div class="collab-boundary reveal-d2" data-reveal>
+        <div class="collab-boundary-copy">
+          <span class="audit-receipt-kicker">{boundary_kicker} · {loc_esc}</span>
+          <p>{b_esc}</p>
+        </div>
+        <div class="collab-boundary-actions">
+          <a class="btn-primary" href="mailto:{CONTACT_EMAIL}?subject=Research%20Collaboration%20%E2%80%94%20NoHuman%20Lab">{mail_cta}</a>
+          <a class="btn-secondary" href="mailto:{SECURITY_EMAIL}?subject=Security%20Disclosure%20%E2%80%94%20NoHuman%20Lab">{sec_cta}</a>
+        </div>
+      </div>
+    </section>"##
     )
 }
 

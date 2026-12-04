@@ -2,18 +2,20 @@
 //! AI Search / GEO Markdown emitter: `/llms.txt`, `/llms-full.txt`, and per-page Markdown mirrors.
 
 use crate::posts_catalog::{
-    PostEntry, POSTS, POSTS_INDEX_EN_PATH, POSTS_INDEX_TH_PATH, ROUTE_POSTS_EN, ROUTE_POSTS_TH,
+    build_post_bibtex, PostEntry, POSTS, POSTS_INDEX_EN_PATH, POSTS_INDEX_TH_PATH, ROUTE_POSTS_EN,
+    ROUTE_POSTS_TH,
 };
 use crate::ssot::{
     SiteRoute, APEX_URL, BENCH_H200_PROOF, BENCH_LEAN_PROVED_PCT, BENCH_MOE_LAT_CUT_PCT,
     BENCH_PPL_GATE_PCT, BENCH_REPO_URL, BENCH_SCOPE_MOE, BENCH_SCOPE_VRAM_M, BENCH_SM90_TAG,
     BENCH_SPEC_GAIN_PCT, BENCH_SPEEDUP_NUM, BENCH_VRAM_CUT_PCT, BENCH_VRAM_TAG, CANONICAL_ORIGIN,
-    CHRONICLE_PUBLISHED_DATE, CONTACT_EMAIL, CSP_SUMMARY_DISPLAY, ENTITY_DISAMBIGUATION_EN,
-    ENTITY_DISAMBIGUATION_TH, GITHUB_ORG_URL, LAB_LOCATION_EN, LAB_LOCATION_TH,
-    LAB_TOPOLOGY_SHORT_EN, LAB_TOPOLOGY_SHORT_TH, LINKEDIN_COMPANY_URL, POST_PUBLISHED_DATE,
-    ROUTE_CHRONICLE_EN, ROUTE_CHRONICLE_TH, ROUTE_HOME_EN, ROUTE_HOME_TH, ROUTE_SECURITY_EN,
-    ROUTE_SECURITY_TH, RSI_GEN0_PERF, RSI_GEN1_GATE, RSI_GEN2_PERF, RSI_GEN3_PERF, RSI_GEN4_PERF,
-    SECURITY_EMAIL, SGLANG_PR_55424_URL, SITE_LASTMOD_DATE, SITE_NAME, SITE_ROUTES,
+    CHRONICLE_PUBLISHED_DATE, COLLAB_BOUNDARY_EN, COLLAB_BOUNDARY_TH, COLLAB_TRACKS, CONTACT_EMAIL,
+    CSP_SUMMARY_DISPLAY, ENTITY_DISAMBIGUATION_EN, ENTITY_DISAMBIGUATION_TH, GITHUB_ORG_URL,
+    LAB_LOCATION_EN, LAB_LOCATION_TH, LAB_TOPOLOGY_SHORT_EN, LAB_TOPOLOGY_SHORT_TH,
+    LINKEDIN_COMPANY_URL, POST_PUBLISHED_DATE, ROUTE_CHRONICLE_EN, ROUTE_CHRONICLE_TH,
+    ROUTE_HOME_EN, ROUTE_HOME_TH, ROUTE_SECURITY_EN, ROUTE_SECURITY_TH, RSI_GEN0_PERF,
+    RSI_GEN1_GATE, RSI_GEN2_PERF, RSI_GEN3_PERF, RSI_GEN4_PERF, SECURITY_EMAIL,
+    SGLANG_PR_55424_URL, SITE_LASTMOD_DATE, SITE_NAME, SITE_ROUTES,
 };
 use crate::svg_vprism::{
     VPRISM_CORE_R, VPRISM_CROWN_R, VPRISM_FILLET_R, VPRISM_KEYSTONE_R, VPRISM_LIMB_R_RANGE,
@@ -26,6 +28,34 @@ pub struct LoadedPost<'a> {
     pub th_md: String,
 }
 
+fn build_collab_md_block(lang: &str) -> String {
+    let is_th = lang == "th";
+    let mut out = String::new();
+    for tr in &COLLAB_TRACKS {
+        let (title, body) = if is_th {
+            (tr.title_th, tr.body_th)
+        } else {
+            (tr.title_en, tr.body_en)
+        };
+        out.push_str(&format!("- **{} ({}):** {body}\n", title, tr.tag));
+    }
+    let boundary = if is_th {
+        COLLAB_BOUNDARY_TH
+    } else {
+        COLLAB_BOUNDARY_EN
+    };
+    if is_th {
+        out.push_str(&format!(
+            "- **ขอบเขตแล็บ (`1 · 6 · 1`):** {boundary} ติดต่อวิจัย: `{CONTACT_EMAIL}` · แจ้งช่องโหว่ (RFC 9116): `{SECURITY_EMAIL}`.\n"
+        ));
+    } else {
+        out.push_str(&format!(
+            "- **Lab Boundary (`1 · 6 · 1`):** {boundary} Research contact: `{CONTACT_EMAIL}` · Security (RFC 9116): `{SECURITY_EMAIL}`.\n"
+        ));
+    }
+    out
+}
+
 /// Emits `/llms.txt` following the llmstxt.org convention with positive entity disambiguation,
 /// verified benchmark SSOT figures, and bilingual Markdown mirror links for every registered route.
 pub fn build_llms_txt() -> String {
@@ -36,6 +66,7 @@ pub fn build_llms_txt() -> String {
     };
     let mut en_posts_block = String::new();
     let mut th_posts_block = String::new();
+    let collab_block = build_collab_md_block("en");
     for post in &POSTS {
         en_posts_block.push_str(&format!(
             "- [Dossier {}: {}]({CANONICAL_ORIGIN}{}) ([HTML]({CANONICAL_ORIGIN}{})): {}\n",
@@ -95,6 +126,10 @@ pub fn build_llms_txt() -> String {
          {th_posts_block}\
          - [จุดกำเนิดและสถาปัตยกรรม (Origin Chronicle TH)]({CANONICAL_ORIGIN}/th/chronicle/index.md) ([HTML]({CANONICAL_ORIGIN}/th/chronicle/)): บันทึก 5 องก์พร้อมป้ายแยกสถานะความจริง 3 ระดับ.\n\
          - [มาตรฐานความปลอดภัยและการพิสูจน์ผล (TH)]({CANONICAL_ORIGIN}/th/security/index.md) ([HTML]({CANONICAL_ORIGIN}/th/security/)): การตรวจสอบ SHA-256, Strict CSP และ RFC 9116.\n\
+         \n\
+         ## Research Collaboration Scope (`#collaborate`)\n\
+         \n\
+         {collab_block}\
          \n\
          ## Machine-Readable & Identity Links\n\
          \n\
@@ -167,8 +202,11 @@ fn build_home_en_md() -> String {
          - **Horizon II — The Bison (`VERIFIED + LAB R&D`):** Offline Simulated Pre-Flight Worlds running 500-trial pre-mortems and 365-day time-dilation chaos, paired with Lab R&D 3D Pareto physics twins.\n\
          - **Horizon III — The Eagle (`VERIFIED TODAY`):** 360-article SHA-256-compiled constitutional guardrails, offline Ed25519 human sign-off for high-risk gates, and Pure-Rust Lean 4 (`--trust=0`) proof cartridges.\n\
          - **Horizon IV — The Fly (`R&D + COVENANT`):** Network-isolated flat specialist guilds (max spawn depth 1), causal drift dissection [Lab R&D], and zero false-green accountability.\n\
-         - **Horizon V — Unwritten (`NORMATIVE COVENANT`):** Inverting the Fidelity Test from repeating the past 100% identically to authoring a measurably safer path on the next loop. Contact: {CONTACT_EMAIL}.\n",
+         - **Horizon V — Unwritten (`NORMATIVE COVENANT`):** Inverting the Fidelity Test from repeating the past 100% identically to authoring a measurably safer path on the next loop.\n\n\
+         ## 06 · Research Collaboration Scope (`#collaborate`)\n\n\
+         {}",
         md_front_header(&ROUTE_HOME_EN),
+        build_collab_md_block("en"),
     )
 }
 
@@ -197,8 +235,11 @@ fn build_home_th_md() -> String {
          - **บทที่ II — ไบซัน (`VERIFIED + LAB R&D`):** โลกจำลองออฟไลน์รัน Pre-Mortem 500 รอบและเร่งเวลา 365 วัน ควบคู่แบบจำลองฟิสิกส์จำเพาะและเส้นขอบ 3D Pareto\n\
          - **บทที่ III — นกอินทรี (`VERIFIED TODAY`):** รัฐธรรมนูญ 360 มาตราคอมไพล์ผูก SHA-256 ล็อกโซนเสี่ยงด้วยลายเซ็นออฟไลน์ Ed25519 และตัวตรวจ Lean 4 (`--trust=0`)\n\
          - **บทที่ IV — แมลงวัน (`R&D + COVENANT`):** กิลด์แนวราบความลึก 1 ชั้นในแซนด์บ็อกซ์ไร้เครือข่าย การผ่าตัดโค้ดแฝง [Lab R&D] และกฎ Zero False-Green\n\
-         - **บทที่ V — บทที่ยังไม่ถูกเขียน (`NORMATIVE COVENANT`):** พลิก Fidelity Test จากการลอกซ้ำอดีต 100% เป็นการเขียนเส้นทางที่ปลอดภัยและรับผิดชอบกว่าเดิม ติดต่อวิจัย: {CONTACT_EMAIL}\n",
+         - **บทที่ V — บทที่ยังไม่ถูกเขียน (`NORMATIVE COVENANT`):** พลิก Fidelity Test จากการลอกซ้ำอดีต 100% เป็นการเขียนเส้นทางที่ปลอดภัยและรับผิดชอบกว่าเดิม\n\n\
+         ## 04 · ขอบเขตความร่วมมือวิจัย (`#collaborate`)\n\n\
+         {}",
         md_front_header(&ROUTE_HOME_TH),
+        build_collab_md_block("th"),
     )
 }
 
@@ -360,10 +401,22 @@ pub fn build_page_markdown(route: &SiteRoute, loaded_posts: &[LoadedPost<'_>]) -
         other => {
             for lp in loaded_posts {
                 if other == lp.entry.route_en.canonical_path {
-                    return format!("{}{}\n", md_front_header(&lp.entry.route_en), lp.en_md.trim());
+                    return format!(
+                        "{}{}\n\n## How to Cite ({})\n\n```bibtex\n{}\n```\n",
+                        md_front_header(&lp.entry.route_en),
+                        lp.en_md.trim(),
+                        lp.entry.report_number,
+                        build_post_bibtex(lp.entry, "en"),
+                    );
                 }
                 if other == lp.entry.route_th.canonical_path {
-                    return format!("{}{}\n", md_front_header(&lp.entry.route_th), lp.th_md.trim());
+                    return format!(
+                        "{}{}\n\n## วิธีอ้างอิงเอกสารวิจัย ({})\n\n```bibtex\n{}\n```\n",
+                        md_front_header(&lp.entry.route_th),
+                        lp.th_md.trim(),
+                        lp.entry.report_number,
+                        build_post_bibtex(lp.entry, "th"),
+                    );
                 }
             }
             format!(

@@ -160,3 +160,20 @@ Because our architecture separates the **domain-agnostic RSI substrate** (Split-
 ---
 
 *Built at **NoHuman Lab** — Independent Systems, GPU Kernel & Formal Verification Research. We do not predict the future. We author it.*
+
+## How to Cite (NHL-TR-2026-01)
+
+```bibtex
+@techreport{nohumanlab2026bounded_rsi_h200,
+  author      = {{NoHuman Lab}},
+  title       = {{How Our Outcome Gate Caught a +28\% H100 to -12.5\% H200 Trap for \$0.14}},
+  institution = {{NoHuman Lab}},
+  address     = {Bangkok, Thailand},
+  type        = {Research Dossier},
+  number      = {NHL-TR-2026-01},
+  year        = {2026},
+  month       = nov,
+  language    = {en},
+  url         = {https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/}
+}
+```

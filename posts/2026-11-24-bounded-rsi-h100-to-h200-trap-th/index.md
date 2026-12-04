@@ -160,3 +160,20 @@ if (
 ---
 
 *พัฒนาโดย **NoHuman Lab** — ห้องปฏิบัติการวิจัยอิสระด้านระบบประมวลผลสมรรถนะสูง GPU Kernel และ Formal Verification ("We do not predict the future. We author it.")*
+
+## วิธีอ้างอิงเอกสารวิจัย (NHL-TR-2026-01)
+
+```bibtex
+@techreport{nohumanlab2026bounded_rsi_h200_th,
+  author      = {{NoHuman Lab}},
+  title       = {{เบื้องหลังด่านบังคับผลลัพธ์สกัดแพตช์ +28\% H100 ที่พัง -12.5\% บน H200 (\$0.14)}},
+  institution = {{NoHuman Lab}},
+  address     = {Bangkok, Thailand},
+  type        = {Research Dossier},
+  number      = {NHL-TR-2026-01},
+  year        = {2026},
+  month       = nov,
+  language    = {th},
+  url         = {https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/}
+}
+```

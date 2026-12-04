@@ -2516,10 +2516,17 @@ footer.site-footer {
   .hz-cta-row .btn-secondary,
   .chronicle-actions .btn-primary,
   .chronicle-actions .btn-secondary,
+  .collab-boundary-actions .btn-primary,
+  .collab-boundary-actions .btn-secondary,
   .epigraph-next .btn-primary,
   .epigraph-next .btn-secondary {
     flex: 1 1 100%;
     width: 100%;
+    height: auto;
+    min-height: 44px;
+    padding: 0.6rem 1rem;
+    text-align: center;
+    line-height: 1.35;
   }
 }
 
@@ -2700,6 +2707,146 @@ footer.site-footer {
   }
 }
 
+/* Academic Citation Block (BibTeX @techreport inside Dossier Reader) */
+.cite-block {
+  margin-top: 2.5rem;
+  padding: 1.35rem 1.45rem;
+  background: var(--surface-card);
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-md);
+  scroll-margin-top: 5rem;
+}
+
+.cite-block-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 0.65rem;
+}
+
+.cite-head-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.cite-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--fg-subtle);
+}
+
+article.prose .cite-block h2 {
+  margin: 0;
+  padding: 0;
+  border-bottom: 0;
+  font-size: clamp(1.22rem, 1.8vw, 1.45rem);
+  line-height: 1.25;
+}
+
+.cite-copy-btn {
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+article.prose .cite-note {
+  margin: 0 0 0.85rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--fg-muted);
+}
+
+.cite-code-block {
+  margin: 0;
+}
+
+/* Research Collaboration Scope Band (#collaborate) */
+.collab-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+@media (max-width: 960px) {
+  .collab-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.collab-card {
+  background: var(--surface-card);
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-md);
+  padding: 1.4rem 1.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.collab-tag {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--fg-subtle);
+}
+
+.collab-card h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: var(--fg);
+}
+
+.collab-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.58;
+  color: var(--fg-muted);
+}
+
+.collab-boundary {
+  margin-top: 1.35rem;
+  padding: 1.15rem 1.4rem;
+  background: var(--surface-card);
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.collab-boundary-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+  flex: 1 1 280px;
+}
+
+.collab-boundary-copy p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--fg-muted);
+}
+
+.collab-boundary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
 @media print {
   :root,
   html[data-theme="dark"] {
@@ -2715,6 +2862,7 @@ footer.site-footer {
   .skip-link,
   aside.toc-rail,
   .copy-btn,
+  .cite-copy-btn,
   .hz-next-btn,
   .hz-autoplay-btn,
   .hz-story-bar,
