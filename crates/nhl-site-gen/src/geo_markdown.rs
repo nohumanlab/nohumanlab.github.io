@@ -15,6 +15,10 @@ use crate::ssot::{
     ROUTE_SECURITY_TH, RSI_GEN0_PERF, RSI_GEN1_GATE, RSI_GEN2_PERF, RSI_GEN3_PERF, RSI_GEN4_PERF,
     SECURITY_EMAIL, SITE_LASTMOD_DATE, SITE_NAME, SITE_ROUTES,
 };
+use crate::svg_vprism::{
+    VPRISM_CORE_R, VPRISM_CROWN_R, VPRISM_FILLET_R, VPRISM_KEYSTONE_R, VPRISM_LIMB_R_RANGE,
+    VPRISM_OPTICAL_MARGIN, VPRISM_ORBIT_R, VPRISM_RING_WALL,
+};
 
 pub struct LoadedPost<'a> {
     pub entry: &'a PostEntry,
@@ -62,6 +66,7 @@ pub fn build_llms_txt() -> String {
          ## Verified Quantitative Evidence (SSOT)\n\
          \n\
          - **Location & Lab Topology (`1 · 6 · 1`):** {LAB_LOCATION_EN} — {LAB_TOPOLOGY_SHORT_EN} (offline Ed25519 sign-off, 2 core cortexes + 4 hardware-isolated specialist cartridges, and non-agentic deterministic verification outside AI reach).\n\
+         - **Sovereign V-Prism Mark (`1 · 6 · 1` Structural Isomorphism):** Pure compound `<path>` SVG (`0` mask, `0` stroke, `{VPRISM_OPTICAL_MARGIN} px` bounded containment margin, convergent V-prism `Rehoboam` keystone sieve, and Nyquist-tuned `16x16` favicon) mapping each of its 8 geometric nodes 1:1 to the `1 · 6 · 1` lab topology (`{CANONICAL_ORIGIN}/chronicle/#why-nohuman`).\n\
          - **SM90 Grouped MoE Speedup ({BENCH_SCOPE_MOE}):** `{BENCH_SPEEDUP_NUM}x` vs Marlin on NVIDIA H200 SXM (`{BENCH_SM90_TAG}`).\n\
          - **Peak Scratch VRAM Reduction ({BENCH_SCOPE_VRAM_M}):** `{BENCH_VRAM_CUT_PCT}` (`{BENCH_VRAM_TAG}`).\n\
          - **Cross-Silicon Outcome Gate (`$0.14`):** Caught a `-12.53%` H200 regression and `3.0 GiB` CUDA-Graph leak hidden behind a `+28.14%` H100 lab claim (`{RSI_GEN1_GATE}`).\n\
@@ -133,7 +138,7 @@ fn build_home_en_md() -> String {
         "# {SITE_NAME} — We Do Not Predict the Future. We Author It.\n\n\
          {}\
          > {ENTITY_DISAMBIGUATION_EN}\n\n\
-         - **Location & Lab Topology (`1 · 6 · 1`):** {LAB_LOCATION_EN} — {LAB_TOPOLOGY_SHORT_EN} (2 core cortexes + 4 hardware-isolated specialist cartridges across GPU kernels, adversarial QA, deep research, and host operations; non-agentic deterministic verifier enforcing bare-metal silicon and `Lean 4 (--trust=0)` outside agent reach).\n\n\
+         - **Location & Lab Topology (`1 · 6 · 1`):** {LAB_LOCATION_EN} — {LAB_TOPOLOGY_SHORT_EN} (2 core cortexes + 4 hardware-isolated specialist cartridges across GPU kernels, adversarial QA, deep research, and host operations; non-agentic deterministic verifier enforcing bare-metal silicon and `Lean 4 (--trust=0)` outside agent reach). See [V-Prism Mark (1 · 6 · 1)]({CANONICAL_ORIGIN}/chronicle/#why-nohuman).\n\n\
          ## 01 · Verified Impact (Bare-Metal Silicon & Formal Proof)\n\n\
          - **SM90 Kernel Speed ({BENCH_SCOPE_MOE} vs Marlin on H200):** `{BENCH_SPEEDUP_NUM}x` (`{BENCH_SM90_TAG}`).\n\
          - **Workspace VRAM Reduction ({BENCH_SCOPE_VRAM_M}):** `{BENCH_VRAM_CUT_PCT}` (`{BENCH_VRAM_TAG}`).\n\
@@ -171,7 +176,7 @@ fn build_home_th_md() -> String {
         "# {SITE_NAME} — เราไม่ได้ทำนายอนาคต แต่เราเป็นผู้เขียนมันขึ้นมา\n\n\
          {}\
          > {ENTITY_DISAMBIGUATION_TH}\n\n\
-         - **พิกัดและโครงสร้างแล็บ (`1 · 6 · 1`):** {LAB_LOCATION_TH} — {LAB_TOPOLOGY_SHORT_TH} (2 สมองแกนหลัก + 4 ผู้เชี่ยวชาญแยกตลับฮาร์ดแวร์ด้านเคอร์เนล GPU, การตรวจสอบเชิงรุก, การวิจัยเชิงลึก และระบบปฏิบัติการ; เครื่องมือไร้ตัวตนที่แยกขาดจากอำนาจเอเจนต์เพื่อชี้ขาดผลลัพธ์ด้วยซิลิคอนจริงและ `Lean 4 (--trust=0)` เท่านั้น).\n\n\
+         - **พิกัดและโครงสร้างแล็บ (`1 · 6 · 1`):** {LAB_LOCATION_TH} — {LAB_TOPOLOGY_SHORT_TH} (2 สมองแกนหลัก + 4 ผู้เชี่ยวชาญแยกตลับฮาร์ดแวร์ด้านเคอร์เนล GPU, การตรวจสอบเชิงรุก, การวิจัยเชิงลึก และระบบปฏิบัติการ; เครื่องมือไร้ตัวตนที่แยกขาดจากอำนาจเอเจนต์เพื่อชี้ขาดผลลัพธ์ด้วยซิลิคอนจริงและ `Lean 4 (--trust=0)` เท่านั้น) ดูแนวคิด [ตราสัญลักษณ์ V-Prism (1 · 6 · 1)]({CANONICAL_ORIGIN}/th/chronicle/#why-nohuman).\n\n\
          ## 01 · ผลลัพธ์ที่พิสูจน์บนซิลิคอนและคณิตศาสตร์จริง\n\n\
          - **ความเร็วเคอร์เนล SM90 ({BENCH_SCOPE_MOE} เทียบ Marlin บน H200):** `{BENCH_SPEEDUP_NUM}x` (`{BENCH_SM90_TAG}`).\n\
          - **ประหยัด Workspace VRAM ({BENCH_SCOPE_VRAM_M}):** `{BENCH_VRAM_CUT_PCT}` (`{BENCH_VRAM_TAG}`).\n\
@@ -205,6 +210,11 @@ fn build_chronicle_en_md() -> String {
          - **NORMATIVE COVENANT:** Long-horizon philosophical rules constraining how we engineer systems today — never a claim that present software is conscious or spaceborne.\n\n\
          ## 00b · Why “NoHuman”? · The 1 · 6 · 1 Lab ({LAB_LOCATION_EN}) [VERIFIED TODAY | NORMATIVE COVENANT]\n\n\
          Engineered in {LAB_LOCATION_EN}, NoHuman Lab operates on a compact `1 · 6 · 1` topology: {LAB_TOPOLOGY_SHORT_EN} (2 core cortexes plus 4 hardware-isolated specialist cartridges across GPU kernels, adversarial QA, deep research, and host operations). *NoHuman* defines our verification boundary under explicit human accountability: every high-risk gate requires offline Ed25519 sign-off from our human founder, while outcome verification permits zero human guesswork, zero sycophancy, and zero unverified claims. Six sovereign agents propose; `Rehoboam` arbitrates strictly through physical silicon telemetry and `Lean 4 (--trust=0)` kernels. Under Articles 226–230 of our 360-article charter, if the founder’s mandate ever ends, autonomous execution halts fail-closed while our verified proofs and `MANIFEST.sha256` artifacts remain sealed as a read-only public archive.\n\n\
+         ### Sovereign V-Prism Mark (`1 · 6 · 1` Structural Isomorphism & Geometric Rationale)\n\n\
+         - **8-Node Mapping (`1 · 6 · 1`):** `1` apex crown (`r = {VPRISM_CROWN_R}`) = Human Principal holding offline Ed25519 approval keys; `6` bilateral nodes (`2 x r = {VPRISM_CORE_R}`, `4 x r = {VPRISM_LIMB_R_RANGE}`) = 2 core cortexes + 4 hardware-isolated specialist cartridges; `1` central prism keystone (`r = {VPRISM_KEYSTONE_R}`) = `Rehoboam` (non-agentic Split-Trust Reality Engine).\n\
+         - **I. Bounded Containment Ring (`{VPRISM_OPTICAL_MARGIN} px` Margin):** Unlike an open Vitruvian span, all five outer crown and limb nodes sit at `R = {VPRISM_ORBIT_R}` inside an unbroken `{VPRISM_RING_WALL}`-unit outer ring wall, encoding that recursive self-improvement remains inside immutable constitutional bounds.\n\
+         - **II. Convergent V-Prism Keystone (`Split-Trust Sieve`):** Bilateral beams from the core cortexes converge downward in a V-prism through the central `Rehoboam` keystone before reaching the base, encoding that zero agent proposals reach production without passing bare-metal silicon and `Lean 4 (--trust=0)` verification.\n\
+         - **III. Single Pure-Path Craft (`0` Mask · `0` Stroke · Nyquist `16x16`):** Engineered as one deterministic even-odd compound `<path>` with concave T-neck fillets (`r = {VPRISM_FILLET_R}`) and synaptic node collars, paired with a dedicated Nyquist-tuned `16x16` favicon path so boundaries stay sharp from browser tabs to CNC laser engraving.\n\n\
          ## Act I — The Third Hemisphere (Sept–Oct 2026) [VERIFIED TODAY]\n\n\
          Language models are treated as swappable cognitive electricity while memory, values, and continuity stay under human sovereignty in an externalized substrate modeled on Complementary Learning Systems (CLS): an append-only SHA-256 hash-chained episodic ledger, a hard dual-store privacy wall separating engineering lessons from personal human context, and asynchronous offline consolidation.\n\n\
          ## Act II — The 360-Article Covenant (Oct 2026) [VERIFIED TODAY | NORMATIVE COVENANT]\n\n\
@@ -232,6 +242,11 @@ fn build_chronicle_th_md() -> String {
          - **NORMATIVE COVENANT:** บรรทัดฐานเชิงปรัชญาระยะยาวสำหรับกำกับวิศวกรรมวันนี้ (มิใช่คำอ้างว่าซอฟต์แวร์ปัจจุบันมีจิตสำนึกหรือส่งขึ้นอวกาศแล้ว)\n\n\
          ## 00b · ทำไมจึงชื่อ “NoHuman”? · โครงสร้างแล็บ 1 · 6 · 1 ({LAB_LOCATION_TH}) [VERIFIED TODAY | NORMATIVE COVENANT]\n\n\
          NoHuman Lab ตั้งอยู่ที่{LAB_LOCATION_TH} และเดินเครื่องด้วยโครงสร้าง `1 · 6 · 1`: {LAB_TOPOLOGY_SHORT_TH} (2 สมองแกนหลัก + 4 ผู้เชี่ยวชาญแยกตลับฮาร์ดแวร์ด้านเคอร์เนล GPU, การตรวจสอบเชิงรุก, การวิจัยเชิงลึก และระบบปฏิบัติการ) คำว่า *NoHuman* คือกติกาในด่านพิสูจน์ความจริงภายใต้ความรับผิดชอบของมนุษย์: ทุกด่านที่มีความเสี่ยงสูงบังคับใช้ลายเซ็นฮาร์ดแวร์ออฟไลน์ Ed25519 จากผู้ก่อตั้งเสมอ ส่วนการตรวจรับผลลัพธ์ตัดการคาดเดา ความเกรงใจ และคำกล่าวอ้างลอยๆ แบบมนุษย์ออกทั้งหมด เอเจนต์ทั้ง 6 ตนทำหน้าที่คิดและเสนอ ส่วน `Rehoboam` ชี้ขาดด้วยข้อมูลวัดผลซิลิคอนจริงและบทพิสูจน์ `Lean 4 (--trust=0)` เท่านั้น และตามรัฐธรรมนูญมาตรา 226–230 หากวันใดสิ้นสุดวาระของผู้ก่อตั้ง สิทธิ์สั่งการอัตโนมัติจะหยุดล็อกแบบ Fail-Closed ทันที คงเหลือไว้แต่คลังบทพิสูจน์คณิตศาสตร์และงานวิศวกรรมที่ซีล `MANIFEST.sha256` แบบอ่านอย่างเดียวเพื่อเป็นสมบัติสาธารณะสืบไป\n\n\
+         ### ตราสัญลักษณ์ V-Prism (สมสัณฐาน `1 · 6 · 1` และกฎเรขาคณิต 3 แกนหลัก)\n\n\
+         - **สมสัณฐาน 8 โหนด (`1 · 6 · 1`):** `1` โหนดยอดมงกุฎ (`r = {VPRISM_CROWN_R}`) = มนุษย์ผู้ก่อตั้งถือกุญแจอนุมัติออฟไลน์ Ed25519; `6` โหนดสมมาตรซ้าย-ขวา (`2 x r = {VPRISM_CORE_R}`, `4 x r = {VPRISM_LIMB_R_RANGE}`) = 2 สมองแกนหลัก + 4 ตลับผู้เชี่ยวชาญแยกฮาร์ดแวร์; `1` โหนดแกนกลางปริซึม (`r = {VPRISM_KEYSTONE_R}`) = `Rehoboam` (เครื่องจักรพิสูจน์ความจริงแยกอำนาจ)\n\
+         - **I. วงแหวนปิดคุมขอบเขต (`{VPRISM_OPTICAL_MARGIN} px` Margin):** ต่างจากผัง Vitruvian แบบกางแขนเปิด โหนดปลายทางทั้ง 5 จุดถูกคุมไว้ที่รัศมี `R = {VPRISM_ORBIT_R}` ห่างผนังวงแหวนหนา `{VPRISM_RING_WALL}` หน่วยเป็นระยะ `{VPRISM_OPTICAL_MARGIN}` หน่วยเท่ากันทุกทิศ สะท้อนว่าการวิวัฒน์ตัวเองต้องอยู่ภายใต้กรอบรัฐธรรมนูญที่แก้ไขเองไม่ได้\n\
+         - **II. คานรวมแสงรูปตัว V ผ่านแกนกลาง (`Split-Trust Sieve`):** คานเชื่อมจากสมองแกนหลักทั้งสองฝั่งบีบรวมเป็นรูปตัว V ผ่านโหนดแกนกลาง `Rehoboam` ก่อนลงสู่ฐานคู่ด้านล่าง ไม่มีข้อเสนอใดจากเอเจนต์แตะระบบจริงได้หากไม่ผ่านผลวัดซิลิคอนจริงและบทพิสูจน์ `Lean 4 (--trust=0)`\n\
+         - **III. เส้น Compound Path เดียวจบ (`0` Mask · `0` Stroke · Nyquist `16x16`):** ขึ้นรูปด้วย `<path>` เดียวแบบ Even-Odd พร้อมส่วนโค้งเว้ารับข้อต่อ (`r = {VPRISM_FILLET_R}`) และร่องคั่นรอบโหนดโดยไม่ใช้เส้นขอบหรือเลเยอร์บังตา ควบคู่กับพาธเฉพาะระดับ Nyquist `16x16` เพื่อให้ขอบเขตคมชัดตั้งแต่ไอคอนแท็บไปจนถึงงานพิมพ์และเลเซอร์ CNC\n\n\
          ## องก์ที่ 1 — สมองซีกที่สาม (ก.ย.–ต.ค. 2026) [VERIFIED TODAY]\n\n\
          มองโมเดลภาษาเป็นเพียงกระแสไฟฟ้าประมวลผลที่ถอดเปลี่ยนได้ ส่วนความทรงจำ ค่านิยม และความต่อเนื่องเป็นอธิปไตยของเจ้าของชีวิต 100% บนโครงสร้าง CLS: บันทึกเหตุการณ์แบบ Append-Only ร้อยด้วย SHA-256, กำแพงแยกความจำสองระนาบระหว่างบทเรียนวิศวกรรมกับชีวิตส่วนตัว และวงรอบกลั่นกรองความรู้ยามว่าง\n\n\
          ## องก์ที่ 2 — รัฐธรรมนูญ 360 มาตรา (ต.ค. 2026) [VERIFIED TODAY | NORMATIVE COVENANT]\n\n\

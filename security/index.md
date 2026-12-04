@@ -1,10 +1,10 @@
 # Security, Reproducibility & Verification Standards | NoHuman Lab
 
-<!-- Canonical: https://nohumanlab.com/security/ | Language: en | Updated: 2026-12-04 -->
+<!-- Canonical: https://nohumanlab.com/security/ | Language: en | Updated: 2026-12-05 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/security/
 - **Alternate Language:** https://nohumanlab.com/th/security/
-- **Updated:** 2026-12-04
+- **Updated:** 2026-12-05
 
 1. **Reproducible Artifacts:** Cryptographic `MANIFEST.sha256` (https://nohumanlab.com/MANIFEST.sha256) + deterministic offline pure-`std` Rust self-tests (< 1s, zero GPU required, `#![forbid(unsafe_code)]`).
 2. **Hardware-Signed Releases:** Automated zero-leakage and BiDi Trojan-Source scan (CVE-2021-42574) + offline Ed25519 sign-off.

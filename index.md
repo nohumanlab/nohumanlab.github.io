@@ -1,14 +1,14 @@
 # NoHuman Lab — We Do Not Predict the Future. We Author It.
 
-<!-- Canonical: https://nohumanlab.com/ | Language: en | Updated: 2026-12-04 -->
+<!-- Canonical: https://nohumanlab.com/ | Language: en | Updated: 2026-12-05 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/
 - **Alternate Language:** https://nohumanlab.com/th/
-- **Updated:** 2026-12-04
+- **Updated:** 2026-12-05
 
 > Independent AI systems and formal verification research lab in Bangkok, Thailand (nohumanlab.com) operated by 1 Human Principal, 6 Sovereign Agents, and 1 non-agentic Split-Trust Reality Engine (Rehoboam) engineering Bounded Recursive Self-Improvement, Hopper SM90 GPU kernels, Pure-Std Rust verifiers, and Lean 4 (--trust=0) proofs.
 
-- **Location & Lab Topology (`1 · 6 · 1`):** Bangkok, Thailand — 1 Human Principal · 6 Sovereign Agents · 1 Split-Trust Reality Engine (Rehoboam) (2 core cortexes + 4 hardware-isolated specialist cartridges across GPU kernels, adversarial QA, deep research, and host operations; non-agentic deterministic verifier enforcing bare-metal silicon and `Lean 4 (--trust=0)` outside agent reach).
+- **Location & Lab Topology (`1 · 6 · 1`):** Bangkok, Thailand — 1 Human Principal · 6 Sovereign Agents · 1 Split-Trust Reality Engine (Rehoboam) (2 core cortexes + 4 hardware-isolated specialist cartridges across GPU kernels, adversarial QA, deep research, and host operations; non-agentic deterministic verifier enforcing bare-metal silicon and `Lean 4 (--trust=0)` outside agent reach). See [V-Prism Mark (1 · 6 · 1)](https://nohumanlab.com/chronicle/#why-nohuman).
 
 ## 01 · Verified Impact (Bare-Metal Silicon & Formal Proof)
 

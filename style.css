@@ -562,6 +562,29 @@ nav.nav-links a:hover {
   color: var(--fg);
 }
 
+.hero-topology-link {
+  display: inline-block;
+  margin-left: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  transition: opacity 0.15s ease;
+}
+
+.hero-topology-link:hover {
+  opacity: 0.72;
+}
+
+@media (max-width: 420px) {
+  .hero-topology-link {
+    white-space: normal;
+  }
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -2528,6 +2551,7 @@ footer.site-footer {
 
 @media (max-width: 820px) {
   a.brand,
+  .hero-topology-link,
   .pill-btn,
   .mode-btn,
   .btn-primary,
@@ -2617,12 +2641,48 @@ footer.site-footer {
   color: var(--fg);
 }
 
+.vprism-geometry-band {
+  border-top: 1px solid var(--hair);
+}
+
+.vprism-geometry-head {
+  padding: 0.6rem 1.15rem;
+  border-bottom: 1px solid var(--hair);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--fg-muted);
+}
+
+.vprism-geometry-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+  padding: 1.1rem 1.15rem;
+}
+
+.vprism-geometry-cell p {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--fg-muted);
+}
+
 .vprism-topology-card figcaption {
   padding: 0.65rem 1.1rem;
   border-top: 1px solid var(--hair);
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   color: var(--fg-subtle);
+}
+
+@media (max-width: 860px) {
+  .vprism-geometry-grid {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+    padding: 1rem;
+  }
 }
 
 @media (max-width: 680px) {

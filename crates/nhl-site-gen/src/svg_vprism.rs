@@ -19,6 +19,24 @@ macro_rules! vprism_favicon_16_path_d {
 pub const VPRISM_MASTER_PATH_D: &str = vprism_master_path_d!();
 pub const VPRISM_FAVICON_16_PATH_D: &str = vprism_favicon_16_path_d!();
 
+macro_rules! vprism_crown_r { () => { "12.3" }; }
+macro_rules! vprism_core_r { () => { "8.2" }; }
+macro_rules! vprism_limb_r_range { () => { "7.7–7.9" }; }
+macro_rules! vprism_keystone_r { () => { "8.8" }; }
+macro_rules! vprism_orbit_r { () => { "70.50" }; }
+macro_rules! vprism_ring_wall { () => { "12.00" }; }
+macro_rules! vprism_optical_margin { () => { "7.00" }; }
+macro_rules! vprism_fillet_r { () => { "3.0" }; }
+
+pub const VPRISM_CROWN_R: &str = vprism_crown_r!();
+pub const VPRISM_CORE_R: &str = vprism_core_r!();
+pub const VPRISM_LIMB_R_RANGE: &str = vprism_limb_r_range!();
+pub const VPRISM_KEYSTONE_R: &str = vprism_keystone_r!();
+pub const VPRISM_ORBIT_R: &str = vprism_orbit_r!();
+pub const VPRISM_RING_WALL: &str = vprism_ring_wall!();
+pub const VPRISM_OPTICAL_MARGIN: &str = vprism_optical_margin!();
+pub const VPRISM_FILLET_R: &str = vprism_fillet_r!();
+
 pub const VPRISM_FAVICON_SVG: &str = concat!(
     "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\" width=\"64\" height=\"64\" role=\"img\" aria-label=\"NoHuman Lab Sovereign V-Prism Favicon\">\n",
     "  <path fill=\"#09090B\" fill-rule=\"evenodd\" d=\"",
@@ -39,20 +57,37 @@ pub const VPRISM_TOPOLOGY_LEGEND_TH: &str = concat!(
     "          </div>\n",
     "          <div class=\"vprism-legend-list\">\n",
     "            <div class=\"vprism-legend-item\">\n",
-    "              <span class=\"vprism-slot-tag\">1 · โหนดยอดมงกุฎ (r = 12.3)</span>\n",
+    "              <span class=\"vprism-slot-tag\">1 · โหนดยอดมงกุฎ (r = ", vprism_crown_r!(), ")</span>\n",
     "              <p><strong>มนุษย์ผู้ก่อตั้ง 1 คน (1 Human Principal):</strong> กำหนดทิศทางวิจัยและถือกุญแจอนุมัติออฟไลน์ Ed25519 ในทุกด่านความเสี่ยงสูง</p>\n",
     "            </div>\n",
     "            <div class=\"vprism-legend-item\">\n",
-    "              <span class=\"vprism-slot-tag\">6 · โหนดสมมาตรซ้าย-ขวา (2 × r = 8.2 · 4 × r = 7.7–7.9)</span>\n",
+    "              <span class=\"vprism-slot-tag\">6 · โหนดสมมาตรซ้าย-ขวา (2 × r = ", vprism_core_r!(), " · 4 × r = ", vprism_limb_r_range!(), ")</span>\n",
     "              <p><strong>เอเจนต์เฉพาะทาง 6 ตน (6 Sovereign Agents):</strong> 2 สมองแกนหลัก ประสานกับ 4 ตลับผู้เชี่ยวชาญแยกฮาร์ดแวร์ด้านเคอร์เนล GPU, การตรวจสอบเชิงรุก, การวิจัยเชิงลึก และระบบปฏิบัติการ</p>\n",
     "            </div>\n",
     "            <div class=\"vprism-legend-item\">\n",
-    "              <span class=\"vprism-slot-tag\">1 · โหนดแกนกลางปริซึม (r = 8.8)</span>\n",
+    "              <span class=\"vprism-slot-tag\">1 · โหนดแกนกลางปริซึม (r = ", vprism_keystone_r!(), ")</span>\n",
     "              <p><strong>เครื่องจักรพิสูจน์ความจริง 1 ระบบ (<code>Rehoboam</code> — Split-Trust Reality Engine):</strong> เครื่องมือไร้ตัวตนที่ชี้ขาดด้วยผลวัดซิลิคอนจริงและบทพิสูจน์ <code>Lean 4 (--trust=0)</code> แยกขาดจากอำนาจเอเจนต์</p>\n",
     "            </div>\n",
     "          </div>\n",
     "        </div>\n",
-    "        <figcaption>PURE-PATH COMPOUND SVG (0 MASK · 0 STROKE · 7.00 PX OPTICAL MARGIN) — 8 โหนดในตราสัญลักษณ์ตรงกับโครงสร้างแล็บ 1 · 6 · 1 ทุกตำแหน่ง</figcaption>\n",
+    "        <div class=\"vprism-geometry-band\">\n",
+    "          <div class=\"vprism-geometry-head\">ปรัชญาเรขาคณิต // กฎการออกแบบ 3 แกนหลัก</div>\n",
+    "          <div class=\"vprism-geometry-grid\">\n",
+    "            <div class=\"vprism-geometry-cell\">\n",
+    "              <span class=\"vprism-slot-tag\">I · วงแหวนปิดคุมขอบเขต (ระยะห่าง ", vprism_optical_margin!(), " PX)</span>\n",
+    "              <p><strong>กรอบรัฐธรรมนูญที่ไม่เปิดอิสระไร้ขอบเขต:</strong> ต่างจากผัง Vitruvian แบบกางแขนเปิด โหนดปลายทางทั้ง 5 จุดถูกคุมไว้ที่รัศมี <code>R = ", vprism_orbit_r!(), "</code> ห่างผนังวงแหวนหนา <code>", vprism_ring_wall!(), "</code> หน่วยเป็นระยะ <code>", vprism_optical_margin!(), "</code> หน่วยเท่ากันทุกทิศ สะท้อนว่าการวิวัฒน์ตัวเองต้องอยู่ภายใต้กรอบความปลอดภัยที่แก้ไขเองไม่ได้</p>\n",
+    "            </div>\n",
+    "            <div class=\"vprism-geometry-cell\">\n",
+    "              <span class=\"vprism-slot-tag\">II · คานรวมแสงรูปตัว V ผ่านแกนกลาง (SPLIT-TRUST)</span>\n",
+    "              <p><strong>ทุกข้อเสนอต้องผ่านด่านพิสูจน์ความจริง:</strong> คานเชื่อมจากสมองแกนหลักทั้งสองฝั่งบีบรวมเป็นรูปตัว V ผ่านโหนดแกนกลาง <code>Rehoboam</code> (<code>r = ", vprism_keystone_r!(), "</code>) ก่อนลงสู่ฐานคู่ด้านล่าง ไม่มีข้อเสนอใดจากเอเจนต์แตะระบบจริงได้หากไม่ผ่านผลวัดซิลิคอนจริงและบทพิสูจน์ <code>Lean 4 (--trust=0)</code></p>\n",
+    "            </div>\n",
+    "            <div class=\"vprism-geometry-cell\">\n",
+    "              <span class=\"vprism-slot-tag\">III · เส้น Compound Path เดียวจบ (ไร้ MASK/STROKE)</span>\n",
+    "              <p><strong>วินัยวิศวกรรมตรงไปตรงมา:</strong> ขึ้นรูปด้วย <code>&lt;path&gt;</code> เดียวแบบ Even-Odd พร้อมส่วนโค้งเว้ารับข้อต่อ (<code>r = ", vprism_fillet_r!(), "</code>) และร่องคั่นรอบโหนดโดยไม่ใช้เส้นขอบหรือเลเยอร์บังตา ควบคู่กับพาธเฉพาะระดับ Nyquist <code>16×16</code> เพื่อให้ขอบเขตคมชัดตั้งแต่ไอคอนแท็บไปจนถึงงานพิมพ์และเลเซอร์ CNC</p>\n",
+    "            </div>\n",
+    "          </div>\n",
+    "        </div>\n",
+    "        <figcaption>PURE-PATH COMPOUND SVG (0 MASK · 0 STROKE · ", vprism_optical_margin!(), " PX OPTICAL MARGIN) — 8 โหนดในตราสัญลักษณ์ตรงกับโครงสร้างแล็บ 1 · 6 · 1 ทุกตำแหน่ง</figcaption>\n",
     "      </figure>"
 );
 
@@ -69,20 +104,37 @@ pub const VPRISM_TOPOLOGY_LEGEND_EN: &str = concat!(
     "          </div>\n",
     "          <div class=\"vprism-legend-list\">\n",
     "            <div class=\"vprism-legend-item\">\n",
-    "              <span class=\"vprism-slot-tag\">1 · APEX CROWN (r = 12.3)</span>\n",
+    "              <span class=\"vprism-slot-tag\">1 · APEX CROWN (r = ", vprism_crown_r!(), ")</span>\n",
     "              <p><strong>1 Human Principal:</strong> Sets research direction and holds offline Ed25519 approval keys for every high-impact gate.</p>\n",
     "            </div>\n",
     "            <div class=\"vprism-legend-item\">\n",
-    "              <span class=\"vprism-slot-tag\">6 · BILATERAL NODES (2 × r = 8.2 · 4 × r = 7.7–7.9)</span>\n",
+    "              <span class=\"vprism-slot-tag\">6 · BILATERAL NODES (2 × r = ", vprism_core_r!(), " · 4 × r = ", vprism_limb_r_range!(), ")</span>\n",
     "              <p><strong>6 Sovereign Agents:</strong> 2 core cortexes paired with 4 hardware-isolated specialist cartridges across GPU kernels, adversarial QA, deep research, and host operations.</p>\n",
     "            </div>\n",
     "            <div class=\"vprism-legend-item\">\n",
-    "              <span class=\"vprism-slot-tag\">1 · PRISM KEYSTONE (r = 8.8)</span>\n",
+    "              <span class=\"vprism-slot-tag\">1 · PRISM KEYSTONE (r = ", vprism_keystone_r!(), ")</span>\n",
     "              <p><strong>1 Split-Trust Reality Engine (<code>Rehoboam</code>):</strong> Non-agentic deterministic instrument enforcing bare-metal silicon telemetry and <code>Lean 4 (--trust=0)</code> verification outside agent reach.</p>\n",
     "            </div>\n",
     "          </div>\n",
     "        </div>\n",
-    "        <figcaption>PURE-PATH COMPOUND SVG (0 MASK · 0 STROKE · 7.00 PX OPTICAL MARGIN) — Each of the 8 geometric nodes maps directly to the 1 · 6 · 1 lab topology.</figcaption>\n",
+    "        <div class=\"vprism-geometry-band\">\n",
+    "          <div class=\"vprism-geometry-head\">GEOMETRIC RATIONALE // THREE STRUCTURAL INVARIANTS</div>\n",
+    "          <div class=\"vprism-geometry-grid\">\n",
+    "            <div class=\"vprism-geometry-cell\">\n",
+    "              <span class=\"vprism-slot-tag\">I · BOUNDED RING (", vprism_optical_margin!(), " PX MARGIN)</span>\n",
+    "              <p><strong>Constitutional Containment:</strong> Unlike an open Vitruvian span, all five outer crown and limb nodes sit at <code>R = ", vprism_orbit_r!(), "</code> inside an unbroken <code>", vprism_ring_wall!(), "</code>-unit ring wall — encoding that recursive self-improvement stays inside immutable constitutional bounds.</p>\n",
+    "            </div>\n",
+    "            <div class=\"vprism-geometry-cell\">\n",
+    "              <span class=\"vprism-slot-tag\">II · V-PRISM CONVERGENCE (KEYSTONE SIEVE)</span>\n",
+    "              <p><strong>Split-Trust Refraction:</strong> Bilateral beams from the core cortexes converge downward in a V-prism through the central <code>Rehoboam</code> keystone (<code>r = ", vprism_keystone_r!(), "</code>) before reaching the base — zero agent proposals reach production without passing bare-metal silicon and <code>Lean 4 (--trust=0)</code> verification.</p>\n",
+    "            </div>\n",
+    "            <div class=\"vprism-geometry-cell\">\n",
+    "              <span class=\"vprism-slot-tag\">III · PURE-PATH CRAFT (0 MASK · NYQUIST 16PX)</span>\n",
+    "              <p><strong>Zero-Illusion Engineering:</strong> Built from a single deterministic even-odd compound <code>&lt;path&gt;</code> with concave T-neck fillets (<code>r = ", vprism_fillet_r!(), "</code>) and synaptic node collars — paired with a dedicated Nyquist-tuned <code>16×16</code> favicon path so boundaries stay sharp from browser tabs to CNC laser engraving.</p>\n",
+    "            </div>\n",
+    "          </div>\n",
+    "        </div>\n",
+    "        <figcaption>PURE-PATH COMPOUND SVG (0 MASK · 0 STROKE · ", vprism_optical_margin!(), " PX OPTICAL MARGIN) — Each of the 8 geometric nodes maps directly to the 1 · 6 · 1 lab topology.</figcaption>\n",
     "      </figure>"
 );
 
@@ -145,12 +197,23 @@ mod tests {
     fn vprism_topology_legend_enforces_strict_bilingual_isolation() {
         let en = build_vprism_topology_legend(TopologyLang::En);
         let th = build_vprism_topology_legend(TopologyLang::Th);
+        let en_margin_hdr = format!("I · BOUNDED RING ({VPRISM_OPTICAL_MARGIN} PX MARGIN)");
+        let th_margin_hdr = format!("I · วงแหวนปิดคุมขอบเขต (ระยะห่าง {VPRISM_OPTICAL_MARGIN} PX)");
         assert!(en.contains("SOVEREIGN V-PRISM MARK"));
+        assert!(en.contains("GEOMETRIC RATIONALE // THREE STRUCTURAL INVARIANTS"));
+        assert!(en.contains(&en_margin_hdr));
+        assert!(en.contains("II · V-PRISM CONVERGENCE (KEYSTONE SIEVE)"));
+        assert!(en.contains("III · PURE-PATH CRAFT (0 MASK · NYQUIST 16PX)"));
         assert!(!en.chars().any(|c| ('\u{0E00}'..='\u{0E7F}').contains(&c)));
         assert!(th.contains("ตราสัญลักษณ์ V-PRISM"));
+        assert!(th.contains("ปรัชญาเรขาคณิต // กฎการออกแบบ 3 แกนหลัก"));
+        assert!(th.contains(&th_margin_hdr));
+        assert!(th.contains("II · คานรวมแสงรูปตัว V ผ่านแกนกลาง (SPLIT-TRUST)"));
+        assert!(th.contains("III · เส้น Compound Path เดียวจบ (ไร้ MASK/STROKE)"));
         assert!(!th.contains("SOVEREIGN V-PRISM MARK"));
         for html in [en, th] {
             assert!(html.contains(VPRISM_MASTER_PATH_D));
+            assert!(html.contains("class=\"vprism-geometry-grid\""));
             assert!(!html.contains("<mask"));
             assert!(!html.contains("<image"));
             assert!(!html.contains("style="));

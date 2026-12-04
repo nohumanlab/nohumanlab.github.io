@@ -5,7 +5,11 @@
 
 use std::error::Error;
 
-use nhl_site_gen::svg_vprism::{VPRISM_FAVICON_16_PATH_D, VPRISM_MASTER_PATH_D};
+use nhl_site_gen::svg_vprism::{
+    VPRISM_CORE_R, VPRISM_CROWN_R, VPRISM_FAVICON_16_PATH_D, VPRISM_FILLET_R, VPRISM_KEYSTONE_R,
+    VPRISM_LIMB_R_RANGE, VPRISM_MASTER_PATH_D, VPRISM_OPTICAL_MARGIN, VPRISM_ORBIT_R,
+    VPRISM_RING_WALL,
+};
 use nhl_site_gen::{read_utf8, repo_root};
 
 type TestResult = Result<(), Box<dyn Error>>;
@@ -50,5 +54,63 @@ fn test_vprism_brand_assets_match_ssot_and_forbid_raster_or_mask() -> TestResult
     let err_page = read_utf8(&root.join("404.html"))?;
     assert!(err_page.contains("class=\"brand-logo-svg\""));
     assert!(!err_page.contains("vprism-topology-card"));
+
+    let en_home = read_utf8(&root.join("index.html"))?;
+    assert!(en_home.contains("class=\"hero-topology-link\" href=\"/chronicle/#why-nohuman\""));
+    let th_home = read_utf8(&root.join("th/index.html"))?;
+    assert!(th_home.contains("class=\"hero-topology-link\" href=\"/th/chronicle/#why-nohuman\""));
+
+    let en_margin_hdr = format!("I · BOUNDED RING ({VPRISM_OPTICAL_MARGIN} PX MARGIN)");
+    let th_margin_hdr = format!("I · วงแหวนปิดคุมขอบเขต (ระยะห่าง {VPRISM_OPTICAL_MARGIN} PX)");
+    let md_margin_tok = format!("{VPRISM_OPTICAL_MARGIN} px");
+
+    let en_chr = read_utf8(&root.join("chronicle/index.html"))?;
+    assert!(en_chr.contains("class=\"vprism-geometry-grid\""));
+    assert!(en_chr.contains("GEOMETRIC RATIONALE // THREE STRUCTURAL INVARIANTS"));
+    assert!(en_chr.contains(&en_margin_hdr));
+    assert!(en_chr.contains("II · V-PRISM CONVERGENCE (KEYSTONE SIEVE)"));
+    assert!(en_chr.contains("III · PURE-PATH CRAFT (0 MASK · NYQUIST 16PX)"));
+    assert!(!en_chr.contains("style=\""));
+
+    let th_chr = read_utf8(&root.join("th/chronicle/index.html"))?;
+    assert!(th_chr.contains("class=\"vprism-geometry-grid\""));
+    assert!(th_chr.contains("ปรัชญาเรขาคณิต // กฎการออกแบบ 3 แกนหลัก"));
+    assert!(th_chr.contains(&th_margin_hdr));
+    assert!(th_chr.contains("II · คานรวมแสงรูปตัว V ผ่านแกนกลาง (SPLIT-TRUST)"));
+    assert!(th_chr.contains("III · เส้น Compound Path เดียวจบ (ไร้ MASK/STROKE)"));
+    assert!(!th_chr.contains("style=\""));
+
+    for rel_md in ["llms.txt", "llms-full.txt", "chronicle/index.md", "th/chronicle/index.md"] {
+        let md = read_utf8(&root.join(rel_md))?;
+        assert!(md.contains("V-Prism"), "Missing V-Prism rationale in {rel_md}");
+        assert!(
+            md.contains(&md_margin_tok),
+            "Missing {md_margin_tok} margin invariant in {rel_md}"
+        );
+        assert!(md.contains("Nyquist"), "Missing Nyquist 16x16 invariant in {rel_md}");
+    }
+
+    let ssot_numerics = [
+        VPRISM_CROWN_R,
+        VPRISM_CORE_R,
+        VPRISM_LIMB_R_RANGE,
+        VPRISM_KEYSTONE_R,
+        VPRISM_ORBIT_R,
+        VPRISM_RING_WALL,
+        VPRISM_OPTICAL_MARGIN,
+        VPRISM_FILLET_R,
+    ];
+    let en_chr_md = read_utf8(&root.join("chronicle/index.md"))?;
+    let th_chr_md = read_utf8(&root.join("th/chronicle/index.md"))?;
+    for (doc_name, doc) in [
+        ("chronicle/index.html", &en_chr),
+        ("th/chronicle/index.html", &th_chr),
+        ("chronicle/index.md", &en_chr_md),
+        ("th/chronicle/index.md", &th_chr_md),
+    ] {
+        for num in ssot_numerics {
+            assert!(doc.contains(num), "Missing SSOT geometry numeric {num} in {doc_name}");
+        }
+    }
     Ok(())
 }

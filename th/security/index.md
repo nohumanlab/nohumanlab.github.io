@@ -1,10 +1,10 @@
 # มาตรฐานความปลอดภัย การตรวจสอบซ้ำ และการพิสูจน์ผล | NoHuman Lab
 
-<!-- Canonical: https://nohumanlab.com/th/security/ | Language: th | Updated: 2026-12-04 -->
+<!-- Canonical: https://nohumanlab.com/th/security/ | Language: th | Updated: 2026-12-05 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/th/security/
 - **Alternate Language:** https://nohumanlab.com/security/
-- **Updated:** 2026-12-04
+- **Updated:** 2026-12-05
 
 1. **Reproducible Artifacts:** ลงรหัส `MANIFEST.sha256` (https://nohumanlab.com/MANIFEST.sha256) ควบคู่ชุดทดสอบ Rust ล้วนแบบออฟไลน์ (< 1 วินาที, ไม่พึ่ง GPU, `#![forbid(unsafe_code)]`).
 2. **Hardware-Signed Releases:** สแกนป้องกันข้อมูลรั่วและ BiDi Trojan-Source (CVE-2021-42574) อัตโนมัติ พร้อมอนุมัติแบบออฟไลน์ด้วย Ed25519.

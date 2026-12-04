@@ -44,7 +44,7 @@ pub const LAB_TOPOLOGY_SHORT_TH: &str =
 pub const FOOTER_TAGLINE: &str =
     "· Bangkok, TH · 1 Human · 6 Agents · 1 Reality Engine · Rust + WASM · SHA-256 Sealed";
 
-pub const SITE_LASTMOD_DATE: &str = "2026-12-04";
+pub const SITE_LASTMOD_DATE: &str = "2026-12-05";
 pub const CHRONICLE_PUBLISHED_DATE: &str = "2026-11-25";
 
 pub const ENTITY_ALTERNATE_NAMES: [&str; 2] = ["nohumanlab", "nohumanlab.com"];
