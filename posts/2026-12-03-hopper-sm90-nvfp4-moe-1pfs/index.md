@@ -135,3 +135,20 @@ Every figure, FLOPs formula, E4M3FN codebook simulation, `ptxas` zero-spill pars
 ---
 
 *Built at **NoHuman Lab** — Independent Systems, GPU Kernel & Formal Verification Research. Audit the Tier-1 suite at [github.com/nohumanlab/hopper-nvfp4-moe-bench](https://github.com/nohumanlab/hopper-nvfp4-moe-bench), read [Dossier #01 ($0.14 H100 → H200 Trap)](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/), or browse [All Research Dossiers](https://nohumanlab.com/posts/). We do not predict the future. We author it.*
+
+## How to Cite (NHL-TR-2026-02)
+
+```bibtex
+@techreport{nohumanlab2026hopper_nvfp4_moe,
+  author      = {{NoHuman Lab}},
+  title       = {{Breaking 1.01 PF/s on Hopper SM90 NVFP4 MoE --- and Fixing E4M3FN Massive-Activation Crushing}},
+  institution = {{NoHuman Lab}},
+  address     = {Bangkok, Thailand},
+  type        = {Research Dossier},
+  number      = {NHL-TR-2026-02},
+  year        = {2026},
+  month       = dec,
+  language    = {en},
+  url         = {https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/}
+}
+```

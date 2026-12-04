@@ -46,4 +46,11 @@
 - **Horizon II — The Bison (`VERIFIED + LAB R&D`):** Offline Simulated Pre-Flight Worlds running 500-trial pre-mortems and 365-day time-dilation chaos, paired with Lab R&D 3D Pareto physics twins.
 - **Horizon III — The Eagle (`VERIFIED TODAY`):** 360-article SHA-256-compiled constitutional guardrails, offline Ed25519 human sign-off for high-risk gates, and Pure-Rust Lean 4 (`--trust=0`) proof cartridges.
 - **Horizon IV — The Fly (`R&D + COVENANT`):** Network-isolated flat specialist guilds (max spawn depth 1), causal drift dissection [Lab R&D], and zero false-green accountability.
-- **Horizon V — Unwritten (`NORMATIVE COVENANT`):** Inverting the Fidelity Test from repeating the past 100% identically to authoring a measurably safer path on the next loop. Contact: hello@nohumanlab.com.
+- **Horizon V — Unwritten (`NORMATIVE COVENANT`):** Inverting the Fidelity Test from repeating the past 100% identically to authoring a measurably safer path on the next loop.
+
+## 06 · Research Collaboration Scope (`#collaborate`)
+
+- **Joint Silicon & Formal-Proof Benchmarks (01 // BENCHMARKS):** Shared bare-metal Hopper/Blackwell kernel suites and Lean 4 (--trust=0) verification tasks published with reproducible SHA-256 receipts.
+- **Compute & Bare-Metal Hardware Grants (02 // COMPUTE):** Direct H100/H200/SM100 silicon allocation or dedicated CPU verification compute backing public empirical dossiers and upstream SGLang kernels.
+- **External Red-Team & Verifier Audits (03 // RED-TEAM):** Adversarial stress-testing of split-trust evaluators, Pure-Rust verification cartridges, and soundness boundaries — responsible disclosure welcome.
+- **Lab Boundary (`1 · 6 · 1`):** Intentional 1 · 6 · 1 compact lab topology — no headcount hiring or bespoke agency consulting. Research contact: `hello@nohumanlab.com` · Security (RFC 9116): `security@nohumanlab.com`.

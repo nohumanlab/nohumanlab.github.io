@@ -467,12 +467,18 @@
 
     document.querySelectorAll('[data-copy]').forEach(function(btn){
       btn.addEventListener('click', function(){
-        var code = btn.parentElement.querySelector('code');
-        if (code && navigator.clipboard) {
-          navigator.clipboard.writeText(code.innerText);
-          var prev = btn.textContent;
-          btn.textContent = 'COPIED';
-          setTimeout(function(){ btn.textContent = prev; }, 1400);
+        var scope = (btn.closest && btn.closest('.cite-block, .code-block')) || btn.parentElement;
+        var code = scope ? scope.querySelector('code') : null;
+        if (code && navigator.clipboard && navigator.clipboard.writeText) {
+          var prev = btn.getAttribute('data-copy-label') || btn.textContent;
+          btn.setAttribute('data-copy-label', prev);
+          var done = function(){
+            btn.textContent = 'COPIED';
+            if (btn._nhlCopyTimer) clearTimeout(btn._nhlCopyTimer);
+            btn._nhlCopyTimer = setTimeout(function(){ btn.textContent = prev; btn._nhlCopyTimer = 0; }, 1400);
+          };
+          var p = navigator.clipboard.writeText(code.innerText);
+          if (p && p.then) { p.then(done, function(){}); } else { done(); }
         }
       });
     });

@@ -2,7 +2,8 @@
 //! Thai home page markup with Strict Zero-Inline CSP, orphan-free Thai phrasing, and zero-CLS dimensions.
 
 use crate::pages_home::{
-    build_audit_receipt, build_bif_hud_html, build_rsi_trajectory_table, INVERSION_TWIN_HTML,
+    build_audit_receipt, build_bif_hud_html, build_collab_scope_section,
+    build_rsi_trajectory_table, INVERSION_TWIN_HTML,
 };
 use crate::pages_horizons::build_horizons_section;
 use crate::posts_catalog::{build_home_dossier_strip, POST_02_TH_PATH};
@@ -28,6 +29,7 @@ pub(crate) fn build_home_th_main() -> String {
     let bif_hud_html = build_bif_hud_html(&BIF_TH);
     let rsi_trajectory_table = build_rsi_trajectory_table("th");
     let dossier_strip = build_home_dossier_strip("th");
+    let collab_scope = build_collab_scope_section("th");
 
     format!(
         r##"  <main id="main-content" class="page-shell">
@@ -260,6 +262,8 @@ pub(crate) fn build_home_th_main() -> String {
     </section>
 
 {horizons_html}
+
+{collab_scope}
 
     <section class="sovereign-epigraph" aria-label="ปรัชญาประจำแล็บ">
       <div class="epigraph-kicker" data-reveal>NoHuman Lab · Sovereign Creed</div>

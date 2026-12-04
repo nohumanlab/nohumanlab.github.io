@@ -577,5 +577,11 @@ fn test_dossier_03_investor_safe_zero_internal_or_db_leak() -> TestResult {
             "Internal DB extension leaked inside public artifact {rel}"
         );
     }
+    // Verify Google Scholar citation tags + Collaboration Scope exist on canonical entrypoints.
+    let d3 = read_utf8(&root.join("posts/2026-12-03-lean4-trust-zero-7-stage-verifier/index.html"))?;
+    assert!(d3.contains("name=\"citation_technical_report_number\" content=\"NHL-TR-2026-03\""));
+    assert!(d3.contains("@techreport{nohumanlab2026lean4_trust_zero,"));
+    let home = read_utf8(&root.join("index.html"))?;
+    assert!(home.contains("id=\"collaborate\"") && !home.contains("name=\"citation_title\""));
     Ok(())
 }

@@ -46,6 +46,44 @@ pub const LAB_TOPOLOGY_SHORT_TH: &str =
 pub const FOOTER_TAGLINE: &str =
     "· Bangkok, TH · 1 Human · 6 Agents · 1 Reality Engine · Rust + WASM · SHA-256 Sealed";
 
+#[derive(Clone, Copy)]
+pub struct CollabTrack {
+    pub tag: &'static str,
+    pub title_en: &'static str,
+    pub body_en: &'static str,
+    pub title_th: &'static str,
+    pub body_th: &'static str,
+}
+
+pub const COLLAB_TRACKS: [CollabTrack; 3] = [
+    CollabTrack {
+        tag: "01 // BENCHMARKS",
+        title_en: "Joint Silicon & Formal-Proof Benchmarks",
+        body_en: "Shared bare-metal Hopper/Blackwell kernel suites and Lean 4 (--trust=0) verification tasks published with reproducible SHA-256 receipts.",
+        title_th: "โจทย์วัดผลซิลิคอนและการพิสูจน์สมการร่วมกัน",
+        body_th: "พัฒนาชุดทดสอบเคอร์เนล GPU (Hopper/Blackwell) หรือด่านตรวจ Lean 4 (--trust=0) ร่วมกันพร้อมเผยแพร่หลักฐานวัดผลและรหัส SHA-256 ที่ตรวจซ้ำได้",
+    },
+    CollabTrack {
+        tag: "02 // COMPUTE",
+        title_en: "Compute & Bare-Metal Hardware Grants",
+        body_en: "Direct H100/H200/SM100 silicon allocation or dedicated CPU verification compute backing public empirical dossiers and upstream SGLang kernels.",
+        title_th: "สนับสนุนฮาร์ดแวร์และชั่วโมงคำนวณวิจัย",
+        body_th: "ทุนจัดสรรเครื่อง H100/H200/SM100 หรือคลัสเตอร์ CPU สำหรับงานพิสูจน์คณิตศาสตร์ เพื่อรองรับแฟ้มวิจัยเปิดสาธารณะและเคอร์เนลสาย Upstream SGLang",
+    },
+    CollabTrack {
+        tag: "03 // RED-TEAM",
+        title_en: "External Red-Team & Verifier Audits",
+        body_en: "Adversarial stress-testing of split-trust evaluators, Pure-Rust verification cartridges, and soundness boundaries — responsible disclosure welcome.",
+        title_th: "ทดสอบเจาะด่านตรวจและประเมินสถาปัตยกรรม",
+        body_th: "ร่วมทดสอบเชิงรุก (Red-Team) เพื่อค้นหาช่องโหว่ในตัวตรวจแยกอำนาจ ตลับ Pure-Rust และกรอบความปลอดภัย พร้อมเปิดรับการแจ้งช่องโหว่อย่างรับผิดชอบ",
+    },
+];
+
+pub const COLLAB_BOUNDARY_EN: &str =
+    "Intentional 1 · 6 · 1 compact lab topology — no headcount hiring or bespoke agency consulting.";
+pub const COLLAB_BOUNDARY_TH: &str =
+    "คงขนาดโครงสร้างแล็บ 1 · 6 · 1 ตามเจตจำนง — ไม่เปิดรับสมัครบุคลากรเพิ่มและไม่รับงานที่ปรึกษาพัฒนาซอฟต์แวร์ทั่วไป";
+
 pub const SITE_LASTMOD_DATE: &str = "2026-12-05";
 pub const CHRONICLE_PUBLISHED_DATE: &str = "2026-11-25";
 

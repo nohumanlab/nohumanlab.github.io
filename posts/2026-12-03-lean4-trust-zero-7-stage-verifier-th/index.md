@@ -128,3 +128,20 @@ Formal Verification ไม่ใช่เวทมนตร์ แต่คื�
 ---
 
 *วิจัยและพัฒนาโดย **NoHuman Lab** — แล็บอิสระด้านวิศวกรรมระบบ AI, GPU Kernel และ Formal Verification · อ่านต่อ [แฟ้มวิจัย #02 (ทะลุ 1.01 PF/s Hopper SM90 NVFP4 MoE)](https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/), [แฟ้มพิสูจน์ผล #01 (กับดัก H100 → H200 งบ $0.14)](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/), หรือดู [คลังแฟ้มวิจัยทั้งหมด](https://nohumanlab.com/th/posts/) · เราไม่ได้ทำนายอนาคต แต่เราเป็นผู้เขียนมันขึ้นมา*
+
+## วิธีอ้างอิงเอกสารวิจัย (NHL-TR-2026-03)
+
+```bibtex
+@techreport{nohumanlab2026lean4_trust_zero_th,
+  author      = {{NoHuman Lab}},
+  title       = {{หยุด AI โกงบทพิสูจน์: ผ่าตัวตรวจ Pure-Rust Lean 4 (--trust=0) แบบ Fail-Closed 7 ด่าน}},
+  institution = {{NoHuman Lab}},
+  address     = {Bangkok, Thailand},
+  type        = {Research Dossier},
+  number      = {NHL-TR-2026-03},
+  year        = {2026},
+  month       = dec,
+  language    = {th},
+  url         = {https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/}
+}
+```

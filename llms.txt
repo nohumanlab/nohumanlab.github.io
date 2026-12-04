@@ -43,6 +43,13 @@
 - [จุดกำเนิดและสถาปัตยกรรม (Origin Chronicle TH)](https://nohumanlab.com/th/chronicle/index.md) ([HTML](https://nohumanlab.com/th/chronicle/)): บันทึก 5 องก์พร้อมป้ายแยกสถานะความจริง 3 ระดับ.
 - [มาตรฐานความปลอดภัยและการพิสูจน์ผล (TH)](https://nohumanlab.com/th/security/index.md) ([HTML](https://nohumanlab.com/th/security/)): การตรวจสอบ SHA-256, Strict CSP และ RFC 9116.
 
+## Research Collaboration Scope (`#collaborate`)
+
+- **Joint Silicon & Formal-Proof Benchmarks (01 // BENCHMARKS):** Shared bare-metal Hopper/Blackwell kernel suites and Lean 4 (--trust=0) verification tasks published with reproducible SHA-256 receipts.
+- **Compute & Bare-Metal Hardware Grants (02 // COMPUTE):** Direct H100/H200/SM100 silicon allocation or dedicated CPU verification compute backing public empirical dossiers and upstream SGLang kernels.
+- **External Red-Team & Verifier Audits (03 // RED-TEAM):** Adversarial stress-testing of split-trust evaluators, Pure-Rust verification cartridges, and soundness boundaries — responsible disclosure welcome.
+- **Lab Boundary (`1 · 6 · 1`):** Intentional 1 · 6 · 1 compact lab topology — no headcount hiring or bespoke agency consulting. Research contact: `hello@nohumanlab.com` · Security (RFC 9116): `security@nohumanlab.com`.
+
 ## Machine-Readable & Identity Links
 
 - Full Corpus (Single-Fetch Markdown): https://nohumanlab.com/llms-full.txt

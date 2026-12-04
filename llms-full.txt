@@ -43,6 +43,13 @@
 - [จุดกำเนิดและสถาปัตยกรรม (Origin Chronicle TH)](https://nohumanlab.com/th/chronicle/index.md) ([HTML](https://nohumanlab.com/th/chronicle/)): บันทึก 5 องก์พร้อมป้ายแยกสถานะความจริง 3 ระดับ.
 - [มาตรฐานความปลอดภัยและการพิสูจน์ผล (TH)](https://nohumanlab.com/th/security/index.md) ([HTML](https://nohumanlab.com/th/security/)): การตรวจสอบ SHA-256, Strict CSP และ RFC 9116.
 
+## Research Collaboration Scope (`#collaborate`)
+
+- **Joint Silicon & Formal-Proof Benchmarks (01 // BENCHMARKS):** Shared bare-metal Hopper/Blackwell kernel suites and Lean 4 (--trust=0) verification tasks published with reproducible SHA-256 receipts.
+- **Compute & Bare-Metal Hardware Grants (02 // COMPUTE):** Direct H100/H200/SM100 silicon allocation or dedicated CPU verification compute backing public empirical dossiers and upstream SGLang kernels.
+- **External Red-Team & Verifier Audits (03 // RED-TEAM):** Adversarial stress-testing of split-trust evaluators, Pure-Rust verification cartridges, and soundness boundaries — responsible disclosure welcome.
+- **Lab Boundary (`1 · 6 · 1`):** Intentional 1 · 6 · 1 compact lab topology — no headcount hiring or bespoke agency consulting. Research contact: `hello@nohumanlab.com` · Security (RFC 9116): `security@nohumanlab.com`.
+
 ## Machine-Readable & Identity Links
 
 - Full Corpus (Single-Fetch Markdown): https://nohumanlab.com/llms-full.txt
@@ -112,7 +119,14 @@ SOURCE: https://nohumanlab.com/ (en)
 - **Horizon II — The Bison (`VERIFIED + LAB R&D`):** Offline Simulated Pre-Flight Worlds running 500-trial pre-mortems and 365-day time-dilation chaos, paired with Lab R&D 3D Pareto physics twins.
 - **Horizon III — The Eagle (`VERIFIED TODAY`):** 360-article SHA-256-compiled constitutional guardrails, offline Ed25519 human sign-off for high-risk gates, and Pure-Rust Lean 4 (`--trust=0`) proof cartridges.
 - **Horizon IV — The Fly (`R&D + COVENANT`):** Network-isolated flat specialist guilds (max spawn depth 1), causal drift dissection [Lab R&D], and zero false-green accountability.
-- **Horizon V — Unwritten (`NORMATIVE COVENANT`):** Inverting the Fidelity Test from repeating the past 100% identically to authoring a measurably safer path on the next loop. Contact: hello@nohumanlab.com.
+- **Horizon V — Unwritten (`NORMATIVE COVENANT`):** Inverting the Fidelity Test from repeating the past 100% identically to authoring a measurably safer path on the next loop.
+
+## 06 · Research Collaboration Scope (`#collaborate`)
+
+- **Joint Silicon & Formal-Proof Benchmarks (01 // BENCHMARKS):** Shared bare-metal Hopper/Blackwell kernel suites and Lean 4 (--trust=0) verification tasks published with reproducible SHA-256 receipts.
+- **Compute & Bare-Metal Hardware Grants (02 // COMPUTE):** Direct H100/H200/SM100 silicon allocation or dedicated CPU verification compute backing public empirical dossiers and upstream SGLang kernels.
+- **External Red-Team & Verifier Audits (03 // RED-TEAM):** Adversarial stress-testing of split-trust evaluators, Pure-Rust verification cartridges, and soundness boundaries — responsible disclosure welcome.
+- **Lab Boundary (`1 · 6 · 1`):** Intentional 1 · 6 · 1 compact lab topology — no headcount hiring or bespoke agency consulting. Research contact: `hello@nohumanlab.com` · Security (RFC 9116): `security@nohumanlab.com`.
 
 ================================================================================
 SOURCE: https://nohumanlab.com/th/ (th)
@@ -154,7 +168,14 @@ SOURCE: https://nohumanlab.com/th/ (th)
 - **บทที่ II — ไบซัน (`VERIFIED + LAB R&D`):** โลกจำลองออฟไลน์รัน Pre-Mortem 500 รอบและเร่งเวลา 365 วัน ควบคู่แบบจำลองฟิสิกส์จำเพาะและเส้นขอบ 3D Pareto
 - **บทที่ III — นกอินทรี (`VERIFIED TODAY`):** รัฐธรรมนูญ 360 มาตราคอมไพล์ผูก SHA-256 ล็อกโซนเสี่ยงด้วยลายเซ็นออฟไลน์ Ed25519 และตัวตรวจ Lean 4 (`--trust=0`)
 - **บทที่ IV — แมลงวัน (`R&D + COVENANT`):** กิลด์แนวราบความลึก 1 ชั้นในแซนด์บ็อกซ์ไร้เครือข่าย การผ่าตัดโค้ดแฝง [Lab R&D] และกฎ Zero False-Green
-- **บทที่ V — บทที่ยังไม่ถูกเขียน (`NORMATIVE COVENANT`):** พลิก Fidelity Test จากการลอกซ้ำอดีต 100% เป็นการเขียนเส้นทางที่ปลอดภัยและรับผิดชอบกว่าเดิม ติดต่อวิจัย: hello@nohumanlab.com
+- **บทที่ V — บทที่ยังไม่ถูกเขียน (`NORMATIVE COVENANT`):** พลิก Fidelity Test จากการลอกซ้ำอดีต 100% เป็นการเขียนเส้นทางที่ปลอดภัยและรับผิดชอบกว่าเดิม
+
+## 04 · ขอบเขตความร่วมมือวิจัย (`#collaborate`)
+
+- **โจทย์วัดผลซิลิคอนและการพิสูจน์สมการร่วมกัน (01 // BENCHMARKS):** พัฒนาชุดทดสอบเคอร์เนล GPU (Hopper/Blackwell) หรือด่านตรวจ Lean 4 (--trust=0) ร่วมกันพร้อมเผยแพร่หลักฐานวัดผลและรหัส SHA-256 ที่ตรวจซ้ำได้
+- **สนับสนุนฮาร์ดแวร์และชั่วโมงคำนวณวิจัย (02 // COMPUTE):** ทุนจัดสรรเครื่อง H100/H200/SM100 หรือคลัสเตอร์ CPU สำหรับงานพิสูจน์คณิตศาสตร์ เพื่อรองรับแฟ้มวิจัยเปิดสาธารณะและเคอร์เนลสาย Upstream SGLang
+- **ทดสอบเจาะด่านตรวจและประเมินสถาปัตยกรรม (03 // RED-TEAM):** ร่วมทดสอบเชิงรุก (Red-Team) เพื่อค้นหาช่องโหว่ในตัวตรวจแยกอำนาจ ตลับ Pure-Rust และกรอบความปลอดภัย พร้อมเปิดรับการแจ้งช่องโหว่อย่างรับผิดชอบ
+- **ขอบเขตแล็บ (`1 · 6 · 1`):** คงขนาดโครงสร้างแล็บ 1 · 6 · 1 ตามเจตจำนง — ไม่เปิดรับสมัครบุคลากรเพิ่มและไม่รับงานที่ปรึกษาพัฒนาซอฟต์แวร์ทั่วไป ติดต่อวิจัย: `hello@nohumanlab.com` · แจ้งช่องโหว่ (RFC 9116): `security@nohumanlab.com`.
 
 ================================================================================
 SOURCE: https://nohumanlab.com/posts/ (en)
@@ -507,6 +528,23 @@ Formal verification is not magic—it is a disciplined, multi-stage engineering 
 
 *Built at **NoHuman Lab** — Independent Systems, GPU Kernel & Formal Verification Research. Read [Dossier #02 (1.01 PF/s Hopper SM90 NVFP4 MoE)](https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/), [Dossier #01 ($0.14 H100 → H200 Trap)](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/), or browse [All Research Dossiers](https://nohumanlab.com/posts/). We do not predict the future. We author it.*
 
+## How to Cite (NHL-TR-2026-03)
+
+```bibtex
+@techreport{nohumanlab2026lean4_trust_zero,
+  author      = {{NoHuman Lab}},
+  title       = {{Stopping Lean 4 Proof Hacking: Inside Our 7-Stage Pure-Rust --trust=0 Verifier}},
+  institution = {{NoHuman Lab}},
+  address     = {Bangkok, Thailand},
+  type        = {Research Dossier},
+  number      = {NHL-TR-2026-03},
+  year        = {2026},
+  month       = dec,
+  language    = {en},
+  url         = {https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/}
+}
+```
+
 ================================================================================
 SOURCE: https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/ (th)
 ================================================================================
@@ -641,6 +679,23 @@ Formal Verification ไม่ใช่เวทมนตร์ แต่คื�
 ---
 
 *วิจัยและพัฒนาโดย **NoHuman Lab** — แล็บอิสระด้านวิศวกรรมระบบ AI, GPU Kernel และ Formal Verification · อ่านต่อ [แฟ้มวิจัย #02 (ทะลุ 1.01 PF/s Hopper SM90 NVFP4 MoE)](https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/), [แฟ้มพิสูจน์ผล #01 (กับดัก H100 → H200 งบ $0.14)](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/), หรือดู [คลังแฟ้มวิจัยทั้งหมด](https://nohumanlab.com/th/posts/) · เราไม่ได้ทำนายอนาคต แต่เราเป็นผู้เขียนมันขึ้นมา*
+
+## วิธีอ้างอิงเอกสารวิจัย (NHL-TR-2026-03)
+
+```bibtex
+@techreport{nohumanlab2026lean4_trust_zero_th,
+  author      = {{NoHuman Lab}},
+  title       = {{หยุด AI โกงบทพิสูจน์: ผ่าตัวตรวจ Pure-Rust Lean 4 (--trust=0) แบบ Fail-Closed 7 ด่าน}},
+  institution = {{NoHuman Lab}},
+  address     = {Bangkok, Thailand},
+  type        = {Research Dossier},
+  number      = {NHL-TR-2026-03},
+  year        = {2026},
+  month       = dec,
+  language    = {th},
+  url         = {https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/}
+}
+```
 
 ================================================================================
 SOURCE: https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/ (en)
@@ -784,6 +839,23 @@ Every figure, FLOPs formula, E4M3FN codebook simulation, `ptxas` zero-spill pars
 
 *Built at **NoHuman Lab** — Independent Systems, GPU Kernel & Formal Verification Research. Audit the Tier-1 suite at [github.com/nohumanlab/hopper-nvfp4-moe-bench](https://github.com/nohumanlab/hopper-nvfp4-moe-bench), read [Dossier #01 ($0.14 H100 → H200 Trap)](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/), or browse [All Research Dossiers](https://nohumanlab.com/posts/). We do not predict the future. We author it.*
 
+## How to Cite (NHL-TR-2026-02)
+
+```bibtex
+@techreport{nohumanlab2026hopper_nvfp4_moe,
+  author      = {{NoHuman Lab}},
+  title       = {{Breaking 1.01 PF/s on Hopper SM90 NVFP4 MoE --- and Fixing E4M3FN Massive-Activation Crushing}},
+  institution = {{NoHuman Lab}},
+  address     = {Bangkok, Thailand},
+  type        = {Research Dossier},
+  number      = {NHL-TR-2026-02},
+  year        = {2026},
+  month       = dec,
+  language    = {en},
+  url         = {https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/}
+}
+```
+
 ================================================================================
 SOURCE: https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/ (th)
 ================================================================================
@@ -925,6 +997,23 @@ min_subnormal_step = pertok_scale * (2**-9) # 0.035714 (~0.71 * std!)
 ---
 
 *วิจัยและพัฒนาโดย **NoHuman Lab** — แล็บอิสระด้านวิศวกรรมระบบ AI, GPU Kernel และ Formal Verification · ตรวจชุดพิสูจน์ Tier-1 ได้ที่ [github.com/nohumanlab/hopper-nvfp4-moe-bench](https://github.com/nohumanlab/hopper-nvfp4-moe-bench) · อ่านต่อ [แฟ้มพิสูจน์ผล #01 (กับดัก H100 → H200 งบ $0.14)](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/) หรือดู [คลังแฟ้มวิจัยทั้งหมด](https://nohumanlab.com/th/posts/) · เราไม่ได้ทำนายอนาคต แต่เราเป็นผู้เขียนมันขึ้นมา*
+
+## วิธีอ้างอิงเอกสารวิจัย (NHL-TR-2026-02)
+
+```bibtex
+@techreport{nohumanlab2026hopper_nvfp4_moe_th,
+  author      = {{NoHuman Lab}},
+  title       = {{ทะลุ 1.01 PF/s บน Hopper SM90 NVFP4 MoE --- ถอดรหัสฟิสิกส์ E4M3FN Subnormal Crushing บน H200}},
+  institution = {{NoHuman Lab}},
+  address     = {Bangkok, Thailand},
+  type        = {Research Dossier},
+  number      = {NHL-TR-2026-02},
+  year        = {2026},
+  month       = dec,
+  language    = {th},
+  url         = {https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/}
+}
+```
 
 ================================================================================
 SOURCE: https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/ (en)
@@ -1093,6 +1182,23 @@ Because our architecture separates the **domain-agnostic RSI substrate** (Split-
 
 *Built at **NoHuman Lab** — Independent Systems, GPU Kernel & Formal Verification Research. We do not predict the future. We author it.*
 
+## How to Cite (NHL-TR-2026-01)
+
+```bibtex
+@techreport{nohumanlab2026bounded_rsi_h200,
+  author      = {{NoHuman Lab}},
+  title       = {{How Our Outcome Gate Caught a +28\% H100 to -12.5\% H200 Trap for \$0.14}},
+  institution = {{NoHuman Lab}},
+  address     = {Bangkok, Thailand},
+  type        = {Research Dossier},
+  number      = {NHL-TR-2026-01},
+  year        = {2026},
+  month       = nov,
+  language    = {en},
+  url         = {https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/}
+}
+```
+
 ================================================================================
 SOURCE: https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/ (th)
 ================================================================================
@@ -1259,3 +1365,20 @@ if (
 ---
 
 *พัฒนาโดย **NoHuman Lab** — ห้องปฏิบัติการวิจัยอิสระด้านระบบประมวลผลสมรรถนะสูง GPU Kernel และ Formal Verification ("We do not predict the future. We author it.")*
+
+## วิธีอ้างอิงเอกสารวิจัย (NHL-TR-2026-01)
+
+```bibtex
+@techreport{nohumanlab2026bounded_rsi_h200_th,
+  author      = {{NoHuman Lab}},
+  title       = {{เบื้องหลังด่านบังคับผลลัพธ์สกัดแพตช์ +28\% H100 ที่พัง -12.5\% บน H200 (\$0.14)}},
+  institution = {{NoHuman Lab}},
+  address     = {Bangkok, Thailand},
+  type        = {Research Dossier},
+  number      = {NHL-TR-2026-01},
+  year        = {2026},
+  month       = nov,
+  language    = {th},
+  url         = {https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/}
+}
+```

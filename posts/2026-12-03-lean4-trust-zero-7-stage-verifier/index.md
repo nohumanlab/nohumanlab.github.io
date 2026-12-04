@@ -128,3 +128,20 @@ Formal verification is not magic—it is a disciplined, multi-stage engineering 
 ---
 
 *Built at **NoHuman Lab** — Independent Systems, GPU Kernel & Formal Verification Research. Read [Dossier #02 (1.01 PF/s Hopper SM90 NVFP4 MoE)](https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/), [Dossier #01 ($0.14 H100 → H200 Trap)](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/), or browse [All Research Dossiers](https://nohumanlab.com/posts/). We do not predict the future. We author it.*
+
+## How to Cite (NHL-TR-2026-03)
+
+```bibtex
+@techreport{nohumanlab2026lean4_trust_zero,
+  author      = {{NoHuman Lab}},
+  title       = {{Stopping Lean 4 Proof Hacking: Inside Our 7-Stage Pure-Rust --trust=0 Verifier}},
+  institution = {{NoHuman Lab}},
+  address     = {Bangkok, Thailand},
+  type        = {Research Dossier},
+  number      = {NHL-TR-2026-03},
+  year        = {2026},
+  month       = dec,
+  language    = {en},
+  url         = {https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/}
+}
+```

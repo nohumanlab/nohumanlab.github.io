@@ -135,3 +135,20 @@ min_subnormal_step = pertok_scale * (2**-9) # 0.035714 (~0.71 * std!)
 ---
 
 *วิจัยและพัฒนาโดย **NoHuman Lab** — แล็บอิสระด้านวิศวกรรมระบบ AI, GPU Kernel และ Formal Verification · ตรวจชุดพิสูจน์ Tier-1 ได้ที่ [github.com/nohumanlab/hopper-nvfp4-moe-bench](https://github.com/nohumanlab/hopper-nvfp4-moe-bench) · อ่านต่อ [แฟ้มพิสูจน์ผล #01 (กับดัก H100 → H200 งบ $0.14)](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/) หรือดู [คลังแฟ้มวิจัยทั้งหมด](https://nohumanlab.com/th/posts/) · เราไม่ได้ทำนายอนาคต แต่เราเป็นผู้เขียนมันขึ้นมา*
+
+## วิธีอ้างอิงเอกสารวิจัย (NHL-TR-2026-02)
+
+```bibtex
+@techreport{nohumanlab2026hopper_nvfp4_moe_th,
+  author      = {{NoHuman Lab}},
+  title       = {{ทะลุ 1.01 PF/s บน Hopper SM90 NVFP4 MoE --- ถอดรหัสฟิสิกส์ E4M3FN Subnormal Crushing บน H200}},
+  institution = {{NoHuman Lab}},
+  address     = {Bangkok, Thailand},
+  type        = {Research Dossier},
+  number      = {NHL-TR-2026-02},
+  year        = {2026},
+  month       = dec,
+  language    = {th},
+  url         = {https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/}
+}
+```
