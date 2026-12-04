@@ -19,6 +19,11 @@ Browse the complete bilingual archive at **[nohumanlab.com/posts/](https://nohum
 | **`#2026-02`** | **`1.01 PF/s` Hopper SM90 NVFP4 MoE & E4M3FN Sink Physics** (`1,009.9 TF` · `3.95×` Marlin · `0/45` Spills) | [Read EN](https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/) | [อ่าน TH](https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/) | [index.md](https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/index.md) |
 | **`#2026-01`** | **Catching a `+28%` H100 → `-12.5%` H200 Trap for `$0.14`** (`-39.0%` Scratch VRAM · Clean-Room Gate) | [Read EN](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/) | [อ่าน TH](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/) | [index.md](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/index.md) |
 
+## Public Artifacts & Upstream Kernel PRs
+
+- **Tier-1 Benchmark & RFC 8032 Ed25519 Receipt Verifier:** [github.com/nohumanlab/hopper-nvfp4-moe-bench](https://github.com/nohumanlab/hopper-nvfp4-moe-bench) (`1.01 PF/s` Hopper SM90 NVFP4 MoE · `0/45` PTXAS spills · `<=1.25%` cross-corpus PPL gate).
+- **Upstream SGLang MoE Kernel PR (Open):** [sgl-project/sglang#55424](https://github.com/sgl-project/sglang/pull/55424) — Warp-aggregated `moe_align` (`-47.55%` latency) & filtered persistent `silu_and_mul` (`-46.66%` latency, `max_err = 0.0` on `1× NVIDIA H200 SXM`).
+
 ## Build & Verify (Zero GPU / Offline)
 
 ```bash

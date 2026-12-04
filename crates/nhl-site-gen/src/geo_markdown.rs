@@ -13,7 +13,7 @@ use crate::ssot::{
     LAB_TOPOLOGY_SHORT_EN, LAB_TOPOLOGY_SHORT_TH, LINKEDIN_COMPANY_URL, POST_PUBLISHED_DATE,
     ROUTE_CHRONICLE_EN, ROUTE_CHRONICLE_TH, ROUTE_HOME_EN, ROUTE_HOME_TH, ROUTE_SECURITY_EN,
     ROUTE_SECURITY_TH, RSI_GEN0_PERF, RSI_GEN1_GATE, RSI_GEN2_PERF, RSI_GEN3_PERF, RSI_GEN4_PERF,
-    SECURITY_EMAIL, SITE_LASTMOD_DATE, SITE_NAME, SITE_ROUTES,
+    SECURITY_EMAIL, SGLANG_PR_55424_URL, SITE_LASTMOD_DATE, SITE_NAME, SITE_ROUTES,
 };
 use crate::svg_vprism::{
     VPRISM_CORE_R, VPRISM_CROWN_R, VPRISM_FILLET_R, VPRISM_KEYSTONE_R, VPRISM_LIMB_R_RANGE,
@@ -76,7 +76,7 @@ pub fn build_llms_txt() -> String {
          \x20 - Gen 2: `{RSI_GEN2_PERF}` (+0.030% Qwen3 PPL delta, 0/45 spills)\n\
          \x20 - Gen 3: `{RSI_GEN3_PERF}` (0/45 spills, gate flagged +1.481% sink PPL drift)\n\
          \x20 - Gen 4: `{RSI_GEN4_PERF}` ({BENCH_PPL_GATE_PCT} cross-corpus accuracy gate passed, 0/45 spills, 3.94x GSM8K)\n\
-         - **MoE Latency & Speculative Throughput Tracks:** `{BENCH_MOE_LAT_CUT_PCT}` MoE latency reduction and `{BENCH_SPEC_GAIN_PCT}` speculative gain.\n\
+         - **MoE Latency & Speculative Throughput Tracks:** `-{BENCH_MOE_LAT_CUT_PCT}` MoE latency reduction ([SGLang PR #55424]({SGLANG_PR_55424_URL}), open) and `{BENCH_SPEC_GAIN_PCT}` speculative gain.\n\
          - **Formal Proof Verification:** `{BENCH_LEAN_PROVED_PCT}%` (`24/24` Lean 4.36 test suites verified under `lean --trust=0` with strict axiom allowlisting).\n\
          - **Cryptographic & Site Guarantees:** 100% Pure-Std Rust (`#![forbid(unsafe_code)]`, zero external Cargo crates), Strict Zero-Inline CSP (`{CSP_SUMMARY_DISPLAY}`), zero trackers, zero cookies, FIPS 180-4 `MANIFEST.sha256` sealed.\n\
          \n\
@@ -105,6 +105,7 @@ pub fn build_llms_txt() -> String {
          - RFC 9116 Security Policy: {CANONICAL_ORIGIN}/.well-known/security.txt\n\
          - GitHub Organization: {GITHUB_ORG_URL}\n\
          - Tier-1 Benchmark & Ed25519 Verifier Repo: {BENCH_REPO_URL}\n\
+         - Upstream SGLang Kernel PR (#55424, Open): {SGLANG_PR_55424_URL}\n\
          {li_line}\
          - Research Contact: {CONTACT_EMAIL}\n\
          - Security Contact: {SECURITY_EMAIL}\n\
@@ -144,7 +145,7 @@ fn build_home_en_md() -> String {
          - **Workspace VRAM Reduction ({BENCH_SCOPE_VRAM_M}):** `{BENCH_VRAM_CUT_PCT}` (`{BENCH_VRAM_TAG}`).\n\
          - **Formal Proof Certainty:** `{BENCH_LEAN_PROVED_PCT}%` (`24/24` Lean 4.36 suites under `lean --trust=0`).\n\
          - **Outcome Enforcement:** `10/10` synthetic & real lab illusions intercepted (`0` False-Green, `$0.14` H200 gate).\n\
-         - **Additional Verified Tracks:** `{BENCH_MOE_LAT_CUT_PCT}` MoE latency reduction, `{BENCH_SPEC_GAIN_PCT}` speculative gain, `{BENCH_H200_PROOF}`.\n\n\
+         - **Additional Verified Tracks:** `-{BENCH_MOE_LAT_CUT_PCT}` MoE latency reduction ([SGLang PR #55424]({SGLANG_PR_55424_URL}), open), `{BENCH_SPEC_GAIN_PCT}` speculative gain, `{BENCH_H200_PROOF}`.\n\n\
          ## 02 · Multi-Generation Bounded RSI Trajectory (Hopper H200 SXM)\n\n\
          | Gen | Evolution Step | Bare-Silicon Outcome | Split-Trust Verifier & Pareto Action |\n\
          | --- | --- | --- | --- |\n\
@@ -181,7 +182,8 @@ fn build_home_th_md() -> String {
          - **ความเร็วเคอร์เนล SM90 ({BENCH_SCOPE_MOE} เทียบ Marlin บน H200):** `{BENCH_SPEEDUP_NUM}x` (`{BENCH_SM90_TAG}`).\n\
          - **ประหยัด Workspace VRAM ({BENCH_SCOPE_VRAM_M}):** `{BENCH_VRAM_CUT_PCT}` (`{BENCH_VRAM_TAG}`).\n\
          - **พิสูจน์คณิตศาสตร์แท้ 100%:** `{BENCH_LEAN_PROVED_PCT}%` (`24/24` ชุดทดสอบ Lean 4.36 ภายใต้ `lean --trust=0`).\n\
-         - **เกราะสกัดความพังก่อนขึ้นงานจริง:** จับภาพลวงตาได้ `10/10` (`0` False-Green, งบด่านตรวจ `$0.14`).\n\n\
+         - **เกราะสกัดความพังก่อนขึ้นงานจริง:** จับภาพลวงตาได้ `10/10` (`0` False-Green, งบด่านตรวจ `$0.14`).\n\
+         - **เคอร์เนล MoE สาย Upstream SGLang:** ลดเวลาหน่วง `moe_align` และ `silu_and_mul` ลง `-{BENCH_MOE_LAT_CUT_PCT}` (`max_err = 0.0`, [SGLang PR #55424]({SGLANG_PR_55424_URL}) เปิดรับรีวิว) และเร่ง Speculative Decode `{BENCH_SPEC_GAIN_PCT}`.\n\n\
          ## 02 · เส้นทางวิวัฒนาการ Bounded RSI ข้าม 5 รุ่น (Hopper H200 SXM)\n\n\
          | รุ่น | ขั้นวิวัฒนาการ | ผลวัดบนซิลิคอนจริง | คำตัดสินด่านตรวจและการกู้ Pareto |\n\
          | --- | --- | --- | --- |\n\

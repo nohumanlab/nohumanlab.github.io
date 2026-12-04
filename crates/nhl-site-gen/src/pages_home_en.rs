@@ -10,7 +10,8 @@ use crate::ssot::{
     html_text_with_nbsp, BENCH_H200_PROOF, BENCH_LEAN_PROVED_PCT, BENCH_MOE_LAT_CUT_PCT,
     BENCH_REPO_URL, BENCH_SCOPE_MOE, BENCH_SCOPE_VRAM_M, BENCH_SM90_TAG, BENCH_SPEC_GAIN_PCT,
     BENCH_SPEEDUP_NUM, BENCH_UPSTREAM_TAG, BENCH_VRAM_CUT_ABS, BENCH_VRAM_CUT_PCT, BENCH_VRAM_TAG,
-    BIF_EN, GITHUB_ORG_URL, LAB_LOCATION_EN, SECTORS_EN, WASM_ASSET_PATH,
+    BIF_EN, GITHUB_ORG_URL, LAB_LOCATION_EN, SECTORS_EN, SGLANG_PR_55424_TAG, SGLANG_PR_55424_URL,
+    WASM_ASSET_PATH,
 };
 use crate::svg_assets::{
     gauge_3_svg, gauge_4_svg, GAUGE_1_SVG, GAUGE_2_SVG, SCHEMATIC_LOOP_SVG, SCHEMATIC_SIEVE_SVG,
@@ -241,10 +242,10 @@ pub(crate) fn build_home_en_main() -> String {
           </tr>
           <tr>
             <td class="okc-idx">02</td>
-            <td class="okc-name">moe_align &amp; silu_and_mul <span class="ep-tag is-rnd">{BENCH_UPSTREAM_TAG}</span></td>
+            <td class="okc-name"><a href="{SGLANG_PR_55424_URL}" target="_blank" rel="noopener noreferrer">moe_align &amp; silu_and_mul ↗</a> <span class="ep-tag is-verified">{SGLANG_PR_55424_TAG}</span></td>
             <td class="okc-impact">-{BENCH_MOE_LAT_CUT_PCT} Kernel Latency (Warp-Aligned MoE Ops)</td>
-            <td class="okc-proof">SGLang Upstream · max_err = 0.0 · All MoE Models</td>
-            <td><a class="pill-btn" href="{GITHUB_ORG_URL}" target="_blank" rel="noopener noreferrer">GitHub ↗</a></td>
+            <td class="okc-proof">SGLang PR #55424 · H200 SXM · max_err = 0.0 · All MoE Models</td>
+            <td><a class="pill-btn" href="{SGLANG_PR_55424_URL}" target="_blank" rel="noopener noreferrer">PR #55424 ↗</a></td>
           </tr>
           <tr>
             <td class="okc-idx">03</td>

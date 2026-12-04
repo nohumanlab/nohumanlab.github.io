@@ -5,7 +5,9 @@
 
 use std::error::Error;
 
-use nhl_site_gen::ssot::{BENCH_PPL_GATE_PCT, BENCH_REPO_URL};
+use nhl_site_gen::ssot::{
+    BENCH_PPL_GATE_PCT, BENCH_REPO_URL, SGLANG_PR_55424_TAG, SGLANG_PR_55424_URL,
+};
 use nhl_site_gen::{read_utf8, repo_root};
 
 type TestResult = Result<(), Box<dyn Error>>;
@@ -43,6 +45,40 @@ fn test_dossier02_repo_links_and_cross_corpus_ppl_gate_parity() -> TestResult {
         assert!(svg.contains("1.25% CROSS-CORPUS PPL GATE"), "Missing 1.25% gate in {svg_rel}");
         assert!(svg.contains("PASSES &lt;=1.25%"), "Missing Gen 4 <=1.25% badge in {svg_rel}");
         assert!(!svg.contains("PASSES &lt;=1%"), "Stale <=1% badge in {svg_rel}");
+    }
+    Ok(())
+}
+
+#[test]
+fn test_sglang_pr_55424_canonical_links_and_geo_parity() -> TestResult {
+    let root = repo_root();
+
+    for home_rel in ["index.html", "th/index.html"] {
+        let page = read_utf8(&root.join(home_rel))?;
+        assert!(
+            page.contains(SGLANG_PR_55424_URL),
+            "Missing SGLANG_PR_55424_URL in {home_rel}"
+        );
+        assert!(
+            page.contains(SGLANG_PR_55424_TAG),
+            "Missing SGLANG_PR_55424_TAG in {home_rel}"
+        );
+        assert!(
+            page.contains("PR #55424 ↗"),
+            "Missing PR #55424 pill link in {home_rel}"
+        );
+        assert!(
+            !page.contains("moe_align &amp; silu_and_mul <span class=\"ep-tag is-rnd\">"),
+            "Stale unlinked UPSTREAM PR TRACK row for moe_align in {home_rel}"
+        );
+    }
+
+    for geo_rel in ["index.md", "th/index.md", "llms.txt", "llms-full.txt"] {
+        let doc = read_utf8(&root.join(geo_rel))?;
+        assert!(
+            doc.contains(SGLANG_PR_55424_URL),
+            "Missing SGLANG_PR_55424_URL in {geo_rel}"
+        );
     }
     Ok(())
 }

@@ -27,6 +27,8 @@ pub fn preview_origin() -> String {
 pub const SITE_NAME: &str = "NoHuman Lab";
 pub const GITHUB_ORG_URL: &str = "https://github.com/nohumanlab";
 pub const BENCH_REPO_URL: &str = "https://github.com/nohumanlab/hopper-nvfp4-moe-bench";
+pub const SGLANG_PR_55424_URL: &str = "https://github.com/sgl-project/sglang/pull/55424";
+pub const SGLANG_PR_55424_TAG: &str = "SGLANG PR #55424 · OPEN";
 pub const BENCH_PPL_GATE_PCT: &str = "<=1.25%";
 pub const LINKEDIN_COMPANY_URL: Option<&str> = Some("https://www.linkedin.com/company/nohumanlab");
 pub const APEX_URL: &str = "https://apex.nohumanlab.com";

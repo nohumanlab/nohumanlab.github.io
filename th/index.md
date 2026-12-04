@@ -16,6 +16,7 @@
 - **ประหยัด Workspace VRAM (M=8192):** `-39.0%` (`1,602 vs 2,625 MiB · max_err=0.0`).
 - **พิสูจน์คณิตศาสตร์แท้ 100%:** `100%` (`24/24` ชุดทดสอบ Lean 4.36 ภายใต้ `lean --trust=0`).
 - **เกราะสกัดความพังก่อนขึ้นงานจริง:** จับภาพลวงตาได้ `10/10` (`0` False-Green, งบด่านตรวจ `$0.14`).
+- **เคอร์เนล MoE สาย Upstream SGLang:** ลดเวลาหน่วง `moe_align` และ `silu_and_mul` ลง `-47.5%` (`max_err = 0.0`, [SGLang PR #55424](https://github.com/sgl-project/sglang/pull/55424) เปิดรับรีวิว) และเร่ง Speculative Decode `+19.5%`.
 
 ## 02 · เส้นทางวิวัฒนาการ Bounded RSI ข้าม 5 รุ่น (Hopper H200 SXM)
 
