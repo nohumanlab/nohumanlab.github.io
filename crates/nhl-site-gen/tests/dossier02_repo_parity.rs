@@ -71,6 +71,10 @@ fn test_sglang_pr_55424_canonical_links_and_geo_parity() -> TestResult {
             !page.contains("moe_align &amp; silu_and_mul <span class=\"ep-tag is-rnd\">"),
             "Stale unlinked UPSTREAM PR TRACK row for moe_align in {home_rel}"
         );
+        assert!(
+            !page.contains("SGLANG PR #55424 · OPEN"),
+            "Mutable PR lifecycle tag ('OPEN') must not be hardcoded into static {home_rel}"
+        );
     }
 
     for geo_rel in ["index.md", "th/index.md", "llms.txt", "llms-full.txt"] {
@@ -78,6 +82,10 @@ fn test_sglang_pr_55424_canonical_links_and_geo_parity() -> TestResult {
         assert!(
             doc.contains(SGLANG_PR_55424_URL),
             "Missing SGLANG_PR_55424_URL in {geo_rel}"
+        );
+        assert!(
+            !doc.contains("(#55424, Open)") && !doc.contains("PR #55424](https://github.com/sgl-project/sglang/pull/55424), open)"),
+            "Mutable PR lifecycle status must not be hardcoded into static {geo_rel}"
         );
     }
     Ok(())

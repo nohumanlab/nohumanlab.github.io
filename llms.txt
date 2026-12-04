@@ -19,7 +19,7 @@
   - Gen 2: `631.9 TFLOP/s (2.47× vs Marlin)` (+0.030% Qwen3 PPL delta, 0/45 spills)
   - Gen 3: `1,009.9 TFLOP/s (3.95× vs Marlin)` (0/45 spills, gate flagged +1.481% sink PPL drift)
   - Gen 4: `1.16× Qwen3 Prefill · +0.774% PPL Δ` (<=1.25% cross-corpus accuracy gate passed, 0/45 spills, 3.94x GSM8K)
-- **MoE Latency & Speculative Throughput Tracks:** `-47.5%` MoE latency reduction ([SGLang PR #55424](https://github.com/sgl-project/sglang/pull/55424), open) and `+19.5%` speculative gain.
+- **MoE Latency & Speculative Throughput Tracks:** `-47.5%` MoE latency reduction ([SGLang PR #55424](https://github.com/sgl-project/sglang/pull/55424)) and `+19.5%` speculative gain.
 - **Formal Proof Verification:** `100%` (`24/24` Lean 4.36 test suites verified under `lean --trust=0` with strict axiom allowlisting).
 - **Cryptographic & Site Guarantees:** 100% Pure-Std Rust (`#![forbid(unsafe_code)]`, zero external Cargo crates), Strict Zero-Inline CSP (`default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'`), zero trackers, zero cookies, FIPS 180-4 `MANIFEST.sha256` sealed.
 
@@ -52,7 +52,7 @@
 - RFC 9116 Security Policy: https://nohumanlab.com/.well-known/security.txt
 - GitHub Organization: https://github.com/nohumanlab
 - Tier-1 Benchmark & Ed25519 Verifier Repo: https://github.com/nohumanlab/hopper-nvfp4-moe-bench
-- Upstream SGLang Kernel PR (#55424, Open): https://github.com/sgl-project/sglang/pull/55424
+- Upstream SGLang Kernel PR (#55424): https://github.com/sgl-project/sglang/pull/55424
 - LinkedIn: https://www.linkedin.com/company/nohumanlab
 - Research Contact: hello@nohumanlab.com
 - Security Contact: security@nohumanlab.com
