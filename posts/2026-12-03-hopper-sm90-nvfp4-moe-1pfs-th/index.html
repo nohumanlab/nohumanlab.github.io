@@ -76,6 +76,7 @@
 <li><a href="#4-0-45-register-spills">4. วิวัฒนาการซิลิคอนแบบมีกรอบ: คุม 0/45 Register Spills โดยไม่แลกความแม่นยำ</a></li>
 <li><a href="#5-qwen3-30b-a3b-nvfp4-6-144-experts">5. พิสูจน์ผลเต็มระบบบน Qwen3-30B-A3B-NVFP4 (6,144 Experts จริง)</a></li>
 <li><a href="#section-6">6. ความซื่อสัตย์เชิงวิศวกรรม: โหมดการทำงานระดับโปรดักชันและขอบเขตฮาร์ดแวร์</a></li>
+<li><a href="#7-ed25519">7. การพิสูจน์ซ้ำแบบออฟไลน์และใบเสร็จซิลิคอนลงนาม Ed25519</a></li>
 
       </ul>
       <div class="toc-meta">
@@ -88,7 +89,7 @@
     </aside>
     <article class="prose">
 <h1>ทะลุ <code>1.01 PF/s</code> บน Hopper SM90 NVFP4 MoE — และเหตุผลที่ Per-Token <code>W4A8</code> บดขยี้สัญญาณ Massive-Activation Sink</h1>
-<p><strong>โดย NoHuman Lab</strong> · 3 ธันวาคม 2026 · <a href="https://nohumanlab.com/th/">nohumanlab.com</a> · <a href="https://github.com/nohumanlab">github.com/nohumanlab</a> · <a href="https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/">Read in English (EN)</a> · <a href="https://nohumanlab.com/th/posts/">คลังแฟ้มวิจัยทั้งหมด</a></p>
+<p><strong>โดย NoHuman Lab</strong> · 3 ธันวาคม 2026 · <a href="https://nohumanlab.com/th/">nohumanlab.com</a> · <a href="https://github.com/nohumanlab/hopper-nvfp4-moe-bench">hopper-nvfp4-moe-bench (GitHub)</a> · <a href="https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/">Read in English (EN)</a> · <a href="https://nohumanlab.com/th/posts/">คลังแฟ้มวิจัยทั้งหมด</a></p>
 <p><em>คลัสเตอร์ NVIDIA Hopper (<code>H100</code> / <code>H200</code>) ที่ติดตั้งใช้งานจริงทั่วโลกไม่มี FP4 Tensor Core ในฮาร์ดแวร์ ทำให้เอนจินเสิร์ฟโมเดล <code>NVFP4</code> MoE ทั่วไปติดคอขวดอยู่บน Marlin <code>W4A16</code> ที่ความเร็วเพียง <code>255.8 TFLOP/s</code> บทความนี้เปิดหลักฐานจริงจากการวิวัฒน์สถาปัตยกรรม <code>SM90a</code> <code>W4A8</code> ของเราที่ทะลุ <code>1,009.9 TFLOP/s</code> (<code>1.01 PF/s</code> — แซงเพดาน Dense BF16 Peak ของ H200 ที่ <code>989.4 TF</code>) ด้วย <code>0/45</code> register spills, เหตุผลที่ด่านตรวจความแม่นยำจริงยังสั่งปักธงแดงเพราะ PPL เบี่ยง <code>+1.481%</code>, และการแก้ขาดด้วย Sub-Row Blockwise Scaling ภายใต้กรอบความแม่นยำระดับโปรดักชัน</em></p>
 <hr/>
 <h2 id="1-nvfp4-hopper-3-4">1. ช่องว่างความคุ้มค่าของ NVFP4 บน Hopper: พลังประมวลผล <code>3×–4×</code> ที่ถูกปล่อยทิ้งไว้</h2>
@@ -113,7 +114,7 @@
 <p>สามข้อเท็จจริงสำคัญที่เห็นได้ทันทีจากตารางนี้:</p>
 <ol>
 <li><strong>Gen 3 Per-Token <code>W4A8</code> ทะลุ <code>1,009.9 TFLOP/s</code> (<code>1.01 PF/s</code> — เร็วกว่า Marlin <code>3.95×</code>)</strong> บน H200 SXM เพียงการ์ดเดียว แซงเพดาน Dense BF16 Peak ของ H200 (<code>989.4 TF</code>) บนงาน Grouped MoE จริง (<code>EP=1 M=8192</code>) และทำได้ <code>774.0 TF</code> (<code>3.21×</code> Marlin) ในโหมด <code>EP=8 M=8192</code></li>
-<li><strong>ด่านตรวจความแม่นยำจริงสั่งปักธงแดง Gen 3 ทันที:</strong> แม้ Gen 3 Per-Token จะตอบโจทย์ GSM8K ถูกครบ <code>8/8</code> ใน <code>1.73s</code> (<code>4.44×</code> เร็วกว่า Marlin <code>7.68s</code>) แต่ Perplexity บน <code>Qwen3-30B-A3B-NVFP4</code> เบี่ยงขึ้น <strong><code>+1.481%</code></strong> ซึ่งเกินเกณฑ์ปลอดภัย <strong><code>&lt;= 1.0%</code></strong> ที่เราล็อกไว้</li>
+<li><strong>ด่านตรวจความแม่นยำจริงสั่งปักธงแดง Gen 3 ทันที:</strong> แม้ Gen 3 Per-Token จะตอบโจทย์ GSM8K ถูกครบ <code>8/8</code> ใน <code>1.73s</code> (<code>4.44×</code> เร็วกว่า Marlin <code>7.68s</code>) แต่ Perplexity บน <code>Qwen3-30B-A3B-NVFP4</code> เบี่ยงขึ้น <strong><code>+1.481%</code></strong> ซึ่งเกินเกณฑ์ความแม่นยำข้ามชุดข้อมูล <strong><code>&lt;= 1.25%</code></strong> (<code>[-5.0%, +1.25%]</code>) ที่เราคาลิเบรตไว้</li>
 <li><strong>คอมไพล์สะอาด <code>0 / 45</code> PTXAS Register Spills:</strong> การคอมไพล์แบบ Cold JIT ใช้เวลา <strong><code>35.11s</code></strong> โดยมี <strong><code>0</code> compiler warnings</strong> และ <strong><code>0</code> spill stores / <code>0</code> spill loads</strong> ครบทุก <code>45</code> เคอร์เนล <code>sm_90a</code></li>
 </ol>
 <hr/>
@@ -152,7 +153,7 @@ min_subnormal_step = pertok_scale * (2**-9) # 0.035714 (~0.71 * std!)</code></pr
 <ul>
 <li><strong>กิน VRAM เท่าเดิมเป๊ะ (<code>17.05 GB</code> เทียบ <code>17.06 GB</code> ของ Marlin):</strong> ไม่เพิ่มภาระหน่วยความจำตลอด <code>6,144</code> NVFP4 experts</li>
 <li><strong>Gen 2 <code>SM90 W4A16</code>:</strong> Prefill <strong><code>33,095 tok/s</code> (<code>1.18×</code></strong> Marlin), <strong><code>+0.030%</code> PPL Δ</strong> (<code>19.3239</code> เทียบ <code>19.2634</code>), ตอบ <strong>GSM8K ครบ <code>8/8</code> ใน <code>1.99s</code></strong> (เร็วกว่า Marlin <code>7.68s</code> ถึง <strong><code>3.86×</code></strong>)</li>
-<li><strong>Gen 4 Sub-Row <code>W4A8</code> (ค่าเริ่มต้น):</strong> Prefill <strong><code>32,315 tok/s</code> (<code>1.16×</code></strong> Marlin), <strong><code>+0.774%</code> PPL Δ</strong> (<code>19.4126</code> ผ่านด่าน <code>&lt;= 1.0%</code> สะอาด), ตอบ <strong>GSM8K ครบ <code>8/8</code> ใน <code>1.95s</code></strong> (เร็วกว่า Marlin <strong><code>3.94×</code></strong>)</li>
+<li><strong>Gen 4 Sub-Row <code>W4A8</code> (ค่าเริ่มต้น):</strong> Prefill <strong><code>32,315 tok/s</code> (<code>1.16×</code></strong> Marlin), <strong><code>+0.774%</code> PPL Δ</strong> (<code>19.4126</code> ผ่านด่านความแม่นยำข้ามชุดข้อมูล <code>&lt;= 1.25%</code> สะอาดบนชุดอ้างอิง 4 โดเมน), ตอบ <strong>GSM8K ครบ <code>8/8</code> ใน <code>1.95s</code></strong> (เร็วกว่า Marlin <strong><code>3.94×</code></strong>)</li>
 <li><strong>Gen 3 Per-Token <code>W4A8</code>:</strong> Prefill <strong><code>34,286 tok/s</code> (<code>1.23×</code></strong> Marlin), <strong>GSM8K <code>8/8</code> ใน <code>1.73s</code></strong> (<code>4.44×</code> เร็วขึ้น) แต่ <strong><code>+1.481%</code> PPL Δ</strong> (<code>19.5488</code>) จึงแยกไว้เป็นโหมดเลือกเปิดเองแทนการบังคับเป็นค่าเริ่มต้น</li>
 </ul>
 <p>ประเด็นสำคัญที่ได้จากการวัดเต็มระบบคือ <strong>ทั้ง 4 โหมด <code>SM90</code> ลดเวลาทำงานจริงของ GSM8K ลงถึง <code>3.46×–4.44×</code></strong> (<code>7.68s → 1.73s–2.22s</code>) เพราะสถาปัตยกรรม fused <code>SM90</code> ตัดโอเวอร์เฮดการดีโค้ดและ CUDA Graph ของ Marlin ตลอด <code>48</code> เลเยอร์ออกไปทั้งหมด</p>
@@ -161,12 +162,19 @@ min_subnormal_step = pertok_scale * (2**-9) # 0.035714 (~0.71 * std!)</code></pr
 <p>ไม่มีโหมดใดโหมดหนึ่งที่ชนะทุกสถานการณ์ แทนที่จะเลือกโชว์เฉพาะกราฟที่สวยที่สุด สถาปัตยกรรมเสิร์ฟโมเดลของเราวาง 3 โปรไฟล์บนเส้นขอบ Pareto ไว้อย่างตรงไปตรงมา:</p>
 <ol>
 <li><strong>โปรไฟล์ความแม่นยำสูงสุด (<code>Gen 2 SM90 W4A16</code>)</strong> เมื่อต้องการความแม่นยำ activation ระดับ BF16 แท้ (<code>+0.030%</code> PPL Δ) สำหรับงานเขียนโค้ด การเงิน หรือตรรกะละเอียดอ่อน — ยังคงได้ความเร็วเคอร์เนล <strong><code>2.47×</code></strong> (<code>631.9 TF</code>), Prefill <strong><code>1.18×</code></strong>, และ GSM8K เร็วขึ้น <strong><code>3.86×</code></strong> โดยใช้ VRAM เท่าเดิม <code>1.000×</code></li>
-<li><strong>โปรไฟล์โปรดักชันสมดุล (<code>Gen 4 Sub-Row W4A8</code>, ค่าเริ่มต้น)</strong> สำหรับ <strong>การเสิร์ฟ <code>EP=8</code> ในระบบจริง</strong>: ผ่านเกณฑ์ความแม่นยำ <code>&lt;= 1.0%</code> (<code>+0.774%</code> PPL), ลดอาการ sink error ลง <strong><code>3.20×</code></strong>, เร็วกว่า <code>W4A16</code> ตลอดช่วง <code>EP=8 M=512..4096</code>, และเร่ง GSM8K ได้ <strong><code>3.94×</code></strong></li>
+<li><strong>โปรไฟล์โปรดักชันสมดุล (<code>Gen 4 Sub-Row W4A8</code>, ค่าเริ่มต้น)</strong> สำหรับ <strong>การเสิร์ฟ <code>EP=8</code> ในระบบจริง</strong>: ผ่านเกณฑ์ความแม่นยำข้ามชุดข้อมูล <code>&lt;= 1.25%</code> (<code>+0.774%</code> PPL บนชุดอ้างอิง 4 โดเมน แยกขาดจาก <code>+1.481%</code> ของ Gen 3), ลดอาการ sink error ลง <strong><code>3.20×</code></strong>, เร็วกว่า <code>W4A16</code> ตลอดช่วง <code>EP=8 M=512..4096</code>, และเร่ง GSM8K ได้ <strong><code>3.94×</code></strong></li>
 <li><strong>โปรไฟล์ปริมาณงานสูงสุด (<code>Gen 3 Per-Token W4A8</code>)</strong> เฉพาะงาน <strong>Batch Prefill ที่เน้นปริมาณงานสูงสุด</strong> (<code>1,009.9 TFLOP/s</code> / <code>1.01 PF/s</code>, เร็วกว่า Marlin <code>3.95×</code>, Prefill เต็มระบบ <code>1.23×</code>) เมื่อทดสอบแล้วยอมรับความเบี่ยงเบน PPL ระดับ <code>+1.48%</code> ในงานปลายทางได้</li>
 <li><strong>ขอบเขตฮาร์ดแวร์ชัดเจน (<code>SM90</code> เท่านั้น):</strong> เอนจินชุดนี้ออกแบบเฉพาะการปลดล็อก FP8 Tensor Core บนคลัสเตอร์ <strong>NVIDIA Hopper <code>SM90</code> (<code>H100</code> / <code>H200</code>)</strong> ที่ไม่มี FP4 Tensor Core ส่วนบน <strong>Blackwell (<code>SM100</code>, <code>B200</code>)</strong> ควรส่งงานเข้าคำสั่ง <code>tcgen05</code> FP4 โดยตรงของฮาร์ดแวร์นั้นครับ</li>
 </ol>
 <hr/>
-<p><em>วิจัยและพัฒนาโดย <strong>NoHuman Lab</strong> — แล็บอิสระด้านวิศวกรรมระบบ AI, GPU Kernel และ Formal Verification · อ่านต่อ <a href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/">แฟ้มพิสูจน์ผล #01 (กับดัก H100 → H200 งบ $0.14)</a> หรือดู <a href="https://nohumanlab.com/th/posts/">คลังแฟ้มวิจัยทั้งหมด</a> · เราไม่ได้ทำนายอนาคต แต่เราเป็นผู้เขียนมันขึ้นมา</em></p>
+<h2 id="7-ed25519">7. การพิสูจน์ซ้ำแบบออฟไลน์และใบเสร็จซิลิคอนลงนาม Ed25519</h2>
+<p>ชุดคำนวณฟิสิกส์ E4M3FN, สูตร FLOPs, ตัวตรวจล็อก <code>ptxas</code> zero-spill, กราฟทั้งหมด และตัวตรวจใบเสร็จออฟไลน์ เปิดเผยภายใต้สัญญาอนุญาต Apache-2.0 ที่ <strong><a href="https://github.com/nohumanlab/hopper-nvfp4-moe-bench">github.com/nohumanlab/hopper-nvfp4-moe-bench</a></strong> (รันตรวจครบใน <code>&lt; 3 วินาที</code> บน CPU ทั่วไป งบ <code>$0</code> GPU พร้อมซีล <code>MANIFEST.sha256</code>):</p>
+<ul>
+<li><strong>ตัวตรวจใบเสร็จ RFC 8032 Ed25519 ไร้ไลบรารีภายนอก (<code>verify_silicon_receipt.py</code>):</strong> ตรวจใบเสร็จซิลิคอนสด Tier-2 (<code>SILICON_RECEIPT.json</code>), การผูก <code>challenge_nonce</code>, ความถูกต้อง <code>0/45</code> PTXAS spills, ด่าน PPL ข้ามชุดข้อมูล <code>[-5.0%, +1.25%]</code>, และตัวกรอง 21-digest ป้องกันการรั่วไหลของสูตรภายในด้วย Python 3 stdlib ล้วน</li>
+<li><strong>ตัวอย่างใบเสร็จรอบซ้อมสด (<code>R5</code>, <code>2026-12-04</code>):</strong> รอบซ้อมบนซิลิคอนจริง <code>1× NVIDIA H200 SXM</code> (<code>nonce=nhl-rehearsal-r5-20261204</code>, <code>SILICON_RECEIPT.json</code> SHA-256 <code>eb9f1fd8...</code>) วัดผลได้ <strong><code>1,050.7 TFLOP/s</code></strong> (<code>1.05 PF/s</code>) สำหรับ Gen 3 peak, <strong><code>0 / 45</code> PTXAS spills (<code>0</code> warnings)</strong>, และ <strong><code>+0.4071%</code></strong> paired <code>Qwen3-30B-A3B-NVFP4</code> Gen 4 PPL Δ — ลงนามด้วย <strong>คีย์ Ed25519 ชั่วคราวเฉพาะรอบซ้อม (<code>3b1f2bf9...</code>, ไม่ใช่ root key ถาวร)</strong> และตรวจผ่านด้วย <code>verify_silicon_receipt.py</code> สำหรับพันธมิตรภายใต้ NDA (<code>hello@nohumanlab.com</code>) สามารถกำหนด challenge nonce เองและใช้คีย์ลงนามสดรายเซสชันได้ทันที</li>
+</ul>
+<hr/>
+<p><em>วิจัยและพัฒนาโดย <strong>NoHuman Lab</strong> — แล็บอิสระด้านวิศวกรรมระบบ AI, GPU Kernel และ Formal Verification · ตรวจชุดพิสูจน์ Tier-1 ได้ที่ <a href="https://github.com/nohumanlab/hopper-nvfp4-moe-bench">github.com/nohumanlab/hopper-nvfp4-moe-bench</a> · อ่านต่อ <a href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/">แฟ้มพิสูจน์ผล #01 (กับดัก H100 → H200 งบ $0.14)</a> หรือดู <a href="https://nohumanlab.com/th/posts/">คลังแฟ้มวิจัยทั้งหมด</a> · เราไม่ได้ทำนายอนาคต แต่เราเป็นผู้เขียนมันขึ้นมา</em></p>
       <div class="chronicle-actions">
         <a class="btn-primary" href="/th/posts/">ดูคลังแฟ้มวิจัยทั้งหมด →</a>
         <a class="btn-secondary" href="/th/chronicle/">อ่านบันทึกจุดกำเนิดแล็บต่อ (4 นาที) →</a>

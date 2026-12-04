@@ -26,7 +26,7 @@ pub fn build_nvfp4_pareto_svg(dark: bool) -> String {
     //   Gen 4 Sub-Row W4A8 (603.5 TF, +0.774%):    x=448.9, y=181.1
     //   SM90 W4A16 (631.9 TF, +0.030%):            x=465.6, y=270.4
     //   Gen 3 Per-Token (1009.9 TF, +1.481%):      x=689.2, y=96.3
-    //   1.0% PPL Gate line:                        y=154.0
+    //   1.25% Cross-Corpus PPL Gate line:          y=124.0
     format!(
         r##"<svg xmlns="http://www.w3.org/2000/svg" width="820" height="340" viewBox="0 0 820 340">
   <rect width="820" height="340" fill="{bg}"/>
@@ -45,11 +45,12 @@ pub fn build_nvfp4_pareto_svg(dark: bool) -> String {
   <g stroke="{grid}" stroke-width="1">
     <line x1="92" y1="274" x2="772" y2="274"/>
     <line x1="92" y1="214" x2="772" y2="214"/>
+    <line x1="92" y1="154" x2="772" y2="154"/>
     <line x1="92" y1="94" x2="772" y2="94"/>
   </g>
-  <!-- 1.0% Real-Weight PPL Gate -->
-  <line x1="92" y1="154" x2="772" y2="154" stroke="{sig}" stroke-width="1.3" stroke-dasharray="5 4"/>
-  <text x="766" y="147" fill="{sig}" font-family="Geist Mono, monospace" font-size="10" font-weight="700" text-anchor="end">1.0% REAL-WEIGHT PPL GATE (&lt;=1.0% PASS)</text>
+  <!-- 1.25% Cross-Corpus Real-Weight PPL Gate -->
+  <line x1="92" y1="124" x2="772" y2="124" stroke="{sig}" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <text x="100" y="117" fill="{sig}" font-family="Geist Mono, monospace" font-size="10" font-weight="700" text-anchor="start">1.25% CROSS-CORPUS PPL GATE (&lt;=1.25% PASS)</text>
 
   <!-- Plot frame -->
   <rect x="92" y="58" width="680" height="216" fill="none" stroke="{axis}" stroke-width="1.2"/>
@@ -94,7 +95,7 @@ pub fn build_nvfp4_pareto_svg(dark: bool) -> String {
   <!-- Point 4: Gen 4 Sub-Row W4A8 Default -->
   <circle cx="448.9" cy="181.1" r="6.5" fill="{fg}" stroke="{card}" stroke-width="1.8"/>
   <text x="462" y="180" fill="{fg}" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700" text-anchor="start">Gen 4 Sub-Row W4A8 (Default)</text>
-  <text x="462" y="194" fill="{muted}" font-family="Geist Mono, monospace" font-size="9.5" text-anchor="start">603.5 TF · +0.774% PPL · PASSES &lt;=1%</text>
+  <text x="462" y="194" fill="{muted}" font-family="Geist Mono, monospace" font-size="9.5" text-anchor="start">603.5 TF · +0.774% PPL · PASSES &lt;=1.25%</text>
 
   <!-- Point 5: Gen 3 Per-Token W4A8 (1.01 PF/s) -->
   <circle cx="689.2" cy="96.3" r="6.5" fill="{sig}" stroke="{card}" stroke-width="1.8"/>

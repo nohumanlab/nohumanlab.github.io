@@ -479,7 +479,9 @@ fn test_04_wasm_sleep_engine_a11y_and_node_js_syntax() -> TestResult {
         assert!(page.contains("viewport-fit=cover"));
         assert!(page.contains("aria-live=\"off\""));
         assert!(page.contains("class=\"hz-unwritten-dot\""));
-        assert!(!page.contains("github.com/nohumanlab/hopper-nvfp4-moe-bench"));
+        assert!(page.contains(nhl_site_gen::ssot::BENCH_REPO_URL));
+        assert!(page.contains("&lt;=1.25%"));
+        assert!(!page.contains("&lt;=1.0%"));
         assert!(page.contains("class=\"audit-receipt\""));
         assert!(page.contains("cuobjdump --dump-resource-usage"));
         assert!(page.contains("class=\"epigraph-next "));

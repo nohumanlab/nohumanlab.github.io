@@ -8,9 +8,9 @@ use crate::pages_horizons::build_horizons_section;
 use crate::posts_catalog::{build_home_dossier_strip, POST_02_EN_PATH};
 use crate::ssot::{
     html_text_with_nbsp, BENCH_H200_PROOF, BENCH_LEAN_PROVED_PCT, BENCH_MOE_LAT_CUT_PCT,
-    BENCH_SCOPE_MOE, BENCH_SCOPE_VRAM_M, BENCH_SM90_TAG, BENCH_SPEC_GAIN_PCT, BENCH_SPEEDUP_NUM,
-    BENCH_UPSTREAM_TAG, BENCH_VRAM_CUT_ABS, BENCH_VRAM_CUT_PCT, BENCH_VRAM_TAG, BIF_EN,
-    GITHUB_ORG_URL, LAB_LOCATION_EN, SECTORS_EN, WASM_ASSET_PATH,
+    BENCH_REPO_URL, BENCH_SCOPE_MOE, BENCH_SCOPE_VRAM_M, BENCH_SM90_TAG, BENCH_SPEC_GAIN_PCT,
+    BENCH_SPEEDUP_NUM, BENCH_UPSTREAM_TAG, BENCH_VRAM_CUT_ABS, BENCH_VRAM_CUT_PCT, BENCH_VRAM_TAG,
+    BIF_EN, GITHUB_ORG_URL, LAB_LOCATION_EN, SECTORS_EN, WASM_ASSET_PATH,
 };
 use crate::svg_assets::{
     gauge_3_svg, gauge_4_svg, GAUGE_1_SVG, GAUGE_2_SVG, SCHEMATIC_LOOP_SVG, SCHEMATIC_SIEVE_SVG,
@@ -234,7 +234,7 @@ pub(crate) fn build_home_en_main() -> String {
         <tbody>
           <tr>
             <td class="okc-idx">01</td>
-            <td class="okc-name">hopper-nvfp4-moe-bench <span class="ep-tag is-verified">H200 SM90 · VERIFIED</span></td>
+            <td class="okc-name"><a href="{BENCH_REPO_URL}" target="_blank" rel="noopener noreferrer">hopper-nvfp4-moe-bench ↗</a> <span class="ep-tag is-verified">H200 SM90 · VERIFIED</span></td>
             <td class="okc-impact">{BENCH_SPEEDUP_NUM}× NVFP4 MoE Kernel vs Marlin · {BENCH_VRAM_CUT_PCT} Scratch VRAM</td>
             <td class="okc-proof">{BENCH_H200_PROOF}</td>
             <td><a class="pill-btn" href="{POST_02_EN_PATH}">Dossier #02 →</a></td>

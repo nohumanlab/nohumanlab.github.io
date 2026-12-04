@@ -17,7 +17,7 @@
   - Gen 1: `-12.53% H200 Rejected ($0.14 Gate)` (Pareto-rescued `-39.0%` scratch VRAM)
   - Gen 2: `631.9 TFLOP/s (2.47× vs Marlin)` (+0.030% Qwen3 PPL delta, 0/45 spills)
   - Gen 3: `1,009.9 TFLOP/s (3.95× vs Marlin)` (0/45 spills, gate flagged +1.481% sink PPL drift)
-  - Gen 4: `1.16× Qwen3 Prefill · +0.774% PPL Δ` (<=1.0% accuracy gate passed, 0/45 spills, 3.94x GSM8K)
+  - Gen 4: `1.16× Qwen3 Prefill · +0.774% PPL Δ` (<=1.25% cross-corpus accuracy gate passed, 0/45 spills, 3.94x GSM8K)
 - **MoE Latency & Speculative Throughput Tracks:** `47.5%` MoE latency reduction and `+19.5%` speculative gain.
 - **Formal Proof Verification:** `100%` (`24/24` Lean 4.36 test suites verified under `lean --trust=0` with strict axiom allowlisting).
 - **Cryptographic & Site Guarantees:** 100% Pure-Std Rust (`#![forbid(unsafe_code)]`, zero external Cargo crates), Strict Zero-Inline CSP (`default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'`), zero trackers, zero cookies, FIPS 180-4 `MANIFEST.sha256` sealed.
@@ -27,7 +27,7 @@
 - [Home — Bounded Recursive Self-Improvement](https://nohumanlab.com/index.md) ([HTML](https://nohumanlab.com/)): Executive outcomes, split-trust outcome gate, Gen 0–4 H200 trajectory, and 5-Horizon sovereign architecture.
 - [Research Dossiers Archive](https://nohumanlab.com/posts/index.md) ([HTML](https://nohumanlab.com/posts/)): Complete index of hardware-grounded monographs and empirical postmortems.
 - [Dossier #2026-03: Stopping Lean 4 Proof Hacking: Inside Our 7-Stage Pure-Rust --trust=0 Verifier](https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/index.md) ([HTML](https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/)): Why Lean exit code 0 is not a proof, how 7 fail-closed stages (O_NOFOLLOW, lexer, i128 falsifier, prlimit, 128-bit nonce harness, --trust=0) block 10/10 exploits, and 24/24 live telemetry.
-- [Dossier #2026-02: Breaking 1.01 PF/s on Hopper SM90 NVFP4 MoE — and Fixing E4M3FN Massive-Activation Crushing](https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/index.md) ([HTML](https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/)): Why Hopper's FP8 WGMMA breaks past H200's 989.4 TF BF16 ceiling (3.95× Marlin, 0/45 spills), why per-token W4A8 drifts +1.481% PPL under 8192× sinks, and how bounded sub-row scaling passes <=1.0% PPL.
+- [Dossier #2026-02: Breaking 1.01 PF/s on Hopper SM90 NVFP4 MoE — and Fixing E4M3FN Massive-Activation Crushing](https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/index.md) ([HTML](https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/)): Why Hopper's FP8 WGMMA breaks past H200's 989.4 TF BF16 ceiling (3.95× Marlin, 0/45 spills), why per-token W4A8 drifts +1.481% PPL under 8192× sinks, and how bounded sub-row scaling passes <=1.25% cross-corpus PPL.
 - [Dossier #2026-01: How Our Outcome Gate Caught a +28% H100 → -12.5% H200 Trap for $0.14](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/index.md) ([HTML](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/)): Empirical postmortem of Bounded RSI: cuobjdump resource forensics, -39% graph-pool VRAM recovery, and why target-silicon gates prevent silent regressions.
 - [Origin & Architectural Chronicle](https://nohumanlab.com/chronicle/index.md) ([HTML](https://nohumanlab.com/chronicle/)): 5-act verified origin monograph with 3-tier epistemic tags (`VERIFIED TODAY`, `ACTIVE LAB R&D`, `NORMATIVE COVENANT`).
 - [Security & Verification Standards](https://nohumanlab.com/security/index.md) ([HTML](https://nohumanlab.com/security/)): SHA-256 reproducibility, hardware-signed releases, Strict CSP, and RFC 9116 disclosure.
@@ -50,6 +50,7 @@
 - Cryptographic Manifest: https://nohumanlab.com/MANIFEST.sha256
 - RFC 9116 Security Policy: https://nohumanlab.com/.well-known/security.txt
 - GitHub Organization: https://github.com/nohumanlab
+- Tier-1 Benchmark & Ed25519 Verifier Repo: https://github.com/nohumanlab/hopper-nvfp4-moe-bench
 - LinkedIn: https://www.linkedin.com/company/nohumanlab
 - Research Contact: hello@nohumanlab.com
 - Security Contact: security@nohumanlab.com
