@@ -270,3 +270,18 @@ window.__NHL_WASM_B64__ = "{wasm_b64}";
     write_utf8(out_path, &html)?;
     Ok(html.len())
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn rewrite_preview_links_rewrites_zh_routes_and_fragments_only() {
+        let input = r#"<a href="/zh/chronicle/#why-nohuman">A</a><a href="/zh/posts/slug-zh/">B</a><a href="https://example.com/zh/chronicle/">C</a>"#;
+        let out = rewrite_preview_links(input, "https://nohumanlab.com");
+        assert!(out.contains(r#"href="https://nohumanlab.com/zh/chronicle/#why-nohuman""#));
+        assert!(out.contains(r#"href="https://nohumanlab.com/zh/posts/slug-zh/""#));
+        assert!(out.contains(r#"href="https://example.com/zh/chronicle/""#));
+        assert!(!out.contains(r#"href="https://nohumanlab.comhttps://"#));
+    }
+}

@@ -27,9 +27,16 @@ impl SiteLang {
 
     pub const fn from_tag(tag: &str) -> Self {
         let b = tag.as_bytes();
-        if b.len() == 2 && b[0] == b't' && b[1] == b'h' {
+        let has_boundary = b.len() == 2 || (b.len() > 2 && b[2] == b'-');
+        if has_boundary
+            && b[0].eq_ignore_ascii_case(&b't')
+            && b[1].eq_ignore_ascii_case(&b'h')
+        {
             Self::Th
-        } else if b.len() >= 2 && b[0] == b'z' && b[1] == b'h' {
+        } else if has_boundary
+            && b[0].eq_ignore_ascii_case(&b'z')
+            && b[1].eq_ignore_ascii_case(&b'h')
+        {
             Self::Zh
         } else {
             Self::En
@@ -828,4 +835,51 @@ pub fn build_rehoboam_dict_js() -> String {
     push_lang_dict_js(&mut out, "zh", &SECTORS_ZH, &BIF_ZH);
     out.push_str("\n  };\n");
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn site_lang_from_tag_enforces_bcp47_boundaries_and_fail_closed_fallback() {
+        assert_eq!(SiteLang::from_tag("en"), SiteLang::En);
+        assert_eq!(SiteLang::from_tag("en-US"), SiteLang::En);
+        assert_eq!(SiteLang::from_tag("th"), SiteLang::Th);
+        assert_eq!(SiteLang::from_tag("TH-TH"), SiteLang::Th);
+        assert_eq!(SiteLang::from_tag("zh"), SiteLang::Zh);
+        assert_eq!(SiteLang::from_tag("zh-Hans"), SiteLang::Zh);
+        assert_eq!(SiteLang::from_tag("ZH-CN"), SiteLang::Zh);
+        // Negative / malformed / unsupported tags must fail closed to En
+        assert_eq!(SiteLang::from_tag(""), SiteLang::En);
+        assert_eq!(SiteLang::from_tag("z"), SiteLang::En);
+        assert_eq!(SiteLang::from_tag("zhxyz"), SiteLang::En);
+        assert_eq!(SiteLang::from_tag("thx"), SiteLang::En);
+        assert_eq!(SiteLang::from_tag("fr"), SiteLang::En);
+        assert_eq!(SiteLang::from_tag("ja-JP"), SiteLang::En);
+        assert_eq!(SiteLang::from_tag(" zh-Hans"), SiteLang::En);
+    }
+
+    #[test]
+    fn site_routes_cover_exact_trilingual_parity_with_no_duplicates() {
+        assert_eq!(SITE_ROUTES.len(), 21);
+        let mut seen = std::collections::BTreeSet::new();
+        for r in &SITE_ROUTES {
+            assert!(
+                seen.insert(r.canonical_path),
+                "duplicate canonical route: {}",
+                r.canonical_path
+            );
+            assert!(r.en_path.starts_with('/'));
+            assert!(r.th_path.starts_with('/'));
+            assert!(r.zh_path.starts_with('/'));
+            assert_eq!(r.path_for(SiteLang::En), r.en_path);
+            assert_eq!(r.path_for(SiteLang::Th), r.th_path);
+            assert_eq!(r.path_for(SiteLang::Zh), r.zh_path);
+        }
+        assert_eq!(
+            SITE_ROUTES.iter().filter(|r| SiteLang::from_tag(r.lang) == SiteLang::Zh).count(),
+            7
+        );
+    }
 }
