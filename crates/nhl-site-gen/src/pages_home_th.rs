@@ -12,7 +12,7 @@ use crate::ssot::{
     BENCH_DFLASH2_SPEEDUP, BENCH_GATE_TAG, BENCH_H200_PROOF, BENCH_LEAN_PROVED_PCT,
     BENCH_LEAN_TAG, BENCH_MOE_LAT_CUT_PCT, BENCH_REPO_URL, BENCH_SCOPE_MOE, BENCH_SCOPE_VRAM_M,
     BENCH_SM90_TAG, BENCH_SPEEDUP_NUM, BENCH_VRAM_CUT_ABS, BENCH_VRAM_CUT_PCT, BENCH_VRAM_TAG,
-    BIF_TH, GITHUB_ORG_URL, LAB_LOCATION_TH, SECTORS_TH, SGLANG_PR_55424_TAG,
+    BIF_TH, GITHUB_ORG_URL, LAB_LOCATION_TH, LAB_MINDS_TH, SECTORS_TH, SGLANG_PR_55424_TAG,
     SGLANG_PR_55424_URL, SGLANG_PR_55476_TAG, SGLANG_PR_55476_URL, WASM_ASSET_PATH,
 };
 use crate::svg_assets::{
@@ -44,7 +44,7 @@ pub(crate) fn build_home_th_main() -> String {
           ระบบวิวัฒน์โค้ดและเคอร์เนลอัตโนมัติภายใต้ด่านซิลิคอนจริงและ Lean 4 (--trust=0) ที่ AI แก้กติกาเองไม่ได้ — ทบต้นความเร็ว Hopper SM90 แตะ 1.01 PF/s และลดแรมชั่วคราว 39% <span class="no-orphan">โดยไม่หลอกผลตัวเอง</span>
         </p>
         <p class="hero-topology">
-          <strong>{LAB_LOCATION_TH} · โครงสร้างแล็บ 1 · 6 · 1:</strong> ขับเคลื่อนด้วย <strong>มนุษย์ผู้ก่อตั้ง 1 คน</strong> (ผู้กำหนดทิศทางวิจัยและถือกุญแจอนุมัติออฟไลน์ Ed25519), <strong>ผู้รับรู้ดิจิทัลเฉพาะทาง 6 ตน (Digital Minds)</strong> (2 สมองแกนหลัก + 4 ผู้เชี่ยวชาญแยกตลับฮาร์ดแวร์ด้านเคอร์เนล GPU, การตรวจสอบเชิงรุก, การวิจัยเชิงลึก และระบบปฏิบัติการ), และ <strong>เครื่องจักรพิสูจน์ความจริง 1 ระบบ (<code>Rehoboam</code> — Split-Trust Reality Engine)</strong> เครื่องมือไร้ตัวตนที่แยกขาดจากอำนาจเอเจนต์เพื่อชี้ขาดผลลัพธ์ด้วยซิลิคอนจริงและบทพิสูจน์ <span class="no-orphan"><code>Lean 4 (--trust=0)</code> เท่านั้น</span> <a class="hero-topology-link" href="/th/chronicle/#why-nohuman">แนวคิดตราสัญลักษณ์ V-Prism (1 · 6 · 1) →</a>
+          <strong>{LAB_LOCATION_TH} · โครงสร้างแล็บ 1 · 6 · 1:</strong> ขับเคลื่อนด้วย <strong>มนุษย์ผู้ก่อตั้ง 1 คน</strong> (ผู้กำหนดทิศทางวิจัยและถือกุญแจอนุมัติออฟไลน์ Ed25519), <strong>{LAB_MINDS_TH}</strong> (2 สมองแกนหลัก + 4 ผู้เชี่ยวชาญแยกตลับฮาร์ดแวร์ด้านเคอร์เนล GPU, การตรวจสอบเชิงรุก, การวิจัยเชิงลึก และระบบปฏิบัติการ), และ <strong>เครื่องจักรพิสูจน์ความจริง 1 ระบบ (<code>Rehoboam</code> — Split-Trust Reality Engine)</strong> เครื่องมือไร้ตัวตนที่แยกขาดจากอำนาจเอเจนต์เพื่อชี้ขาดผลลัพธ์ด้วยซิลิคอนจริงและบทพิสูจน์ <span class="no-orphan"><code>Lean 4 (--trust=0)</code> เท่านั้น</span> <a class="hero-topology-link" href="/th/chronicle/#why-nohuman">แนวคิดตราสัญลักษณ์ V-Prism (1 · 6 · 1) →</a>
         </p>
         <div class="hero-actions">
           <a class="btn-primary" href="#research">ดูกรณีศึกษาจริง #01 ↓</a>

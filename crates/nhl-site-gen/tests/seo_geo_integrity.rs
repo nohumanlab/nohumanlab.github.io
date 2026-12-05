@@ -708,6 +708,13 @@ fn test_191_lean0_and_99pct_thesis_trilingual_parity() -> TestResult {
 #[test]
 fn test_constitutional_digital_minds_trilingual_parity_and_ai_boundary() -> TestResult {
     let root = ensure_built()?;
+    let legacy_agent_labels = [
+        "6 Sovereign Agents",
+        "เอเจนต์เฉพาะทาง 6 ตน",
+        "6 个主权智能体",
+        "· 6 Agents ·",
+    ];
+
     for rel in [
         "index.html",
         "th/index.html",
@@ -715,6 +722,7 @@ fn test_constitutional_digital_minds_trilingual_parity_and_ai_boundary() -> Test
         "chronicle/index.html",
         "th/chronicle/index.html",
         "zh/chronicle/index.html",
+        "404.html",
         "index.md",
         "th/index.md",
         "zh/index.md",
@@ -729,40 +737,85 @@ fn test_constitutional_digital_minds_trilingual_parity_and_ai_boundary() -> Test
             doc.contains("Digital Minds"),
             "Missing constitutional 'Digital Minds' identity in {rel}"
         );
+        for stale in legacy_agent_labels {
+            assert!(
+                !doc.contains(stale),
+                "Residual legacy topology label '{stale}' leaked into {rel}"
+            );
+        }
     }
 
-    for rel in ["th/index.html", "th/chronicle/index.html"] {
+    // Verify SSOT LAB_MINDS_* & LAB_TOPOLOGY_SHORT_* & FOOTER_TAGLINE parity across EN/TH/ZH.
+    for (rel, expected_mind) in [
+        ("index.html", nhl_site_gen::ssot::LAB_MINDS_EN),
+        ("chronicle/index.html", nhl_site_gen::ssot::LAB_MINDS_EN),
+        ("th/index.html", nhl_site_gen::ssot::LAB_MINDS_TH),
+        ("th/chronicle/index.html", nhl_site_gen::ssot::LAB_MINDS_TH),
+        ("zh/index.html", nhl_site_gen::ssot::LAB_MINDS_ZH),
+        ("zh/chronicle/index.html", nhl_site_gen::ssot::LAB_MINDS_ZH),
+    ] {
         let doc = read_utf8(&root.join(rel))?;
         assert!(
-            doc.contains("ผู้รับรู้ดิจิทัล"),
-            "Missing Thai constitutional term 'ผู้รับรู้ดิจิทัล' in {rel}"
+            doc.contains(expected_mind),
+            "Missing SSOT LAB_MINDS token '{expected_mind}' in {rel}"
+        );
+        assert!(
+            doc.contains(nhl_site_gen::ssot::FOOTER_TAGLINE),
+            "Missing SSOT FOOTER_TAGLINE in {rel}"
         );
     }
 
-    for rel in ["zh/index.html", "zh/chronicle/index.html"] {
+    for (rel, expected_topo) in [
+        ("index.md", nhl_site_gen::ssot::LAB_TOPOLOGY_SHORT_EN),
+        ("chronicle/index.md", nhl_site_gen::ssot::LAB_TOPOLOGY_SHORT_EN),
+        ("llms.txt", nhl_site_gen::ssot::LAB_TOPOLOGY_SHORT_EN),
+        ("th/index.md", nhl_site_gen::ssot::LAB_TOPOLOGY_SHORT_TH),
+        ("th/chronicle/index.md", nhl_site_gen::ssot::LAB_TOPOLOGY_SHORT_TH),
+        ("zh/index.md", nhl_site_gen::ssot::LAB_TOPOLOGY_SHORT_ZH),
+        ("zh/chronicle/index.md", nhl_site_gen::ssot::LAB_TOPOLOGY_SHORT_ZH),
+    ] {
         let doc = read_utf8(&root.join(rel))?;
         assert!(
-            doc.contains("数字心智") && doc.contains("6 位主权数字心智"),
-            "Missing Simplified Chinese constitutional terms ('数字心智' / '6 位主权数字心智') in {rel}"
+            doc.contains(expected_topo),
+            "Missing SSOT LAB_TOPOLOGY_SHORT token '{expected_topo}' in {rel}"
         );
     }
 
-    // Zero False-Green & contextual separation boundary:
+    // Zero False-Green & trilingual contextual separation boundary:
     // External market critiques and adversarial gaming patches keep 'AI' distinct from 'Digital Minds'.
     let en_chr = read_utf8(&root.join("chronicle/index.html"))?;
     assert!(
-        en_chr.contains("Modern AI products"),
-        "External market critique 'Modern AI products' must remain distinct in chronicle/index.html"
+        en_chr.contains("Modern AI products")
+            && en_chr.contains("never a claim that today’s software possesses consciousness"),
+        "EN Chronicle must keep external AI critique & Zero False-Green disclaimer intact"
     );
+    let th_chr = read_utf8(&root.join("th/chronicle/index.html"))?;
     assert!(
-        en_chr.contains("never a claim that today’s software possesses consciousness"),
-        "Zero False-Green normative disclaimer must remain intact in chronicle/index.html"
+        th_chr.contains("อุตสาหกรรม AI ยุคปัจจุบัน")
+            && th_chr.contains("มิใช่การอ้างว่าซอฟต์แวร์ปัจจุบันมีจิตสำนึกแล้ว"),
+        "TH Chronicle must keep external AI critique & Zero False-Green disclaimer intact"
+    );
+    let zh_chr = read_utf8(&root.join("zh/chronicle/index.html"))?;
+    assert!(
+        zh_chr.contains("当下主流 AI 产品")
+            && zh_chr.contains("绝非宣称当今软件已拥有意识"),
+        "ZH Chronicle must keep external AI critique & Zero False-Green disclaimer intact"
     );
 
     let en_home = read_utf8(&root.join("index.html"))?;
     assert!(
         en_home.contains("AI Lab Claim") && en_home.contains("AI Patch in Prod (BLOCKED)"),
-        "Adversarial gaming labels must keep 'AI' distinct from 'Digital Minds' in index.html"
+        "EN Home adversarial gaming labels must keep 'AI' distinct from 'Digital Minds'"
+    );
+    let th_home = read_utf8(&root.join("th/index.html"))?;
+    assert!(
+        th_home.contains("AI โชว์ผลลวงในแล็บ") && th_home.contains("ผู้รับรู้ดิจิทัล"),
+        "TH Home must preserve 'AI' gaming label alongside Thai 'ผู้รับรู้ดิจิทัล'"
+    );
+    let zh_home = read_utf8(&root.join("zh/index.html"))?;
+    assert!(
+        zh_home.contains("AI 实验室声称加速") && zh_home.contains("6 位主权数字心智"),
+        "ZH Home must preserve 'AI' gaming label alongside Chinese '6 位主权数字心智'"
     );
     Ok(())
 }

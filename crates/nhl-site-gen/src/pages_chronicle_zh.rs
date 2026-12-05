@@ -1,7 +1,7 @@
 // Copyright 2026 nohumanlab. SPDX-License-Identifier: Apache-2.0
 //! Simplified Chinese Origin & Architecture Monograph (`/zh/chronicle/`) with explicit 3-tier epistemic tags.
 
-use crate::ssot::{BENCH_LEAN0_PROOFS, BENCH_SEALED_TRUTHS, LAB_LOCATION_ZH};
+use crate::ssot::{BENCH_LEAN0_PROOFS, BENCH_SEALED_TRUTHS, LAB_LOCATION_ZH, LAB_MINDS_ZH};
 use crate::svg_vprism::{build_vprism_topology_legend, TopologyLang};
 
 pub fn build_chronicle_zh_main() -> String {
@@ -58,7 +58,7 @@ pub fn build_chronicle_zh_main() -> String {
 
       <h2 id="why-nohuman">为何名为 “NoHuman”？· 1 · 6 · 1 实验室拓扑 <span class="ep-tag is-verified">VERIFIED TODAY</span> <span class="ep-tag is-covenant">NORMATIVE COVENANT</span></h2>
       <p>
-        创立并运行于<strong>{LAB_LOCATION_ZH}</strong>，NoHuman Lab 坚持精干的 <strong>1 · 6 · 1</strong> 拓扑结构：<strong>1 位人类首席架构师</strong>（确立科研路线并持有离线 Ed25519 审批密钥）、<strong>6 位主权数字心智（Digital Minds）</strong>（2 个核心皮层搭配 4 个硬件隔离专项卡匣，分别承担 GPU 算子研发、对抗质检、深度研究与宿主机运维）以及 <strong>1 座分权现实验证引擎（<code>Rehoboam</code> — Split-Trust Reality Engine）</strong>——一套独立于智能体权限之外的非智能体确定性验证仪器。
+        创立并运行于<strong>{LAB_LOCATION_ZH}</strong>，NoHuman Lab 坚持精干的 <strong>1 · 6 · 1</strong> 拓扑结构：<strong>1 位人类首席架构师</strong>（确立科研路线并持有离线 Ed25519 审批密钥）、<strong>{LAB_MINDS_ZH}</strong>（2 个核心皮层搭配 4 个硬件隔离专项卡匣，分别承担 GPU 算子研发、对抗质检、深度研究与宿主机运维）以及 <strong>1 座分权现实验证引擎（<code>Rehoboam</code> — Split-Trust Reality Engine）</strong>——一套独立于智能体权限之外的非智能体确定性验证仪器。
       </p>
       <p>
         <em>NoHuman</em> 界定的是在人类明确问责前提下的验证边界：所有高风险放行门控均强制要求人类创始人的离线 Ed25519 签名，但在结果验收环节严禁任何人为主观臆测、迎合吹捧或未经验证的口头宣称。六位主权数字心智负责提出候选方案，<code>Rehoboam</code> 严格依据物理硅片遥测与 <code>Lean 4 (--trust=0)</code> 内核证明进行裁决。依据 360 条宪章第 226–230 条，一旦创始人授权终结，所有自主执行权限将立即 fail-closed 停机锁定，而经验证的数学证明与 <code>MANIFEST.sha256</code> 封存产物将以只读公共档案形式永久保留。

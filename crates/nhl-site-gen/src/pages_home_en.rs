@@ -12,7 +12,7 @@ use crate::ssot::{
     BENCH_DFLASH2_SPEEDUP, BENCH_GATE_TAG, BENCH_H200_PROOF, BENCH_LEAN_PROVED_PCT,
     BENCH_LEAN_TAG, BENCH_MOE_LAT_CUT_PCT, BENCH_REPO_URL, BENCH_SCOPE_MOE, BENCH_SCOPE_VRAM_M,
     BENCH_SM90_TAG, BENCH_SPEEDUP_NUM, BENCH_VRAM_CUT_ABS, BENCH_VRAM_CUT_PCT, BENCH_VRAM_TAG,
-    BIF_EN, GITHUB_ORG_URL, LAB_LOCATION_EN, SECTORS_EN, SGLANG_PR_55424_TAG,
+    BIF_EN, GITHUB_ORG_URL, LAB_LOCATION_EN, LAB_MINDS_EN, SECTORS_EN, SGLANG_PR_55424_TAG,
     SGLANG_PR_55424_URL, SGLANG_PR_55476_TAG, SGLANG_PR_55476_URL, WASM_ASSET_PATH,
 };
 use crate::svg_assets::{
@@ -43,7 +43,7 @@ pub(crate) fn build_home_en_main() -> String {
           Autonomous code and kernel evolution locked behind split-trust silicon and Lean 4 (--trust=0) verifiers — compounding 1.01 PF/s Hopper SM90 speed and -39% scratch VRAM without reward hacking.
         </p>
         <p class="hero-topology">
-          <strong>{LAB_LOCATION_EN} · 1 · 6 · 1 Lab Topology:</strong> Operated by <strong>1 Human Principal</strong> (research direction &amp; offline Ed25519 sign-off), <strong>6 Sovereign Digital Minds</strong> (2 core cortexes + 4 hardware-isolated specialist cartridges across GPU kernels, adversarial QA, deep research, and host operations), and <strong>1 Split-Trust Reality Engine (<code>Rehoboam</code>)</strong> — a non-agentic deterministic system enforcing bare-metal silicon and <code>Lean 4 (--trust=0)</code> verification outside agent reach. <a class="hero-topology-link" href="/chronicle/#why-nohuman">V-Prism Mark (1 · 6 · 1) →</a>
+          <strong>{LAB_LOCATION_EN} · 1 · 6 · 1 Lab Topology:</strong> Operated by <strong>1 Human Principal</strong> (research direction &amp; offline Ed25519 sign-off), <strong>{LAB_MINDS_EN}</strong> (2 core cortexes + 4 hardware-isolated specialist cartridges across GPU kernels, adversarial QA, deep research, and host operations), and <strong>1 Split-Trust Reality Engine (<code>Rehoboam</code>)</strong> — a non-agentic deterministic system enforcing bare-metal silicon and <code>Lean 4 (--trust=0)</code> verification outside agent reach. <a class="hero-topology-link" href="/chronicle/#why-nohuman">V-Prism Mark (1 · 6 · 1) →</a>
         </p>
         <div class="hero-actions">
           <a class="btn-primary" href="#research">Read Case Study #01 ↓</a>

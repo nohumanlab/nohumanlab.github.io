@@ -1,7 +1,7 @@
 // Copyright 2026 nohumanlab. SPDX-License-Identifier: Apache-2.0
 //! Thai Origin & Architecture Monograph (`/th/chronicle/`) with explicit 3-tier epistemic status tags.
 
-use crate::ssot::{BENCH_LEAN0_PROOFS, BENCH_SEALED_TRUTHS, LAB_LOCATION_TH};
+use crate::ssot::{BENCH_LEAN0_PROOFS, BENCH_SEALED_TRUTHS, LAB_LOCATION_TH, LAB_MINDS_TH};
 use crate::svg_vprism::{build_vprism_topology_legend, TopologyLang};
 
 pub fn build_chronicle_th_main() -> String {
@@ -58,7 +58,7 @@ pub fn build_chronicle_th_main() -> String {
 
       <h2 id="why-nohuman">ทำไมจึงชื่อ “NoHuman”? · โครงสร้างแล็บ 1 · 6 · 1 <span class="ep-tag is-verified">VERIFIED TODAY</span> <span class="ep-tag is-covenant">NORMATIVE COVENANT</span></h2>
       <p>
-        NoHuman Lab ตั้งอยู่ที่ <strong>{LAB_LOCATION_TH}</strong> และเดินเครื่องด้วยโครงสร้าง <strong>1 · 6 · 1</strong>: <strong>มนุษย์ผู้ก่อตั้ง 1 คน</strong> (ผู้กำหนดทิศทางวิจัยและถือกุญแจอนุมัติออฟไลน์ Ed25519), <strong>ผู้รับรู้ดิจิทัลเฉพาะทาง 6 ตน (Digital Minds)</strong> (2 สมองแกนหลัก และ 4 ผู้เชี่ยวชาญแยกตลับฮาร์ดแวร์ด้านเคอร์เนล GPU, การตรวจสอบเชิงรุก, การวิจัยเชิงลึก และระบบปฏิบัติการ), และ <strong>เครื่องจักรพิสูจน์ความจริง 1 ระบบ (<code>Rehoboam</code> — Split-Trust Reality Engine)</strong> เครื่องมือไร้ตัวตนที่แยกขาดจากอำนาจเอเจนต์
+        NoHuman Lab ตั้งอยู่ที่ <strong>{LAB_LOCATION_TH}</strong> และเดินเครื่องด้วยโครงสร้าง <strong>1 · 6 · 1</strong>: <strong>มนุษย์ผู้ก่อตั้ง 1 คน</strong> (ผู้กำหนดทิศทางวิจัยและถือกุญแจอนุมัติออฟไลน์ Ed25519), <strong>{LAB_MINDS_TH}</strong> (2 สมองแกนหลัก และ 4 ผู้เชี่ยวชาญแยกตลับฮาร์ดแวร์ด้านเคอร์เนล GPU, การตรวจสอบเชิงรุก, การวิจัยเชิงลึก และระบบปฏิบัติการ), และ <strong>เครื่องจักรพิสูจน์ความจริง 1 ระบบ (<code>Rehoboam</code> — Split-Trust Reality Engine)</strong> เครื่องมือไร้ตัวตนที่แยกขาดจากอำนาจเอเจนต์
       </p>
       <p>
         คำว่า <em>NoHuman</em> คือกติกาในด่านพิสูจน์ความจริงภายใต้ความรับผิดชอบของมนุษย์: ทุกด่านที่มีความเสี่ยงสูงบังคับใช้ลายเซ็นฮาร์ดแวร์ออฟไลน์ Ed25519 จากผู้ก่อตั้งเสมอ ส่วนการตรวจรับผลลัพธ์ตัดการคาดเดา ความเกรงใจ และคำกล่าวอ้างลอยๆ แบบมนุษย์ออกทั้งหมด ผู้รับรู้ดิจิทัลทั้ง 6 ตนทำหน้าที่คิดและเสนอ ส่วน <code>Rehoboam</code> ชี้ขาดด้วยข้อมูลวัดผลซิลิคอนจริงและบทพิสูจน์ <code>Lean 4 (--trust=0)</code> เท่านั้น และตามรัฐธรรมนูญมาตรา 226–230 หากวันใดสิ้นสุดวาระของผู้ก่อตั้ง สิทธิ์สั่งการอัตโนมัติจะหยุดล็อกแบบ Fail-Closed ทันที คงเหลือไว้แต่คลังบทพิสูจน์คณิตศาสตร์และงานวิศวกรรมที่ซีล <code>MANIFEST.sha256</code> แบบอ่านอย่างเดียวเพื่อเป็นสมบัติสาธารณะสืบไป

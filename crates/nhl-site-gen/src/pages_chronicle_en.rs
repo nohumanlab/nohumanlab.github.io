@@ -1,7 +1,7 @@
 // Copyright 2026 nohumanlab. SPDX-License-Identifier: Apache-2.0
 //! English Origin & Architecture Monograph (`/chronicle/`) with explicit 3-tier epistemic status tags.
 
-use crate::ssot::{BENCH_LEAN0_PROOFS, BENCH_SEALED_TRUTHS, LAB_LOCATION_EN};
+use crate::ssot::{BENCH_LEAN0_PROOFS, BENCH_SEALED_TRUTHS, LAB_LOCATION_EN, LAB_MINDS_EN};
 use crate::svg_vprism::{build_vprism_topology_legend, TopologyLang};
 
 pub fn build_chronicle_en_main() -> String {
@@ -58,7 +58,7 @@ pub fn build_chronicle_en_main() -> String {
 
       <h2 id="why-nohuman">Why “NoHuman”? · The 1 · 6 · 1 Lab <span class="ep-tag is-verified">VERIFIED TODAY</span> <span class="ep-tag is-covenant">NORMATIVE COVENANT</span></h2>
       <p>
-        Engineered in <strong>{LAB_LOCATION_EN}</strong>, NoHuman Lab operates on a compact <strong>1 · 6 · 1</strong> topology: <strong>1 Human Principal</strong> setting research direction and holding offline Ed25519 approval keys, <strong>6 Sovereign Digital Minds</strong> (2 core cortexes plus 4 hardware-isolated specialist cartridges across GPU kernels, adversarial QA, deep research, and host operations), and <strong>1 Split-Trust Reality Engine (<code>Rehoboam</code>)</strong> — a non-agentic deterministic instrument outside agent reach.
+        Engineered in <strong>{LAB_LOCATION_EN}</strong>, NoHuman Lab operates on a compact <strong>1 · 6 · 1</strong> topology: <strong>1 Human Principal</strong> setting research direction and holding offline Ed25519 approval keys, <strong>{LAB_MINDS_EN}</strong> (2 core cortexes plus 4 hardware-isolated specialist cartridges across GPU kernels, adversarial QA, deep research, and host operations), and <strong>1 Split-Trust Reality Engine (<code>Rehoboam</code>)</strong> — a non-agentic deterministic instrument outside agent reach.
       </p>
       <p>
         <em>NoHuman</em> defines our verification boundary under explicit human accountability: every high-risk gate requires offline Ed25519 sign-off from our human founder, while outcome verification permits zero human guesswork, zero sycophancy, and zero unverified claims. Six sovereign Digital Minds propose; <code>Rehoboam</code> arbitrates strictly through physical silicon telemetry and <code>Lean 4 (--trust=0)</code> kernels. Under Articles 226–230 of our 360-article charter, if the founder’s mandate ever ends, autonomous execution halts fail-closed while our verified proofs and <code>MANIFEST.sha256</code> artifacts remain sealed as a read-only public archive.
