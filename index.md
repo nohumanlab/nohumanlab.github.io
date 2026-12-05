@@ -16,7 +16,7 @@
 - **Workspace VRAM Reduction (M=8192):** `-39.0%` (`1,602 vs 2,625 MiB · max_err=0.0`).
 - **Formal Proof Certainty:** `100%` (`24/24` Lean 4.36 suites under `lean --trust=0`).
 - **Outcome Enforcement:** `10/10` synthetic & real lab illusions intercepted (`0` False-Green, `$0.14` H200 gate).
-- **Additional Verified Tracks:** `-47.5%` MoE latency reduction ([SGLang PR #55424](https://github.com/sgl-project/sglang/pull/55424)), `+19.5%` speculative gain, `1,009.9 TFLOP/s H200 · 0/45 Spills · 1,602 MiB @ M=8192`.
+- **Additional Verified Tracks:** `-47.5%` MoE latency reduction ([SGLang PR #55424](https://github.com/sgl-project/sglang/pull/55424)), `-81.6%` (`5.43×`) DFlash2 selector+walk & `2.22×` fused TP merge ([SGLang PR #55476](https://github.com/sgl-project/sglang/pull/55476), RTX 4000 Ada SM89 / `1.14×` H200 SXM, `35/35` CUDA tests), `1,009.9 TFLOP/s H200 · 0/45 Spills · 1,602 MiB @ M=8192`.
 
 ## 02 · Multi-Generation Bounded RSI Trajectory (Hopper H200 SXM)
 

@@ -23,6 +23,7 @@ Browse the complete bilingual archive at **[nohumanlab.com/posts/](https://nohum
 
 - **Tier-1 Benchmark & RFC 8032 Ed25519 Receipt Verifier:** [github.com/nohumanlab/hopper-nvfp4-moe-bench](https://github.com/nohumanlab/hopper-nvfp4-moe-bench) (`1.01 PF/s` Hopper SM90 NVFP4 MoE · `0/45` PTXAS spills · `<=1.25%` cross-corpus PPL gate).
 - **Upstream SGLang MoE Kernel PR:** [sgl-project/sglang#55424](https://github.com/sgl-project/sglang/pull/55424) — Warp-aggregated `moe_align` (`-47.55%` latency) & filtered persistent `silu_and_mul` (`-46.66%` latency, `max_err = 0.0` on `1× NVIDIA H200 SXM`).
+- **Upstream SGLang Speculative Kernel PR:** [sgl-project/sglang#55476](https://github.com/sgl-project/sglang/pull/55476) — DFlash2 CUDA selector/walk (`-81.6%` / `5.43×` combined `77.87 → 14.34 µs` on `1× NVIDIA RTX 4000 SFF Ada`, `1.14×` on `H200 SXM`) & fused unpacked TP merge (`2.22×`, exact IDs, `35/35` CUDA tests).
 
 ## Build & Verify (Zero GPU / Offline)
 

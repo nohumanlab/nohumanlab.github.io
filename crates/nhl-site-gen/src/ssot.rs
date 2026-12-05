@@ -29,6 +29,8 @@ pub const GITHUB_ORG_URL: &str = "https://github.com/nohumanlab";
 pub const BENCH_REPO_URL: &str = "https://github.com/nohumanlab/hopper-nvfp4-moe-bench";
 pub const SGLANG_PR_55424_URL: &str = "https://github.com/sgl-project/sglang/pull/55424";
 pub const SGLANG_PR_55424_TAG: &str = "SGLANG PR #55424";
+pub const SGLANG_PR_55476_URL: &str = "https://github.com/sgl-project/sglang/pull/55476";
+pub const SGLANG_PR_55476_TAG: &str = "SGLANG PR #55476";
 pub const BENCH_PPL_GATE_PCT: &str = "<=1.25%";
 pub const LINKEDIN_COMPANY_URL: Option<&str> = Some("https://www.linkedin.com/company/nohumanlab");
 pub const APEX_URL: &str = "https://apex.nohumanlab.com";
@@ -270,12 +272,16 @@ pub const BENCH_SPEEDUP_NUM: &str = "3.95";
 pub const BENCH_VRAM_CUT_ABS: &str = "39.0";
 pub const BENCH_VRAM_CUT_PCT: &str = "-39.0%";
 pub const BENCH_MOE_LAT_CUT_PCT: &str = "47.5%";
-pub const BENCH_SPEC_GAIN_PCT: &str = "+19.5%";
+// Verified SGLang PR #55476 live CUDA receipt (RTX 4000 Ada SM89: combined score_edges+walk
+// 77.87 -> 14.34 us = -81.6% / 5.43x, fused unpacked TP merge 28.34 -> 12.78 us = 2.22x;
+// H200 SXM: 25.31 -> 22.11 us = 1.14x; 35/35 CUDA tests pass).
+pub const BENCH_DFLASH2_LAT_CUT_PCT: &str = "81.6%";
+pub const BENCH_DFLASH2_SPEEDUP: &str = "5.43×";
+pub const BENCH_DFLASH2_MERGE_SPEEDUP: &str = "2.22×";
 pub const BENCH_LEAN_PROVED_PCT: &str = "100";
 pub const BENCH_SM90_TAG: &str = "1,009.9 TFLOP/s · 0/45 Spills";
 pub const BENCH_VRAM_TAG: &str = "1,602 vs 2,625 MiB · max_err=0.0";
 pub const BENCH_H200_PROOF: &str = "1,009.9 TFLOP/s H200 · 0/45 Spills · 1,602 MiB @ M=8192";
-pub const BENCH_UPSTREAM_TAG: &str = "UPSTREAM PR TRACK";
 pub const BENCH_SCOPE_MOE: &str = "NVFP4 Grouped MoE";
 pub const BENCH_SCOPE_VRAM_M: &str = "M=8192";
 
