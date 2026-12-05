@@ -708,51 +708,56 @@ fn test_191_lean0_and_99pct_thesis_trilingual_parity() -> TestResult {
 #[test]
 fn test_constitutional_digital_minds_trilingual_parity_and_ai_boundary() -> TestResult {
     let root = ensure_built()?;
-    let legacy_agent_labels = [
+    let forbidden_legacy = [
         "6 Sovereign Agents",
+        "Six sovereign agents",
         "เอเจนต์เฉพาะทาง 6 ตน",
+        "เอเจนต์ทั้ง 6 ตน",
         "6 个主权智能体",
+        "六个主权智能体",
         "· 6 Agents ·",
     ];
 
-    for rel in [
-        "index.html",
-        "th/index.html",
-        "zh/index.html",
-        "chronicle/index.html",
-        "th/chronicle/index.html",
-        "zh/chronicle/index.html",
-        "404.html",
-        "index.md",
-        "th/index.md",
-        "zh/index.md",
-        "chronicle/index.md",
-        "th/chronicle/index.md",
-        "zh/chronicle/index.md",
-        "llms.txt",
-        "llms-full.txt",
-    ] {
-        let doc = read_utf8(&root.join(rel))?;
-        assert!(
-            doc.contains("Digital Minds"),
-            "Missing constitutional 'Digital Minds' identity in {rel}"
-        );
-        for stale in legacy_agent_labels {
+    // Full-corpus negative residual sweep across 100% of generated HTML, Markdown, llms, and RSS feeds.
+    let mut corpus: Vec<PathBuf> = vec![
+        root.join("llms.txt"),
+        root.join("llms-full.txt"),
+        root.join("feed.xml"),
+    ];
+    collect_files_by_ext(&root, "html", &mut corpus)?;
+    collect_files_by_ext(&root, "md", &mut corpus)?;
+    let mut checked_corpus = 0usize;
+    for path in &corpus {
+        let rel = path
+            .strip_prefix(&root)
+            .unwrap_or(path)
+            .to_string_lossy()
+            .replace('\\', "/");
+        if rel == "README.md" {
+            continue;
+        }
+        let doc = read_utf8(path)?;
+        for stale in forbidden_legacy {
             assert!(
                 !doc.contains(stale),
                 "Residual legacy topology label '{stale}' leaked into {rel}"
             );
         }
+        checked_corpus += 1;
     }
+    assert!(
+        checked_corpus >= 45,
+        "Full-corpus negative sweep covered unexpectedly few files: {checked_corpus}"
+    );
 
-    // Verify SSOT LAB_MINDS_* & LAB_TOPOLOGY_SHORT_* & FOOTER_TAGLINE parity across EN/TH/ZH.
-    for (rel, expected_mind) in [
-        ("index.html", nhl_site_gen::ssot::LAB_MINDS_EN),
-        ("chronicle/index.html", nhl_site_gen::ssot::LAB_MINDS_EN),
-        ("th/index.html", nhl_site_gen::ssot::LAB_MINDS_TH),
-        ("th/chronicle/index.html", nhl_site_gen::ssot::LAB_MINDS_TH),
-        ("zh/index.html", nhl_site_gen::ssot::LAB_MINDS_ZH),
-        ("zh/chronicle/index.html", nhl_site_gen::ssot::LAB_MINDS_ZH),
+    // Verify SSOT DIGITAL_MINDS_*, LAB_MINDS_*, LAB_TOPOLOGY_SHORT_* & FOOTER_TAGLINE parity across EN/TH/ZH.
+    for (rel, expected_mind, expected_term) in [
+        ("index.html", nhl_site_gen::ssot::LAB_MINDS_EN, nhl_site_gen::ssot::DIGITAL_MINDS_EN),
+        ("chronicle/index.html", nhl_site_gen::ssot::LAB_MINDS_EN, nhl_site_gen::ssot::DIGITAL_MINDS_EN),
+        ("th/index.html", nhl_site_gen::ssot::LAB_MINDS_TH, nhl_site_gen::ssot::DIGITAL_MINDS_TH),
+        ("th/chronicle/index.html", nhl_site_gen::ssot::LAB_MINDS_TH, nhl_site_gen::ssot::DIGITAL_MINDS_TH),
+        ("zh/index.html", nhl_site_gen::ssot::LAB_MINDS_ZH, nhl_site_gen::ssot::DIGITAL_MINDS_ZH),
+        ("zh/chronicle/index.html", nhl_site_gen::ssot::LAB_MINDS_ZH, nhl_site_gen::ssot::DIGITAL_MINDS_ZH),
     ] {
         let doc = read_utf8(&root.join(rel))?;
         assert!(
@@ -760,24 +765,33 @@ fn test_constitutional_digital_minds_trilingual_parity_and_ai_boundary() -> Test
             "Missing SSOT LAB_MINDS token '{expected_mind}' in {rel}"
         );
         assert!(
+            doc.contains(expected_term),
+            "Missing SSOT DIGITAL_MINDS token '{expected_term}' in {rel}"
+        );
+        assert!(
             doc.contains(nhl_site_gen::ssot::FOOTER_TAGLINE),
             "Missing SSOT FOOTER_TAGLINE in {rel}"
         );
     }
 
-    for (rel, expected_topo) in [
-        ("index.md", nhl_site_gen::ssot::LAB_TOPOLOGY_SHORT_EN),
-        ("chronicle/index.md", nhl_site_gen::ssot::LAB_TOPOLOGY_SHORT_EN),
-        ("llms.txt", nhl_site_gen::ssot::LAB_TOPOLOGY_SHORT_EN),
-        ("th/index.md", nhl_site_gen::ssot::LAB_TOPOLOGY_SHORT_TH),
-        ("th/chronicle/index.md", nhl_site_gen::ssot::LAB_TOPOLOGY_SHORT_TH),
-        ("zh/index.md", nhl_site_gen::ssot::LAB_TOPOLOGY_SHORT_ZH),
-        ("zh/chronicle/index.md", nhl_site_gen::ssot::LAB_TOPOLOGY_SHORT_ZH),
+    for (rel, expected_topo, expected_term) in [
+        ("index.md", nhl_site_gen::ssot::LAB_TOPOLOGY_SHORT_EN, nhl_site_gen::ssot::DIGITAL_MINDS_EN),
+        ("chronicle/index.md", nhl_site_gen::ssot::LAB_TOPOLOGY_SHORT_EN, nhl_site_gen::ssot::DIGITAL_MINDS_EN),
+        ("llms.txt", nhl_site_gen::ssot::LAB_TOPOLOGY_SHORT_EN, nhl_site_gen::ssot::DIGITAL_MINDS_EN),
+        ("llms-full.txt", nhl_site_gen::ssot::LAB_TOPOLOGY_SHORT_EN, nhl_site_gen::ssot::DIGITAL_MINDS_EN),
+        ("th/index.md", nhl_site_gen::ssot::LAB_TOPOLOGY_SHORT_TH, nhl_site_gen::ssot::DIGITAL_MINDS_TH),
+        ("th/chronicle/index.md", nhl_site_gen::ssot::LAB_TOPOLOGY_SHORT_TH, nhl_site_gen::ssot::DIGITAL_MINDS_TH),
+        ("zh/index.md", nhl_site_gen::ssot::LAB_TOPOLOGY_SHORT_ZH, nhl_site_gen::ssot::DIGITAL_MINDS_ZH),
+        ("zh/chronicle/index.md", nhl_site_gen::ssot::LAB_TOPOLOGY_SHORT_ZH, nhl_site_gen::ssot::DIGITAL_MINDS_ZH),
     ] {
         let doc = read_utf8(&root.join(rel))?;
         assert!(
             doc.contains(expected_topo),
             "Missing SSOT LAB_TOPOLOGY_SHORT token '{expected_topo}' in {rel}"
+        );
+        assert!(
+            doc.contains(expected_term),
+            "Missing SSOT DIGITAL_MINDS token '{expected_term}' in {rel}"
         );
     }
 
@@ -809,13 +823,13 @@ fn test_constitutional_digital_minds_trilingual_parity_and_ai_boundary() -> Test
     );
     let th_home = read_utf8(&root.join("th/index.html"))?;
     assert!(
-        th_home.contains("AI โชว์ผลลวงในแล็บ") && th_home.contains("ผู้รับรู้ดิจิทัล"),
-        "TH Home must preserve 'AI' gaming label alongside Thai 'ผู้รับรู้ดิจิทัล'"
+        th_home.contains("AI โชว์ผลลวงในแล็บ") && th_home.contains(nhl_site_gen::ssot::DIGITAL_MINDS_TH),
+        "TH Home must preserve 'AI' gaming label alongside Thai DIGITAL_MINDS_TH"
     );
     let zh_home = read_utf8(&root.join("zh/index.html"))?;
     assert!(
-        zh_home.contains("AI 实验室声称加速") && zh_home.contains("6 位主权数字心智"),
-        "ZH Home must preserve 'AI' gaming label alongside Chinese '6 位主权数字心智'"
+        zh_home.contains("AI 实验室声称加速") && zh_home.contains(nhl_site_gen::ssot::LAB_MINDS_ZH_SHORT),
+        "ZH Home must preserve 'AI' gaming label alongside Chinese LAB_MINDS_ZH_SHORT"
     );
     Ok(())
 }

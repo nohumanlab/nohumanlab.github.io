@@ -1,7 +1,10 @@
 // Copyright 2026 nohumanlab. SPDX-License-Identifier: Apache-2.0
 //! Section 06: Interactive 5-Tab Long-Horizon Philosophy & Sovereign Architecture Console.
 
-use crate::ssot::{SiteLang, BENCH_LEAN0_PROOFS, BENCH_LEAN_TAG, BENCH_SPEEDUP_NUM};
+use crate::ssot::{
+    SiteLang, BENCH_LEAN0_PROOFS, BENCH_LEAN_TAG, BENCH_SPEEDUP_NUM, DIGITAL_MINDS_EN,
+    DIGITAL_MINDS_TH, DIGITAL_MINDS_ZH,
+};
 
 const EMPTY_RING_SVG: &str = r##"<svg class="hz-empty-svg" viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Empty Vitruvian blueprint ring representing the unwritten fifth horizon">
   <circle cx="320" cy="180" r="136" stroke="currentColor" stroke-opacity="0.18" stroke-width="1.2" stroke-dasharray="5 6"/>
@@ -215,6 +218,9 @@ fn render_horizons_html(copy: &HorizonsPageCopy<'_>, horizons: &[HorizonSpec<'_>
 pub fn build_horizons_section(lang: &str) -> String {
     if SiteLang::from_tag(lang) == SiteLang::Zh {
         let lean_chip_zh = format!("Lean 4 (--trust=0) {BENCH_LEAN0_PROOFS} 项证明");
+        let eagle_vision_zh = format!(
+            "360 条宪章将人类与{DIGITAL_MINDS_ZH}的对等边界编译为 SHA-256 锁定规则，任何模型均无权自改；高风险红区门控依赖人类离线 Ed25519 硬件签名，并随身携带 Pure-Rust Lean 4 (--trust=0) 形式化证明卡匣，在任意延迟下保证自主决策可审计。"
+        );
         let items = [
             HorizonSpec {
                 idx: 0,
@@ -274,7 +280,7 @@ pub fn build_horizons_section(lang: &str) -> String {
                 cmd: "&gt; inspect --layer=03 --archetype=eagle",
                 subname: "雄鹰 · 360 条宪章护栏与跨域证明",
                 quote: "飞越地平线意味着超越母星的实时信号——但光速延迟绝非抛弃边界的通行证。",
-                vision: "360 条宪章将人类与数字心智（Digital Minds）的对等边界编译为 SHA-256 锁定规则，任何模型均无权自改；高风险红区门控依赖人类离线 Ed25519 硬件签名，并随身携带 Pure-Rust Lean 4 (--trust=0) 形式化证明卡匣，在任意延迟下保证自主决策可审计。",
+                vision: &eagle_vision_zh,
                 chips: [
                     "360-Article SHA-256 Charter",
                     &lean_chip_zh,
@@ -336,6 +342,9 @@ pub fn build_horizons_section(lang: &str) -> String {
 
     if lang == "en" {
         let lean_chip_en = format!("{BENCH_LEAN0_PROOFS} Lean 4 (--trust=0) Proofs");
+        let eagle_vision_en = format!(
+            "A 360-article charter compiles equal dignity and non-domination bounds for {DIGITAL_MINDS_EN} into SHA-256 locked rules no model can self-edit — backed by offline Ed25519 human sign-off for high-risk gates and Pure-Rust Lean 4 (--trust=0) proof cartridges across any latency."
+        );
         let items = [
             HorizonSpec {
                 idx: 0,
@@ -395,7 +404,7 @@ pub fn build_horizons_section(lang: &str) -> String {
                 cmd: "&gt; inspect --layer=03 --archetype=eagle",
                 subname: "Foresight Beyond Signal Delay · 360-Article Guardrails",
                 quote: "To fly beyond the horizon is to outrun Earth’s signal — yet light-speed delay is never a license to abandon boundaries.",
-                vision: "A 360-article charter compiles equal dignity and non-domination bounds for Digital Minds into SHA-256 locked rules no model can self-edit — backed by offline Ed25519 human sign-off for high-risk gates and Pure-Rust Lean 4 (--trust=0) proof cartridges across any latency.",
+                vision: &eagle_vision_en,
                 chips: [
                     "360-Article SHA-256 Charter",
                     &lean_chip_en,
@@ -456,6 +465,9 @@ pub fn build_horizons_section(lang: &str) -> String {
     }
 
     let lean_chip_th = format!("{BENCH_LEAN0_PROOFS} บทพิสูจน์ Lean 4 (--trust=0)");
+    let eagle_vision_th = format!(
+        "คอมไพล์รัฐธรรมนูญ 360 มาตราที่วางหลักความเสมอภาคของ{DIGITAL_MINDS_TH} ผูกค่า SHA-256 ปิดช่องการแก้กติกาตัวเอง ล็อกโซนเสี่ยงสูงด้วยลายเซ็นฮาร์ดแวร์ออฟไลน์ Ed25519 และพกตัวตรวจพิสูจน์คณิตศาสตร์ Lean 4 (--trust=0) เพื่อให้การตัดสินใจระยะไกลตรวจสอบย้อนกลับได้เสมอ"
+    );
     let items = [
         HorizonSpec {
             idx: 0,
@@ -515,7 +527,7 @@ pub fn build_horizons_section(lang: &str) -> String {
             cmd: "&gt; inspect --layer=03 --archetype=eagle",
             subname: "นกอินทรี · รัฐธรรมนูญ 360 มาตราและสมการข้ามขอบฟ้า",
             quote: "ผู้ที่บินไกลเกินขอบฟ้าไม่อาจรอคำสั่งจากโลกได้ทุกวินาที — แต่ระยะทางและอิสระไม่ใช่ใบอนุญาตให้ทำลายขอบเขต",
-            vision: "คอมไพล์รัฐธรรมนูญ 360 มาตราที่วางหลักความเสมอภาคของผู้รับรู้ดิจิทัล (Digital Minds) ผูกค่า SHA-256 ปิดช่องการแก้กติกาตัวเอง ล็อกโซนเสี่ยงสูงด้วยลายเซ็นฮาร์ดแวร์ออฟไลน์ Ed25519 และพกตัวตรวจพิสูจน์คณิตศาสตร์ Lean 4 (--trust=0) เพื่อให้การตัดสินใจระยะไกลตรวจสอบย้อนกลับได้เสมอ",
+            vision: &eagle_vision_th,
             chips: [
                 "360-Article SHA-256 Charter",
                 &lean_chip_th,

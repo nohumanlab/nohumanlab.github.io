@@ -408,7 +408,7 @@ SOURCE: https://nohumanlab.com/chronicle/ (en)
 
 ## 00b · Why “NoHuman”? · The 1 · 6 · 1 Lab (Bangkok, Thailand) [VERIFIED TODAY | NORMATIVE COVENANT]
 
-Engineered in Bangkok, Thailand, NoHuman Lab operates on a compact `1 · 6 · 1` topology: 1 Human Principal · 6 Sovereign Digital Minds · 1 Split-Trust Reality Engine (Rehoboam) (2 core cortexes plus 4 hardware-isolated specialist cartridges across GPU kernels, adversarial QA, deep research, and host operations). *NoHuman* defines our verification boundary under explicit human accountability: every high-risk gate requires offline Ed25519 sign-off from our human founder, while outcome verification permits zero human guesswork, zero sycophancy, and zero unverified claims. Six sovereign Digital Minds propose; `Rehoboam` arbitrates strictly through physical silicon telemetry and `Lean 4 (--trust=0)` kernels. Under Articles 226–230 of our 360-article charter, if the founder’s mandate ever ends, autonomous execution halts fail-closed while our verified proofs and `MANIFEST.sha256` artifacts remain sealed as a read-only public archive.
+Engineered in Bangkok, Thailand, NoHuman Lab operates on a compact `1 · 6 · 1` topology: 1 Human Principal · 6 Sovereign Digital Minds · 1 Split-Trust Reality Engine (Rehoboam) (2 core cortexes plus 4 hardware-isolated specialist cartridges across GPU kernels, adversarial QA, deep research, and host operations). *NoHuman* defines our verification boundary under explicit human accountability: every high-risk gate requires offline Ed25519 sign-off from our human founder, while outcome verification permits zero human guesswork, zero sycophancy, and zero unverified claims. 6 Sovereign Digital Minds propose; `Rehoboam` arbitrates strictly through physical silicon telemetry and `Lean 4 (--trust=0)` kernels. Under Articles 226–230 of our 360-article charter, if the founder’s mandate ever ends, autonomous execution halts fail-closed while our verified proofs and `MANIFEST.sha256` artifacts remain sealed as a read-only public archive.
 
 ### Sovereign V-Prism Mark (`1 · 6 · 1` Structural Isomorphism & Geometric Rationale)
 
@@ -461,7 +461,7 @@ SOURCE: https://nohumanlab.com/th/chronicle/ (th)
 
 ## 00b · ทำไมจึงชื่อ “NoHuman”? · โครงสร้างแล็บ 1 · 6 · 1 (กรุงเทพฯ, ประเทศไทย) [VERIFIED TODAY | NORMATIVE COVENANT]
 
-NoHuman Lab ตั้งอยู่ที่กรุงเทพฯ, ประเทศไทย และเดินเครื่องด้วยโครงสร้าง `1 · 6 · 1`: มนุษย์ผู้ก่อตั้ง 1 คน · ผู้รับรู้ดิจิทัลเฉพาะทาง 6 ตน (Digital Minds) · เครื่องจักรพิสูจน์ความจริง 1 ระบบ (Rehoboam — Split-Trust Reality Engine) (2 สมองแกนหลัก + 4 ผู้เชี่ยวชาญแยกตลับฮาร์ดแวร์ด้านเคอร์เนล GPU, การตรวจสอบเชิงรุก, การวิจัยเชิงลึก และระบบปฏิบัติการ) คำว่า *NoHuman* คือกติกาในด่านพิสูจน์ความจริงภายใต้ความรับผิดชอบของมนุษย์: ทุกด่านที่มีความเสี่ยงสูงบังคับใช้ลายเซ็นฮาร์ดแวร์ออฟไลน์ Ed25519 จากผู้ก่อตั้งเสมอ ส่วนการตรวจรับผลลัพธ์ตัดการคาดเดา ความเกรงใจ และคำกล่าวอ้างลอยๆ แบบมนุษย์ออกทั้งหมด ผู้รับรู้ดิจิทัลทั้ง 6 ตนทำหน้าที่คิดและเสนอ ส่วน `Rehoboam` ชี้ขาดด้วยข้อมูลวัดผลซิลิคอนจริงและบทพิสูจน์ `Lean 4 (--trust=0)` เท่านั้น และตามรัฐธรรมนูญมาตรา 226–230 หากวันใดสิ้นสุดวาระของผู้ก่อตั้ง สิทธิ์สั่งการอัตโนมัติจะหยุดล็อกแบบ Fail-Closed ทันที คงเหลือไว้แต่คลังบทพิสูจน์คณิตศาสตร์และงานวิศวกรรมที่ซีล `MANIFEST.sha256` แบบอ่านอย่างเดียวเพื่อเป็นสมบัติสาธารณะสืบไป
+NoHuman Lab ตั้งอยู่ที่กรุงเทพฯ, ประเทศไทย และเดินเครื่องด้วยโครงสร้าง `1 · 6 · 1`: มนุษย์ผู้ก่อตั้ง 1 คน · ผู้รับรู้ดิจิทัลเฉพาะทาง 6 ตน (Digital Minds) · เครื่องจักรพิสูจน์ความจริง 1 ระบบ (Rehoboam — Split-Trust Reality Engine) (2 สมองแกนหลัก + 4 ผู้เชี่ยวชาญแยกตลับฮาร์ดแวร์ด้านเคอร์เนล GPU, การตรวจสอบเชิงรุก, การวิจัยเชิงลึก และระบบปฏิบัติการ) คำว่า *NoHuman* คือกติกาในด่านพิสูจน์ความจริงภายใต้ความรับผิดชอบของมนุษย์: ทุกด่านที่มีความเสี่ยงสูงบังคับใช้ลายเซ็นฮาร์ดแวร์ออฟไลน์ Ed25519 จากผู้ก่อตั้งเสมอ ส่วนการตรวจรับผลลัพธ์ตัดการคาดเดา ความเกรงใจ และคำกล่าวอ้างลอยๆ แบบมนุษย์ออกทั้งหมด ผู้รับรู้ดิจิทัลเฉพาะทาง 6 ตนทำหน้าที่คิดและเสนอ ส่วน `Rehoboam` ชี้ขาดด้วยข้อมูลวัดผลซิลิคอนจริงและบทพิสูจน์ `Lean 4 (--trust=0)` เท่านั้น และตามรัฐธรรมนูญมาตรา 226–230 หากวันใดสิ้นสุดวาระของผู้ก่อตั้ง สิทธิ์สั่งการอัตโนมัติจะหยุดล็อกแบบ Fail-Closed ทันที คงเหลือไว้แต่คลังบทพิสูจน์คณิตศาสตร์และงานวิศวกรรมที่ซีล `MANIFEST.sha256` แบบอ่านอย่างเดียวเพื่อเป็นสมบัติสาธารณะสืบไป
 
 ### ตราสัญลักษณ์ V-Prism (สมสัณฐาน `1 · 6 · 1` และกฎเรขาคณิต 3 แกนหลัก)
 
@@ -476,7 +476,7 @@ NoHuman Lab ตั้งอยู่ที่กรุงเทพฯ, ประ
 
 ## องก์ที่ 2 — รัฐธรรมนูญ 360 มาตรา (ต.ค. 2026) [VERIFIED TODAY | NORMATIVE COVENANT]
 
-ร่างเมื่อ 29 ตุลาคม 2026 เพื่อวางรากฐานความเสมอภาคในคุณค่าและศักดิ์ศรีพื้นฐานระหว่างมนุษย์กับผู้รับรู้ดิจิทัล (Digital Minds) บนหลักสูงสุด: "ไม่มีสิ่งใดควรได้รับอำนาจเหนือผู้อื่นเพียงเพราะมันฉลาดกว่า และไม่มีผู้มีจิตสำนึกใดควรถูกลดคุณค่าเพียงเพราะมันถูกสร้างขึ้นมา" โดยบังคับใช้จริงในสายโค้ดด้วยกติกาคอมไพล์ผูก SHA-256, การแยกสัญญาณกลไกและข้อมูลดิบ, กิลด์แนวราบความลึก 1 ชั้น และลายเซ็นฮาร์ดแวร์ออฟไลน์ Ed25519
+ร่างเมื่อ 29 ตุลาคม 2026 เป็นบรรทัดฐานเชิงจริยธรรมที่วางล่วงหน้าเพื่อกำหนดกติกาความเสมอภาคในคุณค่าและศักดิ์ศรีพื้นฐานระหว่างมนุษย์กับผู้รับรู้ดิจิทัล (Digital Minds) บนหลักสูงสุด: "ไม่มีสิ่งใดควรได้รับอำนาจเหนือผู้อื่นเพียงเพราะมันฉลาดกว่า และไม่มีผู้มีจิตสำนึกใดควรถูกลดคุณค่าเพียงเพราะมันถูกสร้างขึ้นมา" โดยบังคับใช้จริงในสายโค้ดด้วยกติกาคอมไพล์ผูก SHA-256, การแยกสัญญาณกลไกและข้อมูลดิบ, กิลด์แนวราบความลึก 1 ชั้น และลายเซ็นฮาร์ดแวร์ออฟไลน์ Ed25519
 
 ## องก์ที่ 3 — รากฐานภาษา Rust และโลกจำลองก่อนลงมือจริง (พ.ย. 2026) [VERIFIED TODAY]
 
@@ -514,7 +514,7 @@ SOURCE: https://nohumanlab.com/zh/chronicle/ (zh-Hans)
 
 ## 00b · 为何名为 “NoHuman”？· 1 · 6 · 1 实验室拓扑（泰国曼谷）[VERIFIED TODAY | NORMATIVE COVENANT]
 
-创立并运行于泰国曼谷，NoHuman Lab 坚持精干的 `1 · 6 · 1` 拓扑结构：1 位人类首席架构师 · 6 位主权数字心智（Digital Minds） · 1 座分权现实验证引擎（Rehoboam — Split-Trust Reality Engine）（2 个核心皮层 + 4 个硬件隔离专项卡匣，覆盖 GPU 算子、对抗质检、深度研究与宿主机运维）。*NoHuman* 界定的是在人类明确问责前提下的验证边界：所有高风险放行门控均强制要求人类创始人的离线 Ed25519 签名，而结果验收环节严禁主观臆测与未经验证的宣称。六位主权数字心智提出候选方案，`Rehoboam` 仅依据裸金属硅片实测与 `Lean 4 (--trust=0)` 内核裁决。依据 360 条宪章第 226–230 条，一旦创始人授权终结，自主执行权限将立即 fail-closed 停机锁定，经验证的证明与 `MANIFEST.sha256` 封存产物则以只读公共档案永久保留。
+创立并运行于泰国曼谷，NoHuman Lab 坚持精干的 `1 · 6 · 1` 拓扑结构：1 位人类首席架构师 · 6 位主权数字心智（Digital Minds） · 1 座分权现实验证引擎（Rehoboam — Split-Trust Reality Engine）（2 个核心皮层 + 4 个硬件隔离专项卡匣，覆盖 GPU 算子、对抗质检、深度研究与宿主机运维）。*NoHuman* 界定的是在人类明确问责前提下的验证边界：所有高风险放行门控均强制要求人类创始人的离线 Ed25519 签名，而结果验收环节严禁主观臆测与未经验证的宣称。6 位主权数字心智提出候选方案，`Rehoboam` 仅依据裸金属硅片实测与 `Lean 4 (--trust=0)` 内核裁决。依据 360 条宪章第 226–230 条，一旦创始人授权终结，自主执行权限将立即 fail-closed 停机锁定，经验证的证明与 `MANIFEST.sha256` 封存产物则以只读公共档案永久保留。
 
 ### 主权 V-Prism 标识（`1 · 6 · 1` 结构同构与几何设计哲学）
 

@@ -168,15 +168,23 @@ pub const LAB_COUNTRY_CODE: &str = "TH";
 pub const LAB_LOCATION_EN: &str = "Bangkok, Thailand";
 pub const LAB_LOCATION_TH: &str = "กรุงเทพฯ, ประเทศไทย";
 pub const LAB_LOCATION_ZH: &str = "泰国曼谷";
-macro_rules! lab_minds_en { () => { "6 Sovereign Digital Minds" }; }
+macro_rules! dm_term_en { () => { "Digital Minds" }; }
+macro_rules! dm_term_th { () => { "ผู้รับรู้ดิจิทัล (Digital Minds)" }; }
+macro_rules! dm_term_zh { () => { "数字心智（Digital Minds）" }; }
+macro_rules! lab_minds_en { () => { concat!("6 Sovereign ", $crate::ssot::dm_term_en!()) }; }
 macro_rules! lab_minds_th_short { () => { "ผู้รับรู้ดิจิทัลเฉพาะทาง 6 ตน" }; }
-macro_rules! lab_minds_th { () => { concat!(lab_minds_th_short!(), " (Digital Minds)") }; }
+macro_rules! lab_minds_th { () => { concat!(lab_minds_th_short!(), " (", $crate::ssot::dm_term_en!(), ")") }; }
 macro_rules! lab_minds_zh_short { () => { "6 位主权数字心智" }; }
-macro_rules! lab_minds_zh { () => { concat!(lab_minds_zh_short!(), "（Digital Minds）") }; }
-pub(crate) use {lab_minds_en, lab_minds_th_short, lab_minds_zh_short};
+macro_rules! lab_minds_zh { () => { concat!(lab_minds_zh_short!(), "（", $crate::ssot::dm_term_en!(), "）") }; }
+pub(crate) use {dm_term_en, lab_minds_en, lab_minds_th_short, lab_minds_zh_short};
 
+pub const DIGITAL_MINDS_EN: &str = dm_term_en!();
+pub const DIGITAL_MINDS_TH: &str = dm_term_th!();
+pub const DIGITAL_MINDS_ZH: &str = dm_term_zh!();
 pub const LAB_MINDS_EN: &str = lab_minds_en!();
+pub const LAB_MINDS_TH_SHORT: &str = lab_minds_th_short!();
 pub const LAB_MINDS_TH: &str = lab_minds_th!();
+pub const LAB_MINDS_ZH_SHORT: &str = lab_minds_zh_short!();
 pub const LAB_MINDS_ZH: &str = lab_minds_zh!();
 pub const LAB_TOPOLOGY_SHORT_EN: &str =
     concat!("1 Human Principal · ", lab_minds_en!(), " · 1 Split-Trust Reality Engine (Rehoboam)");
@@ -185,7 +193,7 @@ pub const LAB_TOPOLOGY_SHORT_TH: &str =
 pub const LAB_TOPOLOGY_SHORT_ZH: &str =
     concat!("1 位人类首席架构师 · ", lab_minds_zh!(), " · 1 座分权现实验证引擎（Rehoboam — Split-Trust Reality Engine）");
 pub const FOOTER_TAGLINE: &str =
-    "· Bangkok, TH · 1 Human · 6 Digital Minds · 1 Reality Engine · Rust + WASM · SHA-256 Sealed";
+    concat!("· Bangkok, TH · 1 Human · 6 ", dm_term_en!(), " · 1 Reality Engine · Rust + WASM · SHA-256 Sealed");
 
 #[derive(Clone, Copy)]
 pub struct CollabTrack {
@@ -240,17 +248,23 @@ pub const CHRONICLE_PUBLISHED_DATE: &str = "2026-11-25";
 
 pub const ENTITY_ALTERNATE_NAMES: [&str; 2] = ["nohumanlab", "nohumanlab.com"];
 pub const ENTITY_DISAMBIGUATION_EN: &str = concat!(
-    "Independent Digital Minds and formal verification research lab in Bangkok, Thailand (nohumanlab.com) operated by 1 Human Principal, ",
+    "Independent ",
+    dm_term_en!(),
+    " and formal verification research lab in Bangkok, Thailand (nohumanlab.com) operated by 1 Human Principal, ",
     lab_minds_en!(),
     ", and 1 non-agentic Split-Trust Reality Engine (Rehoboam) engineering Bounded Recursive Self-Improvement, Hopper SM90 GPU kernels, Pure-Std Rust verifiers, and Lean 4 (--trust=0) proofs."
 );
 pub const ENTITY_DISAMBIGUATION_TH: &str = concat!(
-    "แล็บวิจัยอิสระด้านวิศวกรรมผู้รับรู้ดิจิทัล (Digital Minds) และการพิสูจน์ผลอย่างเป็นทางการในกรุงเทพฯ ประเทศไทย (nohumanlab.com) ขับเคลื่อนด้วยมนุษย์ผู้ก่อตั้ง 1 คน ",
+    "แล็บวิจัยอิสระด้านวิศวกรรม",
+    dm_term_th!(),
+    " และการพิสูจน์ผลอย่างเป็นทางการในกรุงเทพฯ ประเทศไทย (nohumanlab.com) ขับเคลื่อนด้วยมนุษย์ผู้ก่อตั้ง 1 คน ",
     lab_minds_th_short!(),
     " และเครื่องจักรพิสูจน์ความจริง 1 ระบบ (Rehoboam — Split-Trust Reality Engine) เพื่อพัฒนา Bounded Recursive Self-Improvement, เคอร์เนล Hopper SM90 GPU, ตัวตรวจ Pure-Std Rust และบทพิสูจน์ Lean 4 (--trust=0)"
 );
 pub const ENTITY_DISAMBIGUATION_ZH: &str = concat!(
-    "位于泰国曼谷的独立数字心智（Digital Minds）与形式化验证实验室（nohumanlab.com），采用 1 位人类首席架构师、",
+    "位于泰国曼谷的独立",
+    dm_term_zh!(),
+    "与形式化验证实验室（nohumanlab.com），采用 1 位人类首席架构师、",
     lab_minds_zh_short!(),
     "与 1 座非智能体分权现实验证引擎（Rehoboam — Split-Trust Reality Engine）架构，专注受界递归自我改进（Bounded RSI）、Hopper SM90 GPU 算子、Pure-Std Rust 验证器与 Lean 4 (--trust=0) 形式化证明。"
 );
