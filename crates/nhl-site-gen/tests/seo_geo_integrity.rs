@@ -636,6 +636,8 @@ fn test_dossier_03_investor_safe_zero_internal_or_db_leak() -> TestResult {
 #[test]
 fn test_191_lean0_and_99pct_thesis_trilingual_parity() -> TestResult {
     let root = ensure_built()?;
+    let lean0 = nhl_site_gen::ssot::BENCH_LEAN0_PROOFS;
+    let sealed = nhl_site_gen::ssot::BENCH_SEALED_TRUTHS;
     for rel in ["index.html", "th/index.html", "zh/index.html"] {
         let html = read_utf8(&root.join(rel))?;
         assert!(
@@ -650,22 +652,50 @@ fn test_191_lean0_and_99pct_thesis_trilingual_parity() -> TestResult {
             html.contains("id=\"roadmap-99\""),
             "Missing #roadmap-99 99% architecture section in {rel}"
         );
+        for stale in [
+            "<div class=\"ledger-tag\">24/24 Lean 4 (--trust=0)</div>",
+            "24/24 Lean 4 Proved (--trust=0)",
+            "<span class=\"hz-chip\">Lean 4 (--trust=0) 24/24</span>",
+            "<div class=\"ledger-tag\">0 False-Green · $0.14 Gate</div>",
+        ] {
+            assert!(
+                !html.contains(stale),
+                "Stale lab-wide badge '{stale}' still present in {rel}"
+            );
+        }
+    }
+    let rehoboam_js = read_utf8(&root.join("assets/js/rehoboam.js"))?;
+    assert!(
+        rehoboam_js.contains(lean0) && rehoboam_js.contains(sealed),
+        "Missing SSOT Lean0/sealed totals ({lean0}/{sealed}) in assets/js/rehoboam.js"
+    );
+    assert!(
+        !rehoboam_js.contains("24/24"),
+        "Stale 24/24 Sector 04 readout still present in assets/js/rehoboam.js"
+    );
+    for rel in [
+        "chronicle/index.html",
+        "th/chronicle/index.html",
+        "zh/chronicle/index.html",
+        "chronicle/index.md",
+        "th/chronicle/index.md",
+        "zh/chronicle/index.md",
+    ] {
+        let doc = read_utf8(&root.join(rel))?;
         assert!(
-            !html.contains("<div class=\"ledger-tag\">24/24 Lean 4 (--trust=0)</div>"),
-            "Stale lab-wide 24/24 Lean 4 ledger-tag still present in {rel}"
+            doc.contains(lean0) && doc.contains(sealed),
+            "Missing SSOT Lean0/sealed totals ({lean0}/{sealed}) in {rel}"
         );
     }
     for rel in ["index.md", "th/index.md", "zh/index.md", "llms.txt", "llms-full.txt"] {
         let doc = read_utf8(&root.join(rel))?;
         assert!(
-            doc.contains(nhl_site_gen::ssot::BENCH_LEAN0_PROOFS),
-            "Missing BENCH_LEAN0_PROOFS ({}) in {rel}",
-            nhl_site_gen::ssot::BENCH_LEAN0_PROOFS
+            doc.contains(lean0),
+            "Missing BENCH_LEAN0_PROOFS ({lean0}) in {rel}"
         );
         assert!(
-            doc.contains(nhl_site_gen::ssot::BENCH_SEALED_TRUTHS),
-            "Missing BENCH_SEALED_TRUTHS ({}) in {rel}",
-            nhl_site_gen::ssot::BENCH_SEALED_TRUTHS
+            doc.contains(sealed),
+            "Missing BENCH_SEALED_TRUTHS ({sealed}) in {rel}"
         );
         assert!(
             doc.contains("#roadmap-99"),

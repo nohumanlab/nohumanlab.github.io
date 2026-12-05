@@ -1,7 +1,7 @@
 // Copyright 2026 nohumanlab. SPDX-License-Identifier: Apache-2.0
 //! Section 06: Interactive 5-Tab Long-Horizon Philosophy & Sovereign Architecture Console.
 
-use crate::ssot::{SiteLang, BENCH_LEAN_TAG, BENCH_SPEEDUP_NUM};
+use crate::ssot::{SiteLang, BENCH_LEAN0_PROOFS, BENCH_LEAN_TAG, BENCH_SPEEDUP_NUM};
 
 const EMPTY_RING_SVG: &str = r##"<svg class="hz-empty-svg" viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Empty Vitruvian blueprint ring representing the unwritten fifth horizon">
   <circle cx="320" cy="180" r="136" stroke="currentColor" stroke-opacity="0.18" stroke-width="1.2" stroke-dasharray="5 6"/>
@@ -214,6 +214,7 @@ fn render_horizons_html(copy: &HorizonsPageCopy<'_>, horizons: &[HorizonSpec<'_>
 
 pub fn build_horizons_section(lang: &str) -> String {
     if SiteLang::from_tag(lang) == SiteLang::Zh {
+        let lean_chip_zh = format!("Lean 4 (--trust=0) {BENCH_LEAN0_PROOFS} 项证明");
         let items = [
             HorizonSpec {
                 idx: 0,
@@ -276,7 +277,7 @@ pub fn build_horizons_section(lang: &str) -> String {
                 vision: "360 条宪章编译为 SHA-256 锁定规则，任何智能体均无权自改；高风险红区门控依赖人类离线 Ed25519 硬件签名，并随身携带 Pure-Rust Lean 4 (--trust=0) 形式化证明卡匣，在任意延迟下保证自主决策可审计。",
                 chips: [
                     "360-Article SHA-256 Charter",
-                    "Lean 4 (--trust=0) 191 项证明",
+                    &lean_chip_zh,
                     "Offline Ed25519 Red-Zone",
                 ],
                 metric: BENCH_LEAN_TAG,
@@ -334,6 +335,7 @@ pub fn build_horizons_section(lang: &str) -> String {
     }
 
     if lang == "en" {
+        let lean_chip_en = format!("{BENCH_LEAN0_PROOFS} Lean 4 (--trust=0) Proofs");
         let items = [
             HorizonSpec {
                 idx: 0,
@@ -396,7 +398,7 @@ pub fn build_horizons_section(lang: &str) -> String {
                 vision: "A 360-article charter compiles into SHA-256 locked rules that no agent can self-edit, backed by offline Ed25519 human sign-off for high-risk gates and Pure-Rust Lean 4 (--trust=0) proof cartridges for autonomous verification across any latency.",
                 chips: [
                     "360-Article SHA-256 Charter",
-                    "191 Lean 4 (--trust=0) Proofs",
+                    &lean_chip_en,
                     "Offline Ed25519 Red-Zone",
                 ],
                 metric: BENCH_LEAN_TAG,
@@ -453,6 +455,7 @@ pub fn build_horizons_section(lang: &str) -> String {
         );
     }
 
+    let lean_chip_th = format!("{BENCH_LEAN0_PROOFS} บทพิสูจน์ Lean 4 (--trust=0)");
     let items = [
         HorizonSpec {
             idx: 0,
@@ -515,7 +518,7 @@ pub fn build_horizons_section(lang: &str) -> String {
             vision: "คอมไพล์รัฐธรรมนูญ 360 มาตราผูกค่า SHA-256 ปิดช่องไม่ให้ AI แก้กติกาตัวเอง ล็อกโซนเสี่ยงสูงด้วยลายเซ็นฮาร์ดแวร์ออฟไลน์ Ed25519 และพกตัวตรวจพิสูจน์คณิตศาสตร์ Lean 4 (--trust=0) เพื่อให้การตัดสินใจระยะไกลตรวจสอบย้อนกลับได้เสมอ",
             chips: [
                 "360-Article SHA-256 Charter",
-                "191 บทพิสูจน์ Lean 4 (--trust=0)",
+                &lean_chip_th,
                 "Offline Ed25519 Red-Zone",
             ],
             metric: BENCH_LEAN_TAG,
