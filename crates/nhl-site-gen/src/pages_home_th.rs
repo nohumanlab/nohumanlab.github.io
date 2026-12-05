@@ -8,11 +8,12 @@ use crate::pages_home::{
 use crate::pages_horizons::build_horizons_section;
 use crate::posts_catalog::{build_home_dossier_strip, POST_02_TH_PATH};
 use crate::ssot::{
-    html_text_with_nbsp, BENCH_H200_PROOF, BENCH_LEAN_PROVED_PCT, BENCH_MOE_LAT_CUT_PCT,
-    BENCH_REPO_URL, BENCH_SCOPE_MOE, BENCH_SCOPE_VRAM_M, BENCH_SM90_TAG, BENCH_SPEC_GAIN_PCT,
-    BENCH_SPEEDUP_NUM, BENCH_UPSTREAM_TAG, BENCH_VRAM_CUT_ABS, BENCH_VRAM_CUT_PCT, BENCH_VRAM_TAG,
-    BIF_TH, GITHUB_ORG_URL, LAB_LOCATION_TH, SECTORS_TH, SGLANG_PR_55424_TAG, SGLANG_PR_55424_URL,
-    WASM_ASSET_PATH,
+    html_text_with_nbsp, BENCH_DFLASH2_LAT_CUT_PCT, BENCH_DFLASH2_MERGE_SPEEDUP,
+    BENCH_DFLASH2_SPEEDUP, BENCH_H200_PROOF, BENCH_LEAN_PROVED_PCT, BENCH_MOE_LAT_CUT_PCT,
+    BENCH_REPO_URL, BENCH_SCOPE_MOE, BENCH_SCOPE_VRAM_M, BENCH_SM90_TAG, BENCH_SPEEDUP_NUM,
+    BENCH_VRAM_CUT_ABS, BENCH_VRAM_CUT_PCT, BENCH_VRAM_TAG, BIF_TH, GITHUB_ORG_URL,
+    LAB_LOCATION_TH, SECTORS_TH, SGLANG_PR_55424_TAG, SGLANG_PR_55424_URL, SGLANG_PR_55476_TAG,
+    SGLANG_PR_55476_URL, WASM_ASSET_PATH,
 };
 use crate::svg_assets::{
     gauge_3_svg, gauge_4_svg, GAUGE_1_SVG, GAUGE_2_SVG, SCHEMATIC_LOOP_SVG, SCHEMATIC_SIEVE_SVG,
@@ -252,10 +253,10 @@ pub(crate) fn build_home_th_main() -> String {
           </tr>
           <tr>
             <td class="okc-idx">03</td>
-            <td class="okc-name">dflash2-lattice-selector <span class="ep-tag is-rnd">{BENCH_UPSTREAM_TAG}</span></td>
-            <td class="okc-impact">เพิ่มความเร็ว Speculative Decode {BENCH_SPEC_GAIN_PCT}</td>
-            <td class="okc-proof">Zero-Sync CUDA Tree Verify · SGLang Upstream</td>
-            <td><a class="pill-btn" href="{GITHUB_ORG_URL}" target="_blank" rel="noopener noreferrer">GitHub ↗</a></td>
+            <td class="okc-name"><a href="{SGLANG_PR_55476_URL}" target="_blank" rel="noopener noreferrer">dflash2-lattice-selector ↗</a> <span class="ep-tag is-verified">{SGLANG_PR_55476_TAG}</span></td>
+            <td class="okc-impact">ลดเวลาหน่วง Selector+Walk ลง {BENCH_DFLASH2_LAT_CUT_PCT} ({BENCH_DFLASH2_SPEEDUP}) · TP Merge {BENCH_DFLASH2_MERGE_SPEEDUP}</td>
+            <td class="okc-proof">SGLang PR #55476 · RTX 4000 Ada SM89 (1.14× H200) · ผ่านเทสต์ CUDA 35/35</td>
+            <td><a class="pill-btn" href="{SGLANG_PR_55476_URL}" target="_blank" rel="noopener noreferrer">PR #55476 ↗</a></td>
           </tr>
         </tbody>
       </table>

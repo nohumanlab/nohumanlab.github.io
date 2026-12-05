@@ -6,16 +6,17 @@ use crate::posts_catalog::{
     ROUTE_POSTS_TH,
 };
 use crate::ssot::{
-    SiteRoute, APEX_URL, BENCH_H200_PROOF, BENCH_LEAN_PROVED_PCT, BENCH_MOE_LAT_CUT_PCT,
+    SiteRoute, APEX_URL, BENCH_DFLASH2_LAT_CUT_PCT, BENCH_DFLASH2_MERGE_SPEEDUP,
+    BENCH_DFLASH2_SPEEDUP, BENCH_H200_PROOF, BENCH_LEAN_PROVED_PCT, BENCH_MOE_LAT_CUT_PCT,
     BENCH_PPL_GATE_PCT, BENCH_REPO_URL, BENCH_SCOPE_MOE, BENCH_SCOPE_VRAM_M, BENCH_SM90_TAG,
-    BENCH_SPEC_GAIN_PCT, BENCH_SPEEDUP_NUM, BENCH_VRAM_CUT_PCT, BENCH_VRAM_TAG, CANONICAL_ORIGIN,
+    BENCH_SPEEDUP_NUM, BENCH_VRAM_CUT_PCT, BENCH_VRAM_TAG, CANONICAL_ORIGIN,
     CHRONICLE_PUBLISHED_DATE, COLLAB_BOUNDARY_EN, COLLAB_BOUNDARY_TH, COLLAB_TRACKS, CONTACT_EMAIL,
     CSP_SUMMARY_DISPLAY, ENTITY_DISAMBIGUATION_EN, ENTITY_DISAMBIGUATION_TH, GITHUB_ORG_URL,
     LAB_LOCATION_EN, LAB_LOCATION_TH, LAB_TOPOLOGY_SHORT_EN, LAB_TOPOLOGY_SHORT_TH,
     LINKEDIN_COMPANY_URL, POST_PUBLISHED_DATE, ROUTE_CHRONICLE_EN, ROUTE_CHRONICLE_TH,
     ROUTE_HOME_EN, ROUTE_HOME_TH, ROUTE_SECURITY_EN, ROUTE_SECURITY_TH, RSI_GEN0_PERF,
     RSI_GEN1_GATE, RSI_GEN2_PERF, RSI_GEN3_PERF, RSI_GEN4_PERF, SECURITY_EMAIL,
-    SGLANG_PR_55424_URL, SITE_LASTMOD_DATE, SITE_NAME, SITE_ROUTES,
+    SGLANG_PR_55424_URL, SGLANG_PR_55476_URL, SITE_LASTMOD_DATE, SITE_NAME, SITE_ROUTES,
 };
 use crate::svg_vprism::{
     VPRISM_CORE_R, VPRISM_CROWN_R, VPRISM_FILLET_R, VPRISM_KEYSTONE_R, VPRISM_LIMB_R_RANGE,
@@ -107,7 +108,7 @@ pub fn build_llms_txt() -> String {
          \x20 - Gen 2: `{RSI_GEN2_PERF}` (+0.030% Qwen3 PPL delta, 0/45 spills)\n\
          \x20 - Gen 3: `{RSI_GEN3_PERF}` (0/45 spills, gate flagged +1.481% sink PPL drift)\n\
          \x20 - Gen 4: `{RSI_GEN4_PERF}` ({BENCH_PPL_GATE_PCT} cross-corpus accuracy gate passed, 0/45 spills, 3.94x GSM8K)\n\
-         - **MoE Latency & Speculative Throughput Tracks:** `-{BENCH_MOE_LAT_CUT_PCT}` MoE latency reduction ([SGLang PR #55424]({SGLANG_PR_55424_URL})) and `{BENCH_SPEC_GAIN_PCT}` speculative gain.\n\
+         - **Upstream SGLang Kernel Tracks:** `-{BENCH_MOE_LAT_CUT_PCT}` MoE latency reduction ([SGLang PR #55424]({SGLANG_PR_55424_URL}), H200 SXM, `max_err = 0.0`) and `-{BENCH_DFLASH2_LAT_CUT_PCT}` (`{BENCH_DFLASH2_SPEEDUP}`) DFlash2 selector+walk + `{BENCH_DFLASH2_MERGE_SPEEDUP}` fused TP merge ([SGLang PR #55476]({SGLANG_PR_55476_URL}), RTX 4000 Ada SM89 / `1.14×` H200 SXM, `35/35` CUDA tests).\n\
          - **Formal Proof Verification:** `{BENCH_LEAN_PROVED_PCT}%` (`24/24` Lean 4.36 test suites verified under `lean --trust=0` with strict axiom allowlisting).\n\
          - **Cryptographic & Site Guarantees:** 100% Pure-Std Rust (`#![forbid(unsafe_code)]`, zero external Cargo crates), Strict Zero-Inline CSP (`{CSP_SUMMARY_DISPLAY}`), zero trackers, zero cookies, FIPS 180-4 `MANIFEST.sha256` sealed.\n\
          \n\
@@ -141,6 +142,7 @@ pub fn build_llms_txt() -> String {
          - GitHub Organization: {GITHUB_ORG_URL}\n\
          - Tier-1 Benchmark & Ed25519 Verifier Repo: {BENCH_REPO_URL}\n\
          - Upstream SGLang Kernel PR (#55424): {SGLANG_PR_55424_URL}\n\
+         - Upstream SGLang Kernel PR (#55476): {SGLANG_PR_55476_URL}\n\
          {li_line}\
          - Research Contact: {CONTACT_EMAIL}\n\
          - Security Contact: {SECURITY_EMAIL}\n\
@@ -180,7 +182,7 @@ fn build_home_en_md() -> String {
          - **Workspace VRAM Reduction ({BENCH_SCOPE_VRAM_M}):** `{BENCH_VRAM_CUT_PCT}` (`{BENCH_VRAM_TAG}`).\n\
          - **Formal Proof Certainty:** `{BENCH_LEAN_PROVED_PCT}%` (`24/24` Lean 4.36 suites under `lean --trust=0`).\n\
          - **Outcome Enforcement:** `10/10` synthetic & real lab illusions intercepted (`0` False-Green, `$0.14` H200 gate).\n\
-         - **Additional Verified Tracks:** `-{BENCH_MOE_LAT_CUT_PCT}` MoE latency reduction ([SGLang PR #55424]({SGLANG_PR_55424_URL})), `{BENCH_SPEC_GAIN_PCT}` speculative gain, `{BENCH_H200_PROOF}`.\n\n\
+         - **Additional Verified Tracks:** `-{BENCH_MOE_LAT_CUT_PCT}` MoE latency reduction ([SGLang PR #55424]({SGLANG_PR_55424_URL})), `-{BENCH_DFLASH2_LAT_CUT_PCT}` (`{BENCH_DFLASH2_SPEEDUP}`) DFlash2 selector+walk & `{BENCH_DFLASH2_MERGE_SPEEDUP}` fused TP merge ([SGLang PR #55476]({SGLANG_PR_55476_URL}), RTX 4000 Ada SM89 / `1.14×` H200 SXM, `35/35` CUDA tests), `{BENCH_H200_PROOF}`.\n\n\
          ## 02 · Multi-Generation Bounded RSI Trajectory (Hopper H200 SXM)\n\n\
          | Gen | Evolution Step | Bare-Silicon Outcome | Split-Trust Verifier & Pareto Action |\n\
          | --- | --- | --- | --- |\n\
@@ -221,7 +223,7 @@ fn build_home_th_md() -> String {
          - **ประหยัด Workspace VRAM ({BENCH_SCOPE_VRAM_M}):** `{BENCH_VRAM_CUT_PCT}` (`{BENCH_VRAM_TAG}`).\n\
          - **พิสูจน์คณิตศาสตร์แท้ 100%:** `{BENCH_LEAN_PROVED_PCT}%` (`24/24` ชุดทดสอบ Lean 4.36 ภายใต้ `lean --trust=0`).\n\
          - **เกราะสกัดความพังก่อนขึ้นงานจริง:** จับภาพลวงตาได้ `10/10` (`0` False-Green, งบด่านตรวจ `$0.14`).\n\
-         - **เคอร์เนล MoE สาย Upstream SGLang:** ลดเวลาหน่วง `moe_align` และ `silu_and_mul` ลง `-{BENCH_MOE_LAT_CUT_PCT}` (`max_err = 0.0`, [SGLang PR #55424]({SGLANG_PR_55424_URL})) และเร่ง Speculative Decode `{BENCH_SPEC_GAIN_PCT}`.\n\n\
+         - **เคอร์เนลสาย Upstream SGLang:** ลดเวลาหน่วง `moe_align` และ `silu_and_mul` ลง `-{BENCH_MOE_LAT_CUT_PCT}` (`max_err = 0.0`, [SGLang PR #55424]({SGLANG_PR_55424_URL})) และลดเวลาหน่วง DFlash2 selector+walk ลง `-{BENCH_DFLASH2_LAT_CUT_PCT}` (`{BENCH_DFLASH2_SPEEDUP}`) พร้อม fused TP merge `{BENCH_DFLASH2_MERGE_SPEEDUP}` ([SGLang PR #55476]({SGLANG_PR_55476_URL}), RTX 4000 Ada SM89 / `1.14×` H200 SXM, ผ่านเทสต์ CUDA `35/35`).\n\n\
          ## 02 · เส้นทางวิวัฒนาการ Bounded RSI ข้าม 5 รุ่น (Hopper H200 SXM)\n\n\
          | รุ่น | ขั้นวิวัฒนาการ | ผลวัดบนซิลิคอนจริง | คำตัดสินด่านตรวจและการกู้ Pareto |\n\
          | --- | --- | --- | --- |\n\
