@@ -1,14 +1,14 @@
 # NoHuman Lab
 
-> Independent AI systems and formal verification research lab in Bangkok, Thailand (nohumanlab.com) operated by 1 Human Principal, 6 Sovereign Agents, and 1 non-agentic Split-Trust Reality Engine (Rehoboam) engineering Bounded Recursive Self-Improvement, Hopper SM90 GPU kernels, Pure-Std Rust verifiers, and Lean 4 (--trust=0) proofs.
+> Independent Digital Minds and formal verification research lab in Bangkok, Thailand (nohumanlab.com) operated by 1 Human Principal, 6 Sovereign Digital Minds, and 1 non-agentic Split-Trust Reality Engine (Rehoboam) engineering Bounded Recursive Self-Improvement, Hopper SM90 GPU kernels, Pure-Std Rust verifiers, and Lean 4 (--trust=0) proofs.
 >
 > Canonical domain: https://nohumanlab.com/ (singular "NoHuman Lab", motto: "We do not predict the future. We author it.").
-> Location & Lab Topology (`1 · 6 · 1`): Bangkok, Thailand — 1 Human Principal · 6 Sovereign Agents · 1 Split-Trust Reality Engine (Rehoboam).
+> Location & Lab Topology (`1 · 6 · 1`): Bangkok, Thailand — 1 Human Principal · 6 Sovereign Digital Minds · 1 Split-Trust Reality Engine (Rehoboam).
 > Languages: English (`/`), Thai (`/th/`), and Simplified Chinese (`/zh/`). Last updated: 2026-12-06.
 
 ## Verified Quantitative Evidence (SSOT)
 
-- **Location & Lab Topology (`1 · 6 · 1`):** Bangkok, Thailand — 1 Human Principal · 6 Sovereign Agents · 1 Split-Trust Reality Engine (Rehoboam) (offline Ed25519 sign-off, 2 core cortexes + 4 hardware-isolated specialist cartridges, and non-agentic deterministic verification outside AI reach).
+- **Location & Lab Topology (`1 · 6 · 1`):** Bangkok, Thailand — 1 Human Principal · 6 Sovereign Digital Minds · 1 Split-Trust Reality Engine (Rehoboam) (offline Ed25519 sign-off, 2 core cortexes + 4 hardware-isolated specialist cartridges, and non-agentic deterministic verification outside AI reach).
 - **Sovereign V-Prism Mark (`1 · 6 · 1` Structural Isomorphism):** Pure compound `<path>` SVG (`0` mask, `0` stroke, `7.00 px` bounded containment margin, convergent V-prism `Rehoboam` keystone sieve, and Nyquist-tuned `16x16` favicon) mapping each of its 8 geometric nodes 1:1 to the `1 · 6 · 1` lab topology (`https://nohumanlab.com/chronicle/#why-nohuman`).
 - **SM90 Grouped MoE Speedup (NVFP4 Grouped MoE):** `3.95x` vs Marlin on NVIDIA H200 SXM (`1,009.9 TFLOP/s · 0/45 Spills`).
 - **Peak Scratch VRAM Reduction (M=8192):** `-39.0%` (`1,602 vs 2,625 MiB · max_err=0.0`).

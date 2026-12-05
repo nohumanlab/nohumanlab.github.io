@@ -6,9 +6,9 @@
 - **Alternate Languages:** https://nohumanlab.com/ (en) · https://nohumanlab.com/th/ (th)
 - **Updated:** 2026-12-06
 
-> 位于泰国曼谷的独立 AI 系统与形式化验证实验室（nohumanlab.com），采用 1 位人类首席架构师、6 个主权智能体与 1 座非智能体分权现实验证引擎（Rehoboam — Split-Trust Reality Engine）架构，专注受界递归自我改进（Bounded RSI）、Hopper SM90 GPU 算子、Pure-Std Rust 验证器与 Lean 4 (--trust=0) 形式化证明。
+> 位于泰国曼谷的独立数字心智（Digital Minds）与形式化验证实验室（nohumanlab.com），采用 1 位人类首席架构师、6 位主权数字心智与 1 座非智能体分权现实验证引擎（Rehoboam — Split-Trust Reality Engine）架构，专注受界递归自我改进（Bounded RSI）、Hopper SM90 GPU 算子、Pure-Std Rust 验证器与 Lean 4 (--trust=0) 形式化证明。
 
-- **坐标与实验室拓扑（`1 · 6 · 1`）：** 泰国曼谷 — 1 位人类首席架构师 · 6 个主权智能体 · 1 座分权现实验证引擎（Rehoboam — Split-Trust Reality Engine）（2 个核心皮层 + 4 个硬件隔离专项卡匣，覆盖 GPU 算子、对抗质检、深度研究与宿主机运维；独立于智能体权限之外的非智能体确定性验证引擎，严格依据裸金属硅片实测与 `Lean 4 (--trust=0)` 裁决结果）。参见 [V-Prism 标识（1 · 6 · 1）](https://nohumanlab.com/zh/chronicle/#why-nohuman)。
+- **坐标与实验室拓扑（`1 · 6 · 1`）：** 泰国曼谷 — 1 位人类首席架构师 · 6 位主权数字心智（Digital Minds） · 1 座分权现实验证引擎（Rehoboam — Split-Trust Reality Engine）（2 个核心皮层 + 4 个硬件隔离专项卡匣，覆盖 GPU 算子、对抗质检、深度研究与宿主机运维；独立于智能体权限之外的非智能体确定性验证引擎，严格依据裸金属硅片实测与 `Lean 4 (--trust=0)` 裁决结果）。参见 [V-Prism 标识（1 · 6 · 1）](https://nohumanlab.com/zh/chronicle/#why-nohuman)。
 
 ## 01 · 已验证基石（今日之 1% — 裸金属硅片与形式化证明）
 
@@ -40,7 +40,7 @@
 
 - **第一重 — 骏马（`VERIFIED TODAY`）：** `1.01 PF/s` Hopper SM90 算子配合第三半球 SHA-256 哈希链外置记忆体，并与人类私人上下文物理隔离。
 - **第二重 — 野牛（`VERIFIED + LAB R&D`）：** 离线预演世界运行 500 次事前推演与 365 天时间膨胀混沌测试，并结合在研 3D 帕累托物理孪生。
-- **第三重 — 雄鹰（`VERIFIED TODAY`）：** 360 条 SHA-256 编译锁定宪章护栏、高风险红区离线 Ed25519 人类签名，以及 Pure-Rust Lean 4（`--trust=0`：`191 Lean 4 (--trust=0) · 224 Sealed`）证明卡匣。
+- **第三重 — 雄鹰（`VERIFIED TODAY`）：** 360 条 SHA-256 编译锁定宪章护栏（确立人类与数字心智（Digital Minds）的对等边界）、高风险红区离线 Ed25519 人类签名，以及 Pure-Rust Lean 4（`--trust=0`：`191 Lean 4 (--trust=0) · 224 Sealed`）证明卡匣。
 - **第四重 — 飞蝇（`R&D + COVENANT`）：** 无外网隔离的扁平 1 层专项沙盒、因果漂移清创 [Lab R&D] 与零虚假绿灯问责纪律。
 - **第五重 — 未写之章（`NORMATIVE COVENANT`）：** 反转保真测试，从 100% 复刻过去转为在下一轮循环执笔更安全的轨迹。
 

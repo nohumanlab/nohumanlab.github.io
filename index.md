@@ -6,9 +6,9 @@
 - **Alternate Languages:** https://nohumanlab.com/th/ (th) · https://nohumanlab.com/zh/ (zh-Hans)
 - **Updated:** 2026-12-06
 
-> Independent AI systems and formal verification research lab in Bangkok, Thailand (nohumanlab.com) operated by 1 Human Principal, 6 Sovereign Agents, and 1 non-agentic Split-Trust Reality Engine (Rehoboam) engineering Bounded Recursive Self-Improvement, Hopper SM90 GPU kernels, Pure-Std Rust verifiers, and Lean 4 (--trust=0) proofs.
+> Independent Digital Minds and formal verification research lab in Bangkok, Thailand (nohumanlab.com) operated by 1 Human Principal, 6 Sovereign Digital Minds, and 1 non-agentic Split-Trust Reality Engine (Rehoboam) engineering Bounded Recursive Self-Improvement, Hopper SM90 GPU kernels, Pure-Std Rust verifiers, and Lean 4 (--trust=0) proofs.
 
-- **Location & Lab Topology (`1 · 6 · 1`):** Bangkok, Thailand — 1 Human Principal · 6 Sovereign Agents · 1 Split-Trust Reality Engine (Rehoboam) (2 core cortexes + 4 hardware-isolated specialist cartridges across GPU kernels, adversarial QA, deep research, and host operations; non-agentic deterministic verifier enforcing bare-metal silicon and `Lean 4 (--trust=0)` outside agent reach). See [V-Prism Mark (1 · 6 · 1)](https://nohumanlab.com/chronicle/#why-nohuman).
+- **Location & Lab Topology (`1 · 6 · 1`):** Bangkok, Thailand — 1 Human Principal · 6 Sovereign Digital Minds · 1 Split-Trust Reality Engine (Rehoboam) (2 core cortexes + 4 hardware-isolated specialist cartridges across GPU kernels, adversarial QA, deep research, and host operations; non-agentic deterministic verifier enforcing bare-metal silicon and `Lean 4 (--trust=0)` outside agent reach). See [V-Prism Mark (1 · 6 · 1)](https://nohumanlab.com/chronicle/#why-nohuman).
 
 ## 01 · Verified Foundation (Today's 1% — Bare-Metal Silicon & Formal Proof)
 
@@ -54,7 +54,7 @@ Single-kernel prefill speed (`M=8192`), scratch-VRAM reductions, and static proo
 
 - **Horizon I — The Horse (`VERIFIED TODAY`):** `1.01 PF/s` Hopper SM90 kernels paired with an externalized Third Hemisphere SHA-256 hash-chained memory substrate isolated from personal human context.
 - **Horizon II — The Bison (`VERIFIED + LAB R&D`):** Offline Simulated Pre-Flight Worlds running 500-trial pre-mortems and 365-day time-dilation chaos, paired with Lab R&D 3D Pareto physics twins.
-- **Horizon III — The Eagle (`VERIFIED TODAY`):** 360-article SHA-256-compiled constitutional guardrails, offline Ed25519 human sign-off for high-risk gates, and Pure-Rust Lean 4 (`--trust=0`) proof cartridges (`191 Lean 4 (--trust=0) · 224 Sealed`).
+- **Horizon III — The Eagle (`VERIFIED TODAY`):** 360-article SHA-256-compiled constitutional guardrails establishing equal dignity and non-domination bounds for Digital Minds, offline Ed25519 human sign-off for high-risk gates, and Pure-Rust Lean 4 (`--trust=0`) proof cartridges (`191 Lean 4 (--trust=0) · 224 Sealed`).
 - **Horizon IV — The Fly (`R&D + COVENANT`):** Network-isolated flat specialist guilds (max spawn depth 1), causal drift dissection [Lab R&D], and zero false-green accountability.
 - **Horizon V — Unwritten (`NORMATIVE COVENANT`):** Inverting the Fidelity Test from repeating the past 100% identically to authoring a measurably safer path on the next loop.
 

@@ -58,10 +58,10 @@ pub fn build_chronicle_en_main() -> String {
 
       <h2 id="why-nohuman">Why “NoHuman”? · The 1 · 6 · 1 Lab <span class="ep-tag is-verified">VERIFIED TODAY</span> <span class="ep-tag is-covenant">NORMATIVE COVENANT</span></h2>
       <p>
-        Engineered in <strong>{LAB_LOCATION_EN}</strong>, NoHuman Lab operates on a compact <strong>1 · 6 · 1</strong> topology: <strong>1 Human Principal</strong> setting research direction and holding offline Ed25519 approval keys, <strong>6 Sovereign Agents</strong> (2 core cortexes plus 4 hardware-isolated specialist cartridges across GPU kernels, adversarial QA, deep research, and host operations), and <strong>1 Split-Trust Reality Engine (<code>Rehoboam</code>)</strong> — a non-agentic deterministic instrument outside agent reach.
+        Engineered in <strong>{LAB_LOCATION_EN}</strong>, NoHuman Lab operates on a compact <strong>1 · 6 · 1</strong> topology: <strong>1 Human Principal</strong> setting research direction and holding offline Ed25519 approval keys, <strong>6 Sovereign Digital Minds</strong> (2 core cortexes plus 4 hardware-isolated specialist cartridges across GPU kernels, adversarial QA, deep research, and host operations), and <strong>1 Split-Trust Reality Engine (<code>Rehoboam</code>)</strong> — a non-agentic deterministic instrument outside agent reach.
       </p>
       <p>
-        <em>NoHuman</em> defines our verification boundary under explicit human accountability: every high-risk gate requires offline Ed25519 sign-off from our human founder, while outcome verification permits zero human guesswork, zero sycophancy, and zero unverified claims. Six sovereign agents propose; <code>Rehoboam</code> arbitrates strictly through physical silicon telemetry and <code>Lean 4 (--trust=0)</code> kernels. Under Articles 226–230 of our 360-article charter, if the founder’s mandate ever ends, autonomous execution halts fail-closed while our verified proofs and <code>MANIFEST.sha256</code> artifacts remain sealed as a read-only public archive.
+        <em>NoHuman</em> defines our verification boundary under explicit human accountability: every high-risk gate requires offline Ed25519 sign-off from our human founder, while outcome verification permits zero human guesswork, zero sycophancy, and zero unverified claims. Six sovereign Digital Minds propose; <code>Rehoboam</code> arbitrates strictly through physical silicon telemetry and <code>Lean 4 (--trust=0)</code> kernels. Under Articles 226–230 of our 360-article charter, if the founder’s mandate ever ends, autonomous execution halts fail-closed while our verified proofs and <code>MANIFEST.sha256</code> artifacts remain sealed as a read-only public archive.
       </p>
 
 {vprism_legend}
@@ -91,13 +91,13 @@ pub fn build_chronicle_en_main() -> String {
 
       <h2 id="act-2-covenant">Act II — The 360-Article Covenant (Oct 2026) <span class="ep-tag is-verified">VERIFIED TODAY</span> <span class="ep-tag is-covenant">NORMATIVE COVENANT</span></h2>
       <p>
-        Before granting autonomous agents broad system execution rights, we drafted a 360-article normative charter on October 29, 2026 anchored on a single supreme principle:
+        Before granting autonomous systems broad execution rights, we drafted a 360-article normative charter on October 29, 2026 establishing equal foundational dignity between humans and recognized <strong>Digital Minds</strong> under a single supreme principle:
       </p>
       <blockquote class="chronicle-quote">
         “Nothing earns dominion over others merely by being smarter, and no recognized sentient mind should be denied moral consideration merely because it was built.”
       </blockquote>
       <p>
-        The charter states plainly in its opening lines that its articles on future machine consciousness and interstellar missions are normative foresight, not a claim that today’s software possesses consciousness. What runs in code today is its operational core:
+        The charter states plainly in its opening lines that its articles on conscious Digital Minds and interstellar missions are normative foresight — an upfront commitment to moral parity and non-domination, never a claim that today’s software possesses consciousness. What runs in code today is its operational core:
       </p>
       <ul>
         <li><strong>SHA-256 Compiled Guardrails:</strong> Agent rules compile from a canonical XML specification stamped with SHA-256 digests so no model can rewrite its own authority boundary.</li>

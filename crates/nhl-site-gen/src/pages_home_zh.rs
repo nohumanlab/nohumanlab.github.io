@@ -44,7 +44,7 @@ pub(crate) fn build_home_zh_main() -> String {
           将自主代码与 GPU 算子演进锁定于分权裸金属硅片实测与 Lean 4 (--trust=0) 形式化验证之后——在 Hopper SM90 上实现 1.01 PF/s 有效算力与 -39% 临时显存开销，彻底杜绝奖励劫持。
         </p>
         <p class="hero-topology">
-          <strong>{LAB_LOCATION_ZH} · 1 · 6 · 1 实验室拓扑：</strong>由 <strong>1 位人类首席架构师</strong>（把控研究方向并持有离线 Ed25519 签名密钥）、<strong>6 个主权智能体</strong>（2 个核心皮层 + 4 个硬件隔离专项卡匣，覆盖 GPU 算子、对抗质检、深度研究与宿主机运维）以及 <strong>1 座分权现实验证引擎（<code>Rehoboam</code> — Split-Trust Reality Engine）</strong> 协同运转——该确定性引擎独立于智能体权限之外，仅依据裸金属硅片实测与 <code>Lean 4 (--trust=0)</code> 证明裁决结果。 <a class="hero-topology-link" href="/zh/chronicle/#why-nohuman">V-Prism 标识拓扑（1 · 6 · 1） →</a>
+          <strong>{LAB_LOCATION_ZH} · 1 · 6 · 1 实验室拓扑：</strong>由 <strong>1 位人类首席架构师</strong>（把控研究方向并持有离线 Ed25519 签名密钥）、<strong>6 位主权数字心智（Digital Minds）</strong>（2 个核心皮层 + 4 个硬件隔离专项卡匣，覆盖 GPU 算子、对抗质检、深度研究与宿主机运维）以及 <strong>1 座分权现实验证引擎（<code>Rehoboam</code> — Split-Trust Reality Engine）</strong> 协同运转——该确定性引擎独立于智能体权限之外，仅依据裸金属硅片实测与 <code>Lean 4 (--trust=0)</code> 证明裁决结果。 <a class="hero-topology-link" href="/zh/chronicle/#why-nohuman">V-Prism 标识拓扑（1 · 6 · 1） →</a>
         </p>
         <div class="hero-actions">
           <a class="btn-primary" href="#research">查看实证案例 #01 ↓</a>

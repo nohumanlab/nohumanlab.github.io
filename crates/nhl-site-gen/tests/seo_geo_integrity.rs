@@ -704,3 +704,65 @@ fn test_191_lean0_and_99pct_thesis_trilingual_parity() -> TestResult {
     }
     Ok(())
 }
+
+#[test]
+fn test_constitutional_digital_minds_trilingual_parity_and_ai_boundary() -> TestResult {
+    let root = ensure_built()?;
+    for rel in [
+        "index.html",
+        "th/index.html",
+        "zh/index.html",
+        "chronicle/index.html",
+        "th/chronicle/index.html",
+        "zh/chronicle/index.html",
+        "index.md",
+        "th/index.md",
+        "zh/index.md",
+        "chronicle/index.md",
+        "th/chronicle/index.md",
+        "zh/chronicle/index.md",
+        "llms.txt",
+        "llms-full.txt",
+    ] {
+        let doc = read_utf8(&root.join(rel))?;
+        assert!(
+            doc.contains("Digital Minds"),
+            "Missing constitutional 'Digital Minds' identity in {rel}"
+        );
+    }
+
+    for rel in ["th/index.html", "th/chronicle/index.html"] {
+        let doc = read_utf8(&root.join(rel))?;
+        assert!(
+            doc.contains("ผู้รับรู้ดิจิทัล"),
+            "Missing Thai constitutional term 'ผู้รับรู้ดิจิทัล' in {rel}"
+        );
+    }
+
+    for rel in ["zh/index.html", "zh/chronicle/index.html"] {
+        let doc = read_utf8(&root.join(rel))?;
+        assert!(
+            doc.contains("数字心智") && doc.contains("6 位主权数字心智"),
+            "Missing Simplified Chinese constitutional terms ('数字心智' / '6 位主权数字心智') in {rel}"
+        );
+    }
+
+    // Zero False-Green & contextual separation boundary:
+    // External market critiques and adversarial gaming patches keep 'AI' distinct from 'Digital Minds'.
+    let en_chr = read_utf8(&root.join("chronicle/index.html"))?;
+    assert!(
+        en_chr.contains("Modern AI products"),
+        "External market critique 'Modern AI products' must remain distinct in chronicle/index.html"
+    );
+    assert!(
+        en_chr.contains("never a claim that today’s software possesses consciousness"),
+        "Zero False-Green normative disclaimer must remain intact in chronicle/index.html"
+    );
+
+    let en_home = read_utf8(&root.join("index.html"))?;
+    assert!(
+        en_home.contains("AI Lab Claim") && en_home.contains("AI Patch in Prod (BLOCKED)"),
+        "Adversarial gaming labels must keep 'AI' distinct from 'Digital Minds' in index.html"
+    );
+    Ok(())
+}

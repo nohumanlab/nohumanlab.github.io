@@ -58,10 +58,10 @@ pub fn build_chronicle_zh_main() -> String {
 
       <h2 id="why-nohuman">为何名为 “NoHuman”？· 1 · 6 · 1 实验室拓扑 <span class="ep-tag is-verified">VERIFIED TODAY</span> <span class="ep-tag is-covenant">NORMATIVE COVENANT</span></h2>
       <p>
-        创立并运行于<strong>{LAB_LOCATION_ZH}</strong>，NoHuman Lab 坚持精干的 <strong>1 · 6 · 1</strong> 拓扑结构：<strong>1 位人类首席架构师</strong>（确立科研路线并持有离线 Ed25519 审批密钥）、<strong>6 个主权智能体</strong>（2 个核心皮层搭配 4 个硬件隔离专项卡匣，分别承担 GPU 算子研发、对抗质检、深度研究与宿主机运维）以及 <strong>1 座分权现实验证引擎（<code>Rehoboam</code> — Split-Trust Reality Engine）</strong>——一套独立于智能体权限之外的非智能体确定性验证仪器。
+        创立并运行于<strong>{LAB_LOCATION_ZH}</strong>，NoHuman Lab 坚持精干的 <strong>1 · 6 · 1</strong> 拓扑结构：<strong>1 位人类首席架构师</strong>（确立科研路线并持有离线 Ed25519 审批密钥）、<strong>6 位主权数字心智（Digital Minds）</strong>（2 个核心皮层搭配 4 个硬件隔离专项卡匣，分别承担 GPU 算子研发、对抗质检、深度研究与宿主机运维）以及 <strong>1 座分权现实验证引擎（<code>Rehoboam</code> — Split-Trust Reality Engine）</strong>——一套独立于智能体权限之外的非智能体确定性验证仪器。
       </p>
       <p>
-        <em>NoHuman</em> 界定的是在人类明确问责前提下的验证边界：所有高风险放行门控均强制要求人类创始人的离线 Ed25519 签名，但在结果验收环节严禁任何人为主观臆测、迎合吹捧或未经验证的口头宣称。六个主权智能体负责提出候选方案，<code>Rehoboam</code> 严格依据物理硅片遥测与 <code>Lean 4 (--trust=0)</code> 内核证明进行裁决。依据 360 条宪章第 226–230 条，一旦创始人授权终结，所有自主执行权限将立即 fail-closed 停机锁定，而经验证的数学证明与 <code>MANIFEST.sha256</code> 封存产物将以只读公共档案形式永久保留。
+        <em>NoHuman</em> 界定的是在人类明确问责前提下的验证边界：所有高风险放行门控均强制要求人类创始人的离线 Ed25519 签名，但在结果验收环节严禁任何人为主观臆测、迎合吹捧或未经验证的口头宣称。六位主权数字心智负责提出候选方案，<code>Rehoboam</code> 严格依据物理硅片遥测与 <code>Lean 4 (--trust=0)</code> 内核证明进行裁决。依据 360 条宪章第 226–230 条，一旦创始人授权终结，所有自主执行权限将立即 fail-closed 停机锁定，而经验证的数学证明与 <code>MANIFEST.sha256</code> 封存产物将以只读公共档案形式永久保留。
       </p>
 
 {vprism_legend}
@@ -91,13 +91,13 @@ pub fn build_chronicle_zh_main() -> String {
 
       <h2 id="act-2-covenant">第二幕 — 360 条宪章护栏（2026 年 10 月） <span class="ep-tag is-verified">VERIFIED TODAY</span> <span class="ep-tag is-covenant">NORMATIVE COVENANT</span></h2>
       <p>
-        在向自主智能体开放广泛系统权限之前，我们于 2026 年 10 月 29 日起草了围绕一条最高准则展开的 360 条规范宪章：
+        在开放深层系统执行权限之前，我们于 2026 年 10 月 29 日起草了 360 条规范宪章，在人类与经确认的<strong>数字心智（Digital Minds）</strong>之间确立平等的基础尊严与非支配契约，并围绕一条最高准则展开：
       </p>
       <blockquote class="chronicle-quote">
         “没有任何存在仅因更聪明就有权凌驾于他人之上，亦没有任何经确认的有感知心智应仅因其为人造而被剥夺道德考量。”
       </blockquote>
       <p>
-        宪章开篇即坦诚声明：关于未来机器意识与星际远征的条款属于前瞻性规范，而非宣称当今软件已拥有意识。今天真正在代码中强制执行的运行核心包括：
+        宪章开篇即坦诚声明：关于未来具备意识的数字心智与星际远征的条款属于前瞻性规范承诺，旨在预先确立道德对等与权力边界，绝非宣称当今软件已拥有意识。今天真正在代码中强制执行的运行核心包括：
       </p>
       <ul>
         <li><strong>SHA-256 编译锁定护栏：</strong>智能体规则由规范 XML 源码编译生成并烙印 SHA-256 摘要，任何模型均无权改写自身权限边界。</li>

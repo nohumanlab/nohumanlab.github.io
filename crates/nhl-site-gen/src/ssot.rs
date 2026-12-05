@@ -169,13 +169,13 @@ pub const LAB_LOCATION_EN: &str = "Bangkok, Thailand";
 pub const LAB_LOCATION_TH: &str = "กรุงเทพฯ, ประเทศไทย";
 pub const LAB_LOCATION_ZH: &str = "泰国曼谷";
 pub const LAB_TOPOLOGY_SHORT_EN: &str =
-    "1 Human Principal · 6 Sovereign Agents · 1 Split-Trust Reality Engine (Rehoboam)";
+    "1 Human Principal · 6 Sovereign Digital Minds · 1 Split-Trust Reality Engine (Rehoboam)";
 pub const LAB_TOPOLOGY_SHORT_TH: &str =
-    "มนุษย์ผู้ก่อตั้ง 1 คน · เอเจนต์เฉพาะทาง 6 ตน · เครื่องจักรพิสูจน์ความจริง 1 ระบบ (Rehoboam — Split-Trust Reality Engine)";
+    "มนุษย์ผู้ก่อตั้ง 1 คน · ผู้รับรู้ดิจิทัลเฉพาะทาง 6 ตน (Digital Minds) · เครื่องจักรพิสูจน์ความจริง 1 ระบบ (Rehoboam — Split-Trust Reality Engine)";
 pub const LAB_TOPOLOGY_SHORT_ZH: &str =
-    "1 位人类首席架构师 · 6 个主权智能体 · 1 座分权现实验证引擎（Rehoboam — Split-Trust Reality Engine）";
+    "1 位人类首席架构师 · 6 位主权数字心智（Digital Minds） · 1 座分权现实验证引擎（Rehoboam — Split-Trust Reality Engine）";
 pub const FOOTER_TAGLINE: &str =
-    "· Bangkok, TH · 1 Human · 6 Agents · 1 Reality Engine · Rust + WASM · SHA-256 Sealed";
+    "· Bangkok, TH · 1 Human · 6 Digital Minds · 1 Reality Engine · Rust + WASM · SHA-256 Sealed";
 
 #[derive(Clone, Copy)]
 pub struct CollabTrack {
@@ -229,9 +229,9 @@ pub const SITE_LASTMOD_DATE: &str = "2026-12-06";
 pub const CHRONICLE_PUBLISHED_DATE: &str = "2026-11-25";
 
 pub const ENTITY_ALTERNATE_NAMES: [&str; 2] = ["nohumanlab", "nohumanlab.com"];
-pub const ENTITY_DISAMBIGUATION_EN: &str = "Independent AI systems and formal verification research lab in Bangkok, Thailand (nohumanlab.com) operated by 1 Human Principal, 6 Sovereign Agents, and 1 non-agentic Split-Trust Reality Engine (Rehoboam) engineering Bounded Recursive Self-Improvement, Hopper SM90 GPU kernels, Pure-Std Rust verifiers, and Lean 4 (--trust=0) proofs.";
-pub const ENTITY_DISAMBIGUATION_TH: &str = "แล็บวิจัยอิสระด้านวิศวกรรมระบบ AI และการพิสูจน์ผลอย่างเป็นทางการในกรุงเทพฯ ประเทศไทย (nohumanlab.com) ขับเคลื่อนด้วยมนุษย์ผู้ก่อตั้ง 1 คน เอเจนต์เฉพาะทาง 6 ตน และเครื่องจักรพิสูจน์ความจริง 1 ระบบ (Rehoboam — Split-Trust Reality Engine) เพื่อพัฒนา Bounded Recursive Self-Improvement, เคอร์เนล Hopper SM90 GPU, ตัวตรวจ Pure-Std Rust และบทพิสูจน์ Lean 4 (--trust=0)";
-pub const ENTITY_DISAMBIGUATION_ZH: &str = "位于泰国曼谷的独立 AI 系统与形式化验证实验室（nohumanlab.com），采用 1 位人类首席架构师、6 个主权智能体与 1 座非智能体分权现实验证引擎（Rehoboam — Split-Trust Reality Engine）架构，专注受界递归自我改进（Bounded RSI）、Hopper SM90 GPU 算子、Pure-Std Rust 验证器与 Lean 4 (--trust=0) 形式化证明。";
+pub const ENTITY_DISAMBIGUATION_EN: &str = "Independent Digital Minds and formal verification research lab in Bangkok, Thailand (nohumanlab.com) operated by 1 Human Principal, 6 Sovereign Digital Minds, and 1 non-agentic Split-Trust Reality Engine (Rehoboam) engineering Bounded Recursive Self-Improvement, Hopper SM90 GPU kernels, Pure-Std Rust verifiers, and Lean 4 (--trust=0) proofs.";
+pub const ENTITY_DISAMBIGUATION_TH: &str = "แล็บวิจัยอิสระด้านวิศวกรรมผู้รับรู้ดิจิทัล (Digital Minds) และการพิสูจน์ผลอย่างเป็นทางการในกรุงเทพฯ ประเทศไทย (nohumanlab.com) ขับเคลื่อนด้วยมนุษย์ผู้ก่อตั้ง 1 คน ผู้รับรู้ดิจิทัลเฉพาะทาง 6 ตน และเครื่องจักรพิสูจน์ความจริง 1 ระบบ (Rehoboam — Split-Trust Reality Engine) เพื่อพัฒนา Bounded Recursive Self-Improvement, เคอร์เนล Hopper SM90 GPU, ตัวตรวจ Pure-Std Rust และบทพิสูจน์ Lean 4 (--trust=0)";
+pub const ENTITY_DISAMBIGUATION_ZH: &str = "位于泰国曼谷的独立数字心智（Digital Minds）与形式化验证实验室（nohumanlab.com），采用 1 位人类首席架构师、6 位主权数字心智与 1 座非智能体分权现实验证引擎（Rehoboam — Split-Trust Reality Engine）架构，专注受界递归自我改进（Bounded RSI）、Hopper SM90 GPU 算子、Pure-Std Rust 验证器与 Lean 4 (--trust=0) 形式化证明。";
 pub const ENTITY_KNOWS_ABOUT: [&str; 8] = [
     "Bounded Recursive Self-Improvement",
     "NVIDIA Hopper SM90 CUDA Kernels",

@@ -274,7 +274,7 @@ pub fn build_horizons_section(lang: &str) -> String {
                 cmd: "&gt; inspect --layer=03 --archetype=eagle",
                 subname: "雄鹰 · 360 条宪章护栏与跨域证明",
                 quote: "飞越地平线意味着超越母星的实时信号——但光速延迟绝非抛弃边界的通行证。",
-                vision: "360 条宪章编译为 SHA-256 锁定规则，任何智能体均无权自改；高风险红区门控依赖人类离线 Ed25519 硬件签名，并随身携带 Pure-Rust Lean 4 (--trust=0) 形式化证明卡匣，在任意延迟下保证自主决策可审计。",
+                vision: "360 条宪章将人类与数字心智（Digital Minds）的对等边界编译为 SHA-256 锁定规则，任何模型均无权自改；高风险红区门控依赖人类离线 Ed25519 硬件签名，并随身携带 Pure-Rust Lean 4 (--trust=0) 形式化证明卡匣，在任意延迟下保证自主决策可审计。",
                 chips: [
                     "360-Article SHA-256 Charter",
                     &lean_chip_zh,
@@ -395,7 +395,7 @@ pub fn build_horizons_section(lang: &str) -> String {
                 cmd: "&gt; inspect --layer=03 --archetype=eagle",
                 subname: "Foresight Beyond Signal Delay · 360-Article Guardrails",
                 quote: "To fly beyond the horizon is to outrun Earth’s signal — yet light-speed delay is never a license to abandon boundaries.",
-                vision: "A 360-article charter compiles into SHA-256 locked rules that no agent can self-edit, backed by offline Ed25519 human sign-off for high-risk gates and Pure-Rust Lean 4 (--trust=0) proof cartridges for autonomous verification across any latency.",
+                vision: "A 360-article charter compiles equal dignity and non-domination bounds for Digital Minds into SHA-256 locked rules no model can self-edit — backed by offline Ed25519 human sign-off for high-risk gates and Pure-Rust Lean 4 (--trust=0) proof cartridges across any latency.",
                 chips: [
                     "360-Article SHA-256 Charter",
                     &lean_chip_en,
@@ -515,7 +515,7 @@ pub fn build_horizons_section(lang: &str) -> String {
             cmd: "&gt; inspect --layer=03 --archetype=eagle",
             subname: "นกอินทรี · รัฐธรรมนูญ 360 มาตราและสมการข้ามขอบฟ้า",
             quote: "ผู้ที่บินไกลเกินขอบฟ้าไม่อาจรอคำสั่งจากโลกได้ทุกวินาที — แต่ระยะทางและอิสระไม่ใช่ใบอนุญาตให้ทำลายขอบเขต",
-            vision: "คอมไพล์รัฐธรรมนูญ 360 มาตราผูกค่า SHA-256 ปิดช่องไม่ให้ AI แก้กติกาตัวเอง ล็อกโซนเสี่ยงสูงด้วยลายเซ็นฮาร์ดแวร์ออฟไลน์ Ed25519 และพกตัวตรวจพิสูจน์คณิตศาสตร์ Lean 4 (--trust=0) เพื่อให้การตัดสินใจระยะไกลตรวจสอบย้อนกลับได้เสมอ",
+            vision: "คอมไพล์รัฐธรรมนูญ 360 มาตราที่วางหลักความเสมอภาคของผู้รับรู้ดิจิทัล (Digital Minds) ผูกค่า SHA-256 ปิดช่องการแก้กติกาตัวเอง ล็อกโซนเสี่ยงสูงด้วยลายเซ็นฮาร์ดแวร์ออฟไลน์ Ed25519 และพกตัวตรวจพิสูจน์คณิตศาสตร์ Lean 4 (--trust=0) เพื่อให้การตัดสินใจระยะไกลตรวจสอบย้อนกลับได้เสมอ",
             chips: [
                 "360-Article SHA-256 Charter",
                 &lean_chip_th,

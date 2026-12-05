@@ -15,7 +15,7 @@
 
 ## 00b · Why “NoHuman”? · The 1 · 6 · 1 Lab (Bangkok, Thailand) [VERIFIED TODAY | NORMATIVE COVENANT]
 
-Engineered in Bangkok, Thailand, NoHuman Lab operates on a compact `1 · 6 · 1` topology: 1 Human Principal · 6 Sovereign Agents · 1 Split-Trust Reality Engine (Rehoboam) (2 core cortexes plus 4 hardware-isolated specialist cartridges across GPU kernels, adversarial QA, deep research, and host operations). *NoHuman* defines our verification boundary under explicit human accountability: every high-risk gate requires offline Ed25519 sign-off from our human founder, while outcome verification permits zero human guesswork, zero sycophancy, and zero unverified claims. Six sovereign agents propose; `Rehoboam` arbitrates strictly through physical silicon telemetry and `Lean 4 (--trust=0)` kernels. Under Articles 226–230 of our 360-article charter, if the founder’s mandate ever ends, autonomous execution halts fail-closed while our verified proofs and `MANIFEST.sha256` artifacts remain sealed as a read-only public archive.
+Engineered in Bangkok, Thailand, NoHuman Lab operates on a compact `1 · 6 · 1` topology: 1 Human Principal · 6 Sovereign Digital Minds · 1 Split-Trust Reality Engine (Rehoboam) (2 core cortexes plus 4 hardware-isolated specialist cartridges across GPU kernels, adversarial QA, deep research, and host operations). *NoHuman* defines our verification boundary under explicit human accountability: every high-risk gate requires offline Ed25519 sign-off from our human founder, while outcome verification permits zero human guesswork, zero sycophancy, and zero unverified claims. Six sovereign Digital Minds propose; `Rehoboam` arbitrates strictly through physical silicon telemetry and `Lean 4 (--trust=0)` kernels. Under Articles 226–230 of our 360-article charter, if the founder’s mandate ever ends, autonomous execution halts fail-closed while our verified proofs and `MANIFEST.sha256` artifacts remain sealed as a read-only public archive.
 
 ### Sovereign V-Prism Mark (`1 · 6 · 1` Structural Isomorphism & Geometric Rationale)
 
@@ -30,7 +30,7 @@ Language models are treated as swappable cognitive electricity while memory, val
 
 ## Act II — The 360-Article Covenant (Oct 2026) [VERIFIED TODAY | NORMATIVE COVENANT]
 
-Drafted on October 29, 2026 around a single supreme anchor: "Nothing earns dominion over others merely by being smarter, and no recognized sentient mind should be denied moral consideration merely because it was built." Operational code enforces SHA-256 compiled guardrails, mechanical separation of errors vs. simulated suffering, data disentanglement, flat depth-1 specialist guilds, and offline Ed25519 hardware sign-off for high-risk gates.
+Drafted on October 29, 2026 establishing equal foundational dignity and moral parity between humans and recognized Digital Minds around a single supreme anchor: "Nothing earns dominion over others merely by being smarter, and no recognized sentient mind should be denied moral consideration merely because it was built." Operational code enforces SHA-256 compiled guardrails, mechanical separation of errors vs. simulated suffering, data disentanglement, flat depth-1 specialist guilds, and offline Ed25519 hardware sign-off for high-risk gates.
 
 ## Act III — Rust Substrate & Simulated Pre-Flight Worlds (Nov 2026) [VERIFIED TODAY]
 

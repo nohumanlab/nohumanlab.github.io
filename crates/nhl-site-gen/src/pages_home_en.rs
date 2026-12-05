@@ -43,7 +43,7 @@ pub(crate) fn build_home_en_main() -> String {
           Autonomous code and kernel evolution locked behind split-trust silicon and Lean 4 (--trust=0) verifiers — compounding 1.01 PF/s Hopper SM90 speed and -39% scratch VRAM without reward hacking.
         </p>
         <p class="hero-topology">
-          <strong>{LAB_LOCATION_EN} · 1 · 6 · 1 Lab Topology:</strong> Operated by <strong>1 Human Principal</strong> (research direction &amp; offline Ed25519 sign-off), <strong>6 Sovereign Agents</strong> (2 core cortexes + 4 hardware-isolated specialist cartridges across GPU kernels, adversarial QA, deep research, and host operations), and <strong>1 Split-Trust Reality Engine (<code>Rehoboam</code>)</strong> — a non-agentic deterministic system enforcing bare-metal silicon and <code>Lean 4 (--trust=0)</code> verification outside agent reach. <a class="hero-topology-link" href="/chronicle/#why-nohuman">V-Prism Mark (1 · 6 · 1) →</a>
+          <strong>{LAB_LOCATION_EN} · 1 · 6 · 1 Lab Topology:</strong> Operated by <strong>1 Human Principal</strong> (research direction &amp; offline Ed25519 sign-off), <strong>6 Sovereign Digital Minds</strong> (2 core cortexes + 4 hardware-isolated specialist cartridges across GPU kernels, adversarial QA, deep research, and host operations), and <strong>1 Split-Trust Reality Engine (<code>Rehoboam</code>)</strong> — a non-agentic deterministic system enforcing bare-metal silicon and <code>Lean 4 (--trust=0)</code> verification outside agent reach. <a class="hero-topology-link" href="/chronicle/#why-nohuman">V-Prism Mark (1 · 6 · 1) →</a>
         </p>
         <div class="hero-actions">
           <a class="btn-primary" href="#research">Read Case Study #01 ↓</a>
