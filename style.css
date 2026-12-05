@@ -2439,7 +2439,7 @@ article.prose figure.diagram {
   overflow-x: auto;
 }
 
-article.prose figure.diagram img {
+article.prose figure.diagram:not(.chronicle-plate) img {
   width: 100%;
   height: auto;
 }

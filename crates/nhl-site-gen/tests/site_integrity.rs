@@ -147,6 +147,11 @@ fn test_01_enterprise_pages_wasm_woff2_png_and_strict_csp() -> TestResult {
     assert!(css.contains("@media print"));
     assert!(css.contains("mix-blend-mode: multiply !important"));
     assert!(css.contains("scroll-margin-top: 5rem"));
+    assert!(
+        css.contains("article.prose figure.diagram:not(.chronicle-plate) img")
+            && !css.contains("article.prose figure.diagram img {"),
+        "Chronicle lazy-loaded .hz-plate-frame images must not be overridden with height: auto"
+    );
 
     let feed = read_utf8(&root.join("feed.xml"))?;
     assert!(feed.contains("https://nohumanlab.com/chronicle/"));
