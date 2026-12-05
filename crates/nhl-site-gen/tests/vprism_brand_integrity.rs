@@ -112,5 +112,26 @@ fn test_vprism_brand_assets_match_ssot_and_forbid_raster_or_mask() -> TestResult
             assert!(doc.contains(num), "Missing SSOT geometry numeric {num} in {doc_name}");
         }
     }
+
+    let legacy_vitruvian_prefixes = [
+        "c95e9d73", "900a636c", "8263ae54", "a94a4512", "6b78bee3", "c1bf4218",
+    ];
+    for rel_bin in [
+        "assets/brand/logo-mark-512.png",
+        "assets/brand/favicon-64.png",
+        "assets/brand/apple-touch-icon.png",
+        "assets/brand/logo-light.webp",
+        "assets/brand/logo-dark.webp",
+        "assets/og-card.png",
+    ] {
+        let raw = std::fs::read(root.join(rel_bin))?;
+        let digest = nhl_site_gen::sha256_manifest::sha256_hex(&raw);
+        for old in legacy_vitruvian_prefixes {
+            assert!(
+                !digest.starts_with(old),
+                "Legacy Vitruvian raster hash {old} leaked in {rel_bin}"
+            );
+        }
+    }
     Ok(())
 }
