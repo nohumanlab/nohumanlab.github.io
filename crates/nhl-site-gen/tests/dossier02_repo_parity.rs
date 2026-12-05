@@ -18,7 +18,7 @@ type TestResult = Result<(), Box<dyn Error>>;
 fn test_dossier02_repo_links_and_cross_corpus_ppl_gate_parity() -> TestResult {
     let root = repo_root();
 
-    for home_rel in ["index.html", "th/index.html"] {
+    for home_rel in ["index.html", "th/index.html", "zh/index.html"] {
         let page = read_utf8(&root.join(home_rel))?;
         assert!(page.contains(BENCH_REPO_URL), "Missing BENCH_REPO_URL in {home_rel}");
         assert!(page.contains("&lt;=1.25%"), "Missing <=1.25% gate in {home_rel}");
@@ -28,6 +28,7 @@ fn test_dossier02_repo_links_and_cross_corpus_ppl_gate_parity() -> TestResult {
     for dossier_rel in [
         "posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/index.html",
         "posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/index.html",
+        "posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/index.html",
     ] {
         let dpage = read_utf8(&root.join(dossier_rel))?;
         assert!(dpage.contains(BENCH_REPO_URL), "Missing BENCH_REPO_URL in {dossier_rel}");
@@ -55,7 +56,7 @@ fn test_dossier02_repo_links_and_cross_corpus_ppl_gate_parity() -> TestResult {
 fn test_sglang_pr_55424_canonical_links_and_geo_parity() -> TestResult {
     let root = repo_root();
 
-    for home_rel in ["index.html", "th/index.html"] {
+    for home_rel in ["index.html", "th/index.html", "zh/index.html"] {
         let page = read_utf8(&root.join(home_rel))?;
         assert!(
             page.contains(SGLANG_PR_55424_URL),
@@ -79,7 +80,7 @@ fn test_sglang_pr_55424_canonical_links_and_geo_parity() -> TestResult {
         );
     }
 
-    for geo_rel in ["index.md", "th/index.md", "llms.txt", "llms-full.txt"] {
+    for geo_rel in ["index.md", "th/index.md", "zh/index.md", "llms.txt", "llms-full.txt"] {
         let doc = read_utf8(&root.join(geo_rel))?;
         assert!(
             doc.contains(SGLANG_PR_55424_URL),
@@ -97,7 +98,7 @@ fn test_sglang_pr_55424_canonical_links_and_geo_parity() -> TestResult {
 fn test_sglang_pr_55476_canonical_links_and_geo_parity() -> TestResult {
     let root = repo_root();
 
-    for home_rel in ["index.html", "th/index.html"] {
+    for home_rel in ["index.html", "th/index.html", "zh/index.html"] {
         let page = read_utf8(&root.join(home_rel))?;
         assert!(
             page.contains(SGLANG_PR_55476_URL),
@@ -142,7 +143,7 @@ fn test_sglang_pr_55476_canonical_links_and_geo_parity() -> TestResult {
         }
     }
 
-    for geo_rel in ["index.md", "th/index.md", "llms.txt", "llms-full.txt", "README.md"] {
+    for geo_rel in ["index.md", "th/index.md", "zh/index.md", "llms.txt", "llms-full.txt", "README.md"] {
         let doc = read_utf8(&root.join(geo_rel))?;
         assert!(
             doc.contains(SGLANG_PR_55476_URL),
@@ -178,8 +179,10 @@ fn test_sglang_pr_55476_canonical_links_and_geo_parity() -> TestResult {
     for sealed_rel in [
         "index.html",
         "th/index.html",
+        "zh/index.html",
         "index.md",
         "th/index.md",
+        "zh/index.md",
         "llms.txt",
         "llms-full.txt",
     ] {

@@ -4,7 +4,7 @@
 >
 > Canonical domain: https://nohumanlab.com/ (singular "NoHuman Lab", motto: "We do not predict the future. We author it.").
 > Location & Lab Topology (`1 · 6 · 1`): Bangkok, Thailand — 1 Human Principal · 6 Sovereign Agents · 1 Split-Trust Reality Engine (Rehoboam).
-> Languages: English (`/`) and Thai (`/th/`). Last updated: 2026-12-05.
+> Languages: English (`/`), Thai (`/th/`), and Simplified Chinese (`/zh/`). Last updated: 2026-12-05.
 
 ## Verified Quantitative Evidence (SSOT)
 
@@ -43,6 +43,16 @@
 - [จุดกำเนิดและสถาปัตยกรรม (Origin Chronicle TH)](https://nohumanlab.com/th/chronicle/index.md) ([HTML](https://nohumanlab.com/th/chronicle/)): บันทึก 5 องก์พร้อมป้ายแยกสถานะความจริง 3 ระดับ.
 - [มาตรฐานความปลอดภัยและการพิสูจน์ผล (TH)](https://nohumanlab.com/th/security/index.md) ([HTML](https://nohumanlab.com/th/security/)): การตรวจสอบ SHA-256, Strict CSP และ RFC 9116.
 
+## Primary Pages (Simplified Chinese / 简体中文)
+
+- [首页 — 受界递归自我改进（Bounded RSI）](https://nohumanlab.com/zh/index.md) ([HTML](https://nohumanlab.com/zh/)): 核心工程成果、分权结果门控、H200 Gen 0–4 演进轨迹与五重主权架构。
+- [研究档案总览（中文）](https://nohumanlab.com/zh/posts/index.md) ([HTML](https://nohumanlab.com/zh/posts/)): 裸金属 GPU 算子与形式化验证简体中文专论总目录。
+- [研究档案 #2026-03: 封堵 Lean 4 证明作弊：深入 7 阶段 Fail-Closed Pure-Rust --trust=0 验证器](https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/index.md) ([HTML](https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/)): 剖析为何 Lean 退出码 0 绝不等于真实证明，7 阶段 Fail-Closed 流水线（O_NOFOLLOW、词法分析器、i128 证伪器、prlimit、128 位随机测试壳、--trust=0）如何拦截 10/10 漏洞，以及 24/24 实测遥测。
+- [研究档案 #2026-02: 在 Hopper SM90 NVFP4 MoE 上突破 1.01 PF/s —— 并破解 E4M3FN 巨幅激活沉降挤压](https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/index.md) ([HTML](https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/)): 深入剖析 Hopper FP8 WGMMA 如何超越 H200 989.4 TF BF16 峰值（3.95× Marlin，0/45 溢出），逐 Token W4A8 在 8192× 沉降下为何引发 +1.481% PPL 漂移，以及子行级缩放如何通过 <=1.25% 跨语料精度门控。
+- [研究档案 #2026-01: 结果门控如何以 $0.14 识破 H100 +28% → H200 -12.5% 跨卡陷阱](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/index.md) ([HTML](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/)): 通过 cuobjdump 取证拆解 H100→H200 跨硅片反转、-39% CUDA Graph 临时显存收敛，以及目标硅片门控为何能杜绝静默回归。
+- [起源与架构纪要（中文）](https://nohumanlab.com/zh/chronicle/index.md) ([HTML](https://nohumanlab.com/zh/chronicle/)): 五幕起源专论与三级实证标注。
+- [安全规范与形式化验证标准（中文）](https://nohumanlab.com/zh/security/index.md) ([HTML](https://nohumanlab.com/zh/security/)): SHA-256 校验、Strict CSP 与 RFC 9116 漏洞披露。
+
 ## Research Collaboration Scope (`#collaborate`)
 
 - **Joint Silicon & Formal-Proof Benchmarks (01 // BENCHMARKS):** Shared bare-metal Hopper/Blackwell kernel suites and Lean 4 (--trust=0) verification tasks published with reproducible SHA-256 receipts.
@@ -54,7 +64,7 @@
 
 - Full Corpus (Single-Fetch Markdown): https://nohumanlab.com/llms-full.txt
 - XML Sitemap (with hreflang): https://nohumanlab.com/sitemap.xml
-- Atom Feed (EN + TH): https://nohumanlab.com/feed.xml
+- Atom Feed (EN + TH + ZH): https://nohumanlab.com/feed.xml
 - Cryptographic Manifest: https://nohumanlab.com/MANIFEST.sha256
 - RFC 9116 Security Policy: https://nohumanlab.com/.well-known/security.txt
 - GitHub Organization: https://github.com/nohumanlab

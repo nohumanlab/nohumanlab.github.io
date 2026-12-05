@@ -3,7 +3,7 @@
 <!-- Canonical: https://nohumanlab.com/chronicle/ | Language: en | Updated: 2026-12-05 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/chronicle/
-- **Alternate Language:** https://nohumanlab.com/th/chronicle/
+- **Alternate Languages:** https://nohumanlab.com/th/chronicle/ (th) · https://nohumanlab.com/zh/chronicle/ (zh-Hans)
 - **Published:** 2026-11-25
 - **Updated:** 2026-12-05
 

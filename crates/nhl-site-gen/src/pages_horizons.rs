@@ -1,7 +1,7 @@
 // Copyright 2026 nohumanlab. SPDX-License-Identifier: Apache-2.0
 //! Section 06: Interactive 5-Tab Long-Horizon Philosophy & Sovereign Architecture Console.
 
-use crate::ssot::BENCH_SPEEDUP_NUM;
+use crate::ssot::{SiteLang, BENCH_SPEEDUP_NUM};
 
 const EMPTY_RING_SVG: &str = r##"<svg class="hz-empty-svg" viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Empty Vitruvian blueprint ring representing the unwritten fifth horizon">
   <circle cx="320" cy="180" r="136" stroke="currentColor" stroke-opacity="0.18" stroke-width="1.2" stroke-dasharray="5 6"/>
@@ -213,6 +213,126 @@ fn render_horizons_html(copy: &HorizonsPageCopy<'_>, horizons: &[HorizonSpec<'_>
 }
 
 pub fn build_horizons_section(lang: &str) -> String {
+    if SiteLang::from_tag(lang) == SiteLang::Zh {
+        let items = [
+            HorizonSpec {
+                idx: 0,
+                roman: "I",
+                title: "THE HORSE",
+                tab_sub: "硅片与第三半球",
+                plate_code: "PLATE I // THE HORSE",
+                tag: "LAYER 01 // SILICON & MEMORY SUBSTRATE",
+                ep_cls: "is-verified",
+                ep_label: "VERIFIED TODAY",
+                cmd: "&gt; inspect --layer=01 --archetype=horse",
+                subname: "骏马 · 裸金属硅片与第三半球记忆体",
+                quote: "在既定轨道中精准疾驰的强悍算力——在学会审视轮轴本身的几何边界之前。",
+                vision: "一切演进轨迹都始于物理与记忆的绝对诚实：1.01 PF/s Hopper SM90 算子与外置第三半球记忆基座协同工作——以 SHA-256 哈希链封存不可变事件账本，并通过硬性隐私墙与人类私人上下文彻底隔离。",
+                chips: [
+                    "SM90 1.01 PF/s (0 Spills)",
+                    "SHA-256 Hash-Chain Memory",
+                    "Pure-Std Rust Verifiers",
+                ],
+                metric: "1.01 PF/s SM90 · 0/45 Register Spills",
+                next_label: "下一层：II · 野牛 →",
+                img_src: "/assets/horizons/horizon-01-horse.webp",
+                img_alt: "同心几何环内疾驰骏马的机械墨线蓝图",
+            },
+            HorizonSpec {
+                idx: 1,
+                roman: "II",
+                title: "THE BISON",
+                tab_sub: "离线预演世界",
+                plate_code: "PLATE II // THE BISON",
+                tag: "LAYER 02 // SIMULATED PRE-FLIGHT WORLDS",
+                ep_cls: "is-rnd",
+                ep_label: "VERIFIED + LAB R&D",
+                cmd: "&gt; inspect --layer=02 --archetype=bison",
+                subname: "野牛 · 离线事前推演与物理孪生",
+                quote: "缺乏边界约束的蛮力终将撞碎孕育它的世界；实验室假象在触碰现实的瞬间即刻崩裂。",
+                vision: "离线推演世界在部署前先行执行 500 次事前故障推演与加速 365 天混沌压力测试；实验室在研路线则将在线贝叶斯物理孪生与 3D 帕累托归档结合，在不发布回归补丁的前提下抢救 -39% 显存垫脚石。",
+                chips: [
+                    "500-Trial Pre-Mortem",
+                    "365-Day Chaos Simulation",
+                    "3D Pareto Twins [Lab R&D]",
+                ],
+                metric: "H100 → H200 Trap Caught · $0.14 Gate",
+                next_label: "下一层：III · 雄鹰 →",
+                img_src: "/assets/horizons/horizon-02-bison.webp",
+                img_alt: "冲撞垂直隔离玻璃并激起红色裂纹的野牛机械墨线蓝图",
+            },
+            HorizonSpec {
+                idx: 2,
+                roman: "III",
+                title: "THE EAGLE",
+                tab_sub: "宪章与形式证明",
+                plate_code: "PLATE III // THE EAGLE",
+                tag: "LAYER 03 // CONSTITUTIONAL & FORMAL PROOF",
+                ep_cls: "is-verified",
+                ep_label: "VERIFIED TODAY",
+                cmd: "&gt; inspect --layer=03 --archetype=eagle",
+                subname: "雄鹰 · 360 条宪章护栏与跨域证明",
+                quote: "飞越地平线意味着超越母星的实时信号——但光速延迟绝非抛弃边界的通行证。",
+                vision: "360 条宪章编译为 SHA-256 锁定规则，任何智能体均无权自改；高风险红区门控依赖人类离线 Ed25519 硬件签名，并随身携带 Pure-Rust Lean 4 (--trust=0) 形式化证明卡匣，在任意延迟下保证自主决策可审计。",
+                chips: [
+                    "360-Article SHA-256 Charter",
+                    "Lean 4 (--trust=0) 24/24",
+                    "Offline Ed25519 Red-Zone",
+                ],
+                metric: "24/24 Lean 4 Proved (--trust=0)",
+                next_label: "下一层：IV · 飞蝇 →",
+                img_src: "/assets/horizons/horizon-03-eagle.webp",
+                img_alt: "飞向天体轨道日环的机械雄鹰墨线蓝图",
+            },
+            HorizonSpec {
+                idx: 3,
+                roman: "IV",
+                title: "THE FLY",
+                tab_sub: "漂移免疫与契约",
+                plate_code: "PLATE IV // THE FLY",
+                tag: "LAYER 04 // IMMUNITY & INTERSTELLAR COVENANT",
+                ep_cls: "is-covenant",
+                ep_label: "R&D + COVENANT",
+                cmd: "&gt; inspect --layer=04 --archetype=fly",
+                subname: "飞蝇 · 扁平沙盒、因果清创与问责契约",
+                quote: "文明极少覆灭于震耳欲聋的爆炸，而往往瓦解于悄然改写初心的微观漂移。",
+                vision: "专项智能体运行于无外网隔离的扁平 1 层沙盒中，配合在研的依赖感知因果清创机制剔除冗余与寄生代码原子——并受终章契约约束：拓展知识而不伤害有感知者，驾驭能力而不攫取统治权。",
+                chips: [
+                    "Flat Depth-1 Sandboxes",
+                    "Causal Drift Dissection [R&D]",
+                    "Zero False-Green Rule",
+                ],
+                metric: "0.00% Rule Tamper · Zero False-Green",
+                next_label: "下一层：V · 未写之章 →",
+                img_src: "/assets/horizons/horizon-04-fly.webp",
+                img_alt: "精密显微镜十字准星中央的飞蝇昆虫学墨线蓝图",
+            },
+        ];
+        let bridge_note_zh = format!(
+            "{BENCH_SPEEDUP_NUM}× SM90 算子加速仅仅是第一幕——若缺乏离线推演世界、密码学记忆与宪章护栏，更快的智能只会更快失控。请逐层审视架构 I–V，或阅读附带三级实证标注的完整起源纪要。"
+        );
+        return render_horizons_html(
+            &HorizonsPageCopy {
+                section_aria: "长期主义哲学与主权系统架构",
+                kicker: "06 · Sovereign Architecture & Long-Horizon Philosophy",
+                heading: "四层主权架构 — 从第三半球记忆体迈向星际宪章契约",
+                bridge_note: &bridge_note_zh,
+                tablist_aria: "选择主权架构层级",
+                chr_href: "/zh/chronicle/",
+                chr_label: "阅读完整起源纪要 →",
+                pause_btn: "❚❚ 自动演播",
+                play_btn: "▶ 继续演播",
+                v_tab_sub: "开放前沿",
+                v_tag: "LAYER 05 // OPEN FRONTIER",
+                v_log: "&gt; horizon_05: status=unwritten\n&gt; fidelity_test: inverted (author_safer_path)\n&gt; next_author: human_agency &amp;&amp; verified_intelligence",
+                v_vision: "传统保真测试奖励对过去的 100% 原样复刻；我们将测试彻底反转，要求系统在下一轮循环中执笔一条可量化验证的更安全路径。欢迎与我们共同书写第五篇章。",
+                v_cta_label: "与 NoHuman Lab 合作共创 →",
+                v_cta_href: "mailto:hello@nohumanlab.com?subject=Horizon%20V%20%E2%80%94%20Collaborate%20with%20NoHuman%20Lab",
+            },
+            &items,
+        );
+    }
+
     if lang == "en" {
         let items = [
             HorizonSpec {

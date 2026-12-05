@@ -27,6 +27,7 @@ pub fn build_chronicle_th_main() -> String {
         <span>เผยแพร่: <time datetime="2026-11-25">2026-11-25</time></span>
         <span>ปลอดคำเคลมเกินจริง 100%</span>
         <a class="toc-switch-link" href="/chronicle/">Read in English (EN) →</a>
+        <a class="toc-switch-link" href="/zh/chronicle/">阅读简体中文版 (中文) →</a>
       </div>
     </aside>
 

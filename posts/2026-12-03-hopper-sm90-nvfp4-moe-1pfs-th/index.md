@@ -1,7 +1,7 @@
 <!-- Canonical: https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/ | Language: th | Updated: 2026-12-05 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/
-- **Alternate Language:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/
+- **Alternate Languages:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/ (en) · https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/ (zh-Hans)
 - **Published:** 2026-12-03
 - **Updated:** 2026-12-05
 

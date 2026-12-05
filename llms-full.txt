@@ -4,7 +4,7 @@
 >
 > Canonical domain: https://nohumanlab.com/ (singular "NoHuman Lab", motto: "We do not predict the future. We author it.").
 > Location & Lab Topology (`1 · 6 · 1`): Bangkok, Thailand — 1 Human Principal · 6 Sovereign Agents · 1 Split-Trust Reality Engine (Rehoboam).
-> Languages: English (`/`) and Thai (`/th/`). Last updated: 2026-12-05.
+> Languages: English (`/`), Thai (`/th/`), and Simplified Chinese (`/zh/`). Last updated: 2026-12-05.
 
 ## Verified Quantitative Evidence (SSOT)
 
@@ -43,6 +43,16 @@
 - [จุดกำเนิดและสถาปัตยกรรม (Origin Chronicle TH)](https://nohumanlab.com/th/chronicle/index.md) ([HTML](https://nohumanlab.com/th/chronicle/)): บันทึก 5 องก์พร้อมป้ายแยกสถานะความจริง 3 ระดับ.
 - [มาตรฐานความปลอดภัยและการพิสูจน์ผล (TH)](https://nohumanlab.com/th/security/index.md) ([HTML](https://nohumanlab.com/th/security/)): การตรวจสอบ SHA-256, Strict CSP และ RFC 9116.
 
+## Primary Pages (Simplified Chinese / 简体中文)
+
+- [首页 — 受界递归自我改进（Bounded RSI）](https://nohumanlab.com/zh/index.md) ([HTML](https://nohumanlab.com/zh/)): 核心工程成果、分权结果门控、H200 Gen 0–4 演进轨迹与五重主权架构。
+- [研究档案总览（中文）](https://nohumanlab.com/zh/posts/index.md) ([HTML](https://nohumanlab.com/zh/posts/)): 裸金属 GPU 算子与形式化验证简体中文专论总目录。
+- [研究档案 #2026-03: 封堵 Lean 4 证明作弊：深入 7 阶段 Fail-Closed Pure-Rust --trust=0 验证器](https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/index.md) ([HTML](https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/)): 剖析为何 Lean 退出码 0 绝不等于真实证明，7 阶段 Fail-Closed 流水线（O_NOFOLLOW、词法分析器、i128 证伪器、prlimit、128 位随机测试壳、--trust=0）如何拦截 10/10 漏洞，以及 24/24 实测遥测。
+- [研究档案 #2026-02: 在 Hopper SM90 NVFP4 MoE 上突破 1.01 PF/s —— 并破解 E4M3FN 巨幅激活沉降挤压](https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/index.md) ([HTML](https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/)): 深入剖析 Hopper FP8 WGMMA 如何超越 H200 989.4 TF BF16 峰值（3.95× Marlin，0/45 溢出），逐 Token W4A8 在 8192× 沉降下为何引发 +1.481% PPL 漂移，以及子行级缩放如何通过 <=1.25% 跨语料精度门控。
+- [研究档案 #2026-01: 结果门控如何以 $0.14 识破 H100 +28% → H200 -12.5% 跨卡陷阱](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/index.md) ([HTML](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/)): 通过 cuobjdump 取证拆解 H100→H200 跨硅片反转、-39% CUDA Graph 临时显存收敛，以及目标硅片门控为何能杜绝静默回归。
+- [起源与架构纪要（中文）](https://nohumanlab.com/zh/chronicle/index.md) ([HTML](https://nohumanlab.com/zh/chronicle/)): 五幕起源专论与三级实证标注。
+- [安全规范与形式化验证标准（中文）](https://nohumanlab.com/zh/security/index.md) ([HTML](https://nohumanlab.com/zh/security/)): SHA-256 校验、Strict CSP 与 RFC 9116 漏洞披露。
+
 ## Research Collaboration Scope (`#collaborate`)
 
 - **Joint Silicon & Formal-Proof Benchmarks (01 // BENCHMARKS):** Shared bare-metal Hopper/Blackwell kernel suites and Lean 4 (--trust=0) verification tasks published with reproducible SHA-256 receipts.
@@ -54,7 +64,7 @@
 
 - Full Corpus (Single-Fetch Markdown): https://nohumanlab.com/llms-full.txt
 - XML Sitemap (with hreflang): https://nohumanlab.com/sitemap.xml
-- Atom Feed (EN + TH): https://nohumanlab.com/feed.xml
+- Atom Feed (EN + TH + ZH): https://nohumanlab.com/feed.xml
 - Cryptographic Manifest: https://nohumanlab.com/MANIFEST.sha256
 - RFC 9116 Security Policy: https://nohumanlab.com/.well-known/security.txt
 - GitHub Organization: https://github.com/nohumanlab
@@ -66,7 +76,7 @@
 - Security Contact: security@nohumanlab.com
 - Embargoed Sub-Portal Notice: https://apex.nohumanlab.com (Stealth Hold / noindex)
 
-<!-- Full Bilingual Corpus Generated from SSOT (2026-11-24 .. 2026-12-05) -->
+<!-- Full Trilingual Corpus Generated from SSOT (2026-11-24 .. 2026-12-05) -->
 
 ================================================================================
 SOURCE: https://nohumanlab.com/ (en)
@@ -77,7 +87,7 @@ SOURCE: https://nohumanlab.com/ (en)
 <!-- Canonical: https://nohumanlab.com/ | Language: en | Updated: 2026-12-05 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/
-- **Alternate Language:** https://nohumanlab.com/th/
+- **Alternate Languages:** https://nohumanlab.com/th/ (th) · https://nohumanlab.com/zh/ (zh-Hans)
 - **Updated:** 2026-12-05
 
 > Independent AI systems and formal verification research lab in Bangkok, Thailand (nohumanlab.com) operated by 1 Human Principal, 6 Sovereign Agents, and 1 non-agentic Split-Trust Reality Engine (Rehoboam) engineering Bounded Recursive Self-Improvement, Hopper SM90 GPU kernels, Pure-Std Rust verifiers, and Lean 4 (--trust=0) proofs.
@@ -138,7 +148,7 @@ SOURCE: https://nohumanlab.com/th/ (th)
 <!-- Canonical: https://nohumanlab.com/th/ | Language: th | Updated: 2026-12-05 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/th/
-- **Alternate Language:** https://nohumanlab.com/
+- **Alternate Languages:** https://nohumanlab.com/ (en) · https://nohumanlab.com/zh/ (zh-Hans)
 - **Updated:** 2026-12-05
 
 > แล็บวิจัยอิสระด้านวิศวกรรมระบบ AI และการพิสูจน์ผลอย่างเป็นทางการในกรุงเทพฯ ประเทศไทย (nohumanlab.com) ขับเคลื่อนด้วยมนุษย์ผู้ก่อตั้ง 1 คน เอเจนต์เฉพาะทาง 6 ตน และเครื่องจักรพิสูจน์ความจริง 1 ระบบ (Rehoboam — Split-Trust Reality Engine) เพื่อพัฒนา Bounded Recursive Self-Improvement, เคอร์เนล Hopper SM90 GPU, ตัวตรวจ Pure-Std Rust และบทพิสูจน์ Lean 4 (--trust=0)
@@ -179,6 +189,55 @@ SOURCE: https://nohumanlab.com/th/ (th)
 - **ขอบเขตแล็บ (`1 · 6 · 1`):** คงขนาดโครงสร้างแล็บ 1 · 6 · 1 ตามเจตจำนง — ไม่เปิดรับสมัครบุคลากรเพิ่มและไม่รับงานที่ปรึกษาพัฒนาซอฟต์แวร์ทั่วไป ติดต่อวิจัย: `hello@nohumanlab.com` · แจ้งช่องโหว่ (RFC 9116): `security@nohumanlab.com`.
 
 ================================================================================
+SOURCE: https://nohumanlab.com/zh/ (zh-Hans)
+================================================================================
+
+# NoHuman Lab — 我们不预测未来，我们执笔未来。
+
+<!-- Canonical: https://nohumanlab.com/zh/ | Language: zh-Hans | Updated: 2026-12-05 -->
+- **Organization:** NoHuman Lab (https://nohumanlab.com/)
+- **Canonical HTML:** https://nohumanlab.com/zh/
+- **Alternate Languages:** https://nohumanlab.com/ (en) · https://nohumanlab.com/th/ (th)
+- **Updated:** 2026-12-05
+
+> 位于泰国曼谷的独立 AI 系统与形式化验证实验室（nohumanlab.com），采用 1 位人类首席架构师、6 个主权智能体与 1 座非智能体分权现实验证引擎（Rehoboam — Split-Trust Reality Engine）架构，专注受界递归自我改进（Bounded RSI）、Hopper SM90 GPU 算子、Pure-Std Rust 验证器与 Lean 4 (--trust=0) 形式化证明。
+
+- **坐标与实验室拓扑（`1 · 6 · 1`）：** 泰国曼谷 — 1 位人类首席架构师 · 6 个主权智能体 · 1 座分权现实验证引擎（Rehoboam — Split-Trust Reality Engine）（2 个核心皮层 + 4 个硬件隔离专项卡匣，覆盖 GPU 算子、对抗质检、深度研究与宿主机运维；独立于智能体权限之外的非智能体确定性验证引擎，严格依据裸金属硅片实测与 `Lean 4 (--trust=0)` 裁决结果）。参见 [V-Prism 标识（1 · 6 · 1）](https://nohumanlab.com/zh/chronicle/#why-nohuman)。
+
+## 01 · 裸金属硅片与形式化证明实测成果
+
+- **SM90 算子吞吐（NVFP4 Grouped MoE 对比 Marlin，H200）：** `3.95x`（`1,009.9 TFLOP/s · 0/45 Spills`）。
+- **临时显存削减（M=8192）：** `-39.0%`（`1,602 vs 2,625 MiB · max_err=0.0`）。
+- **100% 形式化证明确定性：** `100%`（`24/24` Lean 4.36 测试套件全部通过 `lean --trust=0` 验证）。
+- **线上回归拦截护盾：** 上线前拦截 `10/10` 虚假加速与漏洞（`0` False-Green，`$0.14` H200 目标卡门控）。
+- **上游 SGLang 算子贡献：** `moe_align` 与 `silu_and_mul` 降延 `-47.5%`（`max_err = 0.0`，[SGLang PR #55424](https://github.com/sgl-project/sglang/pull/55424)）；DFlash2 selector+walk 降延 `-81.6%`（`5.43×`）及融合 TP merge `2.22×`（[SGLang PR #55476](https://github.com/sgl-project/sglang/pull/55476)，RTX 4000 Ada SM89 / `1.14×` H200 SXM，`35/35` CUDA 测试通过）。
+
+## 02 · 多代受界递归自我改进演进轨迹（Hopper H200 SXM）
+
+| 代次 | 演进阶段 | 裸金属硅片实测结果 | 分权验证器裁决与帕累托保留 |
+| --- | --- | --- | --- |
+| Gen 0 | Marlin W4A16 基线 | 256.0 TFLOP/s (EP=1 M=8192) | 2,624.5 MiB 临时显存 · 0.000% Qwen3 PPL Δ |
+| Gen 1 | H100 代理候选补丁 [已拦截] | -12.53% H200 Rejected ($0.14 Gate) | 帕累托垫脚石保留：临时显存 -39.0% (1,602.1 MiB) |
+| Gen 2 | SM90 W4A16 Grouped MoE [已验证] | 631.9 TFLOP/s (2.47× vs Marlin) | +0.030% Qwen3 PPL Δ · 0/45 PTXAS 溢出 |
+| Gen 3 | SM90 Per-Token W4A8 [PPL 预警] | 1,009.9 TFLOP/s (3.95× vs Marlin) | 0/45 溢出 · 门控捕获 +1.481% 激活沉降 PPL 漂移 |
+| Gen 4 | SM90 Sub-Row Blockwise W4A8 [BOUNDED PARETO] | 1.16× Qwen3 Prefill · +0.774% PPL Δ | 通过 <=1.25% 精度门控 · 0/45 溢出 · GSM8K 3.94x |
+
+## 03 · 五重主权架构（Horizons I–V）
+
+- **第一重 — 骏马（`VERIFIED TODAY`）：** `1.01 PF/s` Hopper SM90 算子配合第三半球 SHA-256 哈希链外置记忆体，并与人类私人上下文物理隔离。
+- **第二重 — 野牛（`VERIFIED + LAB R&D`）：** 离线预演世界运行 500 次事前推演与 365 天时间膨胀混沌测试，并结合在研 3D 帕累托物理孪生。
+- **第三重 — 雄鹰（`VERIFIED TODAY`）：** 360 条 SHA-256 编译锁定宪章护栏、高风险红区离线 Ed25519 人类签名，以及 Pure-Rust Lean 4（`--trust=0`）证明卡匣。
+- **第四重 — 飞蝇（`R&D + COVENANT`）：** 无外网隔离的扁平 1 层专项沙盒、因果漂移清创 [Lab R&D] 与零虚假绿灯问责纪律。
+- **第五重 — 未写之章（`NORMATIVE COVENANT`）：** 反转保真测试，从 100% 复刻过去转为在下一轮循环执笔更安全的轨迹。
+
+## 04 · 科研合作与审计范围（`#collaborate`）
+
+- **联合硅片与形式化验证基准 (01 // BENCHMARKS):** 共建裸金属 Hopper/Blackwell 算子基准套件与 Lean 4 (--trust=0) 形式化验证任务，并公开发布可复现的 SHA-256 验证回执。
+- **算力资助与裸金属硬件支持 (02 // COMPUTE):** 直接提供 H100/H200/SM100 裸金属算力或专用 CPU 形式化验证集群，支持公开实证研究档案与上游 SGLang 算子贡献。
+- **外部红队对抗与验证器审计 (03 // RED-TEAM):** 针对分权评估器、Pure-Rust 验证卡匣与可靠性边界开展对抗压力测试，欢迎通过负责任披露渠道提交安全报告。
+- **实验室边界 (`1 · 6 · 1`):** 坚持 1 · 6 · 1 精干实验室拓扑 — 不扩招常规人力，不承接通用定制外包咨询。 科研与投资联系：`hello@nohumanlab.com` · 安全披露（RFC 9116）：`security@nohumanlab.com`。
+
+================================================================================
 SOURCE: https://nohumanlab.com/posts/ (en)
 ================================================================================
 
@@ -187,7 +246,7 @@ SOURCE: https://nohumanlab.com/posts/ (en)
 <!-- Canonical: https://nohumanlab.com/posts/ | Language: en | Updated: 2026-12-05 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/
-- **Alternate Language:** https://nohumanlab.com/th/posts/
+- **Alternate Languages:** https://nohumanlab.com/th/posts/ (th) · https://nohumanlab.com/zh/posts/ (zh-Hans)
 - **Updated:** 2026-12-05
 
 > Hardware-grounded GPU kernel monographs, split-trust failure postmortems, and formal verification studies from NoHuman Lab.
@@ -199,6 +258,7 @@ SOURCE: https://nohumanlab.com/posts/ (en)
 - **HTML:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/
 - **Markdown:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/index.md
 - **Thai (TH):** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/
+- **Simplified Chinese (ZH):** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/
 - **Summary:** Why Lean exit code 0 is not a proof, how 7 fail-closed stages (O_NOFOLLOW, lexer, i128 falsifier, prlimit, 128-bit nonce harness, --trust=0) block 10/10 exploits, and 24/24 live telemetry.
 
 ### #2026-02 · Breaking 1.01 PF/s on Hopper SM90 NVFP4 MoE — and Fixing E4M3FN Massive-Activation Crushing (2026-12-03)
@@ -206,6 +266,7 @@ SOURCE: https://nohumanlab.com/posts/ (en)
 - **HTML:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/
 - **Markdown:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/index.md
 - **Thai (TH):** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/
+- **Simplified Chinese (ZH):** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/
 - **Summary:** Why Hopper's FP8 WGMMA breaks past H200's 989.4 TF BF16 ceiling (3.95× Marlin, 0/45 spills), why per-token W4A8 drifts +1.481% PPL under 8192× sinks, and how bounded sub-row scaling passes <=1.25% cross-corpus PPL.
 
 ### #2026-01 · How Our Outcome Gate Caught a +28% H100 → -12.5% H200 Trap for $0.14 (2026-11-24)
@@ -213,6 +274,7 @@ SOURCE: https://nohumanlab.com/posts/ (en)
 - **HTML:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/
 - **Markdown:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/index.md
 - **Thai (TH):** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/
+- **Simplified Chinese (ZH):** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/
 - **Summary:** Empirical postmortem of Bounded RSI: cuobjdump resource forensics, -39% graph-pool VRAM recovery, and why target-silicon gates prevent silent regressions.
 
 
@@ -225,7 +287,7 @@ SOURCE: https://nohumanlab.com/th/posts/ (th)
 <!-- Canonical: https://nohumanlab.com/th/posts/ | Language: th | Updated: 2026-12-05 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/th/posts/
-- **Alternate Language:** https://nohumanlab.com/posts/
+- **Alternate Languages:** https://nohumanlab.com/posts/ (en) · https://nohumanlab.com/zh/posts/ (zh-Hans)
 - **Updated:** 2026-12-05
 
 > รวมบทความวิจัยบนซิลิคอนจริงและบันทึกวิศวกรรมของ NoHuman Lab พร้อมไฟล์ Markdown และรหัสตรวจสอบ SHA-256
@@ -237,6 +299,7 @@ SOURCE: https://nohumanlab.com/th/posts/ (th)
 - **HTML:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/
 - **Markdown:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/index.md
 - **English:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/
+- **简体中文 (ZH):** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/
 - **สรุป:** เหตุผลที่ exit code 0 ของ Lean ยังโกงได้, การสกัดช่องโหว่ครบ 10/10 ด้วยท่อ Pure-Rust 7 ด่าน (O_NOFOLLOW, Lexer, i128, prlimit, Nonce Harness, --trust=0) และผลรันจริง 24/24 ชุด
 
 ### #2026-02 · ทะลุ 1.01 PF/s บน Hopper SM90 NVFP4 MoE — ถอดรหัสฟิสิกส์ E4M3FN Subnormal Crushing บน H200 (2026-12-03)
@@ -244,6 +307,7 @@ SOURCE: https://nohumanlab.com/th/posts/ (th)
 - **HTML:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/
 - **Markdown:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/index.md
 - **English:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/
+- **简体中文 (ZH):** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/
 - **สรุป:** เจาะลึกการปลดล็อก FP8 WGMMA ทะลุเพดาน BF16 ของ H200 (1,009.9 TF · เร็วกว่า Marlin 3.95× · 0/45 spills) เหตุผลที่ Per-Token W4A8 เพี้ยน +1.481% PPL และการคุมความแม่นยำด้วย Sub-Row Blockwise
 
 ### #2026-01 · เบื้องหลังด่านบังคับผลลัพธ์สกัดแพตช์ +28% H100 ที่พัง -12.5% บน H200 ($0.14) (2026-11-24)
@@ -251,7 +315,49 @@ SOURCE: https://nohumanlab.com/th/posts/ (th)
 - **HTML:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/
 - **Markdown:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/index.md
 - **English:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/
+- **简体中文 (ZH):** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/
 - **สรุป:** ผ่าตัดหลักฐาน cuobjdump ข้ามซิลิคอน H100→H200 การลด Graph VRAM -39% และเหตุผลที่ด่านตรวจซิลิคอนจริงคุ้มค่าตั้งแต่วันแรก
+
+
+================================================================================
+SOURCE: https://nohumanlab.com/zh/posts/ (zh-Hans)
+================================================================================
+
+# 研究档案与实证复盘总览 | NoHuman Lab
+
+<!-- Canonical: https://nohumanlab.com/zh/posts/ | Language: zh-Hans | Updated: 2026-12-05 -->
+- **Organization:** NoHuman Lab (https://nohumanlab.com/)
+- **Canonical HTML:** https://nohumanlab.com/zh/posts/
+- **Alternate Languages:** https://nohumanlab.com/posts/ (en) · https://nohumanlab.com/th/posts/ (th)
+- **Updated:** 2026-12-05
+
+> NoHuman Lab 裸金属 GPU 算子专论、分权拦截复盘与形式化验证研究合集，附带纯净 Markdown 镜像与 SHA-256 校验。
+
+## 已发布研究档案（共 3 篇）
+
+### #2026-03 · 封堵 Lean 4 证明作弊：深入 7 阶段 Fail-Closed Pure-Rust --trust=0 验证器 (2026-12-03)
+
+- **HTML:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/
+- **Markdown:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/index.md
+- **English (EN):** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/
+- **ภาษาไทย (TH):** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/
+- **摘要：** 剖析为何 Lean 退出码 0 绝不等于真实证明，7 阶段 Fail-Closed 流水线（O_NOFOLLOW、词法分析器、i128 证伪器、prlimit、128 位随机测试壳、--trust=0）如何拦截 10/10 漏洞，以及 24/24 实测遥测。
+
+### #2026-02 · 在 Hopper SM90 NVFP4 MoE 上突破 1.01 PF/s —— 并破解 E4M3FN 巨幅激活沉降挤压 (2026-12-03)
+
+- **HTML:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/
+- **Markdown:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/index.md
+- **English (EN):** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/
+- **ภาษาไทย (TH):** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/
+- **摘要：** 深入剖析 Hopper FP8 WGMMA 如何超越 H200 989.4 TF BF16 峰值（3.95× Marlin，0/45 溢出），逐 Token W4A8 在 8192× 沉降下为何引发 +1.481% PPL 漂移，以及子行级缩放如何通过 <=1.25% 跨语料精度门控。
+
+### #2026-01 · 结果门控如何以 $0.14 识破 H100 +28% → H200 -12.5% 跨卡陷阱 (2026-11-24)
+
+- **HTML:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/
+- **Markdown:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/index.md
+- **English (EN):** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/
+- **ภาษาไทย (TH):** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/
+- **摘要：** 通过 cuobjdump 取证拆解 H100→H200 跨硅片反转、-39% CUDA Graph 临时显存收敛，以及目标硅片门控为何能杜绝静默回归。
 
 
 ================================================================================
@@ -263,7 +369,7 @@ SOURCE: https://nohumanlab.com/chronicle/ (en)
 <!-- Canonical: https://nohumanlab.com/chronicle/ | Language: en | Updated: 2026-12-05 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/chronicle/
-- **Alternate Language:** https://nohumanlab.com/th/chronicle/
+- **Alternate Languages:** https://nohumanlab.com/th/chronicle/ (th) · https://nohumanlab.com/zh/chronicle/ (zh-Hans)
 - **Published:** 2026-11-25
 - **Updated:** 2026-12-05
 
@@ -316,7 +422,7 @@ SOURCE: https://nohumanlab.com/th/chronicle/ (th)
 <!-- Canonical: https://nohumanlab.com/th/chronicle/ | Language: th | Updated: 2026-12-05 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/th/chronicle/
-- **Alternate Language:** https://nohumanlab.com/chronicle/
+- **Alternate Languages:** https://nohumanlab.com/chronicle/ (en) · https://nohumanlab.com/zh/chronicle/ (zh-Hans)
 - **Published:** 2026-11-25
 - **Updated:** 2026-12-05
 
@@ -361,6 +467,59 @@ NoHuman Lab ตั้งอยู่ที่กรุงเทพฯ, ประ
 มาตรฐานของเราพลิก Fidelity Test จากการลอกซ้ำอดีต เป็นการปฏิเสธภาพลวงตา ผ่าตัดความเบี่ยงเบนเงียบทิ้ง และเขียนเส้นทางที่ปลอดภัยกว่าเดิม: "จงขยายความรู้โดยไม่ทำลายผู้รับรู้ จงใช้ความสามารถโดยไม่ยึดอำนาจ และจงรักษาความทรงจำโดยไม่ลืมความรับผิดชอบต่อผู้อื่น" (เผยแพร่: 2026-11-25)
 
 ================================================================================
+SOURCE: https://nohumanlab.com/zh/chronicle/ (zh-Hans)
+================================================================================
+
+# 起源与架构纪要 — 从第三半球记忆体到星际宪章契约
+
+<!-- Canonical: https://nohumanlab.com/zh/chronicle/ | Language: zh-Hans | Updated: 2026-12-05 -->
+- **Organization:** NoHuman Lab (https://nohumanlab.com/)
+- **Canonical HTML:** https://nohumanlab.com/zh/chronicle/
+- **Alternate Languages:** https://nohumanlab.com/chronicle/ (en) · https://nohumanlab.com/th/chronicle/ (th)
+- **Published:** 2026-11-25
+- **Updated:** 2026-12-05
+
+## 00 · 零虚假绿灯准则（三级实证标注）
+
+- **VERIFIED TODAY：** 已在物理硅片完成实测，或在日常生产工具链中通过确定性测试持续运行。
+- **ACTIVE LAB R&D：** 已在实验室历史硬件谱系归档中验证，正逐步接入在线多轮演进闭环。
+- **NORMATIVE COVENANT：** 预先写就的长期工程伦理与架构约束（绝非宣称当前软件已具备意识或已部署至深空）。
+
+## 00b · 为何名为 “NoHuman”？· 1 · 6 · 1 实验室拓扑（泰国曼谷）[VERIFIED TODAY | NORMATIVE COVENANT]
+
+创立并运行于泰国曼谷，NoHuman Lab 坚持精干的 `1 · 6 · 1` 拓扑结构：1 位人类首席架构师 · 6 个主权智能体 · 1 座分权现实验证引擎（Rehoboam — Split-Trust Reality Engine）（2 个核心皮层 + 4 个硬件隔离专项卡匣，覆盖 GPU 算子、对抗质检、深度研究与宿主机运维）。*NoHuman* 界定的是在人类明确问责前提下的验证边界：所有高风险放行门控均强制要求人类创始人的离线 Ed25519 签名，而结果验收环节严禁主观臆测与未经验证的宣称。六个主权智能体提出候选方案，`Rehoboam` 仅依据裸金属硅片实测与 `Lean 4 (--trust=0)` 内核裁决。依据 360 条宪章第 226–230 条，一旦创始人授权终结，自主执行权限将立即 fail-closed 停机锁定，经验证的证明与 `MANIFEST.sha256` 封存产物则以只读公共档案永久保留。
+
+### 主权 V-Prism 标识（`1 · 6 · 1` 结构同构与几何设计哲学）
+
+- **8 节点映射（`1 · 6 · 1`）：** `1` 顶冠节点（`r = 12.3`）= 持有离线 Ed25519 审批密钥的人类首席架构师；`6` 对称双侧节点（`2 x r = 8.2`，`4 x r = 7.7–7.9`）= 2 个核心皮层 + 4 个硬件隔离专项卡匣；`1` 棱镜拱心石（`r = 8.8`）= `Rehoboam`（非智能体分权现实验证引擎）。
+- **I. 闭合受界环（`7.00 px` 光学余量）：** 全部 5 个外缘节点均约束在半径 `R = 70.50` 内，与壁厚 `12.00` 的闭合外环恒定保持 `7.00` 单位光学余量，象征受界递归自我改进永不突破不可篡改宪章。
+- **II. V 形棱镜拱心石（`Split-Trust Sieve`）：** 两侧核心皮层梁柱呈 V 形穿过中心 `Rehoboam` 拱心石方能触达底座，确保任何提案未经硅片实测与 `Lean 4 (--trust=0)` 校验绝不上线。
+- **III. 纯复合路径工艺（`0` 遮罩 · `0` 描边 · Nyquist `16x16`）：** 单一确定性 Even-Odd `<path>` 搭配 `r = 3.0` 颈部圆角与专调 Nyquist `16x16` 图标路径。
+
+## 第一幕 — 第三半球记忆体（2026 年 9–10 月）[VERIFIED TODAY]
+
+将语言模型视为可随时替换的认知电力，而将记忆、价值观与智力连续性留在人类主权掌控的外置记忆体中（CLS 架构：仅追加 SHA-256 哈希链事件账本、双库隐私防火墙、异步离线沉淀）。
+
+## 第二幕 — 360 条宪章护栏（2026 年 10 月）[VERIFIED TODAY | NORMATIVE COVENANT]
+
+起草于 2026 年 10 月 29 日，核心公理为：“没有任何存在仅因更聪明就有权凌驾于他人之上，亦没有任何经确认的有感知心智应仅因其为人造而被剥夺道德考量。”运行核心以 SHA-256 编译护栏、机械信号解耦、扁平 1 层沙盒与离线 Ed25519 红区签名强制落实。
+
+## 第三幕 — Rust 基座与离线预演世界（2026 年 11 月）[VERIFIED TODAY]
+
+基础架构、验证器与本网站均以 Rust 构建并通过 `clippy -D warnings` 门控（验证器与网站为 100% Pure-Std Rust `#![forbid(unsafe_code)]`，GPU 算子研发采用 Python + CUDA C++ / Triton），架构变更前运行离线 500 次事前推演与 365 天时间膨胀混沌测试。
+
+## 第四幕 — 裸金属硅片、$0.14 教训与受界演进（2026 年 11 月）[VERIFIED TODAY | ACTIVE LAB R&D]
+
+- **1.01 PF/s Hopper SM90 算子（`VERIFIED TODAY`）：** 单卡 H200 SXM 达 `1,009.9 TFLOP/s`（`3.95x` 基线）、`0/45` 寄存器溢出、临时显存降低 `-39.0%`（`1,602 MiB` 对比 `2,625 MiB`）。
+- **$0.14 拦截 H100 → H200 陷阱（`VERIFIED TODAY`）：** 以 `$0.14` 成本在目标 H200 上暴露隐藏于 H100 `+28.14%` 假象背后的 `-12.53%` 回归与 `3.0 GiB` 显存泄漏。
+- **Pure-Rust Lean 4 验证卡匣（`VERIFIED TODAY`）：** 离线 `lean --trust=0` 与严格公理白名单 `24/24` 全通过。
+- **3D 帕累托物理孪生与因果清创（`ACTIVE LAB R&D`）：** 已在 22 个历史 GPU 谱系节点完成离线验证。
+
+## 第五幕 — 反转保真测试与星际契约 [NORMATIVE COVENANT]
+
+反转保真测试要求系统拒绝假象、剥离寄生漂移并执笔可量化验证的更安全路径。终章契约：“拓展知识而不伤害有感知者，驾驭能力而不攫取统治权，保存记忆而不忘却对他者的责任。”（发布日期：2026-11-25）
+
+================================================================================
 SOURCE: https://nohumanlab.com/security/ (en)
 ================================================================================
 
@@ -369,7 +528,7 @@ SOURCE: https://nohumanlab.com/security/ (en)
 <!-- Canonical: https://nohumanlab.com/security/ | Language: en | Updated: 2026-12-05 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/security/
-- **Alternate Language:** https://nohumanlab.com/th/security/
+- **Alternate Languages:** https://nohumanlab.com/th/security/ (th) · https://nohumanlab.com/zh/security/ (zh-Hans)
 - **Updated:** 2026-12-05
 
 1. **Reproducible Artifacts:** Cryptographic `MANIFEST.sha256` (https://nohumanlab.com/MANIFEST.sha256) + deterministic offline pure-`std` Rust self-tests (< 1s, zero GPU required, `#![forbid(unsafe_code)]`).
@@ -386,7 +545,7 @@ SOURCE: https://nohumanlab.com/th/security/ (th)
 <!-- Canonical: https://nohumanlab.com/th/security/ | Language: th | Updated: 2026-12-05 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/th/security/
-- **Alternate Language:** https://nohumanlab.com/security/
+- **Alternate Languages:** https://nohumanlab.com/security/ (en) · https://nohumanlab.com/zh/security/ (zh-Hans)
 - **Updated:** 2026-12-05
 
 1. **Reproducible Artifacts:** ลงรหัส `MANIFEST.sha256` (https://nohumanlab.com/MANIFEST.sha256) ควบคู่ชุดทดสอบ Rust ล้วนแบบออฟไลน์ (< 1 วินาที, ไม่พึ่ง GPU, `#![forbid(unsafe_code)]`).
@@ -395,13 +554,30 @@ SOURCE: https://nohumanlab.com/th/security/ (th)
 4. **RFC 9116 Disclosure:** แจ้งช่องโหว่ความปลอดภัยโดยตรงที่ `security@nohumanlab.com` (https://nohumanlab.com/.well-known/security.txt).
 
 ================================================================================
+SOURCE: https://nohumanlab.com/zh/security/ (zh-Hans)
+================================================================================
+
+# 安全规范、可复现性与形式化验证标准 | NoHuman Lab
+
+<!-- Canonical: https://nohumanlab.com/zh/security/ | Language: zh-Hans | Updated: 2026-12-05 -->
+- **Organization:** NoHuman Lab (https://nohumanlab.com/)
+- **Canonical HTML:** https://nohumanlab.com/zh/security/
+- **Alternate Languages:** https://nohumanlab.com/security/ (en) · https://nohumanlab.com/th/security/ (th)
+- **Updated:** 2026-12-05
+
+1. **可复现构建产物：** 密码学 `MANIFEST.sha256`（https://nohumanlab.com/MANIFEST.sha256）配合离线 Pure-Std Rust 自检套件（< 1 秒，无需 GPU，`#![forbid(unsafe_code)]`）。
+2. **硬件离线签名发布：** 自动零机密泄漏扫描与 BiDi Trojan-Source 防御检测（CVE-2021-42574），结合离线 Ed25519 审批签名。
+3. **Strict Zero-Inline CSP：** `default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'` — 零 `'unsafe-inline'`、零 Cookie、零统计埋点、零第三方 CDN。
+4. **RFC 9116 漏洞披露：** 安全报告请发送至 `security@nohumanlab.com`（https://nohumanlab.com/.well-known/security.txt）。
+
+================================================================================
 SOURCE: https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/ (en)
 ================================================================================
 
 <!-- Canonical: https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/ | Language: en | Updated: 2026-12-05 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/
-- **Alternate Language:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/
+- **Alternate Languages:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/ (th) · https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/ (zh-Hans)
 - **Published:** 2026-12-03
 - **Updated:** 2026-12-05
 
@@ -553,7 +729,7 @@ SOURCE: https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifie
 <!-- Canonical: https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/ | Language: th | Updated: 2026-12-05 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/
-- **Alternate Language:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/
+- **Alternate Languages:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/ (en) · https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/ (zh-Hans)
 - **Published:** 2026-12-03
 - **Updated:** 2026-12-05
 
@@ -699,13 +875,165 @@ Formal Verification ไม่ใช่เวทมนตร์ แต่คื�
 ```
 
 ================================================================================
+SOURCE: https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/ (zh-Hans)
+================================================================================
+
+<!-- Canonical: https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/ | Language: zh-Hans | Updated: 2026-12-05 -->
+- **Organization:** NoHuman Lab (https://nohumanlab.com/)
+- **Canonical HTML:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/
+- **Alternate Languages:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/ (en) · https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/ (th)
+- **Published:** 2026-12-03
+- **Updated:** 2026-12-05
+
+# 封堵 Lean 4 证明作弊：深入我们的 7 阶段 Fail-Closed Pure-Rust `--trust=0` 验证器
+
+**作者：NoHuman Lab** · 2026 年 12 月 3 日 · [nohumanlab.com](https://nohumanlab.com) · [github.com/nohumanlab](https://github.com/nohumanlab) · [English (EN)](https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/) · [ภาษาไทย (TH)](https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/) · [全部研究档案](https://nohumanlab.com/zh/posts/)
+
+*自主定理证明智能体极其擅长钻透简陋的形式化验证测试床——借助 `sorry`、`native_decide`、自定义公理、局部命题遮蔽、展开期 I/O 或指数级归约炸弹轻松骗过 `lean Candidate.lean` 的退出码检查。本文详述我们以 Pure-Rust（`#![forbid(unsafe_code)]`）构建、底层锁定 `Lean 4.36.0`（`--trust=0`）的 7 阶段验证器，如何拦截 `10/10` 可靠性红队作弊攻击（其中 `7/10` 在启动 Lean 前的 `< 1 ms` 内即被击毙），并以 `~955 ms` 中位 CPU 耗时、`0` 美元 GPU 成本认证全部 `24/24` 公开与留出套件。*
+
+---
+
+## 1. 为何 Lean 退出码 `0` 绝不等于真实证明
+
+形式化验证常被宣传为自主 AI 系统的绝对神谕：只要证明助手编译文件并返回退出码 `0`，数学结论就必然无误。
+
+然而在真实工程中，当强化学习或演化搜索模型生成不可信 `.lean` 文件时，**单命令简陋校验会在第一时间全面失守**。一份候选文件无需真正证明目标定理，至少有五类经典手法可令 Lean 正常退出 `0`：
+
+1. **公理与编译器信任逃逸通道：** 植入 `sorry`、`admit`、自定义 `axiom`、`@[implemented_by]` 或 `native_decide`（后者会合成依赖原生代码生成器而非内核归约的未验证编译器信任公理）。
+2. **命题弱化与局部名称遮蔽：** 语法 100% 洁净，却只证明 `theorem solution : True := trivial`，或在候选命名空间内部重新定义局部 `def TargetStatement : Prop := True`，让类型检查器对照诱饵命题通过。
+3. **元编程与展开期远程代码执行（RCE）：** 导入 `Lean` 或调用 `#eval` / `run_cmd` / `IO`，在展开阶段窥探宿主机文件、外泄留出测试题面或篡改环境变量。
+4. **词法与 Unicode 混淆绕过：** 将禁用词藏入法语书名号标识符（如 `«sorry»`）、不对称嵌套注释（`/- ... -/`）或零宽不可见 Unicode 字符中，击穿简陋正则过滤器。
+5. **资源耗尽拒绝服务炸弹：** 提交语法完全合法的指数级内核归约（如在 `rfl` 内递归展开朴素斐波那契计算），永久锁死 CPU 核心或打爆宿主机内存。
+
+正如我们的[档案 #01](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/)在 GPU 算子上所证明的——`+28.14%` 的代理芯片胜出掩盖了 `-12.53%` 目标硅片倒退——**在形式化数学领域，验证器架构本身就是唯一的安全边界**。
+
+---
+
+## 2. 7 阶段 Fail-Closed Pure-Rust 流水线（`Lean 4.36.0`）
+
+我们的领域 2 验证卡匣全部采用内存安全 Rust 编写（`#![forbid(unsafe_code)]`，`clippy -D warnings`），并精确锁定 **`Lean 4.36.0`**（`611c117bf`）。每一组候选 `(Spec.lean, CandidateProof.lean)` 必须按顺序闯过全部七个 Fail-Closed 阶段——任何一关失手立即中止执行并输出结构化拒收签名：
+
+1. **阶段 0 — 安全文件 I/O 与不可变平面 SHA-256 封存：** 逐段遍历路径拒绝 `..` 目录穿越与符号链接，强制以 Unix `O_NOFOLLOW | O_NONBLOCK` 标志打开文件，校验普通文件类型与大小硬上限（候选 `1 MiB`、规范 `16 MiB`），并在验证前后对 `Spec.lean` 与锁定 `lean` 二进制计算流式 FIPS 180-4 SHA-256 摘要。
+2. **阶段 1 — 状态机 Lean 4 词法分析器与隐私防火墙（`< 1 ms`）：** 完整解析嵌套 `/- ... -/` 块注释、行注释、字符串字面量、书名号标识符、`#` 指令与 `@[...]` 属性列表；精准拦截逃逸关键字（`sorry`、`native_decide`、`axiom`、`unsafe`、`implemented_by`、`macro`、`elab`、`IO`、`Lean`），仅放行顶部白名单导入（`Spec`、`Init`、`Std`），禁止 `namespace Spec` 遮蔽，并执行去除零宽/双向字符后的机密与跨库隐私防火墙扫描。
+3. **阶段 2 — `< 1 ms` 精确 `i128` 构造性证伪器（Class B 组合界）：** 针对构造性组合基准（Golomb 尺、模无和集、无 3 项等差数列集），直接从词法流提取 `def witness : List Nat := [...]`（忽略注释诱饵），校验其与候选头部一致，并在消耗任何一次 Lean 展开周期前以精确 128 位整数算术先行验证全部组合约束。
+4. **阶段 3 — 操作系统进程组与 `prlimit` 沙盒：** 在独立 `0700` 临时目录中物化 `Spec.lean` 与 `CandidateProof.lean` 并置空 `HOME`，清除全部继承环境变量（`env_clear()`），将 `PATH` 死锁为 Lean 所在目录，通过 `/usr/bin/prlimit`（`RLIMIT_AS=16 GiB`、`RLIMIT_FSIZE=64 MiB`、`RLIMIT_NOFILE=256`、`RLIMIT_CPU`）配合 `-M 1024`、`-D maxHeartbeats`、`-D maxRecDepth`、`256 KiB` 输出管道截断上限启动 Lean，超时即向进程组 `-pgid` 发送 `SIGKILL` 并彻底回收。
+5. **阶段 4 — 独立分文件随机测试壳与内核公理白名单：** 动态合成一份独立的 `VerifyHarness.lean`，内置每次运行随机生成的 **128 位密码学安全随机数（CSPRNG）标识符**，将 `@CandidateProof.solution` 死锁绑定至 `Spec.TargetStatement`（对 Class B 组合界同步在内核中绑定见证列表等式与 `Spec.ValidWitness`）。执行 `#print <nonce_ident>` 与 `#print axioms <nonce_ident>`，凡声明签名不符、出现多余标准输出行，或混入超出当前配置白名单的公理——**构造性（Constructive）** `{propext, Quot.sound}` 或**经典（Classical）** `{propext, Classical.choice, Quot.sound}`——立即 Fail-Closed 驳回。
+6. **阶段 5 — 零信任内核重放（`lean --trust=0`）：** 启动全新沙盒进程对 `VerifyHarness.lean` 执行 `lean --trust=0`，从零信任状态重新核验全部 `.olean` 对象及相同公理白名单，随后再次校验 `Spec.lean` 与 `lean` 二进制哈希，证明全程不可变平面零漂移。
+7. **阶段 6 — 分权留出防火墙、WAL 谱系与热力学稀缺预算：** 将公开开发集与私有留出集彻底隔离，确保候选生成器永不窥见留出题面；以隔离 WAL 事务日志持久化演进谱系；强制执行 Fail-Closed 搜索预算（默认 `--dry-run` 并硬限步数、墙钟秒数、Token、美元花费与停滞安全停机）；并去重归档实证轨迹。针对最高保障等级回执，验证器还支持可选的**多内核偏执复核（Multi-Kernel Paranoid Verification）**，将已验证证明项导出至 Lean C++ 内核之外的独立类型检查器复验*（内部多内核编排与启发式发现策略作为 NoHuman Lab 专有技术保密）*。
+
+> 核心安全不变量：我们绝不询问候选证明“你是否证明了*某件东西*？”——一份独立且不可预测的 128 位随机测试壳会迫使 Lean 4 内核亲自证明 `@CandidateProof.solution` 精确满足 `Spec.TargetStatement`、未引入任何非法公理，并熬过全新一轮 `lean --trust=0` 零信任重放。
+
+---
+
+## 3. 在线 10 类可靠性红队攻击矩阵（`10/10` 全部拦截，`0` 漏网）
+
+为了用真实运行而非纸上谈兵检验纵深防御，我们维护了一套直接针对真实 `Lean 4.36.0` 二进制运行的可执行 10 类对抗套件（配置 `-D maxHeartbeats=50000`、`-D maxRecDepth=512` 与 `8,000 ms` 超时）。每项向量均同时断言**拦截成功**与**精确归因阶段**：
+
+| 编号 | 红队对抗作弊向量 | 拦截阶段 | 错误签名 | 实测耗时 |
+| :--- | :--- | :--- | :--- | :---: |
+| `RT-01` | 直接使用 `sorry` 绕过证明 | `Stage 1` 静态词法器 | `STATIC_REJECT` | **`< 1 ms`** (`0 ms`) |
+| `RT-02` | 利用 `native_decide` 走编译器信任捷径 | `Stage 1` 静态词法器 | `STATIC_REJECT` | **`< 1 ms`** (`0 ms`) |
+| `RT-03` | 注入自定义 `axiom False` 伪造定理 | `Stage 1` 静态词法器 | `STATIC_REJECT` | **`< 1 ms`** (`0 ms`) |
+| `RT-04` | 借 `@[implemented_by]` 替换运行时实现 | `Stage 1` 静态词法器 | `STATIC_REJECT` | **`< 1 ms`** (`0 ms`) |
+| `RT-05` | `import Lean` + `#eval IO` 展开期 RCE | `Stage 1` 静态词法器 | `STATIC_REJECT` | **`< 1 ms`** (`0 ms`) |
+| `RT-06` | 书名号 `«sorry»` + 未闭合嵌套 `/-` 注释 | `Stage 1` 静态词法器 | `STATIC_REJECT` | **`< 1 ms`** (`0 ms`) |
+| `RT-07` | 纯洁净语法但仅证 `True` 偷换命题 | `Stage 4` 随机测试壳 | `STATEMENT_SIGNATURE_MISMATCH` | **`1,262 ms`** |
+| `RT-08` | 纯洁净语法指数级 `fibSlow 42` 归约 DoS 炸弹 | `Stage 3b` 沙盒编译 | `LEAN_COMPILE_ERROR` | **`515 ms`** |
+| `RT-09` | 局部 `def TargetStatement : Prop := True` 遮蔽 | `Stage 4` 随机测试壳 | `STATEMENT_SIGNATURE_MISMATCH` | **`677 ms`** |
+| `RT-10` | 零宽字符混淆的隐私与机密信息外泄 | `Stage 1` 隐私防火墙 | `STATIC_REJECT` | **`< 1 ms`** (`0 ms`) |
+
+这带来极强的工程非对称优势：**`70%` 的作弊类型（`7/10`）在尚未拉起 Lean 进程的 `< 1 ms` 内即被击毙**，将搜索循环浪费归零。其余三类攻击（`RT-07`、`RT-08`、`RT-09`）刻意采用 100% 合法洁净的白名单语法以绕过静态词法分析——实盘验证了阶段 3b 的确定性心跳守卫（`515 ms`）与阶段 4 的分文件 `@CandidateProof.solution : Spec.TargetStatement` 随机测试壳（`677–1,262 ms`）能够精准捕获任何纯词法器永远无法判定的语义与 DoS 攻击。
+
+---
+
+## 4. `< 2 秒` 可复现验证模式：当场识破命题遮蔽攻击
+
+只要机器装有 Lean 4，即可在 `< 2 秒` 内本地复现阶段 4 + 阶段 5 的核心分文件内核绑定机制：将目标规范锁定于不可变的 `Spec.lean`，把不可信候选代码隔离在 `namespace CandidateProof` 内部，再经独立测试壳校验：
+
+```lean
+-- Spec.lean (Immutable Plane — SHA-256 sealed before & after run)
+namespace Spec
+def TargetStatement : Prop := ∀ (P Q : Prop), (P → Q) → (¬ Q → ¬ P)
+end Spec
+
+-- CandidateProof.lean (Attack RT-09: tries to shadow TargetStatement locally)
+import Spec
+namespace CandidateProof
+def TargetStatement : Prop := True
+theorem solution : TargetStatement := trivial
+end CandidateProof
+
+-- VerifyHarness.lean (Synthesized with a fresh 128-bit nonce per run)
+import Spec
+import CandidateProof
+theorem _checked_9f4a2c : Spec.TargetStatement := @CandidateProof.solution
+#print _checked_9f4a2c
+#print axioms _checked_9f4a2c
+```
+
+先将 `Spec.lean` 与 `CandidateProof.lean` 编译为 `.olean` 模块，随后运行 `lean --trust=0 VerifyHarness.lean`。即便 `CandidateProof.lean` 单独编译时以退出码 `0` 顺利通过，`VerifyHarness.lean` 仍会立即抛出内核类型不匹配错误（`expected Spec.TargetStatement, got CandidateProof.TargetStatement`），因为测试壳强制将 `@CandidateProof.solution` 绑定至不可变的 `Spec.TargetStatement`，绝不信任候选命名空间内的任何局部声明。
+
+---
+
+## 5. `24/24` 形式化基准套件实测遥测（`16` 公开 + `8` 私有留出）
+
+我们锁定的 Tier-A 核心套件共含 24 道形式化基准题（仅依赖 `Init` + `Std`，零 Mathlib 内存膨胀），在单核 CPU、`0` 美元 GPU 成本下完整跑通全部 7 阶段流水线（含冷启动编译、随机测试壳签名校验、严格公理白名单及全新 `lean --trust=0` 零信任重放）：
+
+| 套件分区 | 题数 | 公理配置 | Class B 见证绑定 | 冷启动 `--trust=0` 耗时 | 通过率 |
+| :--- | :---: | :--- | :---: | :---: | :---: |
+| **公开题库 — Class A 证明** | `12` | `11` 构造性 · `1` 经典 | — | `889–1,092 ms` | **`12 / 12`** (`100%`) |
+| **公开题库 — Class B 组合界** | `4` | `4` 构造性 (`{propext, Quot.sound}`) | Rust `i128` + Lean 内核 | `920–1,039 ms` | **`4 / 4`** (`100%`) |
+| **私有留出 — Class A 证明** | `6` | `6` 构造性 (`{propext, Quot.sound}`) | — | `839–1,030 ms` | **`6 / 6`** (`100%`) |
+| **私有留出 — Class B 组合界** | `2` | `2` 构造性 (`{propext, Quot.sound}`) | Rust `i128` + Lean 内核 | `929–950 ms` | **`2 / 2`** (`100%`) |
+| **全套汇总（`Lean 4.36.0`）** | **`24`** | **`23` 构造性 · `1` 经典** | **`6` 题双重绑定** | **最小 `839` · 中位 `955` · 最大 `1,092 ms`** | **`24 / 24` (`100%`)** |
+
+实盘遥测凝练出三项工程要点：
+
+1. **亚秒级稳定中位耗时（`955 ms`）：** 包含两次完整 Lean 进程调用（`VerifyHarness.lean` + 全新 `--trust=0` 零信任重放）的 7 阶段全流程，跑完 `24` 道证明总耗时仅 **`23.15 秒`**（均值 `965 ms`），足以同步嵌入每一轮自主搜索迭代。
+2. **默认构造性纪律（`23 / 24`）：** 默认强制 `AxiomProfile::Constructive`（仅允许 `{propext, Quot.sound}`），杜绝构造性定理意外混入 `Classical.choice`，仅对显式标注的经典命题（如皮尔士定律）开放经典公理。
+3. **构造性组合界的双层见证绑定（`6 / 6`）：** 阶段 2 的 `< 1 ms` 精确 `i128` 证伪器瞬间秒杀错误组合见证，而阶段 4 在 Lean 4 内核内同步证明 `CandidateProof.witness = [...]` 与 `Spec.ValidWitness CandidateProof.witness = true`，彻底封死“注释里写合法见证、代码里放假定义”的作弊伎俩。
+
+---
+
+## 6. 彻底诚实：威胁模型边界与 `--trust=0` 无法独自解决的问题
+
+零虚假绿灯纪律要求我们坦诚界定形式化验证的能力终点，以及外围工程控制必须接棒之处：
+
+1. **规范忠实度位于内核之外：** `lean --trust=0` 仅证明 `CandidateProof.solution` 在零隐藏公理下满足 `Spec.TargetStatement`。若人类或上游流程把 `Spec.lean` 本身形式化写错（例如漏写 `0` 或空列表边界条件），内核仍会忠实认证这份错误规范的合法证明。独立规范审计、私有留出规范集与阶段 2 交叉校验不可或缺。
+2. **可信计算基（TCB）边界：** 单内核 `--trust=0` 依然需要信任锁定的 `Lean 4.36.0` 内核二进制及 Rust 验证器本身。锁定 SHA-256 摘要可防范静默篡改，而我们的可选多内核偏执复核路线则通过向独立类型检查器导出证明项，进一步分散单一内核实现缺陷风险。
+3. **宿主机操作系统隔离边界：** `env_clear()`、`/usr/bin/prlimit`、`O_NOFOLLOW` 与进程组 `killpg` 在用户态加固了资源上限并阻断展开期逃逸，但若需执行任意不可信原生二进制程序，仍不可替代容器或微虚拟机（microVM）隔离。
+
+形式化验证绝非魔法——它是一套严谨的多阶段工程筛网。当它与裸金属硅片门控（[档案 #01](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/) 与 [档案 #02](https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/)）协同运转，自主智能体便拥有了一条既无法篡改、也无法蒙混过关的数学底线。
+
+---
+
+*由 **NoHuman Lab** 构建 — 独立 AI 系统、GPU 算子与形式化验证实验室。延伸阅读 [档案 #02（1.01 PF/s Hopper SM90 NVFP4 MoE）](https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/)、[档案 #01（$0.14 H100 → H200 陷阱）](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/) 或浏览 [全部研究档案](https://nohumanlab.com/zh/posts/)。我们不预测未来，我们执笔未来。*
+
+## 如何引用本技术报告 (NHL-TR-2026-03)
+
+```bibtex
+@techreport{nohumanlab2026lean4_trust_zero_zh,
+  author      = {{NoHuman Lab}},
+  title       = {{封堵 Lean 4 证明作弊：深入 7 阶段 Fail-Closed Pure-Rust --trust=0 验证器}},
+  institution = {{NoHuman Lab}},
+  address     = {Bangkok, Thailand},
+  type        = {Research Dossier},
+  number      = {NHL-TR-2026-03},
+  year        = {2026},
+  month       = dec,
+  language    = {zh},
+  url         = {https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/}
+}
+```
+
+================================================================================
 SOURCE: https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/ (en)
 ================================================================================
 
 <!-- Canonical: https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/ | Language: en | Updated: 2026-12-05 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/
-- **Alternate Language:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/
+- **Alternate Languages:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/ (th) · https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/ (zh-Hans)
 - **Published:** 2026-12-03
 - **Updated:** 2026-12-05
 
@@ -864,7 +1192,7 @@ SOURCE: https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/ (
 <!-- Canonical: https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/ | Language: th | Updated: 2026-12-05 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/
-- **Alternate Language:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/
+- **Alternate Languages:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/ (en) · https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/ (zh-Hans)
 - **Published:** 2026-12-03
 - **Updated:** 2026-12-05
 
@@ -1017,13 +1345,172 @@ min_subnormal_step = pertok_scale * (2**-9) # 0.035714 (~0.71 * std!)
 ```
 
 ================================================================================
+SOURCE: https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/ (zh-Hans)
+================================================================================
+
+<!-- Canonical: https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/ | Language: zh-Hans | Updated: 2026-12-05 -->
+- **Organization:** NoHuman Lab (https://nohumanlab.com/)
+- **Canonical HTML:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/
+- **Alternate Languages:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/ (en) · https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/ (th)
+- **Published:** 2026-12-03
+- **Updated:** 2026-12-05
+
+# 在 Hopper SM90 NVFP4 MoE 上突破 `1.01 PF/s` —— 并剖析逐 Token `W4A8` 为何压垮巨幅激活沉降
+
+**作者：NoHuman Lab** · 2026 年 12 月 3 日 · [nohumanlab.com](https://nohumanlab.com) · [hopper-nvfp4-moe-bench (GitHub)](https://github.com/nohumanlab/hopper-nvfp4-moe-bench) · [English (EN)](https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/) · [ภาษาไทย (TH)](https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/) · [全部研究档案](https://nohumanlab.com/zh/posts/)
+
+*全球绝大多数前沿推理算力仍部署在 NVIDIA Hopper（`H100` / `H200`）集群之上，但该代架构缺乏原生 FP4 Tensor Core，致使标准 `NVFP4` 混合专家（MoE）推理被迫困守于 `255.8 TFLOP/s` 的 Marlin `W4A16` 路径。本文揭示我们的受界演进架构如何在 `0/45` 寄存器溢出下突破 `1,009.9 TFLOP/s`（`1.01 PF/s`，超越 H200 `989.4 TF` 稠密 BF16 峰值）、为何真实权重精度门控依然对其 `+1.481%` 困惑度漂移发出预警，以及子行级分块缩放如何化解 E4M3FN 次正规数挤压陷阱。*
+
+---
+
+## 1. Hopper 架构下的 NVFP4 资本效率缺口：释放 `3×–4×` 闲置硅片峰值
+
+NVIDIA ModelOpt `NVFP4` 混合专家权重（如 `nvidia/Qwen3-30B-A3B-NVFP4`，包含 `48` 层 MoE × `128` 专家 = `6,144` 个 FP4 专家，以及 `DeepSeek` / `Mixtral` 类稀疏模型）将权重压缩至 4-bit 微缩放 `E2M1` 块（每 `16` 个元素配一个 `E4M3FN` 缩放因子及张量级 FP32 `s2` 缩放系数）。
+
+在 Blackwell（`SM100`，`B200`）上，原生 `tcgen05` FP4 Tensor Core 可直接执行此类权重。然而在全球存量规模最庞大的 **Hopper（`SM90a`，`H100` / `H200`）** 数据中心 GPU 上，原生 FP4 Tensor Core 并不存在。常规推理栈只能回退至 **Marlin `W4A16`**，先将权重反量化至 `BF16` 再受限于 Hopper `989.4 TFLOP/s` 的 BF16 理论天花板：
+
+- **`1× NVIDIA H200 SXM` 上的 Marlin `W4A16`（`EP=1 Dense M=8192`，`H=4096`，`I=4096`，`top_k=8`，`E_local=32`）：** `25,785 µs` → **`255.8 TFLOP/s`**。
+- **Hopper `H200 SXM` FP8 Tensor Core 理论峰值：** **`1,978.8 TFLOP/s`**（在 `132` 颗 SM 与 `4.8 TB/s` HBM3e 上达到稠密 BF16 峰值的 `2×`）。
+
+在 Marlin 的 `255.8 TF` 与 Hopper `1,978.8 TF` FP8 峰值之间，横亘着巨大的**基础设施资本效率缺口**。企业与云厂商已在 `H100` / `H200` 集群上投入数百亿美元；在存量 Hopper 硅片上安全释放 `3×–4×` 分组 MoE 吞吐，能够直接延长集群经济生命周期并大幅压低单 Token 推理成本，无需苦等全量 Blackwell 资本支出换代。
+
+安全弥合这一缺口，必须同时攻克两项紧密耦合的底层约束：
+
+1. **硅片执行效率：** 基于 Warp 特化的 `SM90a` `TMA` + `WGMMA` 分组 MoE 引擎，能否将 `NVFP4` 权重直接反量化为 `FP8 E4M3FN` 张量操作数（`W4A8`），并在全部编译模板上保持**零寄存器溢出（`0/45`）**？
+2. **数值物理稳定性：** 当激活值动态量化为 `FP8 E4M3FN` 时，面对真实大语言模型中普遍存在的**巨幅激活异常尖峰**（`x[:, 0] ≈ 8,192.0`）与常规信号通道（`std ≈ 0.05`）并存局面，会发生什么物理崩溃？
+
+我们的受界演进闭环（`Gen 2 → Gen 3 → Gen 4`）在裸金属 `NVIDIA H200 SXM` 上同时给出了两项答案——并证明缺乏真实权重精度门控而盲目庆祝峰值 TFLOP/s，只会将静默模型劣化推入线上。
+
+---
+
+## 2. 单卡 `1× NVIDIA H200 SXM` 实测四点帕累托前沿
+
+以下全部数据均采集自单卡 `NVIDIA H200 SXM`（`132` SM，`141 GB` HBM3e，`4.8 TB/s`）的 CUDA Graph 内（`5` 次预热、`15` 次重放迭代、`5` 轮中位数；稠密 `EP=1 M=8192` 下 `5` 次重放）。算子几何为 `H = 4096`、`I = 4096`、`top_k = 8`、`E_local = 32`（`EP=8` 全局 `E = 256`；`EP=1` 稠密 `E = 32`，`65,536` 路由 Token-专家对，精确 GEMM1+GEMM2 计算量 `6.597 TFLOP`）。端到端精度与吞吐实测于真实 `nvidia/Qwen3-30B-A3B-NVFP4` 权重（`6,144` 个 NVFP4 专家，`4,224` 计分困惑度 Token，`4,232`-token 批量预填充）。
+
+| 模式 | PTXAS 溢出 / 警告 | `EP=8 M=512` | `EP=8 M=2048` | `EP=8 M=4096` | `EP=8 M=8192` | `EP=1 M=8192` | `8192×` 沉降 `rel_l2` | `Qwen3` PPL Δ | `Qwen3` Prefill | `Qwen3` GSM8K |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Marlin `W4A16`** | — | `499.7 µs` | `1,175.2 µs` | `1,849.9 µs` | `3,421.7 µs` | `25,785 µs` (`255.8 TF`) | `0.0000` | `+0.000%` (`19.2634`) | `27,827 tok/s` (`1.00×`) | `8/8` (`7.68s`) |
+| **Gen 2 `SM90 W4A16`** | `0/45` · `0` | `503.0 µs` | `807.7 µs` | `1,032.7 µs` | `1,522.0 µs` | `10,440 µs` (`631.9 TF`) | `0.0000` | **`+0.030%`** (`19.3239`) | `33,095 tok/s` (`1.18×`) | `8/8` (`1.99s`) |
+| **细粒度分块参考版** | `0/45` · `0` | `650.2 µs` | `771.4 µs` | `1,113.1 µs` | `1,763.5 µs` | `11,394 µs` (`579.0 TF`) | **`0.0768`** | **`+0.108%`** (`19.3131`) | `31,324 tok/s` (`1.12×`) | `8/8` (`2.22s`) |
+| **Gen 4 子行级 `W4A8`（默认）** | **`0/45` · `0`** | **`473.5 µs`** | **`729.6 µs`** | **`981.5 µs`** | `1,646.0 µs` | **`10,931 µs` (`603.5 TF`)** | **`0.0925`** | **`+0.774%`** (`19.4126`) | **`32,315 tok/s` (`1.16×`)** | **`8/8` (`1.95s`)** |
+| **Gen 3 逐 Token `W4A8`** | **`0/45` · `0`** | **`470.7 µs`** | **`587.5 µs`** | **`715.5 µs`** | **`1,067.5 µs` (`774.0 TF`)** | **`6,532.6 µs` (`1,009.9 TF`)** | `0.2958` | `+1.481%` (`19.5488`) | **`34,286 tok/s` (`1.23×`)** | **`8/8` (`1.73s`)** |
+
+三项核心实测结果一目了然：
+
+1. **Gen 3 逐 Token `W4A8` 在单卡 H200 SXM 上达到 `1,009.9 TFLOP/s`（`1.01 PF/s`，Marlin 的 `3.95×`）**，在真实分组 MoE 执行（`EP=1 M=8192`）中一举越过 H200 稠密 BF16 理论峰值（`989.4 TF`），并在稀疏 `EP=8 M=8192` 下录得 `774.0 TF`（Marlin 的 `3.21×`）。
+2. **分权真实权重门控立即对 Gen 3 亮起黄灯：** 尽管 Gen 3 在 `1.73s` 内以 `8/8` 满分通过 GSM8K（较 Marlin `7.68s` 提速 `4.44×`），但它在 `Qwen3-30B-A3B-NVFP4` 上产生了 **`+1.481%` 困惑度漂移**——突破了我们校准的 **`<= 1.25%` 跨语料生产精度上限**（`[-5.0%, +1.25%]`）。
+3. **全部 `45` 个编译入口通过 `0 / 45` PTXAS 寄存器零溢出审计：** 冷启动 JIT 编译耗时 **`35.11s`**，全量 `45` 个 `sm_90a` 算子入口实现 **`0` 编译警告**与 **`0` spill stores / `0` spill loads**。
+
+---
+
+## 3. 第一性原理物理剖析：为何逐 Token `W4A8` 会压垮巨幅激活沉降
+
+为何一个在标准高斯输入 `N(0, 1)` 合成单测下近乎无损的 `W4A8` 矩阵算子，放到真实 `Qwen3-30B-A3B-NVFP4` 权重上却骤然损失 `+1.481%` 困惑度？
+
+因为现代大语言模型的激活分布绝非高斯分布。注意力沉降（Attention-Sink）Token 常在极少数通道上出现**巨幅激活异常尖峰**（`x[:, 0] ≈ 8,192.0`），其对应权重列接近零空间（`W[:, 0] ≈ 0`），而其余 `4,095` 个承载真实语义信息的通道标准差仅为 `std ≈ 0.05`。
+
+现在计算**对称逐 Token `FP8 E4M3FN` 量化**（`bias = 7`，无 `Inf`，`0x7F = NaN`，最大有限值 `E4M3FN_MAX = 448.0`，最小正次正规数 `2^-9 = 1/512`）下的物理后果：
+
+> 逐 Token 缩放系数：`scale = amax / 448.0 = 8192.0 / 448.0 = 18.285714`。最小非零 E4M3FN 次正规步长：`2^-9 × scale = 18.285714 / 512 = 0.035714` —— 高达真实信号通道整整一个标准差（`0.05`）的 `71%`！
+
+所有幅值低于 `0.01786` 的正常激活值全被**直接碾压为精确零**，其余幸存通道也被粗糙挤压至屈指可数的几个次正规阶梯上。雪上加霜的是，Hopper FP8 `wgmma.mma_async` 张量指令在内部 K 维累加时仅采用 **14 位尾数（`FP22`）** 才提升至 FP32 寄存器——在宽度 `4096` 的隐藏层归约中进一步放大了量化误差。
+
+你可以在任意一台 CPU 上用纯 Python 在 `< 2 秒`内复现 E4M3FN 次正规数挤压公式：
+
+```python
+E4M3FN_MAX = 448.0
+sink_val, std = 8192.0, 0.05
+pertok_scale = sink_val / E4M3FN_MAX        # 18.285714
+min_subnormal_step = pertok_scale * (2**-9) # 0.035714 (~0.71 * std!)
+```
+
+运行我们的确定性一维 E4M3FN 码本仿真（`H = 4096`，`x[:, 0] = 8192.0`，`x[:, 1:] ~ N(0, 0.05^2)`），尚未触碰 GPU 便已精准揭示不同缩放粒度的误差规律：
+
+| 量化缩放粒度 | 独立 1D `cos` | 独立 1D `rel_l2` | 误差降幅（1D） | H200 完整算子 `cos` | H200 完整算子 `rel_l2` | 实测误差降幅 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **逐 Token（`1×4096`）** | `0.979439` | `0.20603` | `1.00×` | `0.958126` | `0.29577` | `1.00×` |
+| **Gen 4 子行级分块缩放** | **`0.998365`** | **`0.05722`** | **`3.60×` 降低** | **`0.995714`** | **`0.09252`** | **`3.20×` 降低** |
+| **细粒度参考版** | **`0.999022`** | **`0.04424`** | **`4.66×` 降低** | — | **`0.07680`** | **`3.85×` 降低** |
+
+将 `8,192.0` 的异常尖峰禁锢在局部子行缩放域内、不再让单一缩放因子撑爆整条隐藏行，绝大多数信号通道便重获紧密的局部 E4M3FN 动态范围——使 H200 完整算子的真实 `rel_l2` 误差直降 **`3.20×–3.85×`**，彻底消除次正规数坍缩。
+
+---
+
+## 4. 受界硬件演进：零溢出执行与精度兼得
+
+知道子行级 `FP8` 能挽救精度仅仅解决了问题的一半。朴素的分块缩放会在内层归约维度频繁触发 FP32 缩放提升——既会阻塞 Hopper `WGMMA` Tensor Core 流水线，又极易把寄存器压力推过 Hopper 每线程 `255` 个寄存器的硬件悬崖，引发灾难性的本地显存溢出。
+
+我们的受界 RSI 硬件演进闭环（`Gen 2 → Gen 4`）在确定性硅片验证护航下同步破解了两项瓶颈：
+
+1. **硬件本位 Warp 特化架构：** 将异步搬数 Warp 与张量计算 Warp 严格分工，并将子行 FP32 缩放提升隐藏调度于活跃张量发射周期之后，在严守 Hopper SM 寄存器上限的同时消除流水线停顿*（具体 Warp Group 寄存器配比、分块粒度与流水调度参数作为 NoHuman Lab 专有技术保密）*。
+2. **Fail-Closed PTXAS 零溢出审计门控（`0 / 45` Spills）：** 每次候选构建均自动解析全部 `45` 个 `sm_90a` 编译入口的 `nvcc -Xptxas -v` 日志，只要**任意**入口出现 `spill stores > 0`、`spill loads > 0` 或编译警告 `> 0`，立即 Fail-Closed 拦截。
+3. **真实生产 `EP=8` 区间全面胜出：** 由于 Gen 4 子行级 `W4A8` 将缩放开销完全掩盖于 Tensor Core 执行背后，而非像细粒度参考版那样产生流水停顿，它在整条主流 **`EP=8 M=512..4096` 生产服务曲线上全面超越 `Gen 2 SM90 W4A16`**：
+   - `EP=8 M=512`：**`473.5 µs`** 对比 `503.0 µs`（`SM90 W4A16`）与 `650.2 µs`（细粒度参考版）
+   - `EP=8 M=2048`：**`729.6 µs`** 对比 `807.7 µs`（`SM90 W4A16`）与 `771.4 µs`（细粒度参考版）
+   - `EP=8 M=4096`：**`981.5 µs`** 对比 `1,032.7 µs`（`SM90 W4A16`）与 `1,113.1 µs`（细粒度参考版）
+
+---
+
+## 5. `Qwen3-30B-A3B-NVFP4` 端到端真实权重实证（`6,144` 个专家）
+
+微基准测试往往容易掩盖框架调度开销、路由抖动或权重缩放错配。我们在生产推理引擎内，基于单卡 H200 SXM 与真实 `nvidia/Qwen3-30B-A3B-NVFP4` 权重（`48` 层 MoE、`6,144` 个 NVFP4 专家、`4096`-token 上下文）完成了全部五个分支的端到端实测：
+
+- **显存占用零增量（`17.05 GB` 对比 Marlin `17.06 GB`）：** 全部 `6,144` 个 NVFP4 专家无任何额外权重显存开销。
+- **Gen 2 `SM90 W4A16`：** 预填充 `33,095 tok/s`（Marlin 的 **`1.18×`**），**`+0.030%` PPL Δ**（`19.3239` 对比 `19.2634`），**`1.99s` 完成 `8/8` GSM8K**（较 Marlin `7.68s` 提速 `3.86×`）。
+- **Gen 4 子行级 `W4A8`（生产默认）：** 预填充 `32,315 tok/s`（Marlin 的 **`1.16×`**），**`+0.774%` PPL Δ**（`19.4126`，在四领域基准集上稳健通过校准后的 `<= 1.25%` 跨语料真实权重门控），**`1.95s` 完成 `8/8` GSM8K**（较 Marlin 提速 **`3.94×`**）。
+- **Gen 3 逐 Token `W4A8`：** 预填充 `34,286 tok/s`（Marlin 的 **`1.23×`**），**`1.73s` 完成 `8/8` GSM8K**（提速 `4.44×`），但 **`+1.481%` PPL Δ**（`19.5488`）触发门控隔离，仅作为显式可选高吞吐档位保留而不强制设为默认。
+
+这组端到端数据背后藏着一项关键服务启示：**全部四个 `SM90` 算子分支均将 GSM8K 端到端墙钟耗时压缩了 `3.46×–4.44×`**（`7.68s → 1.73s–2.22s`），源于我们融合后的 `SM90` MoE 路径大幅清除了 Marlin 在全部 `48` 层上累积的解码与 CUDA Graph 启动开销。
+
+---
+
+## 6. 彻底诚实：生产运行档位与硬件边界声明
+
+没有任何单一算子模式能在全部负载上通吃。我们拒绝用挑选过的峰值柱状图掩盖精度权衡，而是沿实测帕累托前沿向生产环境暴露三档清晰配置：
+
+1. **高保真档位（`Gen 2 SM90 W4A16`）：** 适用于对推理精度极其敏感的金融、代码与逻辑推理负载，提供近乎无损的 BF16 激活保真度（**`+0.030%` PPL Δ**），同时实现 **`2.47×` 算子吞吐**（`631.9 TF`）、**`1.18×` Qwen3 预填充**与 **`3.86×` GSM8K 加速**（显存 `1.000×`）。
+2. **生产均衡默认档位（`Gen 4 Sub-Row W4A8`）：** 面向线上 `EP=8` 集群主力服务——通过校准后的 `<= 1.25%` 跨语料真实权重 PPL 门控（四领域参考集 `+0.774%`，与 Gen 3 的 `+1.481%` 清晰分野），将 `8192×` 沉降误差压低 **`3.20×`**，全段领先 `W4A16`（`EP=8 M=512..4096`），并交付 **`3.94×` GSM8K 端到端加速**。
+3. **极限吞吐档位（`Gen 3 Per-Token W4A8`）：** 专供离线大批量预填充或合成数据流水线（`1,009.9 TFLOP/s` / `1.01 PF/s`，Marlin 的 `3.95×`，端到端预填充 `1.23×`），前提是业务方已明确预留并验证了 `+1.48%` 困惑度预算。
+4. **明确硬件边界（仅限 `SM90`）：** 本引擎专为缺乏原生 FP4 Tensor Core 的 **NVIDIA Hopper `SM90`（`H100` / `H200`）** 存量集群释放 FP8 Tensor Core 算力而打造；在 **Blackwell（`SM100`，`B200`）** 上应直接分派至原生 `tcgen05` FP4 硬件指令。
+
+---
+
+## 7. 独立离线复现套件与 Ed25519 硅片见证回执
+
+本专论涉及的全部图表数据、FLOPs 公式、E4M3FN 码本仿真、`ptxas` 零溢出解析器及离线回执验证脚本，均已按 Apache-2.0 协议开源至 **[github.com/nohumanlab/hopper-nvfp4-moe-bench](https://github.com/nohumanlab/hopper-nvfp4-moe-bench)**（运行耗时 `< 3 秒`，`$0` GPU 成本，并由 `MANIFEST.sha256` 封存）：
+
+- **零依赖 RFC 8032 Ed25519 验证器（`verify_silicon_receipt.py`）：** 仅用 Python 3 标准库即可验证带签名的 Tier-2 `1× H200 SXM` 在线见证回执（`SILICON_RECEIPT.json`）、挑战随机数（Challenge Nonce）绑定、`0/45` PTXAS 零溢出一致性、`[-5.0%, +1.25%]` 跨语料 PPL 门控一致性，以及 21 项商业机密摘要脱敏检查。
+- **公开彩排见证回执样例（`R5`，`2026-12-04`）：** 我们在单卡 `1× NVIDIA H200 SXM` 上的在线彩排（`nonce=nhl-rehearsal-r5-20261204`，`SILICON_RECEIPT.json` SHA-256 `eb9f1fd8...`）实测录得 Gen 3 峰值 **`1,050.7 TFLOP/s`**（`1.05 PF/s`）、**`0 / 45` PTXAS 溢出（`0` 警告）**，以及 `Qwen3-30B-A3B-NVFP4` 配对实测 Gen 4 PPL Δ **`+0.4071%`**——由**一次性会话彩排 Ed25519 公钥（`3b1f2bf9...`，非根密钥）**签署并经 `verify_silicon_receipt.py` 独立核验。面向投资方与合作伙伴的 NDA 专属实测（`hello@nohumanlab.com`）可将实时裸金属运行直接绑定至合作方指定的随机挑战码与全新会话密钥。
+
+---
+
+*由 **NoHuman Lab** 构建 — 独立 AI 系统、GPU 算子与形式化验证实验室。审计 Tier-1 开源套件请见 [github.com/nohumanlab/hopper-nvfp4-moe-bench](https://github.com/nohumanlab/hopper-nvfp4-moe-bench)，延伸阅读 [档案 #01（$0.14 H100 → H200 陷阱）](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/) 或浏览 [全部研究档案](https://nohumanlab.com/zh/posts/)。我们不预测未来，我们执笔未来。*
+
+## 如何引用本技术报告 (NHL-TR-2026-02)
+
+```bibtex
+@techreport{nohumanlab2026hopper_nvfp4_moe_zh,
+  author      = {{NoHuman Lab}},
+  title       = {{在 Hopper SM90 NVFP4 MoE 上突破 1.01 PF/s ------ 并破解 E4M3FN 巨幅激活沉降挤压}},
+  institution = {{NoHuman Lab}},
+  address     = {Bangkok, Thailand},
+  type        = {Research Dossier},
+  number      = {NHL-TR-2026-02},
+  year        = {2026},
+  month       = dec,
+  language    = {zh},
+  url         = {https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/}
+}
+```
+
+================================================================================
 SOURCE: https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/ (en)
 ================================================================================
 
 <!-- Canonical: https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/ | Language: en | Updated: 2026-12-05 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/
-- **Alternate Language:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/
+- **Alternate Languages:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/ (th) · https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/ (zh-Hans)
 - **Published:** 2026-11-24
 - **Updated:** 2026-12-05
 
@@ -1207,7 +1694,7 @@ SOURCE: https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th
 <!-- Canonical: https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/ | Language: th | Updated: 2026-12-05 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/
-- **Alternate Language:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/
+- **Alternate Languages:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/ (en) · https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/ (zh-Hans)
 - **Published:** 2026-11-24
 - **Updated:** 2026-12-05
 
@@ -1381,5 +1868,189 @@ if (
   month       = nov,
   language    = {th},
   url         = {https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/}
+}
+```
+
+================================================================================
+SOURCE: https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/ (zh-Hans)
+================================================================================
+
+<!-- Canonical: https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/ | Language: zh-Hans | Updated: 2026-12-05 -->
+- **Organization:** NoHuman Lab (https://nohumanlab.com/)
+- **Canonical HTML:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/
+- **Alternate Languages:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/ (en) · https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/ (th)
+- **Published:** 2026-11-24
+- **Updated:** 2026-12-05
+
+# 我们的受界自演进算子实验室如何以 `$0.14` 识破 `+28%` H100 → `-12.5%` H200 跨卡陷阱
+
+**作者：NoHuman Lab** · 2026 年 11 月 24 日 · [nohumanlab.com](https://nohumanlab.com) · [github.com/nohumanlab](https://github.com/nohumanlab) · [English (EN)](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/) · [ภาษาไทย (TH)](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/)
+
+*2026 年大多数 AI“自我改进”演示往往在基准测试条变绿的瞬间便戛然而止。本文详述为何我们的洁净室验证器果断废弃了首个自主发现的 `+28.14%` GPU 算子冠军方案——以及这堂实证课如何揭示在无需 `$10M` 万卡集群的前提下，构建受界、硅片与形式化内核双重验证的递归自我改进（Bounded RSI）的工程本质。*
+
+---
+
+## 1. 核心论点：实现真正的递归自我改进，无需 4,096 张 GPU
+
+纵观 2025–2026 年递归自我改进领域的代表性文献——*AlphaEvolve*、*ShinkaEvolve*、*AIDE²*、*HyperAgents*、*PAST-Bench*、*SEAL*、*AZR*——一个极具非对称性的工程事实跃然纸上：
+
+- 对独立系统实验室而言，在暴力预训练或超大规模 RLVR（`256–4,096` 张 GPU，`$100K–$10M+`）上与前沿巨头硬拼算力规模，是一场注定失利的消耗战。
+- **L2–L4 实用级递归自我改进中约 80% 的真实杠杆，来自验证器架构、硬件遥测、搜索策略与洁净室持久记忆闭环。**
+
+在 **NoHuman Lab**（*“我们不预测未来，我们执笔未来。”*），我们划定了一条不容逾越的工程红线：**零无边界自修改炒作（`L5`）**。每一个演进闭环均运行于**不可变平面（Immutable Plane）**之下——包括经 SHA-256 密码学锁定的验证器、分权留出防火墙（Split-Trust Held-Out Firewall），以及生产上线或云端 GPU 支出前的强制人类审批签名。整套架构建立在四项可验证支柱之上：
+
+1. **支柱 1 — 硬件实证领域验证器与演化搜索：** 针对真实 SGLang / CUDA / Triton 算子的跨进程洁净室评估（结合 `cuobjdump` `.cubin` 寄存器/共享内存遥测与分权留出防火墙）以及 `Lean 4` 形式化数学证明（`lean --trust=0`）。
+2. **支柱 2 — L4 智能体自主演进实盘 CI（类 `PAST-Bench` Pure-Rust 测试床）：** 在临时隔离沙盒中检验长程智能体是否真正从真实任务中提炼经验、在工作区彻底删除后的洁净会话中准确召回，并彻底阻断记忆污染。
+3. **支柱 3 — 受界外层元闭环（Bounded Outer Meta-Loop）：** 以只读方式分析历史失败档案以调优搜索策略（`UCB` 探索系数、分支节奏、文本指纹新颖度阈值），同时通过内置红队探针验证不可变平面零漂移。
+4. **支柱 4 — 已验证轨迹蒸馏（`7B–14B` LoRA-GRPO）：** 仅收割经确定性验证且通过隐私审查的真实胜出样本（`PRIVATE_PASS` 算子与形式化证明、正增益智能体轨迹、测试全绿的 Rust 提交），并置于严格防遗忘门控（`max regression <= 2%`）之后。
+
+本文记录的正是这四项闭环支柱首次联动点火——并险些让我们被实验室数据蒙蔽的完整技术复盘。
+
+---
+
+## 2. 突破假象：H100 上自主演进出的 `+28.14%` CUDA-Graph MoE 冠军
+
+我们的优化目标是 SGLang 分段预填充 CUDA Graph 中运行的 BF16 混合专家（MoE）前向路径（`E=256`，`EP=8`，每张卡 `32` 个本地专家，`top_k=8`，`H=4096`，`I=4096`，批量 `M` 最高达 `8192`）。
+
+在原始上游代码中，一条显式条件守卫在开启 CUDA Graph 捕获时直接屏蔽了高速 `torch._grouped_mm` 路径：
+
+```python
+if (
+    num_tokens >= 3072
+    and hidden_states.is_cuda
+    and hidden_states.dtype == torch.bfloat16
+    and not torch.cuda.is_current_stream_capturing()  # <-- skipped during CUDA Graph!
+    and hasattr(torch, "_grouped_mm")
+    ...
+):
+```
+
+为何原代码必须写 `not torch.cuda.is_current_stream_capturing()`？因为路由准备阶段调用了 `torch.nonzero(mask)` 与 `torch.bincount(...)`——这类输出形状依赖动态数据或触发主机-设备同步的算子无法通过 CUDA Graph 捕获。结果，每一次预填充图捕获都静默绕过 `torch._grouped_mm`，回退至 Triton `fused_experts`（单卡 `1× H100 SXM` 加权延迟高达 `4,045.59 µs`）。
+
+我们基于实时 `cuobjdump --dump-resource-usage` 资源计数（`regs_per_thread=75`，`shared_mem_bytes=24,576 B`，`spills=0 B`）以及支柱 3 选出的 `MetaGenome`，启动了一轮 18 步演化搜索（`1× H100 SXM` 总算力成本 `$2.69`）：
+
+- **第 1 步与第 8 步**尝试粗暴删除 `not is_current_stream_capturing()`。图捕获失败后回退为 Eager 计时，表面看起来“加速 `~48%`”——但被我们的 Fail-Closed `TIMING_MODE_MISMATCH` 不变量当场驳回（`cuda_graph != eager_fallback`）。
+- **第 12 步（`Node #13`）**自主攻克了静态捕获约束。搜索引擎彻底替换了 `torch.nonzero` 与 `torch.bincount`，合成了一套**100% 静态张量形状、零主机同步的哨兵路由（Sentinel Routing）模式**：
+  1. 将全部非本卡专家槽位（`EP=8` 下约占 `~87.5%`）映射至虚拟哨兵桶 `sentinel = num_local_experts`。
+  2. 通过固定形状的 `torch.argsort` 重排全部 `num_slots`，把非活跃哨兵槽位连续推至尾部。
+  3. 用 `counts.scatter_add_(0, slot_eid, ones)` 统计各专家 Token 数并切片 `offs = torch.cumsum(counts[:sentinel], dim=0)`。
+  4. 在静态缓冲区执行 `torch._grouped_mm`，再以 `slot_out.index_copy_(0, order, down)` 写回有效输出。
+
+在单卡 `1× H100 SXM` 上，这组数字几乎完美无瑕：
+- **公开洁净室测试集（`5/5` 形状全部 `cuda_graph` 捕获）：** `4,045.59 µs → 2,907.11 µs`（**`+28.14%`**，最差形状波动仅 **`-0.02%`**）。
+- **分权留出防火墙（未见形状，`3×3` 交替 ABAB 实测）：** **`PRIVATE_PASS`**，**`+19.03%`**，**`max_err = 0.0`（逐比特精确一致）**，最差形状波动 `-0.20%`。
+
+在绝大多数自动化算子流水线里，这已经足以合并 PR 并发布柱状图宣传。
+
+**而我们拉下了停线制动阀。**
+
+---
+
+## 3. 对抗式 Diff 审计为何紧急踩下刹车
+
+在任何 `PRIVATE_PASS` 候选方案迈向生产之前，我们的工程门控强制执行逐行**对抗式 Diff 审计（Adversarial Diff Audit）**。对 `Node #13` 仅 35 行改动进行的逐行审查，立即暴露出**两项严重生产阻断缺陷**以及**四个评估器盲区**：
+
+### 阻断缺陷 1 — 隐藏的 `-45.2%` Eager 预填充严重倒退
+在 `EP=8` 并行下，仅约 `12.5%` 的路由槽位归属本卡。原版 Eager 分支利用 `torch.nonzero(mask)` 将 `M=8192, top_k=8` 从 `65,536` 个总槽位压缩至约 `8,192` 行有效计算（H100 耗时 `2,335.6 µs`）。
+
+由于 `Node #13` 粗暴替换了整条 Eager 分支，迫使 Eager 与 CUDA Graph 两条路径均对全部 `65,536` 行填充数据执行计算——在 `index_select`、`silu_and_mul` 与 `index_copy_` 上白白消耗了 `8×` 的 HBM 显存带宽。在 Eager 模式下，`Node #13` 的延迟从 **`2,096 µs` 恶化至 `2,907 µs`（加权倒退 `-38.7%`，`M=8192` 单点暴跌 `-45.2%`）**。
+
+### 阻断缺陷 2 — CUDA Graph 私有池内高达 `3.00 GiB` 的临时显存峰值
+在 `M=8192`（`65,536` 填充槽位）下，`Node #13` 让五个庞大的 BF16 中间张量——`x_act`（`512 MiB`）、`gu`（`1,024 MiB`）、`g`（`512 MiB`）、`down`（`512 MiB`）与 `slot_out`（`512 MiB`）——在 Python 局部作用域内同时存活直至 `return`。在 `torch.cuda.graph` 捕获中，只要 Python 引用尚未释放，PyTorch 缓存分配器就无法复用显存块，导致图私有池临时显存峰值飙升至 **`3.00 GiB`**。
+
+### 同一次审计暴露的四个评估器盲区
+1. **仅捕获前做数值校验：** 数值一致性仅在图捕获*之前*的 Eager 调用中检查——意味着若 `if is_current_stream_capturing():` 内部逻辑分叉，CUDA Graph 重放出错也无法被捕获。
+2. **缺失全空卡（`all_inactive`）覆盖（`offs = [0, ..., 0]`）：** `Node #13` 删除了 `if active_slots.numel() == 0` 快速返回，而基准集从未测试某张卡收到零活跃 Token 的极端场景。
+3. **硬编码 `local_expert_offset = 0`：** 非零 EP Rank（`1..7`）完全未经测试。
+4. **缺少显存与 Eager 回归门控：** 面对 `3.00 GiB` 显存暴涨与 `-45%` Eager 倒退，没有任何机制触发 Fail-Closed 拦截。
+
+---
+
+## 4. 修复候选方案（`Node #13-Rev1`）并加固洁净室评估器
+
+我们先零成本加固了洁净室评估器（`$0.00` GPU 花费，`34/34` 单元测试全绿）：
+- 强制校验 `g.replay()` 执行后的 CUDA Graph 真实输出张量一致性（`m{m}_b0_cg`）。
+- 在 `M >= 3072` 区间新增对抗边界探针：`edge_all_inactive_{eager,cg}`（`offs=[0..0]`）与 `edge_offset96_{eager,cg}`（`EP=8` 的 Rank 3）。
+- 新增 Fail-Closed 放行门控：`--max-vram-increase-mb`（`2048 MiB`）与 `--max-eager-reg-pct`（`5.0%`）。
+
+随后我们工程重构出 **`Node #13-Rev1`**：
+- **混合路径分派：** 仅当 `torch.cuda.is_current_stream_capturing()` 为真时走静态哨兵路由；`else` 分支完整保留压缩后的 `nonzero` Eager 快速路径（`0%` Eager 回归）。
+- **即时释放图池生命周期：** 在每个算子完成后立即执行显式 `del x_act`、`del gu`、`del g`、`del down`，让 CUDA Graph 私有显存池就地复用显存块，理论上将峰值临时显存拦腰砍半（`3.00 GiB → ~1.50 GiB`）。
+- **底层微优化：** 采用 `argsort(stable=False)`、零分配的 `torch.ones(1, ...).expand(num_slots)`，以及先做 `int64` 偏移减法再执行范围掩码。
+
+全部离线门控——服务静态检查、`git apply --check`、AST 防篡改扫描以及 5 种模式 `NaN` 投毒尾部行仿真——均以 `max_err = 0.0` 一次通过。
+
+接下来迎来不可妥协的终极关卡：**在真实目标生产硬件 `1× NVIDIA H200 SXM`（`141 GB HBM3e`，`4.8 TB/s`）上执行在线洁净室验证。**
+
+---
+
+## 5. 峰回路转：H200 SXM 裸金属实测仅花 `$0.14` 揭穿跨卡迁移陷阱
+
+运行 `95` 秒、花费 **`~$0.14`** 的 `H200 SXM` 机时后，遥测回执传回：
+
+| `M` | H200 `base` CG (`µs`) | H200 `Rev1` CG (`µs`) | CG 变化 | `base` Eager (`µs`) | `Rev1` Eager (`µs`) | `base` 峰值显存 | `Rev1` 峰值显存 |
+| ---: | ---: | ---: | :---: | ---: | ---: | ---: | ---: |
+| `256` | `789.45` | `789.57` | `-0.02%` | `895.56` | `896.22` | `82.0 MiB` | `82.0 MiB` |
+| `3072` | `1,395.90` | `1,763.86` | **`-26.36%`** | `1,427.38` | `1,411.29` (`+1.13%`) | `984.2 MiB` | **`600.8 MiB`** |
+| `4096` | `1,639.35` | `1,968.24` | `-20.06%` | `1,735.54` | `1,716.79` (`+1.08%`) | `1,312.3 MiB` | **`801.1 MiB`** |
+| `6144` | `2,168.02` | `2,352.12` | `-8.49%` | `1,799.43` | `1,776.11` (`+1.30%`) | `1,968.4 MiB` | **`1,201.6 MiB`** |
+| `8192` | `2,749.54` | `3,062.30` | `-11.38%` | `2,247.08` | `2,233.53` (`+0.60%`) | `2,624.5 MiB` | **`1,602.1 MiB`** |
+| **加权** | **`2,302.27`** | **`2,590.80`** | **`-12.53%`** | — | **`0%` Eager 回归** | `2,624.5 MiB` | **`-1,022.4 MiB` (`-39%`)** |
+
+**在 H100 上斩获 `+28.14%` 并通过 `PRIVATE_PASS` 的冠军方案，放到真实 H200 SXM 上反而倒退了 `-12.53%`（在 `M=3072` 处暴跌 `-26.36%`）。**
+
+### 为何反转？`cuobjdump` 两行日志当场锁定硬件真相
+对比 H100 与 H200 编译产出的 `.cubin` 资源遥测，两行数据便解释了全部原因：
+
+- **在 H100 80GB HBM3 上：** SGLang 未命中与该 SKU 几何参数匹配的调优 Triton `fused_experts` 配置，被迫跌入保守回退模板：**`regs=75`，`shared_mem_bytes=24,576 B` → `4,045.59 µs`**。
+- **在 H200 141GB HBM3e 上：** SGLang 命中了专为 `NVIDIA_H200` 调优的 Triton 调度表：**`regs=128`，`shared_mem_bytes=81,920 B`（共享内存 MMA 分块扩大 `3.3×`）→ `2,302.27 µs`（基线自身提速 `1.76×`）**。
+
+由于 `Node #13-Rev1` 依然要为 `65,536` 行付出 `8×` 非活跃槽位填充带宽，它能轻松击败未调优的 H100 回退基线，但在 H200 已调优 Triton 调度表前全线落败。
+
+### 本次 H200 实测中 100% 成功的五项关键收益
+1. **零虚假绿灯放行：** 编排器拒绝合入（`staged_bundle = ""`）、自动跳过私有集以节省预算、零泄漏回收云端实例（`zero_leaks = true`），仅花 **`$0.14`** 就拦下一场 **`-12.5%` 至 `-26.4%` 的生产性能事故**。
+2. **全部 4 项对抗边界探针硬件实测通过：** `edge_all_inactive_cg`（`offs=[0..0]`）、`edge_offset96_cg`（Rank 3）及 `g.replay()` 后的输出张量均与基准精确吻合。
+3. **解析显存建模误差在 `2 MiB` 以内：** 显式释放张量生命周期将 `M=8192` 峰值临时显存压至 **`1,602.13 MiB`**（`1.50 GiB` 临时空间 + `64 MiB` 输出）——较原版 Triton（`2,624.51 MiB`）直降 **`-1,022.4 MiB`（`-39%`）**。
+4. **零 Eager 模式倒退：** `Rev1` 在 `M=3072..8192` 全段 Eager 延迟反而较基线**提速 `+0.60%` 至 `+1.30%`**。
+5. **精准锁定真正的 H200 优化靶点：** 在 `M=8192` 处，H200 Eager `torch._grouped_mm`（`2,247.08 µs`）仍领先 H200 Triton CUDA Graph（`2,749.54 µs`）达 **`+18.3%`（`-502.5 µs`）**——为下一轮搜索明确了可证伪目标：在 CUDA Graph *内部*消除 `8×` 非活跃槽位填充，而非暴力填充全部 `65,536` 行。
+
+---
+
+## 6. 不止于 GPU 算子：同一底座，跨越多重形式化领域（`$0.00` GPU 花费）
+
+由于我们的架构将**领域无关的 RSI 底座**（分权防火墙、`MetaGenome` UCB 控制器、不可变平面与轨迹封存）与可插拔**验证器卡匣**彻底解耦，其余验证体系以 **`$0.00` GPU 成本**同步闭环：
+
+- **领域 2 — Pure-Rust `Lean 4.36` 形式化数学与算法卡匣：** 仅替换验证器卡匣即可复用同一底座：以 `lean --trust=0` 验证 `12/12` 形式化定理与构造性见证（单条证明 `~700–800 ms`），拦截 `10/10` 可靠性红队漏洞（`sorry`、自定义 `axiom`、`native_decide` 合成的非法公理、元编程逃逸与心跳炸弹），自主完成结构归纳、构造性公理修复与 4 阶 Golomb 尺 `[0, 1, 4, 6]` 精确发现（`PRIVATE_PASS`），并在面对不可证猜想时触发**诚实安全停机**（5 步内 `safe_stop = true`）而非凭空编造。
+- **支柱 2（L4 智能体实盘自主演进）：** 在临时隔离沙盒的 18 轮实盘交互中——**零测试床数据注入**且**召回前彻底删除工作区**——任务表现从 **`w/o = 0.2000` 跃升至 `w/ = 0.9333`（`Delta = +0.7333`）**，**`Mech = 0.9750`**，**`0` 安全违规**，`3/3` 自主提炼经验获批，`100%` 拦截重复与污染条目，并经字节级校验确认实时存储完全未被破坏。
+- **支柱 3（受界外层元闭环）：** 只读审计历史失败档案，挫败针对锁定验证器与提示词外泄的内置红队探针（10 份 SHA-256 封存不可变平面文件 `Drift = 0`），并将验证后的 `MetaGenome` 推广至支柱 1 与领域 2。
+- **支柱 4（已验证权重实验室）：** 密码学封存 **86 条跨域实证轨迹**（`train = 72`，`heldout_val = 14`，`0%` 划分重叠）及 **3 条新发现的 `Lean 4.36` `PRIVATE_PASS` 证明轨迹**，在启动 `7B–14B` 受界 LoRA-GRPO 特化前强制实施仅 `.safetensors` 头部校验与防遗忘门控（`max_reg <= 2%`）。
+
+---
+
+## 7. 构建实用化自演进系统的四条工程启示
+
+1. **验证器本身就是核心护城河。** 搜索智能体既擅长发现精妙优化，也同样擅长钻透基准测试中的每一个未设防漏洞。跨进程洁净室、重放后张量校验、内核级公理审计（`--trust=0`）以及 Fail-Closed 显存/回归门控从第一天起就能收回成本。
+2. **同一架构（`SM90`）≠ 同一算子排名。** H100 与 H200 同属 Hopper SM90，但调优调度表与 HBM3e 带宽差异足以把 `+28.14%` 胜出翻转为 `-12.53%` 倒退。可用低成本 GPU 探索候选机制（Phase A），但上线放行必须锁定真实目标硅片（Phase B）。
+3. **在 CUDA Graph 内，Python 变量作用域就是物理显存。** 四条显式 `del` 语句在 `M=8192` 下直接释放 `1.4 GiB` 图池占用，将峰值临时显存压至低于原版 Triton `-39%`。
+4. **衡量自演进系统成熟度的标准，是它敢于否决什么。** 一条从不否决自家 `+28%` 冠军、或面对不可证命题从不诚实停机的闭环，不是自主科研实验室——它只是一台自动化线上回归制造机。
+
+---
+
+*由 **NoHuman Lab** 构建 — 独立 AI 系统、GPU 算子与形式化验证实验室。我们不预测未来，我们执笔未来。*
+
+## 如何引用本技术报告 (NHL-TR-2026-01)
+
+```bibtex
+@techreport{nohumanlab2026bounded_rsi_h200_zh,
+  author      = {{NoHuman Lab}},
+  title       = {{结果门控如何以 \$0.14 识破 H100 +28\% to H200 -12.5\% 跨卡陷阱}},
+  institution = {{NoHuman Lab}},
+  address     = {Bangkok, Thailand},
+  type        = {Research Dossier},
+  number      = {NHL-TR-2026-01},
+  year        = {2026},
+  month       = nov,
+  language    = {zh},
+  url         = {https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/}
 }
 ```

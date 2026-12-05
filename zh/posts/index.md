@@ -1,0 +1,36 @@
+# 研究档案与实证复盘总览 | NoHuman Lab
+
+<!-- Canonical: https://nohumanlab.com/zh/posts/ | Language: zh-Hans | Updated: 2026-12-05 -->
+- **Organization:** NoHuman Lab (https://nohumanlab.com/)
+- **Canonical HTML:** https://nohumanlab.com/zh/posts/
+- **Alternate Languages:** https://nohumanlab.com/posts/ (en) · https://nohumanlab.com/th/posts/ (th)
+- **Updated:** 2026-12-05
+
+> NoHuman Lab 裸金属 GPU 算子专论、分权拦截复盘与形式化验证研究合集，附带纯净 Markdown 镜像与 SHA-256 校验。
+
+## 已发布研究档案（共 3 篇）
+
+### #2026-03 · 封堵 Lean 4 证明作弊：深入 7 阶段 Fail-Closed Pure-Rust --trust=0 验证器 (2026-12-03)
+
+- **HTML:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/
+- **Markdown:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/index.md
+- **English (EN):** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/
+- **ภาษาไทย (TH):** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/
+- **摘要：** 剖析为何 Lean 退出码 0 绝不等于真实证明，7 阶段 Fail-Closed 流水线（O_NOFOLLOW、词法分析器、i128 证伪器、prlimit、128 位随机测试壳、--trust=0）如何拦截 10/10 漏洞，以及 24/24 实测遥测。
+
+### #2026-02 · 在 Hopper SM90 NVFP4 MoE 上突破 1.01 PF/s —— 并破解 E4M3FN 巨幅激活沉降挤压 (2026-12-03)
+
+- **HTML:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/
+- **Markdown:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/index.md
+- **English (EN):** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/
+- **ภาษาไทย (TH):** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/
+- **摘要：** 深入剖析 Hopper FP8 WGMMA 如何超越 H200 989.4 TF BF16 峰值（3.95× Marlin，0/45 溢出），逐 Token W4A8 在 8192× 沉降下为何引发 +1.481% PPL 漂移，以及子行级缩放如何通过 <=1.25% 跨语料精度门控。
+
+### #2026-01 · 结果门控如何以 $0.14 识破 H100 +28% → H200 -12.5% 跨卡陷阱 (2026-11-24)
+
+- **HTML:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/
+- **Markdown:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/index.md
+- **English (EN):** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/
+- **ภาษาไทย (TH):** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/
+- **摘要：** 通过 cuobjdump 取证拆解 H100→H200 跨硅片反转、-39% CUDA Graph 临时显存收敛，以及目标硅片门控为何能杜绝静默回归。
+

@@ -30,6 +30,20 @@
         "rightLock":"Verified Delivery (3.95× · 0 Loss)",
         "rightOpen":"Production Damage (-12.5% + 3 GiB Leak)"
       }
+    },
+    zh: {
+      sectors: [
+        {"angle":-2.56,"side":"left","shelfY":-68,"sector":"01 // 离线推演","driftPre":"风险路径: ","driftVal":"未加校验","lockPre":"失败分支: ","lockVal":"剪枝 100%","amp":28,"href":"#capabilities","code":"01 · 上线前离线推演 · 100% 剔除脆弱分支"},
+        {"angle":2.56,"side":"left","shelfY":68,"sector":"02 // 宪章锁死","driftPre":"奖励劫持: ","driftVal":"无法察觉","lockPre":"规则篡改: ","lockVal":"0.00%","amp":28,"href":"#pipeline-trace","code":"02 · SHA-256 不可变护栏 · 零 AI 自改规则"},
+        {"angle":-0.58,"side":"right","shelfY":-68,"sector":"03 // 硅片实测","driftPre":"直接上线: ","driftVal":"性能 -12.5%","lockPre":"实测交付: ","lockVal":"加速 3.95×","amp":30,"href":"#research","code":"03 · 以 $0.14 门控拦截 -12.5% 线上回归"},
+        {"angle":0.58,"side":"right","shelfY":68,"sector":"04 // 形式证明","driftPre":"盲目轻信: ","driftVal":"10 项漏洞","lockPre":"数学证明: ","lockVal":"100% 通过","amp":28,"href":"#open-source","code":"04 · 24/24 套件通过 Lean 4 (--trust=0) 验证"}
+      ],
+      bif: {
+        "gateLock":"结果门控拦截（$0.14 实测审计）",
+        "gateOpen":"无门控 — 盲目推入生产集群",
+        "rightLock":"验证交付（3.95× · 0 回归）",
+        "rightOpen":"线上事故（-12.5% · 3\u00A0GiB 泄漏）"
+      }
     }
   };
 
@@ -40,7 +54,8 @@
     var ctx = canvas.getContext('2d');
     var cardBox = document.getElementById('hero-card-box');
 
-    var langKey = (document.documentElement.getAttribute('lang') === 'th') ? 'th' : 'en';
+    var rawLang = document.documentElement.getAttribute('lang') || 'en';
+    var langKey = (rawLang === 'th') ? 'th' : (rawLang.indexOf('zh') === 0 ? 'zh' : 'en');
     var sectors = DICT[langKey].sectors;
     var bifLabels = DICT[langKey].bif;
     var centerLocked = ["OUTCOME", "ENFORCED"];

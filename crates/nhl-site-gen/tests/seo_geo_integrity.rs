@@ -101,9 +101,14 @@ fn test_seo_geo_llms_markdown_schema_and_horizons_visibility() -> TestResult {
             r.canonical_path,
             r.title
         );
+        let desc_range = if r.lang.starts_with("zh") {
+            65..=115
+        } else {
+            110..=165
+        };
         assert!(
-            (110..=165).contains(&desc_chars),
-            "Meta description out of 110..=165c budget ({desc_chars}c) for {}: {}",
+            desc_range.contains(&desc_chars),
+            "Meta description out of {desc_range:?}c budget ({desc_chars}c) for {}: {}",
             r.canonical_path,
             r.description
         );
@@ -133,7 +138,7 @@ fn test_seo_geo_llms_markdown_schema_and_horizons_visibility() -> TestResult {
         assert!(html.contains("\"knowsAbout\":["), "Missing knowsAbout in {html_rel}");
         assert!(html.contains("\"contactPoint\":["), "Missing contactPoint in {html_rel}");
 
-        let is_root = r.canonical_path == "/" || r.canonical_path == "/th/";
+        let is_root = r.canonical_path == "/" || r.canonical_path == "/th/" || r.canonical_path == "/zh/";
         if is_root {
             assert!(!html.contains("\"@type\":\"BreadcrumbList\""), "Root {html_rel} should not emit BreadcrumbList");
         } else {
@@ -145,15 +150,19 @@ fn test_seo_geo_llms_markdown_schema_and_horizons_visibility() -> TestResult {
         }
     }
 
-    // 3. Validate Thai Home semantic <h1> and zero static `hidden` on Horizons panels.
+    // 3. Validate Thai & Chinese Home semantic <h1> and zero static `hidden` on Horizons panels.
     let en_home = read_utf8(&root.join("index.html"))?;
     let th_home = read_utf8(&root.join("th/index.html"))?;
+    let zh_home = read_utf8(&root.join("zh/index.html"))?;
     let en_chr = read_utf8(&root.join("chronicle/index.html"))?;
     let th_chr = read_utf8(&root.join("th/chronicle/index.html"))?;
+    let zh_chr = read_utf8(&root.join("zh/chronicle/index.html"))?;
     let en_md = read_utf8(&root.join("index.md"))?;
     let th_md = read_utf8(&root.join("th/index.md"))?;
+    let zh_md = read_utf8(&root.join("zh/index.md"))?;
     let en_chr_md = read_utf8(&root.join("chronicle/index.md"))?;
     let th_chr_md = read_utf8(&root.join("th/chronicle/index.md"))?;
+    let zh_chr_md = read_utf8(&root.join("zh/chronicle/index.md"))?;
     let llms_check = read_utf8(&root.join("llms.txt"))?;
     let llms_full_check = read_utf8(&root.join("llms-full.txt"))?;
     for (label, doc) in [
@@ -181,18 +190,43 @@ fn test_seo_geo_llms_markdown_schema_and_horizons_visibility() -> TestResult {
         assert!(doc.contains("Rehoboam"), "Missing Rehoboam in {label}");
         assert!(doc.contains("1 · 6 · 1"), "Missing 1 · 6 · 1 topology in {label}");
     }
-    for (label, doc) in [("index.html", &en_home), ("th/index.html", &th_home), ("chronicle/index.html", &en_chr), ("th/chronicle/index.html", &th_chr)] {
+    for (label, doc) in [
+        ("zh/index.html", &zh_home),
+        ("zh/chronicle/index.html", &zh_chr),
+        ("zh/index.md", &zh_md),
+        ("zh/chronicle/index.md", &zh_chr_md),
+        ("llms-full.txt", &llms_full_check),
+    ] {
+        assert!(doc.contains(nhl_site_gen::ssot::LAB_LOCATION_ZH), "Missing LAB_LOCATION_ZH in {label}");
+        assert!(doc.contains("Split-Trust Reality Engine"), "Missing Split-Trust Reality Engine in {label}");
+        assert!(doc.contains("Rehoboam"), "Missing Rehoboam in {label}");
+        assert!(doc.contains("1 · 6 · 1"), "Missing 1 · 6 · 1 topology in {label}");
+    }
+    for (label, doc) in [
+        ("index.html", &en_home),
+        ("th/index.html", &th_home),
+        ("zh/index.html", &zh_home),
+        ("chronicle/index.html", &en_chr),
+        ("th/chronicle/index.html", &th_chr),
+        ("zh/chronicle/index.html", &zh_chr),
+    ] {
         assert!(doc.contains(nhl_site_gen::ssot::FOOTER_TAGLINE), "Missing FOOTER_TAGLINE in {label}");
     }
-    for (label, doc) in [("chronicle/index.html", &en_chr), ("th/chronicle/index.html", &th_chr)] {
+    for (label, doc) in [
+        ("chronicle/index.html", &en_chr),
+        ("th/chronicle/index.html", &th_chr),
+        ("zh/chronicle/index.html", &zh_chr),
+    ] {
         assert!(doc.contains("id=\"why-nohuman\""), "Missing #why-nohuman anchor in {label}");
         assert!(doc.contains("href=\"#why-nohuman\""), "Missing #why-nohuman TOC link in {label}");
     }
     for (label, doc) in [
         ("chronicle/index.html", &en_chr),
         ("th/chronicle/index.html", &th_chr),
+        ("zh/chronicle/index.html", &zh_chr),
         ("chronicle/index.md", &en_chr_md),
         ("th/chronicle/index.md", &th_chr_md),
+        ("zh/chronicle/index.md", &zh_chr_md),
     ] {
         assert!(doc.contains("226–230"), "Missing Articles 226–230 reference in {label}");
         assert!(
@@ -202,8 +236,10 @@ fn test_seo_geo_llms_markdown_schema_and_horizons_visibility() -> TestResult {
     }
     assert!(en_home.contains("<h1 class=\"hero-display\""));
     assert!(th_home.contains("<h1 class=\"hero-sub-motto\">เราไม่ได้ทำนายอนาคต"));
+    assert!(zh_home.contains("<h1 class=\"hero-sub-motto\">我们不预测未来"));
     assert_eq!(th_home.matches("<h1 ").count() + th_home.matches("<h1>").count(), 1);
-    for (label, page) in [("en", &en_home), ("th", &th_home)] {
+    assert_eq!(zh_home.matches("<h1 ").count() + zh_home.matches("<h1>").count(), 1);
+    for (label, page) in [("en", &en_home), ("th", &th_home), ("zh", &zh_home)] {
         for idx in 1..=4 {
             assert!(
                 !page.contains(&format!("data-hz-panel=\"{idx}\" hidden")),
@@ -214,14 +250,15 @@ fn test_seo_geo_llms_markdown_schema_and_horizons_visibility() -> TestResult {
     let css = read_utf8(&root.join("style.css"))?;
     assert!(css.contains("html.js-ready .hz-panel:not(.is-active)"));
 
-    // 4. Validate bilingual sitemap.xml (xhtml:link), bilingual Atom feed.xml, and robots.txt.
+    // 4. Validate trilingual sitemap.xml (xhtml:link), Atom feed.xml, and robots.txt.
     let expected_routes = nhl_site_gen::ssot::SITE_ROUTES.len();
-    assert_eq!(expected_routes, 14, "Expected 14 bilingual canonical routes (7 EN + 7 TH)");
+    assert_eq!(expected_routes, 21, "Expected 21 trilingual canonical routes (7 EN + 7 TH + 7 ZH)");
     let sitemap = read_utf8(&root.join("sitemap.xml"))?;
     assert!(sitemap.contains("xmlns:xhtml=\"http://www.w3.org/1999/xhtml\""));
     assert_eq!(sitemap.matches("<url>").count(), expected_routes);
     assert_eq!(sitemap.matches("hreflang=\"en\"").count(), expected_routes);
     assert_eq!(sitemap.matches("hreflang=\"th\"").count(), expected_routes);
+    assert_eq!(sitemap.matches("hreflang=\"zh-Hans\"").count(), expected_routes);
     assert_eq!(sitemap.matches("hreflang=\"x-default\"").count(), expected_routes);
 
     let feed = read_utf8(&root.join("feed.xml"))?;
@@ -229,9 +266,10 @@ fn test_seo_geo_llms_markdown_schema_and_horizons_visibility() -> TestResult {
         .iter()
         .filter(|r| r.published_date.is_some())
         .count();
-    assert_eq!(expected_feed_entries, 8);
+    assert_eq!(expected_feed_entries, 12);
     assert!(feed.contains("xml:lang=\"en\""));
     assert!(feed.contains("xml:lang=\"th\""));
+    assert!(feed.contains("xml:lang=\"zh-Hans\""));
     assert_eq!(feed.matches("<entry ").count(), expected_feed_entries);
     assert!(feed.contains("type=\"text/markdown\""));
     assert!(feed.contains("2026-12-03-lean4-trust-zero-7-stage-verifier"));
@@ -296,7 +334,7 @@ fn test_indexnow_ssot_key_file_manifest_headers_and_payload() -> TestResult {
         manifest.lines().any(|l| l == expected_line),
         "MANIFEST.sha256 missing sealed entry for {key_file}"
     );
-    assert_eq!(manifest.lines().count(), 77, "Expected 77 sealed artifacts including 4 Pure-Path V-Prism SVGs, /posts/ archive, and Dossiers #01–#03");
+    assert_eq!(manifest.lines().count(), 91, "Expected 91 sealed artifacts across EN/TH/ZH routes, V-Prism SVGs, /posts/ archives, and Dossiers #01–#03");
 
     // 3. Explicit text/plain UTF-8 header rule in _headers.
     let headers = read_utf8(&root.join("_headers"))?;
@@ -315,13 +353,18 @@ fn test_indexnow_ssot_key_file_manifest_headers_and_payload() -> TestResult {
     assert!(payload.contains(&format!("\"key\":\"{key}\"")));
     assert!(payload.contains(&format!("\"keyLocation\":\"https://nohumanlab.com/{key_file}\"")));
     assert!(payload.contains("https://nohumanlab.com/th/"));
+    assert!(payload.contains("https://nohumanlab.com/zh/"));
     assert!(payload.contains("https://nohumanlab.com/posts/"));
     assert!(payload.contains("https://nohumanlab.com/th/posts/"));
+    assert!(payload.contains("https://nohumanlab.com/zh/posts/"));
     assert!(payload.contains("https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/"));
     assert!(payload.contains("https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/"));
+    assert!(payload.contains("https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/"));
     assert!(payload.contains("https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/"));
     assert!(payload.contains("https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/"));
+    assert!(payload.contains("https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/"));
     assert!(payload.contains("https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/"));
+    assert!(payload.contains("https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/"));
 
     if let Ok(out) = std::process::Command::new("node")
         .arg("-e")
@@ -386,10 +429,11 @@ fn test_launch_copy_zero_okc_embargo_and_ssot_scopes() -> TestResult {
 
     let en = read_utf8(&root.join("index.html"))?;
     let th = read_utf8(&root.join("th/index.html"))?;
+    let zh = read_utf8(&root.join("zh/index.html"))?;
     let expected_speed_attr = format!("data-count-target=\"{}\"", nhl_site_gen::ssot::BENCH_SPEEDUP_NUM);
     let expected_vram_attr = format!("data-count-target=\"{}\"", nhl_site_gen::ssot::BENCH_VRAM_CUT_ABS);
     let expected_lean_attr = format!("data-count-target=\"{}\"", nhl_site_gen::ssot::BENCH_LEAN_PROVED_PCT);
-    for (lang, page) in [("en", &en), ("th", &th)] {
+    for (lang, page) in [("en", &en), ("th", &th), ("zh", &zh)] {
         for token in [
             "Bounded Recursive Self-Improvement",
             nhl_site_gen::ssot::BENCH_SM90_TAG,

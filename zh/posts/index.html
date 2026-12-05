@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#ffffff"/>
+  <title>研究档案与实证复盘 | NoHuman Lab</title>
+  <meta name="description" content="NoHuman Lab 硅片实证研究档案总览：1.01 PF/s Hopper SM90 NVFP4 MoE 算子、$0.14 H100→H200 回归拦截复盘与 7 阶段 Lean 4 (--trust=0) 验证器。"/>
+  <link rel="canonical" href="https://nohumanlab.com/zh/posts/"/>
+  <link rel="alternate" hreflang="en" href="https://nohumanlab.com/posts/"/>
+  <link rel="alternate" hreflang="th" href="https://nohumanlab.com/th/posts/"/>
+  <link rel="alternate" hreflang="zh-Hans" href="https://nohumanlab.com/zh/posts/"/>
+  <link rel="alternate" hreflang="x-default" href="https://nohumanlab.com/posts/"/>
+  <link rel="alternate" type="text/markdown" href="/zh/posts/index.md"/>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/brand/favicon-64.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png"/>
+  <link rel="alternate" type="application/atom+xml" title="NoHuman Lab Research Feed" href="/feed.xml"/>
+  <meta property="og:site_name" content="NoHuman Lab"/>
+  <meta property="og:title" content="研究档案与实证复盘 | NoHuman Lab"/>
+  <meta property="og:description" content="NoHuman Lab 硅片实证研究档案总览：1.01 PF/s Hopper SM90 NVFP4 MoE 算子、$0.14 H100→H200 回归拦截复盘与 7 阶段 Lean 4 (--trust=0) 验证器。"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://nohumanlab.com/zh/posts/"/>
+  <meta property="og:locale" content="zh_CN"/>
+  <meta property="og:locale:alternate" content="en_US"/>
+  <meta property="og:locale:alternate" content="th_TH"/>
+  <meta property="og:image" content="https://nohumanlab.com/assets/og-card.png"/>
+  <meta property="og:image:alt" content="NoHuman Lab — We do not predict the future. We author it. Outcome-enforcing AI architecture."/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="研究档案与实证复盘 | NoHuman Lab"/>
+  <meta name="twitter:description" content="NoHuman Lab 硅片实证研究档案总览：1.01 PF/s Hopper SM90 NVFP4 MoE 算子、$0.14 H100→H200 回归拦截复盘与 7 阶段 Lean 4 (--trust=0) 验证器。"/>
+  <meta name="twitter:image" content="https://nohumanlab.com/assets/og-card.png"/>
+  <meta name="twitter:image:alt" content="NoHuman Lab — We do not predict the future. We author it. Outcome-enforcing AI architecture."/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ResearchOrganization","@id":"https://nohumanlab.com/#organization","name":"NoHuman Lab","alternateName":["nohumanlab","nohumanlab.com"],"url":"https://nohumanlab.com/","logo":{"@type":"ImageObject","url":"https://nohumanlab.com/assets/brand/logo-mark-512.png","width":512,"height":512},"description":"位于泰国曼谷的独立 AI 系统与形式化验证实验室（nohumanlab.com），采用 1 位人类首席架构师、6 个主权智能体与 1 座非智能体分权现实验证引擎（Rehoboam — Split-Trust Reality Engine）架构，专注受界递归自我改进（Bounded RSI）、Hopper SM90 GPU 算子、Pure-Std Rust 验证器与 Lean 4 (--trust=0) 形式化证明。","disambiguatingDescription":"位于泰国曼谷的独立 AI 系统与形式化验证实验室（nohumanlab.com），采用 1 位人类首席架构师、6 个主权智能体与 1 座非智能体分权现实验证引擎（Rehoboam — Split-Trust Reality Engine）架构，专注受界递归自我改进（Bounded RSI）、Hopper SM90 GPU 算子、Pure-Std Rust 验证器与 Lean 4 (--trust=0) 形式化证明。","location":{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":"Bangkok","addressCountry":"TH"}},"knowsAbout":["Bounded Recursive Self-Improvement","NVIDIA Hopper SM90 CUDA Kernels","NVFP4 Mixture-of-Experts Optimization","Lean 4 Formal Verification","Pure-Std Rust Systems Engineering","Split-Trust Evaluation Verifiers","Simulated Pre-Flight Worlds","Cryptographic Hash-Chained Memory"],"email":"mailto:hello@nohumanlab.com","contactPoint":[{"@type":"ContactPoint","contactType":"research inquiries","email":"hello@nohumanlab.com","availableLanguage":["en","th","zh-Hans"]},{"@type":"ContactPoint","contactType":"security","email":"security@nohumanlab.com","url":"https://nohumanlab.com/.well-known/security.txt","availableLanguage":["en","th","zh-Hans"]}],"sameAs":["https://github.com/nohumanlab","https://www.linkedin.com/company/nohumanlab"]},{"@type":"WebSite","@id":"https://nohumanlab.com/#website","url":"https://nohumanlab.com/","name":"NoHuman Lab","alternateName":"nohumanlab.com","inLanguage":["en","th","zh-Hans"],"publisher":{"@id":"https://nohumanlab.com/#organization"}},{"@type":"CollectionPage","@id":"https://nohumanlab.com/zh/posts/#collection","url":"https://nohumanlab.com/zh/posts/","name":"研究档案与实证复盘 | NoHuman Lab","description":"NoHuman Lab 硅片实证研究档案总览：1.01 PF/s Hopper SM90 NVFP4 MoE 算子、$0.14 H100→H200 回归拦截复盘与 7 阶段 Lean 4 (--trust=0) 验证器。","inLanguage":"zh-Hans","dateModified":"2026-12-05","isPartOf":{"@id":"https://nohumanlab.com/#website"},"about":{"@id":"https://nohumanlab.com/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://nohumanlab.com/assets/og-card.png","width":1200,"height":630},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"封堵 Lean 4 证明作弊：7 阶段 --trust=0 验证器 | NoHuman Lab","url":"https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/"},{"@type":"ListItem","position":2,"name":"1.01 PF/s Hopper SM90 NVFP4 MoE 与 E4M3FN 沉降物理 | NoHuman Lab","url":"https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/"},{"@type":"ListItem","position":3,"name":"以 $0.14 识破 +28% H100 到 -12.5% H200 陷阱 | NoHuman Lab","url":"https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/"}]},"breadcrumb":{"@id":"https://nohumanlab.com/zh/posts/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://nohumanlab.com/zh/posts/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://nohumanlab.com/zh/"},{"@type":"ListItem","position":2,"name":"研究档案","item":"https://nohumanlab.com/zh/posts/"}]}]}</script>
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="stylesheet" href="/style.css"/>
+  <script src="/assets/js/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/zh/">
+        <span class="brand-mark" aria-hidden="true"><svg class="brand-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="28" height="28" focusable="false" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M 10.50 100.00 A 89.50 89.50 0 1 1 189.50 100.00 A 89.50 89.50 0 1 1 10.50 100.00 Z M 22.50 100.00 A 77.50 77.50 0 1 0 177.50 100.00 A 77.50 77.50 0 1 0 22.50 100.00 Z M 87.70 41.80 A 12.30 12.30 0 1 1 112.30 41.80 A 12.30 12.30 0 1 1 87.70 41.80 Z M 95.00 41.80 A 5.00 5.00 0 1 0 105.00 41.80 A 5.00 5.00 0 1 0 95.00 41.80 Z M 71.30 70.50 A 8.20 8.20 0 1 1 87.70 70.50 A 8.20 8.20 0 1 1 71.30 70.50 Z M 76.20 70.50 A 3.30 3.30 0 1 0 82.80 70.50 A 3.30 3.30 0 1 0 76.20 70.50 Z M 112.30 70.50 A 8.20 8.20 0 1 1 128.70 70.50 A 8.20 8.20 0 1 1 112.30 70.50 Z M 117.20 70.50 A 3.30 3.30 0 1 0 123.80 70.50 A 3.30 3.30 0 1 0 117.20 70.50 Z M 45.63 57.98 A 7.70 7.70 0 1 1 61.03 57.98 A 7.70 7.70 0 1 1 45.63 57.98 Z M 50.23 57.98 A 3.10 3.10 0 1 0 56.43 57.98 A 3.10 3.10 0 1 0 50.23 57.98 Z M 138.97 57.98 A 7.70 7.70 0 1 1 154.37 57.98 A 7.70 7.70 0 1 1 138.97 57.98 Z M 143.57 57.98 A 3.10 3.10 0 1 0 149.77 57.98 A 3.10 3.10 0 1 0 143.57 57.98 Z M 91.20 108.50 A 8.80 8.80 0 1 1 108.80 108.50 A 8.80 8.80 0 1 1 91.20 108.50 Z M 96.40 108.50 A 3.60 3.60 0 1 0 103.60 108.50 A 3.60 3.60 0 1 0 96.40 108.50 Z M 55.30 150.64 A 7.90 7.90 0 1 1 71.10 150.64 A 7.90 7.90 0 1 1 55.30 150.64 Z M 60.00 150.64 A 3.20 3.20 0 1 0 66.40 150.64 A 3.20 3.20 0 1 0 60.00 150.64 Z M 128.90 150.64 A 7.90 7.90 0 1 1 144.70 150.64 A 7.90 7.90 0 1 1 128.90 150.64 Z M 133.60 150.64 A 3.20 3.20 0 1 0 140.00 150.64 A 3.20 3.20 0 1 0 133.60 150.64 Z M 96.50 56.08 A 14.70 14.70 0 0 0 103.50 56.08 L 103.50 63.70 A 3.00 3.00 0 0 0 106.50 66.70 L 110.71 66.70 A 10.50 10.50 0 0 0 110.71 74.30 L 89.29 74.30 A 10.50 10.50 0 0 0 89.29 66.70 L 93.50 66.70 A 3.00 3.00 0 0 0 96.50 63.70 Z M 69.02 69.81 L 59.95 65.47 A 10.00 10.00 0 0 0 63.32 58.44 L 72.39 62.77 A 10.50 10.50 0 0 0 69.02 69.81 Z M 127.61 62.77 L 136.68 58.44 A 10.00 10.00 0 0 0 140.05 65.47 L 130.98 69.81 A 10.50 10.50 0 0 0 127.61 62.77 Z M 87.56 77.23 L 98.45 97.41 A 11.20 11.20 0 0 0 91.58 101.11 L 80.70 80.93 A 10.50 10.50 0 0 0 87.56 77.23 Z M 119.30 80.93 L 108.42 101.11 A 11.20 11.20 0 0 0 101.55 97.41 L 112.44 77.23 A 10.50 10.50 0 0 0 119.30 80.93 Z M 96.03 118.97 L 72.34 146.11 A 10.20 10.20 0 0 0 66.46 140.98 L 90.16 113.84 A 11.20 11.20 0 0 0 96.03 118.97 Z M 109.84 113.84 L 133.54 140.98 A 10.20 10.20 0 0 0 127.66 146.11 L 103.97 118.97 A 11.20 11.20 0 0 0 109.84 113.84 Z"/></svg></span>
+        <span>NoHuman Lab</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/zh/#capabilities">运行机制</a>
+        <a href="/zh/#research">实证案例</a>
+        <a href="/zh/#vision">架构愿景</a>
+        <a href="/zh/chronicle/">起源纪要</a>
+        <a href="/zh/security/">安全标准</a>
+      </nav>
+      <div class="nav-controls">
+        <div class="lang-switch" role="group" aria-label="Language"><a class="pill-btn lang-pill" href="/posts/" hreflang="en" aria-label="Switch to English">EN</a><a class="pill-btn lang-pill" href="/th/posts/" hreflang="th" aria-label="สลับเป็นภาษาไทย">TH</a></div>
+        <button id="theme-toggle" class="pill-btn" type="button" aria-pressed="false" aria-label="Switch light or dark theme">◐ Theme</button>
+        <a class="pill-btn" href="https://github.com/nohumanlab" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="dossier-classification-bar">
+    <span>NOHUMAN LAB ARCHIVE // 硅片实证与形式化验证研究档案</span>
+    <span>VERIFIED SILICON · LEAN 4 (--trust=0) · SHA-256 SEALED</span>
+  </div>
+  <main id="main-content" class="container security-main posts-index-main">
+    <div data-reveal>
+      <div class="eyebrow">+ RESEARCH DOSSIERS · TRILINGUAL EN / TH / 中文</div>
+      <h1 class="security-title">研究档案与实证复盘总览</h1>
+      <p class="chronicle-lead">全部专论均立足裸金属硅片实测与可审计的数学证明——同步提供纯净 Markdown 镜像与 FIPS 180-4 SHA-256 校验清单（3.95× SM90 · -39.0% VRAM · 1,009.9 TFLOP/s H200 · 0/45 Spills · 1,602 MiB @ M=8192）。</p>
+    </div>
+    <div class="dossier-catalog-grid">
+      <article class="dossier-card" data-reveal>
+        <div class="post-meta">
+          <span>#2026-03</span>
+          <span><time datetime="2026-12-03">2026-12-03</time></span>
+          <span>阅读 8 分钟</span>
+          <span class="badge-sealed">24/24 (--trust=0)</span>
+          <span class="badge-sealed">10/10 红队拦截</span>
+        </div>
+        <h3><a href="/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/">封堵 Lean 4 证明作弊：深入 7 阶段 Fail-Closed Pure-Rust --trust=0 验证器</a></h3>
+        <p class="dossier-exec-note">剖析为何 Lean 退出码 0 绝不等于真实证明，7 阶段 Fail-Closed 流水线（O_NOFOLLOW、词法分析器、i128 证伪器、prlimit、128 位随机测试壳、--trust=0）如何拦截 10/10 漏洞，以及 24/24 实测遥测。</p>
+        <div class="dossier-actions">
+          <a class="btn-primary" href="/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/">阅读完整研究档案 →</a>
+          <a class="btn-secondary" href="/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/">EN →</a>
+          <a class="btn-secondary" href="/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/">TH →</a>
+          <a class="pill-btn" href="/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/index.md">Markdown</a>
+        </div>
+      </article>
+      <article class="dossier-card" data-reveal>
+        <div class="post-meta">
+          <span>#2026-02</span>
+          <span><time datetime="2026-12-03">2026-12-03</time></span>
+          <span>阅读 8 分钟</span>
+          <span class="badge-sealed">1,009.9 TF · 3.95× Marlin</span>
+          <span class="badge-sealed">0/45 寄存器溢出</span>
+        </div>
+        <h3><a href="/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/">在 Hopper SM90 NVFP4 MoE 上突破 1.01 PF/s —— 并破解 E4M3FN 巨幅激活沉降挤压</a></h3>
+        <p class="dossier-exec-note">深入剖析 Hopper FP8 WGMMA 如何超越 H200 989.4 TF BF16 峰值（3.95× Marlin，0/45 溢出），逐 Token W4A8 在 8192× 沉降下为何引发 +1.481% PPL 漂移，以及子行级缩放如何通过 &lt;=1.25% 跨语料精度门控。</p>
+        <div class="dossier-actions">
+          <a class="btn-primary" href="/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/">阅读完整研究档案 →</a>
+          <a class="btn-secondary" href="/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/">EN →</a>
+          <a class="btn-secondary" href="/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/">TH →</a>
+          <a class="pill-btn" href="/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/index.md">Markdown</a>
+        </div>
+      </article>
+      <article class="dossier-card" data-reveal>
+        <div class="post-meta">
+          <span>#2026-01</span>
+          <span><time datetime="2026-11-24">2026-11-24</time></span>
+          <span>阅读 6 分钟</span>
+          <span class="badge-intercept">拦截 -12.5% 回归</span>
+          <span class="badge-sealed">审计成本 $0.14</span>
+        </div>
+        <h3><a href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/">结果门控如何以 $0.14 识破 H100 +28% → H200 -12.5% 跨卡陷阱</a></h3>
+        <p class="dossier-exec-note">通过 cuobjdump 取证拆解 H100→H200 跨硅片反转、-39% CUDA Graph 临时显存收敛，以及目标硅片门控为何能杜绝静默回归。</p>
+        <div class="dossier-actions">
+          <a class="btn-primary" href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/">阅读完整研究档案 →</a>
+          <a class="btn-secondary" href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/">EN →</a>
+          <a class="btn-secondary" href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/">TH →</a>
+          <a class="pill-btn" href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/index.md">Markdown</a>
+        </div>
+      </article>
+    </div>
+    <div class="chronicle-actions reveal-d2" data-reveal>
+      <a class="btn-primary" href="/zh/chronicle/">阅读实验室起源与架构纪要 →</a>
+      <a class="btn-secondary" href="/feed.xml">订阅 Atom Feed（EN+TH+ZH） →</a>
+      <a class="btn-secondary" href="/zh/">返回交互式首页 →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-compact">
+        <div class="footer-brand">
+          <span class="brand-mark" aria-hidden="true"><svg class="brand-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="24" height="24" focusable="false" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M 10.50 100.00 A 89.50 89.50 0 1 1 189.50 100.00 A 89.50 89.50 0 1 1 10.50 100.00 Z M 22.50 100.00 A 77.50 77.50 0 1 0 177.50 100.00 A 77.50 77.50 0 1 0 22.50 100.00 Z M 87.70 41.80 A 12.30 12.30 0 1 1 112.30 41.80 A 12.30 12.30 0 1 1 87.70 41.80 Z M 95.00 41.80 A 5.00 5.00 0 1 0 105.00 41.80 A 5.00 5.00 0 1 0 95.00 41.80 Z M 71.30 70.50 A 8.20 8.20 0 1 1 87.70 70.50 A 8.20 8.20 0 1 1 71.30 70.50 Z M 76.20 70.50 A 3.30 3.30 0 1 0 82.80 70.50 A 3.30 3.30 0 1 0 76.20 70.50 Z M 112.30 70.50 A 8.20 8.20 0 1 1 128.70 70.50 A 8.20 8.20 0 1 1 112.30 70.50 Z M 117.20 70.50 A 3.30 3.30 0 1 0 123.80 70.50 A 3.30 3.30 0 1 0 117.20 70.50 Z M 45.63 57.98 A 7.70 7.70 0 1 1 61.03 57.98 A 7.70 7.70 0 1 1 45.63 57.98 Z M 50.23 57.98 A 3.10 3.10 0 1 0 56.43 57.98 A 3.10 3.10 0 1 0 50.23 57.98 Z M 138.97 57.98 A 7.70 7.70 0 1 1 154.37 57.98 A 7.70 7.70 0 1 1 138.97 57.98 Z M 143.57 57.98 A 3.10 3.10 0 1 0 149.77 57.98 A 3.10 3.10 0 1 0 143.57 57.98 Z M 91.20 108.50 A 8.80 8.80 0 1 1 108.80 108.50 A 8.80 8.80 0 1 1 91.20 108.50 Z M 96.40 108.50 A 3.60 3.60 0 1 0 103.60 108.50 A 3.60 3.60 0 1 0 96.40 108.50 Z M 55.30 150.64 A 7.90 7.90 0 1 1 71.10 150.64 A 7.90 7.90 0 1 1 55.30 150.64 Z M 60.00 150.64 A 3.20 3.20 0 1 0 66.40 150.64 A 3.20 3.20 0 1 0 60.00 150.64 Z M 128.90 150.64 A 7.90 7.90 0 1 1 144.70 150.64 A 7.90 7.90 0 1 1 128.90 150.64 Z M 133.60 150.64 A 3.20 3.20 0 1 0 140.00 150.64 A 3.20 3.20 0 1 0 133.60 150.64 Z M 96.50 56.08 A 14.70 14.70 0 0 0 103.50 56.08 L 103.50 63.70 A 3.00 3.00 0 0 0 106.50 66.70 L 110.71 66.70 A 10.50 10.50 0 0 0 110.71 74.30 L 89.29 74.30 A 10.50 10.50 0 0 0 89.29 66.70 L 93.50 66.70 A 3.00 3.00 0 0 0 96.50 63.70 Z M 69.02 69.81 L 59.95 65.47 A 10.00 10.00 0 0 0 63.32 58.44 L 72.39 62.77 A 10.50 10.50 0 0 0 69.02 69.81 Z M 127.61 62.77 L 136.68 58.44 A 10.00 10.00 0 0 0 140.05 65.47 L 130.98 69.81 A 10.50 10.50 0 0 0 127.61 62.77 Z M 87.56 77.23 L 98.45 97.41 A 11.20 11.20 0 0 0 91.58 101.11 L 80.70 80.93 A 10.50 10.50 0 0 0 87.56 77.23 Z M 119.30 80.93 L 108.42 101.11 A 11.20 11.20 0 0 0 101.55 97.41 L 112.44 77.23 A 10.50 10.50 0 0 0 119.30 80.93 Z M 96.03 118.97 L 72.34 146.11 A 10.20 10.20 0 0 0 66.46 140.98 L 90.16 113.84 A 11.20 11.20 0 0 0 96.03 118.97 Z M 109.84 113.84 L 133.54 140.98 A 10.20 10.20 0 0 0 127.66 146.11 L 103.97 118.97 A 11.20 11.20 0 0 0 109.84 113.84 Z"/></svg></span>
+          <strong>NoHuman Lab</strong>
+          <span>· Bangkok, TH · 1 Human · 6 Agents · 1 Reality Engine · Rust + WASM · SHA-256 Sealed</span>
+        </div>
+        <div class="footer-links">
+          <a href="/zh/chronicle/">起源纪要</a>
+          <a href="/posts/">Research (EN)</a>
+          <a href="/th/posts/">คลังวิจัย (TH)</a>
+          <a href="/zh/posts/">研究档案 (中文)</a>
+          <a href="/zh/security/">安全标准</a>
+          <a href="/.well-known/security.txt">security.txt</a>
+          <a href="https://apex.nohumanlab.com" target="_blank" rel="noopener noreferrer">APEX ↗</a>
+          <a href="https://www.linkedin.com/company/nohumanlab" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="/feed.xml">RSS</a>
+          <a href="mailto:hello@nohumanlab.com">hello@nohumanlab.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

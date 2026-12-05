@@ -59,9 +59,12 @@ fn test_vprism_brand_assets_match_ssot_and_forbid_raster_or_mask() -> TestResult
     assert!(en_home.contains("class=\"hero-topology-link\" href=\"/chronicle/#why-nohuman\""));
     let th_home = read_utf8(&root.join("th/index.html"))?;
     assert!(th_home.contains("class=\"hero-topology-link\" href=\"/th/chronicle/#why-nohuman\""));
+    let zh_home = read_utf8(&root.join("zh/index.html"))?;
+    assert!(zh_home.contains("class=\"hero-topology-link\" href=\"/zh/chronicle/#why-nohuman\""));
 
     let en_margin_hdr = format!("I · BOUNDED RING ({VPRISM_OPTICAL_MARGIN} PX MARGIN)");
     let th_margin_hdr = format!("I · วงแหวนปิดคุมขอบเขต (ระยะห่าง {VPRISM_OPTICAL_MARGIN} PX)");
+    let zh_margin_hdr = format!("I · 闭合受界环（{VPRISM_OPTICAL_MARGIN} PX 光学余量）");
     let md_margin_tok = format!("{VPRISM_OPTICAL_MARGIN} px");
 
     let en_chr = read_utf8(&root.join("chronicle/index.html"))?;
@@ -80,7 +83,21 @@ fn test_vprism_brand_assets_match_ssot_and_forbid_raster_or_mask() -> TestResult
     assert!(th_chr.contains("III · เส้น Compound Path เดียวจบ (ไร้ MASK/STROKE)"));
     assert!(!th_chr.contains("style=\""));
 
-    for rel_md in ["llms.txt", "llms-full.txt", "chronicle/index.md", "th/chronicle/index.md"] {
+    let zh_chr = read_utf8(&root.join("zh/chronicle/index.html"))?;
+    assert!(zh_chr.contains("class=\"vprism-geometry-grid\""));
+    assert!(zh_chr.contains("几何设计哲学 // 三项结构不变量"));
+    assert!(zh_chr.contains(&zh_margin_hdr));
+    assert!(zh_chr.contains("II · V 形棱镜汇聚（分权筛网）"));
+    assert!(zh_chr.contains("III · 纯复合路径工艺（0 遮罩 · NYQUIST 16PX）"));
+    assert!(!zh_chr.contains("style=\""));
+
+    for rel_md in [
+        "llms.txt",
+        "llms-full.txt",
+        "chronicle/index.md",
+        "th/chronicle/index.md",
+        "zh/chronicle/index.md",
+    ] {
         let md = read_utf8(&root.join(rel_md))?;
         assert!(md.contains("V-Prism"), "Missing V-Prism rationale in {rel_md}");
         assert!(
@@ -102,11 +119,14 @@ fn test_vprism_brand_assets_match_ssot_and_forbid_raster_or_mask() -> TestResult
     ];
     let en_chr_md = read_utf8(&root.join("chronicle/index.md"))?;
     let th_chr_md = read_utf8(&root.join("th/chronicle/index.md"))?;
+    let zh_chr_md = read_utf8(&root.join("zh/chronicle/index.md"))?;
     for (doc_name, doc) in [
         ("chronicle/index.html", &en_chr),
         ("th/chronicle/index.html", &th_chr),
+        ("zh/chronicle/index.html", &zh_chr),
         ("chronicle/index.md", &en_chr_md),
         ("th/chronicle/index.md", &th_chr_md),
+        ("zh/chronicle/index.md", &zh_chr_md),
     ] {
         for num in ssot_numerics {
             assert!(doc.contains(num), "Missing SSOT geometry numeric {num} in {doc_name}");

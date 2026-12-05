@@ -1,7 +1,7 @@
 <!-- Canonical: https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/ | Language: en | Updated: 2026-12-05 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/
-- **Alternate Language:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/
+- **Alternate Languages:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/ (th) · https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/ (zh-Hans)
 - **Published:** 2026-11-24
 - **Updated:** 2026-12-05
 

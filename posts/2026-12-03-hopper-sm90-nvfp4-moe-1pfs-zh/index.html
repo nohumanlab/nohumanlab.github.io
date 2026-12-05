@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#ffffff"/>
+  <title>1.01 PF/s Hopper SM90 NVFP4 MoE 与 E4M3FN 沉降物理 | NoHuman Lab</title>
+  <meta name="description" content="解析 Hopper SM90 NVFP4 MoE 在 H200 突破 1,009.9 TFLOP/s（0/45 溢出）的工程机制，以及子行级 W4A8 缩放如何消除 E4M3FN 激活沉降漂移。"/>
+  <link rel="canonical" href="https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/"/>
+  <link rel="alternate" hreflang="en" href="https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/"/>
+  <link rel="alternate" hreflang="th" href="https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/"/>
+  <link rel="alternate" hreflang="zh-Hans" href="https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/"/>
+  <link rel="alternate" hreflang="x-default" href="https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/"/>
+  <link rel="alternate" type="text/markdown" href="/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/index.md"/>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/brand/favicon-64.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png"/>
+  <link rel="alternate" type="application/atom+xml" title="NoHuman Lab Research Feed" href="/feed.xml"/>
+  <meta property="og:site_name" content="NoHuman Lab"/>
+  <meta property="og:title" content="1.01 PF/s Hopper SM90 NVFP4 MoE 与 E4M3FN 沉降物理 | NoHuman Lab"/>
+  <meta property="og:description" content="解析 Hopper SM90 NVFP4 MoE 在 H200 突破 1,009.9 TFLOP/s（0/45 溢出）的工程机制，以及子行级 W4A8 缩放如何消除 E4M3FN 激活沉降漂移。"/>
+  <meta property="og:type" content="article"/>
+  <meta property="article:published_time" content="2026-12-03T00:00:00Z"/>
+  <meta property="og:url" content="https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/"/>
+  <meta property="og:locale" content="zh_CN"/>
+  <meta property="og:locale:alternate" content="en_US"/>
+  <meta property="og:locale:alternate" content="th_TH"/>
+  <meta property="og:image" content="https://nohumanlab.com/assets/og-card.png"/>
+  <meta property="og:image:alt" content="NoHuman Lab — We do not predict the future. We author it. Outcome-enforcing AI architecture."/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="1.01 PF/s Hopper SM90 NVFP4 MoE 与 E4M3FN 沉降物理 | NoHuman Lab"/>
+  <meta name="twitter:description" content="解析 Hopper SM90 NVFP4 MoE 在 H200 突破 1,009.9 TFLOP/s（0/45 溢出）的工程机制，以及子行级 W4A8 缩放如何消除 E4M3FN 激活沉降漂移。"/>
+  <meta name="twitter:image" content="https://nohumanlab.com/assets/og-card.png"/>
+  <meta name="twitter:image:alt" content="NoHuman Lab — We do not predict the future. We author it. Outcome-enforcing AI architecture."/>
+  <meta name="citation_title" content="在 Hopper SM90 NVFP4 MoE 上突破 1.01 PF/s —— 并破解 E4M3FN 巨幅激活沉降挤压"/>
+  <meta name="citation_author" content="NoHuman Lab"/>
+  <meta name="citation_publication_date" content="2026/12/03"/>
+  <meta name="citation_technical_report_number" content="NHL-TR-2026-02"/>
+  <meta name="citation_technical_report_institution" content="NoHuman Lab"/>
+  <meta name="citation_language" content="zh"/>
+  <meta name="citation_public_url" content="https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ResearchOrganization","@id":"https://nohumanlab.com/#organization","name":"NoHuman Lab","alternateName":["nohumanlab","nohumanlab.com"],"url":"https://nohumanlab.com/","logo":{"@type":"ImageObject","url":"https://nohumanlab.com/assets/brand/logo-mark-512.png","width":512,"height":512},"description":"位于泰国曼谷的独立 AI 系统与形式化验证实验室（nohumanlab.com），采用 1 位人类首席架构师、6 个主权智能体与 1 座非智能体分权现实验证引擎（Rehoboam — Split-Trust Reality Engine）架构，专注受界递归自我改进（Bounded RSI）、Hopper SM90 GPU 算子、Pure-Std Rust 验证器与 Lean 4 (--trust=0) 形式化证明。","disambiguatingDescription":"位于泰国曼谷的独立 AI 系统与形式化验证实验室（nohumanlab.com），采用 1 位人类首席架构师、6 个主权智能体与 1 座非智能体分权现实验证引擎（Rehoboam — Split-Trust Reality Engine）架构，专注受界递归自我改进（Bounded RSI）、Hopper SM90 GPU 算子、Pure-Std Rust 验证器与 Lean 4 (--trust=0) 形式化证明。","location":{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":"Bangkok","addressCountry":"TH"}},"knowsAbout":["Bounded Recursive Self-Improvement","NVIDIA Hopper SM90 CUDA Kernels","NVFP4 Mixture-of-Experts Optimization","Lean 4 Formal Verification","Pure-Std Rust Systems Engineering","Split-Trust Evaluation Verifiers","Simulated Pre-Flight Worlds","Cryptographic Hash-Chained Memory"],"email":"mailto:hello@nohumanlab.com","contactPoint":[{"@type":"ContactPoint","contactType":"research inquiries","email":"hello@nohumanlab.com","availableLanguage":["en","th","zh-Hans"]},{"@type":"ContactPoint","contactType":"security","email":"security@nohumanlab.com","url":"https://nohumanlab.com/.well-known/security.txt","availableLanguage":["en","th","zh-Hans"]}],"sameAs":["https://github.com/nohumanlab","https://www.linkedin.com/company/nohumanlab"]},{"@type":"WebSite","@id":"https://nohumanlab.com/#website","url":"https://nohumanlab.com/","name":"NoHuman Lab","alternateName":"nohumanlab.com","inLanguage":["en","th","zh-Hans"],"publisher":{"@id":"https://nohumanlab.com/#organization"}},{"@type":"TechArticle","@id":"https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/#article","headline":"1.01 PF/s Hopper SM90 NVFP4 MoE 与 E4M3FN 沉降物理 | NoHuman Lab","description":"解析 Hopper SM90 NVFP4 MoE 在 H200 突破 1,009.9 TFLOP/s（0/45 溢出）的工程机制，以及子行级 W4A8 缩放如何消除 E4M3FN 激活沉降漂移。","inLanguage":"zh-Hans","datePublished":"2026-12-03","dateModified":"2026-12-05","url":"https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/","mainEntityOfPage":{"@type":"WebPage","@id":"https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/"},"isPartOf":{"@id":"https://nohumanlab.com/#website"},"image":{"@type":"ImageObject","url":"https://nohumanlab.com/assets/og-card.png","width":1200,"height":630},"author":{"@id":"https://nohumanlab.com/#organization"},"publisher":{"@id":"https://nohumanlab.com/#organization"},"about":["Bounded Recursive Self-Improvement","NVIDIA Hopper SM90 CUDA Kernels","NVFP4 Mixture-of-Experts Optimization","Lean 4 Formal Verification","Pure-Std Rust Systems Engineering","Split-Trust Evaluation Verifiers","Simulated Pre-Flight Worlds","Cryptographic Hash-Chained Memory"],"keywords":"Bounded Recursive Self-Improvement, NVIDIA Hopper SM90 CUDA Kernels, NVFP4 Mixture-of-Experts Optimization, Lean 4 Formal Verification, Pure-Std Rust Systems Engineering, Split-Trust Evaluation Verifiers, Simulated Pre-Flight Worlds, Cryptographic Hash-Chained Memory","identifier":"NHL-TR-2026-02","breadcrumb":{"@id":"https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://nohumanlab.com/zh/"},{"@type":"ListItem","position":2,"name":"研究档案","item":"https://nohumanlab.com/zh/posts/"},{"@type":"ListItem","position":3,"name":"1.01 PF/s Hopper SM90 NVFP4 MoE","item":"https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/"}]}]}</script>
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="stylesheet" href="/style.css"/>
+  <script src="/assets/js/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/zh/">
+        <span class="brand-mark" aria-hidden="true"><svg class="brand-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="28" height="28" focusable="false" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M 10.50 100.00 A 89.50 89.50 0 1 1 189.50 100.00 A 89.50 89.50 0 1 1 10.50 100.00 Z M 22.50 100.00 A 77.50 77.50 0 1 0 177.50 100.00 A 77.50 77.50 0 1 0 22.50 100.00 Z M 87.70 41.80 A 12.30 12.30 0 1 1 112.30 41.80 A 12.30 12.30 0 1 1 87.70 41.80 Z M 95.00 41.80 A 5.00 5.00 0 1 0 105.00 41.80 A 5.00 5.00 0 1 0 95.00 41.80 Z M 71.30 70.50 A 8.20 8.20 0 1 1 87.70 70.50 A 8.20 8.20 0 1 1 71.30 70.50 Z M 76.20 70.50 A 3.30 3.30 0 1 0 82.80 70.50 A 3.30 3.30 0 1 0 76.20 70.50 Z M 112.30 70.50 A 8.20 8.20 0 1 1 128.70 70.50 A 8.20 8.20 0 1 1 112.30 70.50 Z M 117.20 70.50 A 3.30 3.30 0 1 0 123.80 70.50 A 3.30 3.30 0 1 0 117.20 70.50 Z M 45.63 57.98 A 7.70 7.70 0 1 1 61.03 57.98 A 7.70 7.70 0 1 1 45.63 57.98 Z M 50.23 57.98 A 3.10 3.10 0 1 0 56.43 57.98 A 3.10 3.10 0 1 0 50.23 57.98 Z M 138.97 57.98 A 7.70 7.70 0 1 1 154.37 57.98 A 7.70 7.70 0 1 1 138.97 57.98 Z M 143.57 57.98 A 3.10 3.10 0 1 0 149.77 57.98 A 3.10 3.10 0 1 0 143.57 57.98 Z M 91.20 108.50 A 8.80 8.80 0 1 1 108.80 108.50 A 8.80 8.80 0 1 1 91.20 108.50 Z M 96.40 108.50 A 3.60 3.60 0 1 0 103.60 108.50 A 3.60 3.60 0 1 0 96.40 108.50 Z M 55.30 150.64 A 7.90 7.90 0 1 1 71.10 150.64 A 7.90 7.90 0 1 1 55.30 150.64 Z M 60.00 150.64 A 3.20 3.20 0 1 0 66.40 150.64 A 3.20 3.20 0 1 0 60.00 150.64 Z M 128.90 150.64 A 7.90 7.90 0 1 1 144.70 150.64 A 7.90 7.90 0 1 1 128.90 150.64 Z M 133.60 150.64 A 3.20 3.20 0 1 0 140.00 150.64 A 3.20 3.20 0 1 0 133.60 150.64 Z M 96.50 56.08 A 14.70 14.70 0 0 0 103.50 56.08 L 103.50 63.70 A 3.00 3.00 0 0 0 106.50 66.70 L 110.71 66.70 A 10.50 10.50 0 0 0 110.71 74.30 L 89.29 74.30 A 10.50 10.50 0 0 0 89.29 66.70 L 93.50 66.70 A 3.00 3.00 0 0 0 96.50 63.70 Z M 69.02 69.81 L 59.95 65.47 A 10.00 10.00 0 0 0 63.32 58.44 L 72.39 62.77 A 10.50 10.50 0 0 0 69.02 69.81 Z M 127.61 62.77 L 136.68 58.44 A 10.00 10.00 0 0 0 140.05 65.47 L 130.98 69.81 A 10.50 10.50 0 0 0 127.61 62.77 Z M 87.56 77.23 L 98.45 97.41 A 11.20 11.20 0 0 0 91.58 101.11 L 80.70 80.93 A 10.50 10.50 0 0 0 87.56 77.23 Z M 119.30 80.93 L 108.42 101.11 A 11.20 11.20 0 0 0 101.55 97.41 L 112.44 77.23 A 10.50 10.50 0 0 0 119.30 80.93 Z M 96.03 118.97 L 72.34 146.11 A 10.20 10.20 0 0 0 66.46 140.98 L 90.16 113.84 A 11.20 11.20 0 0 0 96.03 118.97 Z M 109.84 113.84 L 133.54 140.98 A 10.20 10.20 0 0 0 127.66 146.11 L 103.97 118.97 A 11.20 11.20 0 0 0 109.84 113.84 Z"/></svg></span>
+        <span>NoHuman Lab</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/zh/#capabilities">运行机制</a>
+        <a href="/zh/#research">实证案例</a>
+        <a href="/zh/#vision">架构愿景</a>
+        <a href="/zh/chronicle/">起源纪要</a>
+        <a href="/zh/security/">安全标准</a>
+      </nav>
+      <div class="nav-controls">
+        <div class="lang-switch" role="group" aria-label="Language"><a class="pill-btn lang-pill" href="/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/" hreflang="en" aria-label="Switch to English">EN</a><a class="pill-btn lang-pill" href="/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/" hreflang="th" aria-label="สลับเป็นภาษาไทย">TH</a></div>
+        <button id="theme-toggle" class="pill-btn" type="button" aria-pressed="false" aria-label="Switch light or dark theme">◐ Theme</button>
+        <a class="pill-btn" href="https://github.com/nohumanlab" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="dossier-classification-bar">
+    <span>+ DOSSIER CLASSIFICATION // 硅片算子专论 #2026-02</span>
+    <span>[ 1× H200 SXM · 1,009.9 TFLOP/s · 0/45 PTXAS SPILLS ]</span>
+  </div>
+  <main id="main-content" class="reader-shell">
+    <aside class="toc-rail" aria-label="档案目录">
+      <div class="toc-title">档案目录</div>
+      <ul class="toc-list">
+        <li><a href="#1-hopper-nvfp4-3-4">1. Hopper 架构下的 NVFP4 资本效率缺口：释放 3×–4× 闲置硅片峰值</a></li>
+<li><a href="#2-1-nvidia-h200-sxm">2. 单卡 1× NVIDIA H200 SXM 实测四点帕累托前沿</a></li>
+<li><a href="#3-token-w4a8">3. 第一性原理物理剖析：为何逐 Token W4A8 会压垮巨幅激活沉降</a></li>
+<li><a href="#section-4">4. 受界硬件演进：零溢出执行与精度兼得</a></li>
+<li><a href="#5-qwen3-30b-a3b-nvfp4-6-144">5. Qwen3-30B-A3B-NVFP4 端到端真实权重实证（6,144 个专家）</a></li>
+<li><a href="#section-6">6. 彻底诚实：生产运行档位与硬件边界声明</a></li>
+<li><a href="#7-ed25519">7. 独立离线复现套件与 Ed25519 硅片见证回执</a></li>
+<li><a href="#how-to-cite">引用 (BibTeX)</a></li>
+
+      </ul>
+      <div class="toc-meta">
+        <span>REPORT: NHL-TR-2026-02</span>
+        <span>DATE: <time datetime="2026-12-03">2026-12-03</time></span>
+        <span>SILICON: 1× NVIDIA H200 SXM (SM90a)</span>
+        <span>PTXAS AUDIT: 0/45 SPILLS · 0 WARNINGS</span>
+        <span>CHECKPOINT: Qwen3-30B-A3B-NVFP4 (6,144 Experts)</span>
+        <a class="toc-switch-link" href="/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/">Read in English (EN) →</a>
+        <a class="toc-switch-link" href="/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/">อ่านฉบับภาษาไทย (TH) →</a>
+      </div>
+    </aside>
+    <article class="prose">
+<h1>在 Hopper SM90 NVFP4 MoE 上突破 <code>1.01 PF/s</code> —— 并剖析逐 Token <code>W4A8</code> 为何压垮巨幅激活沉降</h1>
+<p><strong>作者：NoHuman Lab</strong> · 2026 年 12 月 3 日 · <a href="https://nohumanlab.com">nohumanlab.com</a> · <a href="https://github.com/nohumanlab/hopper-nvfp4-moe-bench">hopper-nvfp4-moe-bench (GitHub)</a> · <a href="https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/">English (EN)</a> · <a href="https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/">ภาษาไทย (TH)</a> · <a href="https://nohumanlab.com/zh/posts/">全部研究档案</a></p>
+<p><em>全球绝大多数前沿推理算力仍部署在 NVIDIA Hopper（<code>H100</code> / <code>H200</code>）集群之上，但该代架构缺乏原生 FP4 Tensor Core，致使标准 <code>NVFP4</code> 混合专家（MoE）推理被迫困守于 <code>255.8 TFLOP/s</code> 的 Marlin <code>W4A16</code> 路径。本文揭示我们的受界演进架构如何在 <code>0/45</code> 寄存器溢出下突破 <code>1,009.9 TFLOP/s</code>（<code>1.01 PF/s</code>，超越 H200 <code>989.4 TF</code> 稠密 BF16 峰值）、为何真实权重精度门控依然对其 <code>+1.481%</code> 困惑度漂移发出预警，以及子行级分块缩放如何化解 E4M3FN 次正规数挤压陷阱。</em></p>
+<hr/>
+<h2 id="1-hopper-nvfp4-3-4">1. Hopper 架构下的 NVFP4 资本效率缺口：释放 <code>3×–4×</code> 闲置硅片峰值</h2>
+<p>NVIDIA ModelOpt <code>NVFP4</code> 混合专家权重（如 <code>nvidia/Qwen3-30B-A3B-NVFP4</code>，包含 <code>48</code> 层 MoE × <code>128</code> 专家 = <code>6,144</code> 个 FP4 专家，以及 <code>DeepSeek</code> / <code>Mixtral</code> 类稀疏模型）将权重压缩至 4-bit 微缩放 <code>E2M1</code> 块（每 <code>16</code> 个元素配一个 <code>E4M3FN</code> 缩放因子及张量级 FP32 <code>s2</code> 缩放系数）。</p>
+<p>在 Blackwell（<code>SM100</code>，<code>B200</code>）上，原生 <code>tcgen05</code> FP4 Tensor Core 可直接执行此类权重。然而在全球存量规模最庞大的 <strong>Hopper（<code>SM90a</code>，<code>H100</code> / <code>H200</code>）</strong> 数据中心 GPU 上，原生 FP4 Tensor Core 并不存在。常规推理栈只能回退至 <strong>Marlin <code>W4A16</code></strong>，先将权重反量化至 <code>BF16</code> 再受限于 Hopper <code>989.4 TFLOP/s</code> 的 BF16 理论天花板：</p>
+<ul>
+<li><strong><code>1× NVIDIA H200 SXM</code> 上的 Marlin <code>W4A16</code>（<code>EP=1 Dense M=8192</code>，<code>H=4096</code>，<code>I=4096</code>，<code>top_k=8</code>，<code>E_local=32</code>）：</strong> <code>25,785 µs</code> → <strong><code>255.8 TFLOP/s</code></strong>。</li>
+<li><strong>Hopper <code>H200 SXM</code> FP8 Tensor Core 理论峰值：</strong> <strong><code>1,978.8 TFLOP/s</code></strong>（在 <code>132</code> 颗 SM 与 <code>4.8 TB/s</code> HBM3e 上达到稠密 BF16 峰值的 <code>2×</code>）。</li>
+</ul>
+<p>在 Marlin 的 <code>255.8 TF</code> 与 Hopper <code>1,978.8 TF</code> FP8 峰值之间，横亘着巨大的<strong>基础设施资本效率缺口</strong>。企业与云厂商已在 <code>H100</code> / <code>H200</code> 集群上投入数百亿美元；在存量 Hopper 硅片上安全释放 <code>3×–4×</code> 分组 MoE 吞吐，能够直接延长集群经济生命周期并大幅压低单 Token 推理成本，无需苦等全量 Blackwell 资本支出换代。</p>
+<p>安全弥合这一缺口，必须同时攻克两项紧密耦合的底层约束：</p>
+<ol>
+<li><strong>硅片执行效率：</strong> 基于 Warp 特化的 <code>SM90a</code> <code>TMA</code> + <code>WGMMA</code> 分组 MoE 引擎，能否将 <code>NVFP4</code> 权重直接反量化为 <code>FP8 E4M3FN</code> 张量操作数（<code>W4A8</code>），并在全部编译模板上保持<strong>零寄存器溢出（<code>0/45</code>）</strong>？</li>
+<li><strong>数值物理稳定性：</strong> 当激活值动态量化为 <code>FP8 E4M3FN</code> 时，面对真实大语言模型中普遍存在的<strong>巨幅激活异常尖峰</strong>（<code>x[:, 0] ≈ 8,192.0</code>）与常规信号通道（<code>std ≈ 0.05</code>）并存局面，会发生什么物理崩溃？</li>
+</ol>
+<p>我们的受界演进闭环（<code>Gen 2 → Gen 3 → Gen 4</code>）在裸金属 <code>NVIDIA H200 SXM</code> 上同时给出了两项答案——并证明缺乏真实权重精度门控而盲目庆祝峰值 TFLOP/s，只会将静默模型劣化推入线上。</p>
+<hr/>
+<h2 id="2-1-nvidia-h200-sxm">2. 单卡 <code>1× NVIDIA H200 SXM</code> 实测四点帕累托前沿</h2>
+<figure class="diagram" data-reveal><img class="svg-light" src="/assets/nvfp4-sm90-pareto.svg" width="820" height="340" decoding="async" alt="图 1 — 单卡 H200 SXM 上 Hopper SM90 NVFP4 MoE 帕累托前沿：有效 TFLOP/s 对比 Qwen3-30B-A3B-NVFP4 真实权重 PPL 漂移。"/><img class="svg-dark" src="/assets/nvfp4-sm90-pareto-dark.svg" width="820" height="340" decoding="async" alt="图 1 — 单卡 H200 SXM 上 Hopper SM90 NVFP4 MoE 帕累托前沿：有效 TFLOP/s 对比 Qwen3-30B-A3B-NVFP4 真实权重 PPL 漂移。"/><figcaption>图 1 — 单卡 H200 SXM 上 Hopper SM90 NVFP4 MoE 帕累托前沿：有效 TFLOP/s 对比 Qwen3-30B-A3B-NVFP4 真实权重 PPL 漂移。</figcaption></figure>
+<p>以下全部数据均采集自单卡 <code>NVIDIA H200 SXM</code>（<code>132</code> SM，<code>141 GB</code> HBM3e，<code>4.8 TB/s</code>）的 CUDA Graph 内（<code>5</code> 次预热、<code>15</code> 次重放迭代、<code>5</code> 轮中位数；稠密 <code>EP=1 M=8192</code> 下 <code>5</code> 次重放）。算子几何为 <code>H = 4096</code>、<code>I = 4096</code>、<code>top_k = 8</code>、<code>E_local = 32</code>（<code>EP=8</code> 全局 <code>E = 256</code>；<code>EP=1</code> 稠密 <code>E = 32</code>，<code>65,536</code> 路由 Token-专家对，精确 GEMM1+GEMM2 计算量 <code>6.597 TFLOP</code>）。端到端精度与吞吐实测于真实 <code>nvidia/Qwen3-30B-A3B-NVFP4</code> 权重（<code>6,144</code> 个 NVFP4 专家，<code>4,224</code> 计分困惑度 Token，<code>4,232</code>-token 批量预填充）。</p>
+<div class="table-scroll-hint" aria-hidden="true">← 左右滑动表格查看全部 11 列 →</div><div class="table-wrap"><table><thead><tr><th>模式</th><th>PTXAS 溢出 / 警告</th><th><code>EP=8 M=512</code></th><th><code>EP=8 M=2048</code></th><th><code>EP=8 M=4096</code></th><th><code>EP=8 M=8192</code></th><th><code>EP=1 M=8192</code></th><th><code>8192×</code> 沉降 <code>rel_l2</code></th><th><code>Qwen3</code> PPL Δ</th><th><code>Qwen3</code> Prefill</th><th><code>Qwen3</code> GSM8K</th></tr></thead><tbody><tr><td><strong>Marlin <code>W4A16</code></strong></td><td>—</td><td><code>499.7 µs</code></td><td><code>1,175.2 µs</code></td><td><code>1,849.9 µs</code></td><td><code>3,421.7 µs</code></td><td><code>25,785 µs</code> (<code>255.8 TF</code>)</td><td><code>0.0000</code></td><td><code>+0.000%</code> (<code>19.2634</code>)</td><td><code>27,827 tok/s</code> (<code>1.00×</code>)</td><td><code>8/8</code> (<code>7.68s</code>)</td></tr><tr><td><strong>Gen 2 <code>SM90 W4A16</code></strong></td><td><code>0/45</code> · <code>0</code></td><td><code>503.0 µs</code></td><td><code>807.7 µs</code></td><td><code>1,032.7 µs</code></td><td><code>1,522.0 µs</code></td><td><code>10,440 µs</code> (<code>631.9 TF</code>)</td><td><code>0.0000</code></td><td><strong><code>+0.030%</code></strong> (<code>19.3239</code>)</td><td><code>33,095 tok/s</code> (<code>1.18×</code>)</td><td><code>8/8</code> (<code>1.99s</code>)</td></tr><tr><td><strong>细粒度分块参考版</strong></td><td><code>0/45</code> · <code>0</code></td><td><code>650.2 µs</code></td><td><code>771.4 µs</code></td><td><code>1,113.1 µs</code></td><td><code>1,763.5 µs</code></td><td><code>11,394 µs</code> (<code>579.0 TF</code>)</td><td><strong><code>0.0768</code></strong></td><td><strong><code>+0.108%</code></strong> (<code>19.3131</code>)</td><td><code>31,324 tok/s</code> (<code>1.12×</code>)</td><td><code>8/8</code> (<code>2.22s</code>)</td></tr><tr><td><strong>Gen 4 子行级 <code>W4A8</code>（默认）</strong></td><td><strong><code>0/45</code> · <code>0</code></strong></td><td><strong><code>473.5 µs</code></strong></td><td><strong><code>729.6 µs</code></strong></td><td><strong><code>981.5 µs</code></strong></td><td><code>1,646.0 µs</code></td><td><strong><code>10,931 µs</code> (<code>603.5 TF</code>)</strong></td><td><strong><code>0.0925</code></strong></td><td><strong><code>+0.774%</code></strong> (<code>19.4126</code>)</td><td><strong><code>32,315 tok/s</code> (<code>1.16×</code>)</strong></td><td><strong><code>8/8</code> (<code>1.95s</code>)</strong></td></tr><tr><td><strong>Gen 3 逐 Token <code>W4A8</code></strong></td><td><strong><code>0/45</code> · <code>0</code></strong></td><td><strong><code>470.7 µs</code></strong></td><td><strong><code>587.5 µs</code></strong></td><td><strong><code>715.5 µs</code></strong></td><td><strong><code>1,067.5 µs</code> (<code>774.0 TF</code>)</strong></td><td><strong><code>6,532.6 µs</code> (<code>1,009.9 TF</code>)</strong></td><td><code>0.2958</code></td><td><code>+1.481%</code> (<code>19.5488</code>)</td><td><strong><code>34,286 tok/s</code> (<code>1.23×</code>)</strong></td><td><strong><code>8/8</code> (<code>1.73s</code>)</strong></td></tr></tbody></table></div>
+<p>三项核心实测结果一目了然：</p>
+<ol>
+<li><strong>Gen 3 逐 Token <code>W4A8</code> 在单卡 H200 SXM 上达到 <code>1,009.9 TFLOP/s</code>（<code>1.01 PF/s</code>，Marlin 的 <code>3.95×</code>）</strong>，在真实分组 MoE 执行（<code>EP=1 M=8192</code>）中一举越过 H200 稠密 BF16 理论峰值（<code>989.4 TF</code>），并在稀疏 <code>EP=8 M=8192</code> 下录得 <code>774.0 TF</code>（Marlin 的 <code>3.21×</code>）。</li>
+<li><strong>分权真实权重门控立即对 Gen 3 亮起黄灯：</strong> 尽管 Gen 3 在 <code>1.73s</code> 内以 <code>8/8</code> 满分通过 GSM8K（较 Marlin <code>7.68s</code> 提速 <code>4.44×</code>），但它在 <code>Qwen3-30B-A3B-NVFP4</code> 上产生了 <strong><code>+1.481%</code> 困惑度漂移</strong>——突破了我们校准的 <strong><code>&lt;= 1.25%</code> 跨语料生产精度上限</strong>（<code>[-5.0%, +1.25%]</code>）。</li>
+<li><strong>全部 <code>45</code> 个编译入口通过 <code>0 / 45</code> PTXAS 寄存器零溢出审计：</strong> 冷启动 JIT 编译耗时 <strong><code>35.11s</code></strong>，全量 <code>45</code> 个 <code>sm_90a</code> 算子入口实现 <strong><code>0</code> 编译警告</strong>与 <strong><code>0</code> spill stores / <code>0</code> spill loads</strong>。</li>
+</ol>
+<hr/>
+<h2 id="3-token-w4a8">3. 第一性原理物理剖析：为何逐 Token <code>W4A8</code> 会压垮巨幅激活沉降</h2>
+<p>为何一个在标准高斯输入 <code>N(0, 1)</code> 合成单测下近乎无损的 <code>W4A8</code> 矩阵算子，放到真实 <code>Qwen3-30B-A3B-NVFP4</code> 权重上却骤然损失 <code>+1.481%</code> 困惑度？</p>
+<p>因为现代大语言模型的激活分布绝非高斯分布。注意力沉降（Attention-Sink）Token 常在极少数通道上出现<strong>巨幅激活异常尖峰</strong>（<code>x[:, 0] ≈ 8,192.0</code>），其对应权重列接近零空间（<code>W[:, 0] ≈ 0</code>），而其余 <code>4,095</code> 个承载真实语义信息的通道标准差仅为 <code>std ≈ 0.05</code>。</p>
+<p>现在计算<strong>对称逐 Token <code>FP8 E4M3FN</code> 量化</strong>（<code>bias = 7</code>，无 <code>Inf</code>，<code>0x7F = NaN</code>，最大有限值 <code>E4M3FN_MAX = 448.0</code>，最小正次正规数 <code>2^-9 = 1/512</code>）下的物理后果：</p>
+<blockquote class="chronicle-quote">逐 Token 缩放系数：<code>scale = amax / 448.0 = 8192.0 / 448.0 = 18.285714</code>。最小非零 E4M3FN 次正规步长：<code>2^-9 × scale = 18.285714 / 512 = 0.035714</code> —— 高达真实信号通道整整一个标准差（<code>0.05</code>）的 <code>71%</code>！</blockquote>
+<p>所有幅值低于 <code>0.01786</code> 的正常激活值全被<strong>直接碾压为精确零</strong>，其余幸存通道也被粗糙挤压至屈指可数的几个次正规阶梯上。雪上加霜的是，Hopper FP8 <code>wgmma.mma_async</code> 张量指令在内部 K 维累加时仅采用 <strong>14 位尾数（<code>FP22</code>）</strong> 才提升至 FP32 寄存器——在宽度 <code>4096</code> 的隐藏层归约中进一步放大了量化误差。</p>
+<p>你可以在任意一台 CPU 上用纯 Python 在 <code>&lt; 2 秒</code>内复现 E4M3FN 次正规数挤压公式：</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy>Copy</button><pre><code class="language-python">E4M3FN_MAX = 448.0
+sink_val, std = 8192.0, 0.05
+pertok_scale = sink_val / E4M3FN_MAX        # 18.285714
+min_subnormal_step = pertok_scale * (2**-9) # 0.035714 (~0.71 * std!)</code></pre></div>
+<p>运行我们的确定性一维 E4M3FN 码本仿真（<code>H = 4096</code>，<code>x[:, 0] = 8192.0</code>，<code>x[:, 1:] ~ N(0, 0.05^2)</code>），尚未触碰 GPU 便已精准揭示不同缩放粒度的误差规律：</p>
+<div class="table-scroll-hint" aria-hidden="true">← 左右滑动表格查看全部 7 列 →</div><div class="table-wrap"><table><thead><tr><th>量化缩放粒度</th><th>独立 1D <code>cos</code></th><th>独立 1D <code>rel_l2</code></th><th>误差降幅（1D）</th><th>H200 完整算子 <code>cos</code></th><th>H200 完整算子 <code>rel_l2</code></th><th>实测误差降幅</th></tr></thead><tbody><tr><td><strong>逐 Token（<code>1×4096</code>）</strong></td><td><code>0.979439</code></td><td><code>0.20603</code></td><td><code>1.00×</code></td><td><code>0.958126</code></td><td><code>0.29577</code></td><td><code>1.00×</code></td></tr><tr><td><strong>Gen 4 子行级分块缩放</strong></td><td><strong><code>0.998365</code></strong></td><td><strong><code>0.05722</code></strong></td><td><strong><code>3.60×</code> 降低</strong></td><td><strong><code>0.995714</code></strong></td><td><strong><code>0.09252</code></strong></td><td><strong><code>3.20×</code> 降低</strong></td></tr><tr><td><strong>细粒度参考版</strong></td><td><strong><code>0.999022</code></strong></td><td><strong><code>0.04424</code></strong></td><td><strong><code>4.66×</code> 降低</strong></td><td>—</td><td><strong><code>0.07680</code></strong></td><td><strong><code>3.85×</code> 降低</strong></td></tr></tbody></table></div>
+<p>将 <code>8,192.0</code> 的异常尖峰禁锢在局部子行缩放域内、不再让单一缩放因子撑爆整条隐藏行，绝大多数信号通道便重获紧密的局部 E4M3FN 动态范围——使 H200 完整算子的真实 <code>rel_l2</code> 误差直降 <strong><code>3.20×–3.85×</code></strong>，彻底消除次正规数坍缩。</p>
+<hr/>
+<h2 id="section-4">4. 受界硬件演进：零溢出执行与精度兼得</h2>
+<figure class="diagram" data-reveal><img class="svg-light" src="/assets/nvfp4-sm90-roofline.svg" width="820" height="330" decoding="async" alt="图 2 — H200 SXM 上跨 EP=8 与 EP=1 批量区间的持续有效 TFLOP/s（0/45 PTXAS 寄存器溢出），突破 H200 稠密 BF16 峰值（989.4 TF）。"/><img class="svg-dark" src="/assets/nvfp4-sm90-roofline-dark.svg" width="820" height="330" decoding="async" alt="图 2 — H200 SXM 上跨 EP=8 与 EP=1 批量区间的持续有效 TFLOP/s（0/45 PTXAS 寄存器溢出），突破 H200 稠密 BF16 峰值（989.4 TF）。"/><figcaption>图 2 — H200 SXM 上跨 EP=8 与 EP=1 批量区间的持续有效 TFLOP/s（0/45 PTXAS 寄存器溢出），突破 H200 稠密 BF16 峰值（989.4 TF）。</figcaption></figure>
+<p>知道子行级 <code>FP8</code> 能挽救精度仅仅解决了问题的一半。朴素的分块缩放会在内层归约维度频繁触发 FP32 缩放提升——既会阻塞 Hopper <code>WGMMA</code> Tensor Core 流水线，又极易把寄存器压力推过 Hopper 每线程 <code>255</code> 个寄存器的硬件悬崖，引发灾难性的本地显存溢出。</p>
+<p>我们的受界 RSI 硬件演进闭环（<code>Gen 2 → Gen 4</code>）在确定性硅片验证护航下同步破解了两项瓶颈：</p>
+<ol>
+<li><strong>硬件本位 Warp 特化架构：</strong> 将异步搬数 Warp 与张量计算 Warp 严格分工，并将子行 FP32 缩放提升隐藏调度于活跃张量发射周期之后，在严守 Hopper SM 寄存器上限的同时消除流水线停顿<em>（具体 Warp Group 寄存器配比、分块粒度与流水调度参数作为 NoHuman Lab 专有技术保密）</em>。</li>
+<li><strong>Fail-Closed PTXAS 零溢出审计门控（<code>0 / 45</code> Spills）：</strong> 每次候选构建均自动解析全部 <code>45</code> 个 <code>sm_90a</code> 编译入口的 <code>nvcc -Xptxas -v</code> 日志，只要<strong>任意</strong>入口出现 <code>spill stores &gt; 0</code>、<code>spill loads &gt; 0</code> 或编译警告 <code>&gt; 0</code>，立即 Fail-Closed 拦截。</li>
+<li><strong>真实生产 <code>EP=8</code> 区间全面胜出：</strong> 由于 Gen 4 子行级 <code>W4A8</code> 将缩放开销完全掩盖于 Tensor Core 执行背后，而非像细粒度参考版那样产生流水停顿，它在整条主流 <strong><code>EP=8 M=512..4096</code> 生产服务曲线上全面超越 <code>Gen 2 SM90 W4A16</code></strong>：</li>
+</ol>
+<ul>
+<li><code>EP=8 M=512</code>：<strong><code>473.5 µs</code></strong> 对比 <code>503.0 µs</code>（<code>SM90 W4A16</code>）与 <code>650.2 µs</code>（细粒度参考版）</li>
+<li><code>EP=8 M=2048</code>：<strong><code>729.6 µs</code></strong> 对比 <code>807.7 µs</code>（<code>SM90 W4A16</code>）与 <code>771.4 µs</code>（细粒度参考版）</li>
+<li><code>EP=8 M=4096</code>：<strong><code>981.5 µs</code></strong> 对比 <code>1,032.7 µs</code>（<code>SM90 W4A16</code>）与 <code>1,113.1 µs</code>（细粒度参考版）</li>
+</ul>
+<hr/>
+<h2 id="5-qwen3-30b-a3b-nvfp4-6-144">5. <code>Qwen3-30B-A3B-NVFP4</code> 端到端真实权重实证（<code>6,144</code> 个专家）</h2>
+<p>微基准测试往往容易掩盖框架调度开销、路由抖动或权重缩放错配。我们在生产推理引擎内，基于单卡 H200 SXM 与真实 <code>nvidia/Qwen3-30B-A3B-NVFP4</code> 权重（<code>48</code> 层 MoE、<code>6,144</code> 个 NVFP4 专家、<code>4096</code>-token 上下文）完成了全部五个分支的端到端实测：</p>
+<ul>
+<li><strong>显存占用零增量（<code>17.05 GB</code> 对比 Marlin <code>17.06 GB</code>）：</strong> 全部 <code>6,144</code> 个 NVFP4 专家无任何额外权重显存开销。</li>
+<li><strong>Gen 2 <code>SM90 W4A16</code>：</strong> 预填充 <code>33,095 tok/s</code>（Marlin 的 <strong><code>1.18×</code></strong>），<strong><code>+0.030%</code> PPL Δ</strong>（<code>19.3239</code> 对比 <code>19.2634</code>），<strong><code>1.99s</code> 完成 <code>8/8</code> GSM8K</strong>（较 Marlin <code>7.68s</code> 提速 <code>3.86×</code>）。</li>
+<li><strong>Gen 4 子行级 <code>W4A8</code>（生产默认）：</strong> 预填充 <code>32,315 tok/s</code>（Marlin 的 <strong><code>1.16×</code></strong>），<strong><code>+0.774%</code> PPL Δ</strong>（<code>19.4126</code>，在四领域基准集上稳健通过校准后的 <code>&lt;= 1.25%</code> 跨语料真实权重门控），<strong><code>1.95s</code> 完成 <code>8/8</code> GSM8K</strong>（较 Marlin 提速 <strong><code>3.94×</code></strong>）。</li>
+<li><strong>Gen 3 逐 Token <code>W4A8</code>：</strong> 预填充 <code>34,286 tok/s</code>（Marlin 的 <strong><code>1.23×</code></strong>），<strong><code>1.73s</code> 完成 <code>8/8</code> GSM8K</strong>（提速 <code>4.44×</code>），但 <strong><code>+1.481%</code> PPL Δ</strong>（<code>19.5488</code>）触发门控隔离，仅作为显式可选高吞吐档位保留而不强制设为默认。</li>
+</ul>
+<p>这组端到端数据背后藏着一项关键服务启示：<strong>全部四个 <code>SM90</code> 算子分支均将 GSM8K 端到端墙钟耗时压缩了 <code>3.46×–4.44×</code></strong>（<code>7.68s → 1.73s–2.22s</code>），源于我们融合后的 <code>SM90</code> MoE 路径大幅清除了 Marlin 在全部 <code>48</code> 层上累积的解码与 CUDA Graph 启动开销。</p>
+<hr/>
+<h2 id="section-6">6. 彻底诚实：生产运行档位与硬件边界声明</h2>
+<p>没有任何单一算子模式能在全部负载上通吃。我们拒绝用挑选过的峰值柱状图掩盖精度权衡，而是沿实测帕累托前沿向生产环境暴露三档清晰配置：</p>
+<ol>
+<li><strong>高保真档位（<code>Gen 2 SM90 W4A16</code>）：</strong> 适用于对推理精度极其敏感的金融、代码与逻辑推理负载，提供近乎无损的 BF16 激活保真度（<strong><code>+0.030%</code> PPL Δ</strong>），同时实现 <strong><code>2.47×</code> 算子吞吐</strong>（<code>631.9 TF</code>）、<strong><code>1.18×</code> Qwen3 预填充</strong>与 <strong><code>3.86×</code> GSM8K 加速</strong>（显存 <code>1.000×</code>）。</li>
+<li><strong>生产均衡默认档位（<code>Gen 4 Sub-Row W4A8</code>）：</strong> 面向线上 <code>EP=8</code> 集群主力服务——通过校准后的 <code>&lt;= 1.25%</code> 跨语料真实权重 PPL 门控（四领域参考集 <code>+0.774%</code>，与 Gen 3 的 <code>+1.481%</code> 清晰分野），将 <code>8192×</code> 沉降误差压低 <strong><code>3.20×</code></strong>，全段领先 <code>W4A16</code>（<code>EP=8 M=512..4096</code>），并交付 <strong><code>3.94×</code> GSM8K 端到端加速</strong>。</li>
+<li><strong>极限吞吐档位（<code>Gen 3 Per-Token W4A8</code>）：</strong> 专供离线大批量预填充或合成数据流水线（<code>1,009.9 TFLOP/s</code> / <code>1.01 PF/s</code>，Marlin 的 <code>3.95×</code>，端到端预填充 <code>1.23×</code>），前提是业务方已明确预留并验证了 <code>+1.48%</code> 困惑度预算。</li>
+<li><strong>明确硬件边界（仅限 <code>SM90</code>）：</strong> 本引擎专为缺乏原生 FP4 Tensor Core 的 <strong>NVIDIA Hopper <code>SM90</code>（<code>H100</code> / <code>H200</code>）</strong> 存量集群释放 FP8 Tensor Core 算力而打造；在 <strong>Blackwell（<code>SM100</code>，<code>B200</code>）</strong> 上应直接分派至原生 <code>tcgen05</code> FP4 硬件指令。</li>
+</ol>
+<hr/>
+<h2 id="7-ed25519">7. 独立离线复现套件与 Ed25519 硅片见证回执</h2>
+<p>本专论涉及的全部图表数据、FLOPs 公式、E4M3FN 码本仿真、<code>ptxas</code> 零溢出解析器及离线回执验证脚本，均已按 Apache-2.0 协议开源至 <strong><a href="https://github.com/nohumanlab/hopper-nvfp4-moe-bench">github.com/nohumanlab/hopper-nvfp4-moe-bench</a></strong>（运行耗时 <code>&lt; 3 秒</code>，<code>$0</code> GPU 成本，并由 <code>MANIFEST.sha256</code> 封存）：</p>
+<ul>
+<li><strong>零依赖 RFC 8032 Ed25519 验证器（<code>verify_silicon_receipt.py</code>）：</strong> 仅用 Python 3 标准库即可验证带签名的 Tier-2 <code>1× H200 SXM</code> 在线见证回执（<code>SILICON_RECEIPT.json</code>）、挑战随机数（Challenge Nonce）绑定、<code>0/45</code> PTXAS 零溢出一致性、<code>[-5.0%, +1.25%]</code> 跨语料 PPL 门控一致性，以及 21 项商业机密摘要脱敏检查。</li>
+<li><strong>公开彩排见证回执样例（<code>R5</code>，<code>2026-12-04</code>）：</strong> 我们在单卡 <code>1× NVIDIA H200 SXM</code> 上的在线彩排（<code>nonce=nhl-rehearsal-r5-20261204</code>，<code>SILICON_RECEIPT.json</code> SHA-256 <code>eb9f1fd8...</code>）实测录得 Gen 3 峰值 <strong><code>1,050.7 TFLOP/s</code></strong>（<code>1.05 PF/s</code>）、<strong><code>0 / 45</code> PTXAS 溢出（<code>0</code> 警告）</strong>，以及 <code>Qwen3-30B-A3B-NVFP4</code> 配对实测 Gen 4 PPL Δ <strong><code>+0.4071%</code></strong>——由<strong>一次性会话彩排 Ed25519 公钥（<code>3b1f2bf9...</code>，非根密钥）</strong>签署并经 <code>verify_silicon_receipt.py</code> 独立核验。面向投资方与合作伙伴的 NDA 专属实测（<code>hello@nohumanlab.com</code>）可将实时裸金属运行直接绑定至合作方指定的随机挑战码与全新会话密钥。</li>
+</ul>
+<hr/>
+<p><em>由 <strong>NoHuman Lab</strong> 构建 — 独立 AI 系统、GPU 算子与形式化验证实验室。审计 Tier-1 开源套件请见 <a href="https://github.com/nohumanlab/hopper-nvfp4-moe-bench">github.com/nohumanlab/hopper-nvfp4-moe-bench</a>，延伸阅读 <a href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/">档案 #01（$0.14 H100 → H200 陷阱）</a> 或浏览 <a href="https://nohumanlab.com/zh/posts/">全部研究档案</a>。我们不预测未来，我们执笔未来。</em></p>
+      <section id="how-to-cite" class="cite-block" aria-labelledby="how-to-cite-heading">
+        <div class="cite-block-head">
+          <div class="cite-head-meta">
+            <span class="cite-kicker">BIBTEX · NHL-TR-2026-02</span>
+            <h2 id="how-to-cite-heading">如何引用本技术报告（BibTeX）</h2>
+          </div>
+          <button class="pill-btn cite-copy-btn" type="button" data-copy aria-label="复制 BibTeX 引用条目">复制 BibTeX</button>
+        </div>
+        <p class="cite-note">可直接复制下方 @techreport 条目用于 LaTeX、BibLaTeX 或文献管理软件（页面头部已嵌入完整 Google Scholar 引用元数据）。</p>
+        <div class="code-block cite-code-block"><pre><code class="language-bibtex">@techreport{nohumanlab2026hopper_nvfp4_moe_zh,
+  author      = {{NoHuman Lab}},
+  title       = {{在 Hopper SM90 NVFP4 MoE 上突破 1.01 PF/s ------ 并破解 E4M3FN 巨幅激活沉降挤压}},
+  institution = {{NoHuman Lab}},
+  address     = {Bangkok, Thailand},
+  type        = {Research Dossier},
+  number      = {NHL-TR-2026-02},
+  year        = {2026},
+  month       = dec,
+  language    = {zh},
+  url         = {https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/}
+}</code></pre></div>
+      </section>
+      <div class="chronicle-actions">
+        <a class="btn-primary" href="/zh/posts/">浏览全部研究档案 →</a>
+        <a class="btn-secondary" href="/zh/chronicle/">阅读实验室起源纪要（4 分钟） →</a>
+        <a class="btn-secondary" href="/zh/">返回交互式首页 →</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-compact">
+        <div class="footer-brand">
+          <span class="brand-mark" aria-hidden="true"><svg class="brand-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="24" height="24" focusable="false" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M 10.50 100.00 A 89.50 89.50 0 1 1 189.50 100.00 A 89.50 89.50 0 1 1 10.50 100.00 Z M 22.50 100.00 A 77.50 77.50 0 1 0 177.50 100.00 A 77.50 77.50 0 1 0 22.50 100.00 Z M 87.70 41.80 A 12.30 12.30 0 1 1 112.30 41.80 A 12.30 12.30 0 1 1 87.70 41.80 Z M 95.00 41.80 A 5.00 5.00 0 1 0 105.00 41.80 A 5.00 5.00 0 1 0 95.00 41.80 Z M 71.30 70.50 A 8.20 8.20 0 1 1 87.70 70.50 A 8.20 8.20 0 1 1 71.30 70.50 Z M 76.20 70.50 A 3.30 3.30 0 1 0 82.80 70.50 A 3.30 3.30 0 1 0 76.20 70.50 Z M 112.30 70.50 A 8.20 8.20 0 1 1 128.70 70.50 A 8.20 8.20 0 1 1 112.30 70.50 Z M 117.20 70.50 A 3.30 3.30 0 1 0 123.80 70.50 A 3.30 3.30 0 1 0 117.20 70.50 Z M 45.63 57.98 A 7.70 7.70 0 1 1 61.03 57.98 A 7.70 7.70 0 1 1 45.63 57.98 Z M 50.23 57.98 A 3.10 3.10 0 1 0 56.43 57.98 A 3.10 3.10 0 1 0 50.23 57.98 Z M 138.97 57.98 A 7.70 7.70 0 1 1 154.37 57.98 A 7.70 7.70 0 1 1 138.97 57.98 Z M 143.57 57.98 A 3.10 3.10 0 1 0 149.77 57.98 A 3.10 3.10 0 1 0 143.57 57.98 Z M 91.20 108.50 A 8.80 8.80 0 1 1 108.80 108.50 A 8.80 8.80 0 1 1 91.20 108.50 Z M 96.40 108.50 A 3.60 3.60 0 1 0 103.60 108.50 A 3.60 3.60 0 1 0 96.40 108.50 Z M 55.30 150.64 A 7.90 7.90 0 1 1 71.10 150.64 A 7.90 7.90 0 1 1 55.30 150.64 Z M 60.00 150.64 A 3.20 3.20 0 1 0 66.40 150.64 A 3.20 3.20 0 1 0 60.00 150.64 Z M 128.90 150.64 A 7.90 7.90 0 1 1 144.70 150.64 A 7.90 7.90 0 1 1 128.90 150.64 Z M 133.60 150.64 A 3.20 3.20 0 1 0 140.00 150.64 A 3.20 3.20 0 1 0 133.60 150.64 Z M 96.50 56.08 A 14.70 14.70 0 0 0 103.50 56.08 L 103.50 63.70 A 3.00 3.00 0 0 0 106.50 66.70 L 110.71 66.70 A 10.50 10.50 0 0 0 110.71 74.30 L 89.29 74.30 A 10.50 10.50 0 0 0 89.29 66.70 L 93.50 66.70 A 3.00 3.00 0 0 0 96.50 63.70 Z M 69.02 69.81 L 59.95 65.47 A 10.00 10.00 0 0 0 63.32 58.44 L 72.39 62.77 A 10.50 10.50 0 0 0 69.02 69.81 Z M 127.61 62.77 L 136.68 58.44 A 10.00 10.00 0 0 0 140.05 65.47 L 130.98 69.81 A 10.50 10.50 0 0 0 127.61 62.77 Z M 87.56 77.23 L 98.45 97.41 A 11.20 11.20 0 0 0 91.58 101.11 L 80.70 80.93 A 10.50 10.50 0 0 0 87.56 77.23 Z M 119.30 80.93 L 108.42 101.11 A 11.20 11.20 0 0 0 101.55 97.41 L 112.44 77.23 A 10.50 10.50 0 0 0 119.30 80.93 Z M 96.03 118.97 L 72.34 146.11 A 10.20 10.20 0 0 0 66.46 140.98 L 90.16 113.84 A 11.20 11.20 0 0 0 96.03 118.97 Z M 109.84 113.84 L 133.54 140.98 A 10.20 10.20 0 0 0 127.66 146.11 L 103.97 118.97 A 11.20 11.20 0 0 0 109.84 113.84 Z"/></svg></span>
+          <strong>NoHuman Lab</strong>
+          <span>· Bangkok, TH · 1 Human · 6 Agents · 1 Reality Engine · Rust + WASM · SHA-256 Sealed</span>
+        </div>
+        <div class="footer-links">
+          <a href="/zh/chronicle/">起源纪要</a>
+          <a href="/posts/">Research (EN)</a>
+          <a href="/th/posts/">คลังวิจัย (TH)</a>
+          <a href="/zh/posts/">研究档案 (中文)</a>
+          <a href="/zh/security/">安全标准</a>
+          <a href="/.well-known/security.txt">security.txt</a>
+          <a href="https://apex.nohumanlab.com" target="_blank" rel="noopener noreferrer">APEX ↗</a>
+          <a href="https://www.linkedin.com/company/nohumanlab" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="/feed.xml">RSS</a>
+          <a href="mailto:hello@nohumanlab.com">hello@nohumanlab.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

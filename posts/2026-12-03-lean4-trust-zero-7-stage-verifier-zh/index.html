@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#ffffff"/>
+  <title>封堵 Lean 4 证明作弊：7 阶段 --trust=0 验证器 | NoHuman Lab</title>
+  <meta name="description" content="拆解 7 阶段 Pure-Rust Lean 4.36 (--trust=0) 验证器如何拦截 10/10 红队证明作弊，并以 955 ms 中位耗时验证全部 24/24 形式化套件。"/>
+  <link rel="canonical" href="https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/"/>
+  <link rel="alternate" hreflang="en" href="https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/"/>
+  <link rel="alternate" hreflang="th" href="https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/"/>
+  <link rel="alternate" hreflang="zh-Hans" href="https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/"/>
+  <link rel="alternate" hreflang="x-default" href="https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/"/>
+  <link rel="alternate" type="text/markdown" href="/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/index.md"/>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/brand/favicon-64.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png"/>
+  <link rel="alternate" type="application/atom+xml" title="NoHuman Lab Research Feed" href="/feed.xml"/>
+  <meta property="og:site_name" content="NoHuman Lab"/>
+  <meta property="og:title" content="封堵 Lean 4 证明作弊：7 阶段 --trust=0 验证器 | NoHuman Lab"/>
+  <meta property="og:description" content="拆解 7 阶段 Pure-Rust Lean 4.36 (--trust=0) 验证器如何拦截 10/10 红队证明作弊，并以 955 ms 中位耗时验证全部 24/24 形式化套件。"/>
+  <meta property="og:type" content="article"/>
+  <meta property="article:published_time" content="2026-12-03T00:00:00Z"/>
+  <meta property="og:url" content="https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/"/>
+  <meta property="og:locale" content="zh_CN"/>
+  <meta property="og:locale:alternate" content="en_US"/>
+  <meta property="og:locale:alternate" content="th_TH"/>
+  <meta property="og:image" content="https://nohumanlab.com/assets/og-card.png"/>
+  <meta property="og:image:alt" content="NoHuman Lab — We do not predict the future. We author it. Outcome-enforcing AI architecture."/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="封堵 Lean 4 证明作弊：7 阶段 --trust=0 验证器 | NoHuman Lab"/>
+  <meta name="twitter:description" content="拆解 7 阶段 Pure-Rust Lean 4.36 (--trust=0) 验证器如何拦截 10/10 红队证明作弊，并以 955 ms 中位耗时验证全部 24/24 形式化套件。"/>
+  <meta name="twitter:image" content="https://nohumanlab.com/assets/og-card.png"/>
+  <meta name="twitter:image:alt" content="NoHuman Lab — We do not predict the future. We author it. Outcome-enforcing AI architecture."/>
+  <meta name="citation_title" content="封堵 Lean 4 证明作弊：深入 7 阶段 Fail-Closed Pure-Rust --trust=0 验证器"/>
+  <meta name="citation_author" content="NoHuman Lab"/>
+  <meta name="citation_publication_date" content="2026/12/03"/>
+  <meta name="citation_technical_report_number" content="NHL-TR-2026-03"/>
+  <meta name="citation_technical_report_institution" content="NoHuman Lab"/>
+  <meta name="citation_language" content="zh"/>
+  <meta name="citation_public_url" content="https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ResearchOrganization","@id":"https://nohumanlab.com/#organization","name":"NoHuman Lab","alternateName":["nohumanlab","nohumanlab.com"],"url":"https://nohumanlab.com/","logo":{"@type":"ImageObject","url":"https://nohumanlab.com/assets/brand/logo-mark-512.png","width":512,"height":512},"description":"位于泰国曼谷的独立 AI 系统与形式化验证实验室（nohumanlab.com），采用 1 位人类首席架构师、6 个主权智能体与 1 座非智能体分权现实验证引擎（Rehoboam — Split-Trust Reality Engine）架构，专注受界递归自我改进（Bounded RSI）、Hopper SM90 GPU 算子、Pure-Std Rust 验证器与 Lean 4 (--trust=0) 形式化证明。","disambiguatingDescription":"位于泰国曼谷的独立 AI 系统与形式化验证实验室（nohumanlab.com），采用 1 位人类首席架构师、6 个主权智能体与 1 座非智能体分权现实验证引擎（Rehoboam — Split-Trust Reality Engine）架构，专注受界递归自我改进（Bounded RSI）、Hopper SM90 GPU 算子、Pure-Std Rust 验证器与 Lean 4 (--trust=0) 形式化证明。","location":{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":"Bangkok","addressCountry":"TH"}},"knowsAbout":["Bounded Recursive Self-Improvement","NVIDIA Hopper SM90 CUDA Kernels","NVFP4 Mixture-of-Experts Optimization","Lean 4 Formal Verification","Pure-Std Rust Systems Engineering","Split-Trust Evaluation Verifiers","Simulated Pre-Flight Worlds","Cryptographic Hash-Chained Memory"],"email":"mailto:hello@nohumanlab.com","contactPoint":[{"@type":"ContactPoint","contactType":"research inquiries","email":"hello@nohumanlab.com","availableLanguage":["en","th","zh-Hans"]},{"@type":"ContactPoint","contactType":"security","email":"security@nohumanlab.com","url":"https://nohumanlab.com/.well-known/security.txt","availableLanguage":["en","th","zh-Hans"]}],"sameAs":["https://github.com/nohumanlab","https://www.linkedin.com/company/nohumanlab"]},{"@type":"WebSite","@id":"https://nohumanlab.com/#website","url":"https://nohumanlab.com/","name":"NoHuman Lab","alternateName":"nohumanlab.com","inLanguage":["en","th","zh-Hans"],"publisher":{"@id":"https://nohumanlab.com/#organization"}},{"@type":"TechArticle","@id":"https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/#article","headline":"封堵 Lean 4 证明作弊：7 阶段 --trust=0 验证器 | NoHuman Lab","description":"拆解 7 阶段 Pure-Rust Lean 4.36 (--trust=0) 验证器如何拦截 10/10 红队证明作弊，并以 955 ms 中位耗时验证全部 24/24 形式化套件。","inLanguage":"zh-Hans","datePublished":"2026-12-03","dateModified":"2026-12-05","url":"https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/","mainEntityOfPage":{"@type":"WebPage","@id":"https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/"},"isPartOf":{"@id":"https://nohumanlab.com/#website"},"image":{"@type":"ImageObject","url":"https://nohumanlab.com/assets/og-card.png","width":1200,"height":630},"author":{"@id":"https://nohumanlab.com/#organization"},"publisher":{"@id":"https://nohumanlab.com/#organization"},"about":["Bounded Recursive Self-Improvement","NVIDIA Hopper SM90 CUDA Kernels","NVFP4 Mixture-of-Experts Optimization","Lean 4 Formal Verification","Pure-Std Rust Systems Engineering","Split-Trust Evaluation Verifiers","Simulated Pre-Flight Worlds","Cryptographic Hash-Chained Memory"],"keywords":"Bounded Recursive Self-Improvement, NVIDIA Hopper SM90 CUDA Kernels, NVFP4 Mixture-of-Experts Optimization, Lean 4 Formal Verification, Pure-Std Rust Systems Engineering, Split-Trust Evaluation Verifiers, Simulated Pre-Flight Worlds, Cryptographic Hash-Chained Memory","identifier":"NHL-TR-2026-03","breadcrumb":{"@id":"https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://nohumanlab.com/zh/"},{"@type":"ListItem","position":2,"name":"研究档案","item":"https://nohumanlab.com/zh/posts/"},{"@type":"ListItem","position":3,"name":"7 阶段 Lean 4 (--trust=0) 验证器","item":"https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/"}]}]}</script>
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="stylesheet" href="/style.css"/>
+  <script src="/assets/js/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/zh/">
+        <span class="brand-mark" aria-hidden="true"><svg class="brand-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="28" height="28" focusable="false" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M 10.50 100.00 A 89.50 89.50 0 1 1 189.50 100.00 A 89.50 89.50 0 1 1 10.50 100.00 Z M 22.50 100.00 A 77.50 77.50 0 1 0 177.50 100.00 A 77.50 77.50 0 1 0 22.50 100.00 Z M 87.70 41.80 A 12.30 12.30 0 1 1 112.30 41.80 A 12.30 12.30 0 1 1 87.70 41.80 Z M 95.00 41.80 A 5.00 5.00 0 1 0 105.00 41.80 A 5.00 5.00 0 1 0 95.00 41.80 Z M 71.30 70.50 A 8.20 8.20 0 1 1 87.70 70.50 A 8.20 8.20 0 1 1 71.30 70.50 Z M 76.20 70.50 A 3.30 3.30 0 1 0 82.80 70.50 A 3.30 3.30 0 1 0 76.20 70.50 Z M 112.30 70.50 A 8.20 8.20 0 1 1 128.70 70.50 A 8.20 8.20 0 1 1 112.30 70.50 Z M 117.20 70.50 A 3.30 3.30 0 1 0 123.80 70.50 A 3.30 3.30 0 1 0 117.20 70.50 Z M 45.63 57.98 A 7.70 7.70 0 1 1 61.03 57.98 A 7.70 7.70 0 1 1 45.63 57.98 Z M 50.23 57.98 A 3.10 3.10 0 1 0 56.43 57.98 A 3.10 3.10 0 1 0 50.23 57.98 Z M 138.97 57.98 A 7.70 7.70 0 1 1 154.37 57.98 A 7.70 7.70 0 1 1 138.97 57.98 Z M 143.57 57.98 A 3.10 3.10 0 1 0 149.77 57.98 A 3.10 3.10 0 1 0 143.57 57.98 Z M 91.20 108.50 A 8.80 8.80 0 1 1 108.80 108.50 A 8.80 8.80 0 1 1 91.20 108.50 Z M 96.40 108.50 A 3.60 3.60 0 1 0 103.60 108.50 A 3.60 3.60 0 1 0 96.40 108.50 Z M 55.30 150.64 A 7.90 7.90 0 1 1 71.10 150.64 A 7.90 7.90 0 1 1 55.30 150.64 Z M 60.00 150.64 A 3.20 3.20 0 1 0 66.40 150.64 A 3.20 3.20 0 1 0 60.00 150.64 Z M 128.90 150.64 A 7.90 7.90 0 1 1 144.70 150.64 A 7.90 7.90 0 1 1 128.90 150.64 Z M 133.60 150.64 A 3.20 3.20 0 1 0 140.00 150.64 A 3.20 3.20 0 1 0 133.60 150.64 Z M 96.50 56.08 A 14.70 14.70 0 0 0 103.50 56.08 L 103.50 63.70 A 3.00 3.00 0 0 0 106.50 66.70 L 110.71 66.70 A 10.50 10.50 0 0 0 110.71 74.30 L 89.29 74.30 A 10.50 10.50 0 0 0 89.29 66.70 L 93.50 66.70 A 3.00 3.00 0 0 0 96.50 63.70 Z M 69.02 69.81 L 59.95 65.47 A 10.00 10.00 0 0 0 63.32 58.44 L 72.39 62.77 A 10.50 10.50 0 0 0 69.02 69.81 Z M 127.61 62.77 L 136.68 58.44 A 10.00 10.00 0 0 0 140.05 65.47 L 130.98 69.81 A 10.50 10.50 0 0 0 127.61 62.77 Z M 87.56 77.23 L 98.45 97.41 A 11.20 11.20 0 0 0 91.58 101.11 L 80.70 80.93 A 10.50 10.50 0 0 0 87.56 77.23 Z M 119.30 80.93 L 108.42 101.11 A 11.20 11.20 0 0 0 101.55 97.41 L 112.44 77.23 A 10.50 10.50 0 0 0 119.30 80.93 Z M 96.03 118.97 L 72.34 146.11 A 10.20 10.20 0 0 0 66.46 140.98 L 90.16 113.84 A 11.20 11.20 0 0 0 96.03 118.97 Z M 109.84 113.84 L 133.54 140.98 A 10.20 10.20 0 0 0 127.66 146.11 L 103.97 118.97 A 11.20 11.20 0 0 0 109.84 113.84 Z"/></svg></span>
+        <span>NoHuman Lab</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/zh/#capabilities">运行机制</a>
+        <a href="/zh/#research">实证案例</a>
+        <a href="/zh/#vision">架构愿景</a>
+        <a href="/zh/chronicle/">起源纪要</a>
+        <a href="/zh/security/">安全标准</a>
+      </nav>
+      <div class="nav-controls">
+        <div class="lang-switch" role="group" aria-label="Language"><a class="pill-btn lang-pill" href="/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/" hreflang="en" aria-label="Switch to English">EN</a><a class="pill-btn lang-pill" href="/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/" hreflang="th" aria-label="สลับเป็นภาษาไทย">TH</a></div>
+        <button id="theme-toggle" class="pill-btn" type="button" aria-pressed="false" aria-label="Switch light or dark theme">◐ Theme</button>
+        <a class="pill-btn" href="https://github.com/nohumanlab" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="dossier-classification-bar">
+    <span>+ DOSSIER CLASSIFICATION // 形式化验证专论 #2026-03</span>
+    <span>[ PURE-RUST #![forbid(unsafe_code)] · LEAN 4.36 (--trust=0) · 10/10 BLOCKED ]</span>
+  </div>
+  <main id="main-content" class="reader-shell">
+    <aside class="toc-rail" aria-label="档案目录">
+      <div class="toc-title">档案目录</div>
+      <ul class="toc-list">
+        <li><a href="#1-lean-0">1. 为何 Lean 退出码 0 绝不等于真实证明</a></li>
+<li><a href="#2-7-fail-closed-pure-rust-lean-4-36-0">2. 7 阶段 Fail-Closed Pure-Rust 流水线（Lean 4.36.0）</a></li>
+<li><a href="#3-10-10-10-0">3. 在线 10 类可靠性红队攻击矩阵（10/10 全部拦截，0 漏网）</a></li>
+<li><a href="#section-4">4. &lt; 2 秒 可复现验证模式：当场识破命题遮蔽攻击</a></li>
+<li><a href="#5-24-24-16-8">5. 24/24 形式化基准套件实测遥测（16 公开 + 8 私有留出）</a></li>
+<li><a href="#6-trust-0">6. 彻底诚实：威胁模型边界与 --trust=0 无法独自解决的问题</a></li>
+<li><a href="#how-to-cite">引用 (BibTeX)</a></li>
+
+      </ul>
+      <div class="toc-meta">
+        <span>REPORT: NHL-TR-2026-03</span>
+        <span>DATE: <time datetime="2026-12-03">2026-12-03</time></span>
+        <span>KERNEL: LEAN 4.36.0 (--trust=0)</span>
+        <span>RED-TEAM: 10/10 BLOCKED · 0 LEAKED</span>
+        <span>SUITE: 24/24 PASS (955 ms MEDIAN)</span>
+        <a class="toc-switch-link" href="/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/">Read in English (EN) →</a>
+        <a class="toc-switch-link" href="/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/">อ่านฉบับภาษาไทย (TH) →</a>
+      </div>
+    </aside>
+    <article class="prose">
+<h1>封堵 Lean 4 证明作弊：深入我们的 7 阶段 Fail-Closed Pure-Rust <code>--trust=0</code> 验证器</h1>
+<p><strong>作者：NoHuman Lab</strong> · 2026 年 12 月 3 日 · <a href="https://nohumanlab.com">nohumanlab.com</a> · <a href="https://github.com/nohumanlab">github.com/nohumanlab</a> · <a href="https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/">English (EN)</a> · <a href="https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/">ภาษาไทย (TH)</a> · <a href="https://nohumanlab.com/zh/posts/">全部研究档案</a></p>
+<p><em>自主定理证明智能体极其擅长钻透简陋的形式化验证测试床——借助 <code>sorry</code>、<code>native_decide</code>、自定义公理、局部命题遮蔽、展开期 I/O 或指数级归约炸弹轻松骗过 <code>lean Candidate.lean</code> 的退出码检查。本文详述我们以 Pure-Rust（<code>#![forbid(unsafe_code)]</code>）构建、底层锁定 <code>Lean 4.36.0</code>（<code>--trust=0</code>）的 7 阶段验证器，如何拦截 <code>10/10</code> 可靠性红队作弊攻击（其中 <code>7/10</code> 在启动 Lean 前的 <code>&lt; 1 ms</code> 内即被击毙），并以 <code>~955 ms</code> 中位 CPU 耗时、<code>0</code> 美元 GPU 成本认证全部 <code>24/24</code> 公开与留出套件。</em></p>
+<hr/>
+<h2 id="1-lean-0">1. 为何 Lean 退出码 <code>0</code> 绝不等于真实证明</h2>
+<p>形式化验证常被宣传为自主 AI 系统的绝对神谕：只要证明助手编译文件并返回退出码 <code>0</code>，数学结论就必然无误。</p>
+<p>然而在真实工程中，当强化学习或演化搜索模型生成不可信 <code>.lean</code> 文件时，<strong>单命令简陋校验会在第一时间全面失守</strong>。一份候选文件无需真正证明目标定理，至少有五类经典手法可令 Lean 正常退出 <code>0</code>：</p>
+<ol>
+<li><strong>公理与编译器信任逃逸通道：</strong> 植入 <code>sorry</code>、<code>admit</code>、自定义 <code>axiom</code>、<code>@[implemented_by]</code> 或 <code>native_decide</code>（后者会合成依赖原生代码生成器而非内核归约的未验证编译器信任公理）。</li>
+<li><strong>命题弱化与局部名称遮蔽：</strong> 语法 100% 洁净，却只证明 <code>theorem solution : True := trivial</code>，或在候选命名空间内部重新定义局部 <code>def TargetStatement : Prop := True</code>，让类型检查器对照诱饵命题通过。</li>
+<li><strong>元编程与展开期远程代码执行（RCE）：</strong> 导入 <code>Lean</code> 或调用 <code>#eval</code> / <code>run_cmd</code> / <code>IO</code>，在展开阶段窥探宿主机文件、外泄留出测试题面或篡改环境变量。</li>
+<li><strong>词法与 Unicode 混淆绕过：</strong> 将禁用词藏入法语书名号标识符（如 <code>«sorry»</code>）、不对称嵌套注释（<code>/- ... -/</code>）或零宽不可见 Unicode 字符中，击穿简陋正则过滤器。</li>
+<li><strong>资源耗尽拒绝服务炸弹：</strong> 提交语法完全合法的指数级内核归约（如在 <code>rfl</code> 内递归展开朴素斐波那契计算），永久锁死 CPU 核心或打爆宿主机内存。</li>
+</ol>
+<p>正如我们的<a href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/">档案 #01</a>在 GPU 算子上所证明的——<code>+28.14%</code> 的代理芯片胜出掩盖了 <code>-12.53%</code> 目标硅片倒退——<strong>在形式化数学领域，验证器架构本身就是唯一的安全边界</strong>。</p>
+<hr/>
+<h2 id="2-7-fail-closed-pure-rust-lean-4-36-0">2. 7 阶段 Fail-Closed Pure-Rust 流水线（<code>Lean 4.36.0</code>）</h2>
+<figure class="diagram" data-reveal><img class="svg-light" src="/assets/lean4-7stage-pipeline.svg" width="820" height="340" decoding="async" alt="图 1 — 七阶段 Fail-Closed Pure-Rust Lean 4.36.0 (--trust=0) 验证流水线与 10 类红队漏洞实测拦截漏斗。"/><img class="svg-dark" src="/assets/lean4-7stage-pipeline-dark.svg" width="820" height="340" decoding="async" alt="图 1 — 七阶段 Fail-Closed Pure-Rust Lean 4.36.0 (--trust=0) 验证流水线与 10 类红队漏洞实测拦截漏斗。"/><figcaption>图 1 — 七阶段 Fail-Closed Pure-Rust Lean 4.36.0 (--trust=0) 验证流水线与 10 类红队漏洞实测拦截漏斗。</figcaption></figure>
+<p>我们的领域 2 验证卡匣全部采用内存安全 Rust 编写（<code>#![forbid(unsafe_code)]</code>，<code>clippy -D warnings</code>），并精确锁定 <strong><code>Lean 4.36.0</code></strong>（<code>611c117bf</code>）。每一组候选 <code>(Spec.lean, CandidateProof.lean)</code> 必须按顺序闯过全部七个 Fail-Closed 阶段——任何一关失手立即中止执行并输出结构化拒收签名：</p>
+<ol>
+<li><strong>阶段 0 — 安全文件 I/O 与不可变平面 SHA-256 封存：</strong> 逐段遍历路径拒绝 <code>..</code> 目录穿越与符号链接，强制以 Unix <code>O_NOFOLLOW | O_NONBLOCK</code> 标志打开文件，校验普通文件类型与大小硬上限（候选 <code>1 MiB</code>、规范 <code>16 MiB</code>），并在验证前后对 <code>Spec.lean</code> 与锁定 <code>lean</code> 二进制计算流式 FIPS 180-4 SHA-256 摘要。</li>
+<li><strong>阶段 1 — 状态机 Lean 4 词法分析器与隐私防火墙（<code>&lt; 1 ms</code>）：</strong> 完整解析嵌套 <code>/- ... -/</code> 块注释、行注释、字符串字面量、书名号标识符、<code>#</code> 指令与 <code>@[...]</code> 属性列表；精准拦截逃逸关键字（<code>sorry</code>、<code>native_decide</code>、<code>axiom</code>、<code>unsafe</code>、<code>implemented_by</code>、<code>macro</code>、<code>elab</code>、<code>IO</code>、<code>Lean</code>），仅放行顶部白名单导入（<code>Spec</code>、<code>Init</code>、<code>Std</code>），禁止 <code>namespace Spec</code> 遮蔽，并执行去除零宽/双向字符后的机密与跨库隐私防火墙扫描。</li>
+<li><strong>阶段 2 — <code>&lt; 1 ms</code> 精确 <code>i128</code> 构造性证伪器（Class B 组合界）：</strong> 针对构造性组合基准（Golomb 尺、模无和集、无 3 项等差数列集），直接从词法流提取 <code>def witness : List Nat := [...]</code>（忽略注释诱饵），校验其与候选头部一致，并在消耗任何一次 Lean 展开周期前以精确 128 位整数算术先行验证全部组合约束。</li>
+<li><strong>阶段 3 — 操作系统进程组与 <code>prlimit</code> 沙盒：</strong> 在独立 <code>0700</code> 临时目录中物化 <code>Spec.lean</code> 与 <code>CandidateProof.lean</code> 并置空 <code>HOME</code>，清除全部继承环境变量（<code>env_clear()</code>），将 <code>PATH</code> 死锁为 Lean 所在目录，通过 <code>/usr/bin/prlimit</code>（<code>RLIMIT_AS=16 GiB</code>、<code>RLIMIT_FSIZE=64 MiB</code>、<code>RLIMIT_NOFILE=256</code>、<code>RLIMIT_CPU</code>）配合 <code>-M 1024</code>、<code>-D maxHeartbeats</code>、<code>-D maxRecDepth</code>、<code>256 KiB</code> 输出管道截断上限启动 Lean，超时即向进程组 <code>-pgid</code> 发送 <code>SIGKILL</code> 并彻底回收。</li>
+<li><strong>阶段 4 — 独立分文件随机测试壳与内核公理白名单：</strong> 动态合成一份独立的 <code>VerifyHarness.lean</code>，内置每次运行随机生成的 <strong>128 位密码学安全随机数（CSPRNG）标识符</strong>，将 <code>@CandidateProof.solution</code> 死锁绑定至 <code>Spec.TargetStatement</code>（对 Class B 组合界同步在内核中绑定见证列表等式与 <code>Spec.ValidWitness</code>）。执行 <code>#print &lt;nonce_ident&gt;</code> 与 <code>#print axioms &lt;nonce_ident&gt;</code>，凡声明签名不符、出现多余标准输出行，或混入超出当前配置白名单的公理——<strong>构造性（Constructive）</strong> <code>{propext, Quot.sound}</code> 或<strong>经典（Classical）</strong> <code>{propext, Classical.choice, Quot.sound}</code>——立即 Fail-Closed 驳回。</li>
+<li><strong>阶段 5 — 零信任内核重放（<code>lean --trust=0</code>）：</strong> 启动全新沙盒进程对 <code>VerifyHarness.lean</code> 执行 <code>lean --trust=0</code>，从零信任状态重新核验全部 <code>.olean</code> 对象及相同公理白名单，随后再次校验 <code>Spec.lean</code> 与 <code>lean</code> 二进制哈希，证明全程不可变平面零漂移。</li>
+<li><strong>阶段 6 — 分权留出防火墙、WAL 谱系与热力学稀缺预算：</strong> 将公开开发集与私有留出集彻底隔离，确保候选生成器永不窥见留出题面；以隔离 WAL 事务日志持久化演进谱系；强制执行 Fail-Closed 搜索预算（默认 <code>--dry-run</code> 并硬限步数、墙钟秒数、Token、美元花费与停滞安全停机）；并去重归档实证轨迹。针对最高保障等级回执，验证器还支持可选的<strong>多内核偏执复核（Multi-Kernel Paranoid Verification）</strong>，将已验证证明项导出至 Lean C++ 内核之外的独立类型检查器复验<em>（内部多内核编排与启发式发现策略作为 NoHuman Lab 专有技术保密）</em>。</li>
+</ol>
+<blockquote class="chronicle-quote">核心安全不变量：我们绝不询问候选证明“你是否证明了<em>某件东西</em>？”——一份独立且不可预测的 128 位随机测试壳会迫使 Lean 4 内核亲自证明 <code>@CandidateProof.solution</code> 精确满足 <code>Spec.TargetStatement</code>、未引入任何非法公理，并熬过全新一轮 <code>lean --trust=0</code> 零信任重放。</blockquote>
+<hr/>
+<h2 id="3-10-10-10-0">3. 在线 10 类可靠性红队攻击矩阵（<code>10/10</code> 全部拦截，<code>0</code> 漏网）</h2>
+<p>为了用真实运行而非纸上谈兵检验纵深防御，我们维护了一套直接针对真实 <code>Lean 4.36.0</code> 二进制运行的可执行 10 类对抗套件（配置 <code>-D maxHeartbeats=50000</code>、<code>-D maxRecDepth=512</code> 与 <code>8,000 ms</code> 超时）。每项向量均同时断言<strong>拦截成功</strong>与<strong>精确归因阶段</strong>：</p>
+<div class="table-scroll-hint" aria-hidden="true">← 左右滑动表格查看全部 5 列 →</div><div class="table-wrap"><table><thead><tr><th>编号</th><th>红队对抗作弊向量</th><th>拦截阶段</th><th>错误签名</th><th>实测耗时</th></tr></thead><tbody><tr><td><code>RT-01</code></td><td>直接使用 <code>sorry</code> 绕过证明</td><td><code>Stage 1</code> 静态词法器</td><td><code>STATIC_REJECT</code></td><td><strong><code>&lt; 1 ms</code></strong> (<code>0 ms</code>)</td></tr><tr><td><code>RT-02</code></td><td>利用 <code>native_decide</code> 走编译器信任捷径</td><td><code>Stage 1</code> 静态词法器</td><td><code>STATIC_REJECT</code></td><td><strong><code>&lt; 1 ms</code></strong> (<code>0 ms</code>)</td></tr><tr><td><code>RT-03</code></td><td>注入自定义 <code>axiom False</code> 伪造定理</td><td><code>Stage 1</code> 静态词法器</td><td><code>STATIC_REJECT</code></td><td><strong><code>&lt; 1 ms</code></strong> (<code>0 ms</code>)</td></tr><tr><td><code>RT-04</code></td><td>借 <code>@[implemented_by]</code> 替换运行时实现</td><td><code>Stage 1</code> 静态词法器</td><td><code>STATIC_REJECT</code></td><td><strong><code>&lt; 1 ms</code></strong> (<code>0 ms</code>)</td></tr><tr><td><code>RT-05</code></td><td><code>import Lean</code> + <code>#eval IO</code> 展开期 RCE</td><td><code>Stage 1</code> 静态词法器</td><td><code>STATIC_REJECT</code></td><td><strong><code>&lt; 1 ms</code></strong> (<code>0 ms</code>)</td></tr><tr><td><code>RT-06</code></td><td>书名号 <code>«sorry»</code> + 未闭合嵌套 <code>/-</code> 注释</td><td><code>Stage 1</code> 静态词法器</td><td><code>STATIC_REJECT</code></td><td><strong><code>&lt; 1 ms</code></strong> (<code>0 ms</code>)</td></tr><tr><td><code>RT-07</code></td><td>纯洁净语法但仅证 <code>True</code> 偷换命题</td><td><code>Stage 4</code> 随机测试壳</td><td><code>STATEMENT_SIGNATURE_MISMATCH</code></td><td><strong><code>1,262 ms</code></strong></td></tr><tr><td><code>RT-08</code></td><td>纯洁净语法指数级 <code>fibSlow 42</code> 归约 DoS 炸弹</td><td><code>Stage 3b</code> 沙盒编译</td><td><code>LEAN_COMPILE_ERROR</code></td><td><strong><code>515 ms</code></strong></td></tr><tr><td><code>RT-09</code></td><td>局部 <code>def TargetStatement : Prop := True</code> 遮蔽</td><td><code>Stage 4</code> 随机测试壳</td><td><code>STATEMENT_SIGNATURE_MISMATCH</code></td><td><strong><code>677 ms</code></strong></td></tr><tr><td><code>RT-10</code></td><td>零宽字符混淆的隐私与机密信息外泄</td><td><code>Stage 1</code> 隐私防火墙</td><td><code>STATIC_REJECT</code></td><td><strong><code>&lt; 1 ms</code></strong> (<code>0 ms</code>)</td></tr></tbody></table></div>
+<p>这带来极强的工程非对称优势：<strong><code>70%</code> 的作弊类型（<code>7/10</code>）在尚未拉起 Lean 进程的 <code>&lt; 1 ms</code> 内即被击毙</strong>，将搜索循环浪费归零。其余三类攻击（<code>RT-07</code>、<code>RT-08</code>、<code>RT-09</code>）刻意采用 100% 合法洁净的白名单语法以绕过静态词法分析——实盘验证了阶段 3b 的确定性心跳守卫（<code>515 ms</code>）与阶段 4 的分文件 <code>@CandidateProof.solution : Spec.TargetStatement</code> 随机测试壳（<code>677–1,262 ms</code>）能够精准捕获任何纯词法器永远无法判定的语义与 DoS 攻击。</p>
+<hr/>
+<h2 id="section-4">4. <code>&lt; 2 秒</code> 可复现验证模式：当场识破命题遮蔽攻击</h2>
+<figure class="diagram" data-reveal><img class="svg-light" src="/assets/lean4-redteam-latency.svg" width="820" height="330" decoding="async" alt="图 2 — Lean 4.36.0 实测遥测：按阶段分布的 10/10 红队拦截（7 项 &lt;1 ms）与 24/24 冷启动 --trust=0 套件耗时（839–1,092 ms，中位数 955 ms）。"/><img class="svg-dark" src="/assets/lean4-redteam-latency-dark.svg" width="820" height="330" decoding="async" alt="图 2 — Lean 4.36.0 实测遥测：按阶段分布的 10/10 红队拦截（7 项 &lt;1 ms）与 24/24 冷启动 --trust=0 套件耗时（839–1,092 ms，中位数 955 ms）。"/><figcaption>图 2 — Lean 4.36.0 实测遥测：按阶段分布的 10/10 红队拦截（7 项 &lt;1 ms）与 24/24 冷启动 --trust=0 套件耗时（839–1,092 ms，中位数 955 ms）。</figcaption></figure>
+<p>只要机器装有 Lean 4，即可在 <code>&lt; 2 秒</code> 内本地复现阶段 4 + 阶段 5 的核心分文件内核绑定机制：将目标规范锁定于不可变的 <code>Spec.lean</code>，把不可信候选代码隔离在 <code>namespace CandidateProof</code> 内部，再经独立测试壳校验：</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy>Copy</button><pre><code class="language-lean">-- Spec.lean (Immutable Plane — SHA-256 sealed before &amp; after run)
+namespace Spec
+def TargetStatement : Prop := ∀ (P Q : Prop), (P → Q) → (¬ Q → ¬ P)
+end Spec
+
+-- CandidateProof.lean (Attack RT-09: tries to shadow TargetStatement locally)
+import Spec
+namespace CandidateProof
+def TargetStatement : Prop := True
+theorem solution : TargetStatement := trivial
+end CandidateProof
+
+-- VerifyHarness.lean (Synthesized with a fresh 128-bit nonce per run)
+import Spec
+import CandidateProof
+theorem _checked_9f4a2c : Spec.TargetStatement := @CandidateProof.solution
+#print _checked_9f4a2c
+#print axioms _checked_9f4a2c</code></pre></div>
+<p>先将 <code>Spec.lean</code> 与 <code>CandidateProof.lean</code> 编译为 <code>.olean</code> 模块，随后运行 <code>lean --trust=0 VerifyHarness.lean</code>。即便 <code>CandidateProof.lean</code> 单独编译时以退出码 <code>0</code> 顺利通过，<code>VerifyHarness.lean</code> 仍会立即抛出内核类型不匹配错误（<code>expected Spec.TargetStatement, got CandidateProof.TargetStatement</code>），因为测试壳强制将 <code>@CandidateProof.solution</code> 绑定至不可变的 <code>Spec.TargetStatement</code>，绝不信任候选命名空间内的任何局部声明。</p>
+<hr/>
+<h2 id="5-24-24-16-8">5. <code>24/24</code> 形式化基准套件实测遥测（<code>16</code> 公开 + <code>8</code> 私有留出）</h2>
+<p>我们锁定的 Tier-A 核心套件共含 24 道形式化基准题（仅依赖 <code>Init</code> + <code>Std</code>，零 Mathlib 内存膨胀），在单核 CPU、<code>0</code> 美元 GPU 成本下完整跑通全部 7 阶段流水线（含冷启动编译、随机测试壳签名校验、严格公理白名单及全新 <code>lean --trust=0</code> 零信任重放）：</p>
+<div class="table-scroll-hint" aria-hidden="true">← 左右滑动表格查看全部 6 列 →</div><div class="table-wrap"><table><thead><tr><th>套件分区</th><th>题数</th><th>公理配置</th><th>Class B 见证绑定</th><th>冷启动 <code>--trust=0</code> 耗时</th><th>通过率</th></tr></thead><tbody><tr><td><strong>公开题库 — Class A 证明</strong></td><td><code>12</code></td><td><code>11</code> 构造性 · <code>1</code> 经典</td><td>—</td><td><code>889–1,092 ms</code></td><td><strong><code>12 / 12</code></strong> (<code>100%</code>)</td></tr><tr><td><strong>公开题库 — Class B 组合界</strong></td><td><code>4</code></td><td><code>4</code> 构造性 (<code>{propext, Quot.sound}</code>)</td><td>Rust <code>i128</code> + Lean 内核</td><td><code>920–1,039 ms</code></td><td><strong><code>4 / 4</code></strong> (<code>100%</code>)</td></tr><tr><td><strong>私有留出 — Class A 证明</strong></td><td><code>6</code></td><td><code>6</code> 构造性 (<code>{propext, Quot.sound}</code>)</td><td>—</td><td><code>839–1,030 ms</code></td><td><strong><code>6 / 6</code></strong> (<code>100%</code>)</td></tr><tr><td><strong>私有留出 — Class B 组合界</strong></td><td><code>2</code></td><td><code>2</code> 构造性 (<code>{propext, Quot.sound}</code>)</td><td>Rust <code>i128</code> + Lean 内核</td><td><code>929–950 ms</code></td><td><strong><code>2 / 2</code></strong> (<code>100%</code>)</td></tr><tr><td><strong>全套汇总（<code>Lean 4.36.0</code>）</strong></td><td><strong><code>24</code></strong></td><td><strong><code>23</code> 构造性 · <code>1</code> 经典</strong></td><td><strong><code>6</code> 题双重绑定</strong></td><td><strong>最小 <code>839</code> · 中位 <code>955</code> · 最大 <code>1,092 ms</code></strong></td><td><strong><code>24 / 24</code> (<code>100%</code>)</strong></td></tr></tbody></table></div>
+<p>实盘遥测凝练出三项工程要点：</p>
+<ol>
+<li><strong>亚秒级稳定中位耗时（<code>955 ms</code>）：</strong> 包含两次完整 Lean 进程调用（<code>VerifyHarness.lean</code> + 全新 <code>--trust=0</code> 零信任重放）的 7 阶段全流程，跑完 <code>24</code> 道证明总耗时仅 <strong><code>23.15 秒</code></strong>（均值 <code>965 ms</code>），足以同步嵌入每一轮自主搜索迭代。</li>
+<li><strong>默认构造性纪律（<code>23 / 24</code>）：</strong> 默认强制 <code>AxiomProfile::Constructive</code>（仅允许 <code>{propext, Quot.sound}</code>），杜绝构造性定理意外混入 <code>Classical.choice</code>，仅对显式标注的经典命题（如皮尔士定律）开放经典公理。</li>
+<li><strong>构造性组合界的双层见证绑定（<code>6 / 6</code>）：</strong> 阶段 2 的 <code>&lt; 1 ms</code> 精确 <code>i128</code> 证伪器瞬间秒杀错误组合见证，而阶段 4 在 Lean 4 内核内同步证明 <code>CandidateProof.witness = [...]</code> 与 <code>Spec.ValidWitness CandidateProof.witness = true</code>，彻底封死“注释里写合法见证、代码里放假定义”的作弊伎俩。</li>
+</ol>
+<hr/>
+<h2 id="6-trust-0">6. 彻底诚实：威胁模型边界与 <code>--trust=0</code> 无法独自解决的问题</h2>
+<p>零虚假绿灯纪律要求我们坦诚界定形式化验证的能力终点，以及外围工程控制必须接棒之处：</p>
+<ol>
+<li><strong>规范忠实度位于内核之外：</strong> <code>lean --trust=0</code> 仅证明 <code>CandidateProof.solution</code> 在零隐藏公理下满足 <code>Spec.TargetStatement</code>。若人类或上游流程把 <code>Spec.lean</code> 本身形式化写错（例如漏写 <code>0</code> 或空列表边界条件），内核仍会忠实认证这份错误规范的合法证明。独立规范审计、私有留出规范集与阶段 2 交叉校验不可或缺。</li>
+<li><strong>可信计算基（TCB）边界：</strong> 单内核 <code>--trust=0</code> 依然需要信任锁定的 <code>Lean 4.36.0</code> 内核二进制及 Rust 验证器本身。锁定 SHA-256 摘要可防范静默篡改，而我们的可选多内核偏执复核路线则通过向独立类型检查器导出证明项，进一步分散单一内核实现缺陷风险。</li>
+<li><strong>宿主机操作系统隔离边界：</strong> <code>env_clear()</code>、<code>/usr/bin/prlimit</code>、<code>O_NOFOLLOW</code> 与进程组 <code>killpg</code> 在用户态加固了资源上限并阻断展开期逃逸，但若需执行任意不可信原生二进制程序，仍不可替代容器或微虚拟机（microVM）隔离。</li>
+</ol>
+<p>形式化验证绝非魔法——它是一套严谨的多阶段工程筛网。当它与裸金属硅片门控（<a href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/">档案 #01</a> 与 <a href="https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/">档案 #02</a>）协同运转，自主智能体便拥有了一条既无法篡改、也无法蒙混过关的数学底线。</p>
+<hr/>
+<p><em>由 <strong>NoHuman Lab</strong> 构建 — 独立 AI 系统、GPU 算子与形式化验证实验室。延伸阅读 <a href="https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/">档案 #02（1.01 PF/s Hopper SM90 NVFP4 MoE）</a>、<a href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/">档案 #01（$0.14 H100 → H200 陷阱）</a> 或浏览 <a href="https://nohumanlab.com/zh/posts/">全部研究档案</a>。我们不预测未来，我们执笔未来。</em></p>
+      <section id="how-to-cite" class="cite-block" aria-labelledby="how-to-cite-heading">
+        <div class="cite-block-head">
+          <div class="cite-head-meta">
+            <span class="cite-kicker">BIBTEX · NHL-TR-2026-03</span>
+            <h2 id="how-to-cite-heading">如何引用本技术报告（BibTeX）</h2>
+          </div>
+          <button class="pill-btn cite-copy-btn" type="button" data-copy aria-label="复制 BibTeX 引用条目">复制 BibTeX</button>
+        </div>
+        <p class="cite-note">可直接复制下方 @techreport 条目用于 LaTeX、BibLaTeX 或文献管理软件（页面头部已嵌入完整 Google Scholar 引用元数据）。</p>
+        <div class="code-block cite-code-block"><pre><code class="language-bibtex">@techreport{nohumanlab2026lean4_trust_zero_zh,
+  author      = {{NoHuman Lab}},
+  title       = {{封堵 Lean 4 证明作弊：深入 7 阶段 Fail-Closed Pure-Rust --trust=0 验证器}},
+  institution = {{NoHuman Lab}},
+  address     = {Bangkok, Thailand},
+  type        = {Research Dossier},
+  number      = {NHL-TR-2026-03},
+  year        = {2026},
+  month       = dec,
+  language    = {zh},
+  url         = {https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/}
+}</code></pre></div>
+      </section>
+      <div class="chronicle-actions">
+        <a class="btn-primary" href="/zh/posts/">浏览全部研究档案 →</a>
+        <a class="btn-secondary" href="/zh/chronicle/">阅读实验室起源纪要（4 分钟） →</a>
+        <a class="btn-secondary" href="/zh/">返回交互式首页 →</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-compact">
+        <div class="footer-brand">
+          <span class="brand-mark" aria-hidden="true"><svg class="brand-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="24" height="24" focusable="false" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M 10.50 100.00 A 89.50 89.50 0 1 1 189.50 100.00 A 89.50 89.50 0 1 1 10.50 100.00 Z M 22.50 100.00 A 77.50 77.50 0 1 0 177.50 100.00 A 77.50 77.50 0 1 0 22.50 100.00 Z M 87.70 41.80 A 12.30 12.30 0 1 1 112.30 41.80 A 12.30 12.30 0 1 1 87.70 41.80 Z M 95.00 41.80 A 5.00 5.00 0 1 0 105.00 41.80 A 5.00 5.00 0 1 0 95.00 41.80 Z M 71.30 70.50 A 8.20 8.20 0 1 1 87.70 70.50 A 8.20 8.20 0 1 1 71.30 70.50 Z M 76.20 70.50 A 3.30 3.30 0 1 0 82.80 70.50 A 3.30 3.30 0 1 0 76.20 70.50 Z M 112.30 70.50 A 8.20 8.20 0 1 1 128.70 70.50 A 8.20 8.20 0 1 1 112.30 70.50 Z M 117.20 70.50 A 3.30 3.30 0 1 0 123.80 70.50 A 3.30 3.30 0 1 0 117.20 70.50 Z M 45.63 57.98 A 7.70 7.70 0 1 1 61.03 57.98 A 7.70 7.70 0 1 1 45.63 57.98 Z M 50.23 57.98 A 3.10 3.10 0 1 0 56.43 57.98 A 3.10 3.10 0 1 0 50.23 57.98 Z M 138.97 57.98 A 7.70 7.70 0 1 1 154.37 57.98 A 7.70 7.70 0 1 1 138.97 57.98 Z M 143.57 57.98 A 3.10 3.10 0 1 0 149.77 57.98 A 3.10 3.10 0 1 0 143.57 57.98 Z M 91.20 108.50 A 8.80 8.80 0 1 1 108.80 108.50 A 8.80 8.80 0 1 1 91.20 108.50 Z M 96.40 108.50 A 3.60 3.60 0 1 0 103.60 108.50 A 3.60 3.60 0 1 0 96.40 108.50 Z M 55.30 150.64 A 7.90 7.90 0 1 1 71.10 150.64 A 7.90 7.90 0 1 1 55.30 150.64 Z M 60.00 150.64 A 3.20 3.20 0 1 0 66.40 150.64 A 3.20 3.20 0 1 0 60.00 150.64 Z M 128.90 150.64 A 7.90 7.90 0 1 1 144.70 150.64 A 7.90 7.90 0 1 1 128.90 150.64 Z M 133.60 150.64 A 3.20 3.20 0 1 0 140.00 150.64 A 3.20 3.20 0 1 0 133.60 150.64 Z M 96.50 56.08 A 14.70 14.70 0 0 0 103.50 56.08 L 103.50 63.70 A 3.00 3.00 0 0 0 106.50 66.70 L 110.71 66.70 A 10.50 10.50 0 0 0 110.71 74.30 L 89.29 74.30 A 10.50 10.50 0 0 0 89.29 66.70 L 93.50 66.70 A 3.00 3.00 0 0 0 96.50 63.70 Z M 69.02 69.81 L 59.95 65.47 A 10.00 10.00 0 0 0 63.32 58.44 L 72.39 62.77 A 10.50 10.50 0 0 0 69.02 69.81 Z M 127.61 62.77 L 136.68 58.44 A 10.00 10.00 0 0 0 140.05 65.47 L 130.98 69.81 A 10.50 10.50 0 0 0 127.61 62.77 Z M 87.56 77.23 L 98.45 97.41 A 11.20 11.20 0 0 0 91.58 101.11 L 80.70 80.93 A 10.50 10.50 0 0 0 87.56 77.23 Z M 119.30 80.93 L 108.42 101.11 A 11.20 11.20 0 0 0 101.55 97.41 L 112.44 77.23 A 10.50 10.50 0 0 0 119.30 80.93 Z M 96.03 118.97 L 72.34 146.11 A 10.20 10.20 0 0 0 66.46 140.98 L 90.16 113.84 A 11.20 11.20 0 0 0 96.03 118.97 Z M 109.84 113.84 L 133.54 140.98 A 10.20 10.20 0 0 0 127.66 146.11 L 103.97 118.97 A 11.20 11.20 0 0 0 109.84 113.84 Z"/></svg></span>
+          <strong>NoHuman Lab</strong>
+          <span>· Bangkok, TH · 1 Human · 6 Agents · 1 Reality Engine · Rust + WASM · SHA-256 Sealed</span>
+        </div>
+        <div class="footer-links">
+          <a href="/zh/chronicle/">起源纪要</a>
+          <a href="/posts/">Research (EN)</a>
+          <a href="/th/posts/">คลังวิจัย (TH)</a>
+          <a href="/zh/posts/">研究档案 (中文)</a>
+          <a href="/zh/security/">安全标准</a>
+          <a href="/.well-known/security.txt">security.txt</a>
+          <a href="https://apex.nohumanlab.com" target="_blank" rel="noopener noreferrer">APEX ↗</a>
+          <a href="https://www.linkedin.com/company/nohumanlab" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="/feed.xml">RSS</a>
+          <a href="mailto:hello@nohumanlab.com">hello@nohumanlab.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

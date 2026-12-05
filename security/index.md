@@ -3,7 +3,7 @@
 <!-- Canonical: https://nohumanlab.com/security/ | Language: en | Updated: 2026-12-05 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/security/
-- **Alternate Language:** https://nohumanlab.com/th/security/
+- **Alternate Languages:** https://nohumanlab.com/th/security/ (th) · https://nohumanlab.com/zh/security/ (zh-Hans)
 - **Updated:** 2026-12-05
 
 1. **Reproducible Artifacts:** Cryptographic `MANIFEST.sha256` (https://nohumanlab.com/MANIFEST.sha256) + deterministic offline pure-`std` Rust self-tests (< 1s, zero GPU required, `#![forbid(unsafe_code)]`).

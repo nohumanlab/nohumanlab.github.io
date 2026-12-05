@@ -27,6 +27,7 @@ pub fn build_chronicle_en_main() -> String {
         <span>Published: <time datetime="2026-11-25">2026-11-25</time></span>
         <span>Zero Unverified Claims</span>
         <a class="toc-switch-link" href="/th/chronicle/">อ่านฉบับภาษาไทย (TH) →</a>
+        <a class="toc-switch-link" href="/zh/chronicle/">阅读简体中文版 (中文) →</a>
       </div>
     </aside>
 

@@ -4,12 +4,12 @@
 use crate::geo_seo::{build_json_ld_graph, build_scholar_meta_tags};
 use crate::markdown::html_escape;
 use crate::posts_catalog::{
-    build_post_cite_html, PostEntry, POSTS_INDEX_EN_PATH, POSTS_INDEX_TH_PATH,
+    build_post_cite_html, PostEntry, POSTS_INDEX_EN_PATH, POSTS_INDEX_TH_PATH, POSTS_INDEX_ZH_PATH,
 };
 use crate::ssot::{
-    nav_labels, render_brand_mark, SiteRoute, APEX_URL, BRAND_APPLE_TOUCH, BRAND_FAVICON_64,
-    CANONICAL_ORIGIN, CONTACT_EMAIL, CSP_SUMMARY_DISPLAY, FOOTER_TAGLINE, GITHUB_ORG_URL,
-    LINKEDIN_COMPANY_URL, SECURITY_EMAIL, SITE_NAME,
+    nav_labels, render_brand_mark, SiteLang, SiteRoute, APEX_URL, BRAND_APPLE_TOUCH,
+    BRAND_FAVICON_64, CANONICAL_ORIGIN, CONTACT_EMAIL, CSP_SUMMARY_DISPLAY, FOOTER_TAGLINE,
+    GITHUB_ORG_URL, LINKEDIN_COMPANY_URL, SECURITY_EMAIL, SITE_NAME,
 };
 
 pub struct PageMeta<'a> {
@@ -19,9 +19,8 @@ pub struct PageMeta<'a> {
     pub canonical_path: &'a str,
     pub en_path: &'a str,
     pub th_path: &'a str,
+    pub zh_path: &'a str,
     pub md_path: Option<&'a str>,
-    pub alt_lang_href: &'a str,
-    pub alt_lang_label: &'a str,
     pub breadcrumb_label: &'a str,
     pub include_rehoboam_js: bool,
     pub preload_serif: bool,
@@ -38,9 +37,8 @@ impl<'a> PageMeta<'a> {
             canonical_path: r.canonical_path,
             en_path: r.en_path,
             th_path: r.th_path,
+            zh_path: r.zh_path,
             md_path: Some(r.md_path),
-            alt_lang_href: r.alt_lang_href,
-            alt_lang_label: r.alt_lang_label,
             breadcrumb_label: r.breadcrumb_label,
             include_rehoboam_js: r.include_rehoboam_js,
             preload_serif: r.preload_serif,
@@ -48,15 +46,25 @@ impl<'a> PageMeta<'a> {
             published_date: r.published_date,
         }
     }
+
+    pub const fn path_for(&self, lang: SiteLang) -> &'a str {
+        match lang {
+            SiteLang::En => self.en_path,
+            SiteLang::Th => self.th_path,
+            SiteLang::Zh => self.zh_path,
+        }
+    }
 }
 
 pub fn wrap_shell(meta: &PageMeta<'_>, main_html: &str) -> String {
+    let site_lang = SiteLang::from_tag(meta.lang);
     let canonical_url = format!("{CANONICAL_ORIGIN}{}", meta.canonical_path);
     let en_url = format!("{CANONICAL_ORIGIN}{}", meta.en_path);
     let th_url = format!("{CANONICAL_ORIGIN}{}", meta.th_path);
-    let home_href = if meta.lang == "th" { "/th/" } else { "/" };
-    let chr_href = if meta.lang == "th" { "/th/chronicle/" } else { "/chronicle/" };
-    let sec_href = if meta.lang == "th" { "/th/security/" } else { "/security/" };
+    let zh_url = format!("{CANONICAL_ORIGIN}{}", meta.zh_path);
+    let home_href = site_lang.home_path();
+    let chr_href = site_lang.chronicle_path();
+    let sec_href = site_lang.security_path();
     let nav = nav_labels(meta.lang);
     let skip_label = nav.skip;
     let cap_label = nav.cap;
@@ -66,6 +74,22 @@ pub fn wrap_shell(meta: &PageMeta<'_>, main_html: &str) -> String {
     let sec_label = nav.sec;
     let brand_nav_html = render_brand_mark(28);
     let brand_footer_html = render_brand_mark(24);
+    let mut lang_switch_html = String::new();
+    for alt in site_lang.alt_langs() {
+        let alt_href = meta.path_for(alt);
+        let alt_aria = alt.switch_aria_label();
+        let alt_short = alt.short_pill_label();
+        if meta.is_error_page {
+            lang_switch_html.push_str(&format!(
+                "<a class=\"pill-btn lang-pill\" href=\"{alt_href}\" aria-label=\"{alt_aria}\">{alt_short}</a>"
+            ));
+        } else {
+            let alt_code = alt.html_lang();
+            lang_switch_html.push_str(&format!(
+                "<a class=\"pill-btn lang-pill\" href=\"{alt_href}\" hreflang=\"{alt_code}\" aria-label=\"{alt_aria}\">{alt_short}</a>"
+            ));
+        }
+    }
     let md_link = if let Some(mp) = meta.md_path {
         format!("\n  <link rel=\"alternate\" type=\"text/markdown\" href=\"{mp}\"/>")
     } else {
@@ -78,14 +102,12 @@ pub fn wrap_shell(meta: &PageMeta<'_>, main_html: &str) -> String {
             "\n  <link rel=\"canonical\" href=\"{canonical_url}\"/>\
              \n  <link rel=\"alternate\" hreflang=\"en\" href=\"{en_url}\"/>\
              \n  <link rel=\"alternate\" hreflang=\"th\" href=\"{th_url}\"/>\
+             \n  <link rel=\"alternate\" hreflang=\"zh-Hans\" href=\"{zh_url}\"/>\
              \n  <link rel=\"alternate\" hreflang=\"x-default\" href=\"{en_url}\"/>{md_link}"
         )
     };
-    let (og_locale, og_alt_locale) = if meta.lang == "th" {
-        ("th_TH", "en_US")
-    } else {
-        ("en_US", "th_TH")
-    };
+    let og_locale = site_lang.og_locale();
+    let [og_alt_1, og_alt_2] = site_lang.og_alt_locales();
     let og_meta = if meta.is_error_page {
         format!("\n  <meta property=\"og:type\" content=\"website\"/>\n  <meta property=\"og:locale\" content=\"{og_locale}\"/>")
     } else if let Some(pub_date) = meta.published_date {
@@ -95,14 +117,16 @@ pub fn wrap_shell(meta: &PageMeta<'_>, main_html: &str) -> String {
              \n  <meta property=\"article:published_time\" content=\"{d_esc}T00:00:00Z\"/>\
              \n  <meta property=\"og:url\" content=\"{canonical_url}\"/>\
              \n  <meta property=\"og:locale\" content=\"{og_locale}\"/>\
-             \n  <meta property=\"og:locale:alternate\" content=\"{og_alt_locale}\"/>"
+             \n  <meta property=\"og:locale:alternate\" content=\"{og_alt_1}\"/>\
+             \n  <meta property=\"og:locale:alternate\" content=\"{og_alt_2}\"/>"
         )
     } else {
         format!(
             "\n  <meta property=\"og:type\" content=\"website\"/>\
              \n  <meta property=\"og:url\" content=\"{canonical_url}\"/>\
              \n  <meta property=\"og:locale\" content=\"{og_locale}\"/>\
-             \n  <meta property=\"og:locale:alternate\" content=\"{og_alt_locale}\"/>"
+             \n  <meta property=\"og:locale:alternate\" content=\"{og_alt_1}\"/>\
+             \n  <meta property=\"og:locale:alternate\" content=\"{og_alt_2}\"/>"
         )
     };
     let scholar_meta = build_scholar_meta_tags(meta, &canonical_url);
@@ -112,7 +136,7 @@ pub fn wrap_shell(meta: &PageMeta<'_>, main_html: &str) -> String {
     } else {
         ""
     };
-    let thai_preload = if meta.lang == "th" {
+    let thai_preload = if site_lang == SiteLang::Th {
         "\n  <link rel=\"preload\" href=\"/assets/fonts/noto-sans-thai-looped.woff2\" as=\"font\" type=\"font/woff2\" crossorigin/>"
     } else {
         ""
@@ -179,7 +203,7 @@ pub fn wrap_shell(meta: &PageMeta<'_>, main_html: &str) -> String {
         <a href="{sec_href}">{sec_label}</a>
       </nav>
       <div class="nav-controls">
-        <a class="pill-btn" href="{alt_href}">{alt_lbl}</a>
+        <div class="lang-switch" role="group" aria-label="Language">{lang_switch_html}</div>
         <button id="theme-toggle" class="pill-btn" type="button" aria-pressed="false" aria-label="Switch light or dark theme">◐ Theme</button>
         <a class="pill-btn" href="{GITHUB_ORG_URL}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
@@ -200,6 +224,7 @@ pub fn wrap_shell(meta: &PageMeta<'_>, main_html: &str) -> String {
           <a href="{chr_href}">{chr_label}</a>
           <a href="{POSTS_INDEX_EN_PATH}">Research (EN)</a>
           <a href="{POSTS_INDEX_TH_PATH}">คลังวิจัย (TH)</a>
+          <a href="{POSTS_INDEX_ZH_PATH}">研究档案 (中文)</a>
           <a href="{sec_href}">{sec_label}</a>
           <a href="/.well-known/security.txt">security.txt</a>
           <a href="{APEX_URL}" target="_blank" rel="noopener noreferrer">APEX ↗</a>{linkedin_footer_link}
@@ -214,8 +239,6 @@ pub fn wrap_shell(meta: &PageMeta<'_>, main_html: &str) -> String {
 </html>
 "##,
         lang = meta.lang,
-        alt_href = meta.alt_lang_href,
-        alt_lbl = meta.alt_lang_label,
     )
 }
 
@@ -225,52 +248,64 @@ pub fn build_reader_shell(
     toc: &[(String, String)],
     lang: &str,
 ) -> String {
-    let is_en = lang == "en";
-    let toc_title = if is_en { "DOSSIER INDEX" } else { "สารบัญแฟ้มรายงาน" };
+    let site_lang = SiteLang::from_tag(lang);
+    let toc_title = match site_lang {
+        SiteLang::En => "DOSSIER INDEX",
+        SiteLang::Th => "สารบัญแฟ้มรายงาน",
+        SiteLang::Zh => "档案目录",
+    };
     let mut toc_items = String::new();
     for (sid, lbl) in toc {
         toc_items.push_str(&format!("<li><a href=\"#{sid}\">{}</a></li>\n", html_escape(lbl)));
     }
-    let cite_toc_lbl = if is_en { "Cite (BibTeX)" } else { "อ้างอิง (BibTeX)" };
+    let cite_toc_lbl = match site_lang {
+        SiteLang::En => "Cite (BibTeX)",
+        SiteLang::Th => "อ้างอิง (BibTeX)",
+        SiteLang::Zh => "引用 (BibTeX)",
+    };
     toc_items.push_str(&format!("<li><a href=\"#how-to-cite\">{cite_toc_lbl}</a></li>\n"));
     let report_esc = html_escape(post.report_number);
     let cite_html = build_post_cite_html(post, lang);
-    let switch_href = if is_en {
-        post.route_th.canonical_path
-    } else {
-        post.route_en.canonical_path
-    };
-    let switch_lbl = if is_en {
-        "อ่านฉบับภาษาไทย (TH) →"
-    } else {
-        "Read in English (EN) →"
-    };
-    let banner_left = if is_en {
-        post.banner_title_en
-    } else {
-        post.banner_title_th
+    let mut switch_links = String::new();
+    for alt in site_lang.alt_langs() {
+        let href = post.route_for(alt).canonical_path;
+        let lbl = alt.reader_switch_label();
+        switch_links.push_str(&format!(
+            "\n        <a class=\"toc-switch-link\" href=\"{href}\">{lbl}</a>"
+        ));
+    }
+    let banner_left = match site_lang {
+        SiteLang::En => post.banner_title_en,
+        SiteLang::Th => post.banner_title_th,
+        SiteLang::Zh => post.banner_title_zh,
     };
     let banner_right = html_escape(post.banner_right);
     let mut extra_meta = String::new();
     for line in post.toc_meta_lines {
         extra_meta.push_str(&format!("\n        <span>{}</span>", html_escape(line)));
     }
-    let next_nav = if is_en {
-        format!(
+    let next_nav = match site_lang {
+        SiteLang::En => format!(
             r##"      <div class="chronicle-actions">
         <a class="btn-primary" href="{POSTS_INDEX_EN_PATH}">All Research Dossiers →</a>
         <a class="btn-secondary" href="/chronicle/">Read Origin Chronicle (4 min) →</a>
         <a class="btn-secondary" href="/">Return to Interactive Home →</a>
       </div>"##
-        )
-    } else {
-        format!(
+        ),
+        SiteLang::Th => format!(
             r##"      <div class="chronicle-actions">
         <a class="btn-primary" href="{POSTS_INDEX_TH_PATH}">ดูคลังแฟ้มวิจัยทั้งหมด →</a>
         <a class="btn-secondary" href="/th/chronicle/">อ่านบันทึกจุดกำเนิดแล็บต่อ (4 นาที) →</a>
         <a class="btn-secondary" href="/th/">กลับหน้าหลักแบบโต้ตอบ →</a>
       </div>"##
-        )
+        ),
+        SiteLang::Zh => format!(
+            r##"      <div class="chronicle-actions">
+        <a class="btn-primary" href="{POSTS_INDEX_ZH_PATH}">浏览全部研究档案 →</a>
+        <a class="btn-secondary" href="/zh/chronicle/">阅读实验室起源纪要（4 分钟） →</a>
+        <a class="btn-secondary" href="/zh/">返回交互式首页 →</a>
+      </div>"##
+        ),
     };
     format!(
         r##"  <div class="dossier-classification-bar">
@@ -285,8 +320,7 @@ pub fn build_reader_shell(
       </ul>
       <div class="toc-meta">
         <span>REPORT: {report_esc}</span>
-        <span>DATE: <time datetime="{pub_date}">{pub_date}</time></span>{extra_meta}
-        <a class="toc-switch-link" href="{switch_href}">{switch_lbl}</a>
+        <span>DATE: <time datetime="{pub_date}">{pub_date}</time></span>{extra_meta}{switch_links}
       </div>
     </aside>
     <article class="prose">
@@ -300,8 +334,8 @@ pub fn build_reader_shell(
 }
 
 pub fn build_security_main(lang: &str) -> String {
-    if lang == "th" {
-        return format!(
+    match SiteLang::from_tag(lang) {
+        SiteLang::Th => format!(
             r##"  <main id="main-content" class="container security-main">
     <div data-reveal>
       <div class="eyebrow">+ ASSURANCE &amp; GOVERNANCE</div>
@@ -325,11 +359,34 @@ pub fn build_security_main(lang: &str) -> String {
       <a class="btn-secondary" href="/th/">กลับหน้าหลักแบบโต้ตอบ →</a>
     </div>
   </main>"##
-        );
-    }
-
-    format!(
-        r##"  <main id="main-content" class="container security-main">
+        ),
+        SiteLang::Zh => format!(
+            r##"  <main id="main-content" class="container security-main">
+    <div data-reveal>
+      <div class="eyebrow">+ ASSURANCE &amp; GOVERNANCE</div>
+      <h1 class="security-title">安全规范、可复现性与形式化验证标准</h1>
+    </div>
+    <div class="table-wrap reveal-d1" data-reveal>
+      <table>
+        <thead>
+          <tr><th>控制平面（Control Plane）</th><th>强制执行标准</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1. 可复现构建产物</strong></td><td>使用密码学 <a href="/MANIFEST.sha256"><code>MANIFEST.sha256</code></a> 封存全部静态产物，配合离线确定性 Pure-Std Rust 自检套件（&lt; 1 秒，无需 GPU，强制 <code>#![forbid(unsafe_code)]</code>）。</td></tr>
+          <tr><td><strong>2. 硬件离线签名发布</strong></td><td>自动执行零机密泄漏扫描与 BiDi Trojan-Source 源码防御检测（CVE-2021-42574），并结合离线 Ed25519 硬件签名审批。</td></tr>
+          <tr><td><strong>3. Strict Zero-Inline CSP</strong></td><td>强制执行 <code>{CSP_SUMMARY_DISPLAY}</code>，零 <code>'unsafe-inline'</code>、零 Cookie、零统计埋点、零第三方 CDN。</td></tr>
+          <tr><td><strong>4. RFC 9116 漏洞披露</strong></td><td>安全漏洞请直接联系 <a href="mailto:{SECURITY_EMAIL}">{SECURITY_EMAIL}</a>（<a href="/.well-known/security.txt">security.txt</a>）。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="chronicle-actions reveal-d2" data-reveal>
+      <a class="btn-primary" href="/MANIFEST.sha256">检查 MANIFEST.sha256 校验清单 →</a>
+      <a class="btn-secondary" href="/zh/">返回交互式首页 →</a>
+    </div>
+  </main>"##
+        ),
+        SiteLang::En => format!(
+            r##"  <main id="main-content" class="container security-main">
     <div data-reveal>
       <div class="eyebrow">+ ASSURANCE &amp; GOVERNANCE</div>
       <h1 class="security-title">Security, Reproducibility &amp; Verification Standards</h1>
@@ -352,7 +409,8 @@ pub fn build_security_main(lang: &str) -> String {
       <a class="btn-secondary" href="/">Return to Interactive Home →</a>
     </div>
   </main>"##
-    )
+        ),
+    }
 }
 
 pub fn build_404_main() -> &'static str {
@@ -360,14 +418,15 @@ pub fn build_404_main() -> &'static str {
     <div>
       <div class="eyebrow">+ BOUNDARY GUARD // HTTP 404</div>
       <h1 class="security-title">Route Outside Verified Bounds</h1>
-      <p class="chronicle-lead">The requested URL does not match any SHA-256 verified artifact on NoHuman Lab. · ไม่พบหน้าเว็บหรือเอกสารที่ตรงกับรายการตรวจสอบ SHA-256 ของแล็บ</p>
+      <p class="chronicle-lead">The requested URL does not match any SHA-256 verified artifact on NoHuman Lab. · ไม่พบหน้าเว็บหรือเอกสารที่ตรงกับรายการตรวจสอบ SHA-256 ของแล็บ · 请求的路径未匹配 NoHuman Lab 任何经 SHA-256 校验的页面或文档。</p>
     </div>
     <pre class="hz-unwritten-log">&gt; status: 404_route_not_found
 &gt; policy: fail_closed_navigation
-&gt; recovery: return_to_verified_root ("/" || "/th/")</pre>
+&gt; recovery: return_to_verified_root ("/" || "/th/" || "/zh/")</pre>
     <div class="chronicle-actions">
       <a class="btn-primary" href="/">Return Home (EN) →</a>
       <a class="btn-secondary" href="/th/">กลับหน้าหลัก (TH) →</a>
+      <a class="btn-secondary" href="/zh/">返回中文首页 (中文) →</a>
     </div>
   </main>"##
 }

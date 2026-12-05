@@ -138,10 +138,58 @@ pub const VPRISM_TOPOLOGY_LEGEND_EN: &str = concat!(
     "      </figure>"
 );
 
+pub const VPRISM_TOPOLOGY_LEGEND_ZH: &str = concat!(
+    "      <figure class=\"diagram vprism-topology-card\" aria-label=\"8 节点主权 V-Prism 标识与 1 · 6 · 1 实验室拓扑映射图\">\n",
+    "        <div class=\"vprism-topology-head\">主权 V-PRISM 标识 // 结构同构映射（1 · 6 · 1）</div>\n",
+    "        <div class=\"vprism-topology-body\">\n",
+    "          <div class=\"vprism-mark-stage\">\n",
+    "            <svg class=\"vprism-legend-svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\" width=\"144\" height=\"144\" role=\"img\" aria-label=\"NoHuman Lab 8 节点主权 V-Prism 标识\">\n",
+    "              <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"",
+    vprism_master_path_d!(),
+    "\"/>\n",
+    "            </svg>\n",
+    "          </div>\n",
+    "          <div class=\"vprism-legend-list\">\n",
+    "            <div class=\"vprism-legend-item\">\n",
+    "              <span class=\"vprism-slot-tag\">1 · 顶冠节点（r = ", vprism_crown_r!(), "）</span>\n",
+    "              <p><strong>1 位人类首席架构师：</strong>制定研究方向，并持有高风险门控的离线 Ed25519 硬件签名密钥。</p>\n",
+    "            </div>\n",
+    "            <div class=\"vprism-legend-item\">\n",
+    "              <span class=\"vprism-slot-tag\">6 · 对称双侧节点（2 × r = ", vprism_core_r!(), " · 4 × r = ", vprism_limb_r_range!(), "）</span>\n",
+    "              <p><strong>6 个主权智能体：</strong>2 个核心皮层协同 4 个硬件隔离专项卡匣，分别负责 GPU 算子工程、对抗质检、深度研究与宿主机运维。</p>\n",
+    "            </div>\n",
+    "            <div class=\"vprism-legend-item\">\n",
+    "              <span class=\"vprism-slot-tag\">1 · 棱镜拱心石（r = ", vprism_keystone_r!(), "）</span>\n",
+    "              <p><strong>1 座分权现实验证引擎（<code>Rehoboam</code> — Split-Trust Reality Engine）：</strong>独立于智能体权限之外的非智能体确定性系统，仅依据裸金属硅片实测与 <code>Lean 4 (--trust=0)</code> 证明裁决结果。</p>\n",
+    "            </div>\n",
+    "          </div>\n",
+    "        </div>\n",
+    "        <div class=\"vprism-geometry-band\">\n",
+    "          <div class=\"vprism-geometry-head\">几何设计哲学 // 三项结构不变量</div>\n",
+    "          <div class=\"vprism-geometry-grid\">\n",
+    "            <div class=\"vprism-geometry-cell\">\n",
+    "              <span class=\"vprism-slot-tag\">I · 闭合受界环（", vprism_optical_margin!(), " PX 光学余量）</span>\n",
+    "              <p><strong>不可自改的宪章边界：</strong>不同于开放舒展的维特鲁威构图，全部 5 个外缘顶冠与肢端节点均被约束于半径 <code>R = ", vprism_orbit_r!(), "</code> 的轨道内，距壁厚 <code>", vprism_ring_wall!(), "</code> 单位的闭合外环恒定保持 <code>", vprism_optical_margin!(), "</code> 单位余量，象征递归自我改进始终运行于不可篡改的宪章边界之内。</p>\n",
+    "            </div>\n",
+    "            <div class=\"vprism-geometry-cell\">\n",
+    "              <span class=\"vprism-slot-tag\">II · V 形棱镜汇聚（分权筛网）</span>\n",
+    "              <p><strong>分权折射校验：</strong>来自两侧核心皮层的梁柱呈 V 形向下汇聚并穿过中心 <code>Rehoboam</code> 拱心石（<code>r = ", vprism_keystone_r!(), "</code>）才抵达底座——任何智能体提案若未通过裸金属硅片实测与 <code>Lean 4 (--trust=0)</code> 形式化验证，绝不能进入生产环境。</p>\n",
+    "            </div>\n",
+    "            <div class=\"vprism-geometry-cell\">\n",
+    "              <span class=\"vprism-slot-tag\">III · 纯复合路径工艺（0 遮罩 · NYQUIST 16PX）</span>\n",
+    "              <p><strong>零幻觉工程纪律：</strong>全图由单一确定性 Even-Odd 复合 <code>&lt;path&gt;</code> 构成，配内凹 T 形颈部圆角（<code>r = ", vprism_fillet_r!(), "</code>）与节点隔离环（零 <code>&lt;mask&gt;</code>、零描边），并配套专调 Nyquist <code>16×16</code> 图标路径，确保从浏览器标签页到激光精雕皆保持锐利边界。</p>\n",
+    "            </div>\n",
+    "          </div>\n",
+    "        </div>\n",
+    "        <figcaption>纯复合路径 SVG（0 MASK · 0 STROKE · ", vprism_optical_margin!(), " PX 光学余量）— 标识内全部 8 个几何节点与 1 · 6 · 1 实验室拓扑一一对应。</figcaption>\n",
+    "      </figure>"
+);
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TopologyLang {
     En,
     Th,
+    Zh,
 }
 
 pub const fn build_vprism_favicon_svg() -> &'static str {
@@ -161,6 +209,7 @@ pub const fn build_vprism_topology_legend(lang: TopologyLang) -> &'static str {
     match lang {
         TopologyLang::En => VPRISM_TOPOLOGY_LEGEND_EN,
         TopologyLang::Th => VPRISM_TOPOLOGY_LEGEND_TH,
+        TopologyLang::Zh => VPRISM_TOPOLOGY_LEGEND_ZH,
     }
 }
 
@@ -194,24 +243,35 @@ mod tests {
     }
 
     #[test]
-    fn vprism_topology_legend_enforces_strict_bilingual_isolation() {
+    fn vprism_topology_legend_enforces_strict_trilingual_isolation() {
         let en = build_vprism_topology_legend(TopologyLang::En);
         let th = build_vprism_topology_legend(TopologyLang::Th);
+        let zh = build_vprism_topology_legend(TopologyLang::Zh);
         let en_margin_hdr = format!("I · BOUNDED RING ({VPRISM_OPTICAL_MARGIN} PX MARGIN)");
         let th_margin_hdr = format!("I · วงแหวนปิดคุมขอบเขต (ระยะห่าง {VPRISM_OPTICAL_MARGIN} PX)");
+        let zh_margin_hdr = format!("I · 闭合受界环（{VPRISM_OPTICAL_MARGIN} PX 光学余量）");
         assert!(en.contains("SOVEREIGN V-PRISM MARK"));
         assert!(en.contains("GEOMETRIC RATIONALE // THREE STRUCTURAL INVARIANTS"));
         assert!(en.contains(&en_margin_hdr));
         assert!(en.contains("II · V-PRISM CONVERGENCE (KEYSTONE SIEVE)"));
         assert!(en.contains("III · PURE-PATH CRAFT (0 MASK · NYQUIST 16PX)"));
         assert!(!en.chars().any(|c| ('\u{0E00}'..='\u{0E7F}').contains(&c)));
+        assert!(!en.chars().any(|c| ('\u{4E00}'..='\u{9FFF}').contains(&c)));
         assert!(th.contains("ตราสัญลักษณ์ V-PRISM"));
         assert!(th.contains("ปรัชญาเรขาคณิต // กฎการออกแบบ 3 แกนหลัก"));
         assert!(th.contains(&th_margin_hdr));
         assert!(th.contains("II · คานรวมแสงรูปตัว V ผ่านแกนกลาง (SPLIT-TRUST)"));
         assert!(th.contains("III · เส้น Compound Path เดียวจบ (ไร้ MASK/STROKE)"));
         assert!(!th.contains("SOVEREIGN V-PRISM MARK"));
-        for html in [en, th] {
+        assert!(!th.chars().any(|c| ('\u{4E00}'..='\u{9FFF}').contains(&c)));
+        assert!(zh.contains("主权 V-PRISM 标识"));
+        assert!(zh.contains("几何设计哲学 // 三项结构不变量"));
+        assert!(zh.contains(&zh_margin_hdr));
+        assert!(zh.contains("II · V 形棱镜汇聚（分权筛网）"));
+        assert!(zh.contains("III · 纯复合路径工艺（0 遮罩 · NYQUIST 16PX）"));
+        assert!(!zh.contains("SOVEREIGN V-PRISM MARK"));
+        assert!(!zh.chars().any(|c| ('\u{0E00}'..='\u{0E7F}').contains(&c)));
+        for html in [en, th, zh] {
             assert!(html.contains(VPRISM_MASTER_PATH_D));
             assert!(html.contains("class=\"vprism-geometry-grid\""));
             assert!(!html.contains("<mask"));

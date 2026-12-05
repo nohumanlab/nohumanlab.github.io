@@ -6,3 +6,5 @@ http://www.nohumanlab.com/* https://nohumanlab.com/:splat 301
 /nhm-mirror/* https://mirror.nohumanlab.com/:splat 301
 /th/mirror https://mirror.nohumanlab.com/ 301
 /th/nhm-mirror https://mirror.nohumanlab.com/ 301
+/zh/mirror https://mirror.nohumanlab.com/ 301
+/zh/nhm-mirror https://mirror.nohumanlab.com/ 301

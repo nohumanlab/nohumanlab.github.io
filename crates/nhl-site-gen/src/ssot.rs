@@ -4,15 +4,134 @@
 
 use crate::markdown::html_escape;
 use crate::posts_catalog::{
-    POST_01, POST_02, POST_03, ROUTE_POSTS_EN, ROUTE_POSTS_TH,
+    POST_01, POST_02, POST_03, ROUTE_POSTS_EN, ROUTE_POSTS_TH, ROUTE_POSTS_ZH,
 };
 
 pub use crate::posts_catalog::{
-    POSTS_INDEX_EN_PATH, POSTS_INDEX_TH_PATH, POST_01_EN_PATH as POST_EN_PATH,
+    POSTS_INDEX_EN_PATH, POSTS_INDEX_TH_PATH, POSTS_INDEX_ZH_PATH, POST_01_EN_PATH as POST_EN_PATH,
     POST_01_PUBLISHED_DATE as POST_PUBLISHED_DATE, POST_01_TH_PATH as POST_TH_PATH,
-    POST_02_EN_PATH, POST_02_PUBLISHED_DATE, POST_02_TH_PATH, POST_03_EN_PATH,
-    POST_03_PUBLISHED_DATE, POST_03_TH_PATH,
+    POST_01_ZH_PATH, POST_02_EN_PATH, POST_02_PUBLISHED_DATE, POST_02_TH_PATH, POST_02_ZH_PATH,
+    POST_03_EN_PATH, POST_03_PUBLISHED_DATE, POST_03_TH_PATH, POST_03_ZH_PATH,
 };
+
+/// Single Source of Truth for all supported site languages (`EN` / `TH` / `ZH-Hans`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SiteLang {
+    En,
+    Th,
+    Zh,
+}
+
+impl SiteLang {
+    pub const ALL: [Self; 3] = [Self::En, Self::Th, Self::Zh];
+
+    pub const fn from_tag(tag: &str) -> Self {
+        let b = tag.as_bytes();
+        if b.len() == 2 && b[0] == b't' && b[1] == b'h' {
+            Self::Th
+        } else if b.len() >= 2 && b[0] == b'z' && b[1] == b'h' {
+            Self::Zh
+        } else {
+            Self::En
+        }
+    }
+
+    pub const fn html_lang(self) -> &'static str {
+        match self {
+            Self::En => "en",
+            Self::Th => "th",
+            Self::Zh => "zh-Hans",
+        }
+    }
+
+    pub const fn scholar_lang(self) -> &'static str {
+        match self {
+            Self::En => "en",
+            Self::Th => "th",
+            Self::Zh => "zh",
+        }
+    }
+
+    pub const fn og_locale(self) -> &'static str {
+        match self {
+            Self::En => "en_US",
+            Self::Th => "th_TH",
+            Self::Zh => "zh_CN",
+        }
+    }
+
+    pub const fn og_alt_locales(self) -> [&'static str; 2] {
+        match self {
+            Self::En => ["th_TH", "zh_CN"],
+            Self::Th => ["en_US", "zh_CN"],
+            Self::Zh => ["en_US", "th_TH"],
+        }
+    }
+
+    pub const fn alt_langs(self) -> [Self; 2] {
+        match self {
+            Self::En => [Self::Th, Self::Zh],
+            Self::Th => [Self::En, Self::Zh],
+            Self::Zh => [Self::En, Self::Th],
+        }
+    }
+
+    pub const fn short_pill_label(self) -> &'static str {
+        match self {
+            Self::En => "EN",
+            Self::Th => "TH",
+            Self::Zh => "中文",
+        }
+    }
+
+    pub const fn switch_aria_label(self) -> &'static str {
+        match self {
+            Self::En => "Switch to English",
+            Self::Th => "สลับเป็นภาษาไทย",
+            Self::Zh => "切换到简体中文",
+        }
+    }
+
+    pub const fn reader_switch_label(self) -> &'static str {
+        match self {
+            Self::En => "Read in English (EN) →",
+            Self::Th => "อ่านฉบับภาษาไทย (TH) →",
+            Self::Zh => "阅读简体中文版 (中文) →",
+        }
+    }
+
+    pub const fn home_path(self) -> &'static str {
+        match self {
+            Self::En => "/",
+            Self::Th => "/th/",
+            Self::Zh => "/zh/",
+        }
+    }
+
+    pub const fn posts_path(self) -> &'static str {
+        match self {
+            Self::En => POSTS_INDEX_EN_PATH,
+            Self::Th => POSTS_INDEX_TH_PATH,
+            Self::Zh => POSTS_INDEX_ZH_PATH,
+        }
+    }
+
+    pub const fn chronicle_path(self) -> &'static str {
+        match self {
+            Self::En => "/chronicle/",
+            Self::Th => "/th/chronicle/",
+            Self::Zh => "/zh/chronicle/",
+        }
+    }
+
+    pub const fn security_path(self) -> &'static str {
+        match self {
+            Self::En => "/security/",
+            Self::Th => "/th/security/",
+            Self::Zh => "/zh/security/",
+        }
+    }
+}
 
 pub const CANONICAL_ORIGIN: &str = "https://nohumanlab.com";
 pub const WWW_ORIGIN: &str = "https://www.nohumanlab.com";
@@ -41,10 +160,13 @@ pub const LAB_CITY_EN: &str = "Bangkok";
 pub const LAB_COUNTRY_CODE: &str = "TH";
 pub const LAB_LOCATION_EN: &str = "Bangkok, Thailand";
 pub const LAB_LOCATION_TH: &str = "กรุงเทพฯ, ประเทศไทย";
+pub const LAB_LOCATION_ZH: &str = "泰国曼谷";
 pub const LAB_TOPOLOGY_SHORT_EN: &str =
     "1 Human Principal · 6 Sovereign Agents · 1 Split-Trust Reality Engine (Rehoboam)";
 pub const LAB_TOPOLOGY_SHORT_TH: &str =
     "มนุษย์ผู้ก่อตั้ง 1 คน · เอเจนต์เฉพาะทาง 6 ตน · เครื่องจักรพิสูจน์ความจริง 1 ระบบ (Rehoboam — Split-Trust Reality Engine)";
+pub const LAB_TOPOLOGY_SHORT_ZH: &str =
+    "1 位人类首席架构师 · 6 个主权智能体 · 1 座分权现实验证引擎（Rehoboam — Split-Trust Reality Engine）";
 pub const FOOTER_TAGLINE: &str =
     "· Bangkok, TH · 1 Human · 6 Agents · 1 Reality Engine · Rust + WASM · SHA-256 Sealed";
 
@@ -55,6 +177,8 @@ pub struct CollabTrack {
     pub body_en: &'static str,
     pub title_th: &'static str,
     pub body_th: &'static str,
+    pub title_zh: &'static str,
+    pub body_zh: &'static str,
 }
 
 pub const COLLAB_TRACKS: [CollabTrack; 3] = [
@@ -64,6 +188,8 @@ pub const COLLAB_TRACKS: [CollabTrack; 3] = [
         body_en: "Shared bare-metal Hopper/Blackwell kernel suites and Lean 4 (--trust=0) verification tasks published with reproducible SHA-256 receipts.",
         title_th: "โจทย์วัดผลซิลิคอนและการพิสูจน์สมการร่วมกัน",
         body_th: "พัฒนาชุดทดสอบเคอร์เนล GPU (Hopper/Blackwell) หรือด่านตรวจ Lean 4 (--trust=0) ร่วมกันพร้อมเผยแพร่หลักฐานวัดผลและรหัส SHA-256 ที่ตรวจซ้ำได้",
+        title_zh: "联合硅片与形式化验证基准",
+        body_zh: "共建裸金属 Hopper/Blackwell 算子基准套件与 Lean 4 (--trust=0) 形式化验证任务，并公开发布可复现的 SHA-256 验证回执。",
     },
     CollabTrack {
         tag: "02 // COMPUTE",
@@ -71,6 +197,8 @@ pub const COLLAB_TRACKS: [CollabTrack; 3] = [
         body_en: "Direct H100/H200/SM100 silicon allocation or dedicated CPU verification compute backing public empirical dossiers and upstream SGLang kernels.",
         title_th: "สนับสนุนฮาร์ดแวร์และชั่วโมงคำนวณวิจัย",
         body_th: "ทุนจัดสรรเครื่อง H100/H200/SM100 หรือคลัสเตอร์ CPU สำหรับงานพิสูจน์คณิตศาสตร์ เพื่อรองรับแฟ้มวิจัยเปิดสาธารณะและเคอร์เนลสาย Upstream SGLang",
+        title_zh: "算力资助与裸金属硬件支持",
+        body_zh: "直接提供 H100/H200/SM100 裸金属算力或专用 CPU 形式化验证集群，支持公开实证研究档案与上游 SGLang 算子贡献。",
     },
     CollabTrack {
         tag: "03 // RED-TEAM",
@@ -78,6 +206,8 @@ pub const COLLAB_TRACKS: [CollabTrack; 3] = [
         body_en: "Adversarial stress-testing of split-trust evaluators, Pure-Rust verification cartridges, and soundness boundaries — responsible disclosure welcome.",
         title_th: "ทดสอบเจาะด่านตรวจและประเมินสถาปัตยกรรม",
         body_th: "ร่วมทดสอบเชิงรุก (Red-Team) เพื่อค้นหาช่องโหว่ในตัวตรวจแยกอำนาจ ตลับ Pure-Rust และกรอบความปลอดภัย พร้อมเปิดรับการแจ้งช่องโหว่อย่างรับผิดชอบ",
+        title_zh: "外部红队对抗与验证器审计",
+        body_zh: "针对分权评估器、Pure-Rust 验证卡匣与可靠性边界开展对抗压力测试，欢迎通过负责任披露渠道提交安全报告。",
     },
 ];
 
@@ -85,6 +215,8 @@ pub const COLLAB_BOUNDARY_EN: &str =
     "Intentional 1 · 6 · 1 compact lab topology — no headcount hiring or bespoke agency consulting.";
 pub const COLLAB_BOUNDARY_TH: &str =
     "คงขนาดโครงสร้างแล็บ 1 · 6 · 1 ตามเจตจำนง — ไม่เปิดรับสมัครบุคลากรเพิ่มและไม่รับงานที่ปรึกษาพัฒนาซอฟต์แวร์ทั่วไป";
+pub const COLLAB_BOUNDARY_ZH: &str =
+    "坚持 1 · 6 · 1 精干实验室拓扑 — 不扩招常规人力，不承接通用定制外包咨询。";
 
 pub const SITE_LASTMOD_DATE: &str = "2026-12-05";
 pub const CHRONICLE_PUBLISHED_DATE: &str = "2026-11-25";
@@ -92,6 +224,7 @@ pub const CHRONICLE_PUBLISHED_DATE: &str = "2026-11-25";
 pub const ENTITY_ALTERNATE_NAMES: [&str; 2] = ["nohumanlab", "nohumanlab.com"];
 pub const ENTITY_DISAMBIGUATION_EN: &str = "Independent AI systems and formal verification research lab in Bangkok, Thailand (nohumanlab.com) operated by 1 Human Principal, 6 Sovereign Agents, and 1 non-agentic Split-Trust Reality Engine (Rehoboam) engineering Bounded Recursive Self-Improvement, Hopper SM90 GPU kernels, Pure-Std Rust verifiers, and Lean 4 (--trust=0) proofs.";
 pub const ENTITY_DISAMBIGUATION_TH: &str = "แล็บวิจัยอิสระด้านวิศวกรรมระบบ AI และการพิสูจน์ผลอย่างเป็นทางการในกรุงเทพฯ ประเทศไทย (nohumanlab.com) ขับเคลื่อนด้วยมนุษย์ผู้ก่อตั้ง 1 คน เอเจนต์เฉพาะทาง 6 ตน และเครื่องจักรพิสูจน์ความจริง 1 ระบบ (Rehoboam — Split-Trust Reality Engine) เพื่อพัฒนา Bounded Recursive Self-Improvement, เคอร์เนล Hopper SM90 GPU, ตัวตรวจ Pure-Std Rust และบทพิสูจน์ Lean 4 (--trust=0)";
+pub const ENTITY_DISAMBIGUATION_ZH: &str = "位于泰国曼谷的独立 AI 系统与形式化验证实验室（nohumanlab.com），采用 1 位人类首席架构师、6 个主权智能体与 1 座非智能体分权现实验证引擎（Rehoboam — Split-Trust Reality Engine）架构，专注受界递归自我改进（Bounded RSI）、Hopper SM90 GPU 算子、Pure-Std Rust 验证器与 Lean 4 (--trust=0) 形式化证明。";
 pub const ENTITY_KNOWS_ABOUT: [&str; 8] = [
     "Bounded Recursive Self-Improvement",
     "NVIDIA Hopper SM90 CUDA Kernels",
@@ -108,10 +241,9 @@ pub struct SiteRoute {
     pub canonical_path: &'static str,
     pub en_path: &'static str,
     pub th_path: &'static str,
+    pub zh_path: &'static str,
     pub md_path: &'static str,
     pub lang: &'static str,
-    pub alt_lang_href: &'static str,
-    pub alt_lang_label: &'static str,
     pub title: &'static str,
     pub description: &'static str,
     pub lastmod: &'static str,
@@ -121,14 +253,23 @@ pub struct SiteRoute {
     pub preload_serif: bool,
 }
 
+impl SiteRoute {
+    pub const fn path_for(&self, lang: SiteLang) -> &'static str {
+        match lang {
+            SiteLang::En => self.en_path,
+            SiteLang::Th => self.th_path,
+            SiteLang::Zh => self.zh_path,
+        }
+    }
+}
+
 pub const ROUTE_HOME_EN: SiteRoute = SiteRoute {
     canonical_path: "/",
     en_path: "/",
     th_path: "/th/",
+    zh_path: "/zh/",
     md_path: "/index.md",
     lang: "en",
-    alt_lang_href: "/th/",
-    alt_lang_label: "TH ภาษาไทย",
     title: "NoHuman Lab — We Do Not Predict the Future. We Author It.",
     description: "We do not predict the future. We author it. Bounded recursive self-improvement verified by bare-metal silicon and Lean 4 (--trust=0) proofs.",
     lastmod: SITE_LASTMOD_DATE,
@@ -142,10 +283,9 @@ pub const ROUTE_HOME_TH: SiteRoute = SiteRoute {
     canonical_path: "/th/",
     en_path: "/",
     th_path: "/th/",
+    zh_path: "/zh/",
     md_path: "/th/index.md",
     lang: "th",
-    alt_lang_href: "/",
-    alt_lang_label: "EN English",
     title: "NoHuman Lab — เราไม่ได้ทำนายอนาคต แต่เราเป็นผู้เขียนมันขึ้นมา",
     description: "We do not predict the future. We author it. — สถาปัตยกรรม Bounded Recursive Self-Improvement ที่ล็อกผลลัพธ์ด้วยคณิตศาสตร์และซิลิคอนจริง",
     lastmod: SITE_LASTMOD_DATE,
@@ -155,14 +295,29 @@ pub const ROUTE_HOME_TH: SiteRoute = SiteRoute {
     preload_serif: false,
 };
 
+pub const ROUTE_HOME_ZH: SiteRoute = SiteRoute {
+    canonical_path: "/zh/",
+    en_path: "/",
+    th_path: "/th/",
+    zh_path: "/zh/",
+    md_path: "/zh/index.md",
+    lang: "zh-Hans",
+    title: "NoHuman Lab — 我们不预测未来，我们执笔未来。",
+    description: "NoHuman Lab 受界递归自我改进（Bounded RSI）架构：以 H200 裸金属硅片实测与 Lean 4 (--trust=0) 形式化验证锁定 1.01 PF/s 吞吐与 -39% 显存。",
+    lastmod: SITE_LASTMOD_DATE,
+    published_date: None,
+    breadcrumb_label: "首页",
+    include_rehoboam_js: true,
+    preload_serif: false,
+};
+
 pub const ROUTE_CHRONICLE_EN: SiteRoute = SiteRoute {
     canonical_path: "/chronicle/",
     en_path: "/chronicle/",
     th_path: "/th/chronicle/",
+    zh_path: "/zh/chronicle/",
     md_path: "/chronicle/index.md",
     lang: "en",
-    alt_lang_href: "/th/chronicle/",
-    alt_lang_label: "TH ภาษาไทย",
     title: "Origin & Architectural Chronicle | NoHuman Lab",
     description: "Verified origin monograph of NoHuman Lab: SHA-256 exocortex memory, 360-article guardrails, simulated worlds, and 1.01 PF/s Hopper SM90 silicon.",
     lastmod: SITE_LASTMOD_DATE,
@@ -176,10 +331,9 @@ pub const ROUTE_CHRONICLE_TH: SiteRoute = SiteRoute {
     canonical_path: "/th/chronicle/",
     en_path: "/chronicle/",
     th_path: "/th/chronicle/",
+    zh_path: "/zh/chronicle/",
     md_path: "/th/chronicle/index.md",
     lang: "th",
-    alt_lang_href: "/chronicle/",
-    alt_lang_label: "EN English",
     title: "จุดกำเนิดและสถาปัตยกรรม | NoHuman Lab",
     description: "บันทึกจุดกำเนิดจริงของ NoHuman Lab พร้อมป้ายสถานะความจริง 3 ระดับ: สมองซีกที่สาม รัฐธรรมนูญ 360 มาตรา โลกจำลอง และเคอร์เนล 1.01 PF/s",
     lastmod: SITE_LASTMOD_DATE,
@@ -189,14 +343,29 @@ pub const ROUTE_CHRONICLE_TH: SiteRoute = SiteRoute {
     preload_serif: false,
 };
 
+pub const ROUTE_CHRONICLE_ZH: SiteRoute = SiteRoute {
+    canonical_path: "/zh/chronicle/",
+    en_path: "/chronicle/",
+    th_path: "/th/chronicle/",
+    zh_path: "/zh/chronicle/",
+    md_path: "/zh/chronicle/index.md",
+    lang: "zh-Hans",
+    title: "起源与架构纪要 | NoHuman Lab",
+    description: "NoHuman Lab 真实起源与架构纪要（三级证据标注）：SHA-256 第三半球记忆体、360 条宪章护栏、离线推演世界与 1.01 PF/s Hopper SM90 硅片实证。",
+    lastmod: SITE_LASTMOD_DATE,
+    published_date: Some(CHRONICLE_PUBLISHED_DATE),
+    breadcrumb_label: "起源与架构",
+    include_rehoboam_js: false,
+    preload_serif: false,
+};
+
 pub const ROUTE_SECURITY_EN: SiteRoute = SiteRoute {
     canonical_path: "/security/",
     en_path: "/security/",
     th_path: "/th/security/",
+    zh_path: "/zh/security/",
     md_path: "/security/index.md",
     lang: "en",
-    alt_lang_href: "/th/security/",
-    alt_lang_label: "TH ภาษาไทย",
     title: "Security & Verification Standards | NoHuman Lab",
     description: "Cryptographic SHA-256 reproducibility, Pure-Std Rust zero-unsafe verification, strict zero-inline CSP, and RFC 9116 disclosure.",
     lastmod: SITE_LASTMOD_DATE,
@@ -210,10 +379,9 @@ pub const ROUTE_SECURITY_TH: SiteRoute = SiteRoute {
     canonical_path: "/th/security/",
     en_path: "/security/",
     th_path: "/th/security/",
+    zh_path: "/zh/security/",
     md_path: "/th/security/index.md",
     lang: "th",
-    alt_lang_href: "/security/",
-    alt_lang_label: "EN English",
     title: "มาตรฐานความปลอดภัยและการพิสูจน์ผล | NoHuman Lab",
     description: "การตรวจสอบซ้ำระดับ SHA-256 ด้วย Pure-Std Rust นโยบาย Strict Zero-Inline CSP ไร้ตัวติดตาม และช่องทางแจ้งช่องโหว่ตามมาตรฐาน RFC 9116",
     lastmod: SITE_LASTMOD_DATE,
@@ -223,24 +391,48 @@ pub const ROUTE_SECURITY_TH: SiteRoute = SiteRoute {
     preload_serif: false,
 };
 
+pub const ROUTE_SECURITY_ZH: SiteRoute = SiteRoute {
+    canonical_path: "/zh/security/",
+    en_path: "/security/",
+    th_path: "/th/security/",
+    zh_path: "/zh/security/",
+    md_path: "/zh/security/index.md",
+    lang: "zh-Hans",
+    title: "安全规范与形式化验证标准 | NoHuman Lab",
+    description: "NoHuman Lab 安全与可复现验证标准：FIPS 180-4 SHA-256 清单、Pure-Std Rust 零不安全代码自检、Strict Zero-Inline CSP 与 RFC 9116 披露通道。",
+    lastmod: SITE_LASTMOD_DATE,
+    published_date: None,
+    breadcrumb_label: "安全与验证标准",
+    include_rehoboam_js: false,
+    preload_serif: false,
+};
+
 pub const ROUTE_POST_EN: SiteRoute = POST_01.route_en;
 pub const ROUTE_POST_TH: SiteRoute = POST_01.route_th;
+pub const ROUTE_POST_ZH: SiteRoute = POST_01.route_zh;
 
-pub const SITE_ROUTES: [SiteRoute; 14] = [
+pub const SITE_ROUTES: [SiteRoute; 21] = [
     ROUTE_HOME_EN,
     ROUTE_HOME_TH,
+    ROUTE_HOME_ZH,
     ROUTE_POSTS_EN,
     ROUTE_POSTS_TH,
+    ROUTE_POSTS_ZH,
     ROUTE_CHRONICLE_EN,
     ROUTE_CHRONICLE_TH,
+    ROUTE_CHRONICLE_ZH,
     ROUTE_SECURITY_EN,
     ROUTE_SECURITY_TH,
+    ROUTE_SECURITY_ZH,
     POST_03.route_en,
     POST_03.route_th,
+    POST_03.route_zh,
     POST_02.route_en,
     POST_02.route_th,
+    POST_02.route_zh,
     POST_01.route_en,
     POST_01.route_th,
+    POST_01.route_zh,
 ];
 
 pub const STAGE_TOP_FILES: [&str; 10] = [
@@ -266,7 +458,7 @@ pub const MANIFEST_EXTRA_TOP_FILES: [&str; 4] = [
     "_redirects",
     INDEXNOW_KEY_FILE,
 ];
-pub const MANIFEST_SUBDIRS: [&str; 6] = [".well-known", "assets", "chronicle", "posts", "security", "th"];
+pub const MANIFEST_SUBDIRS: [&str; 7] = [".well-known", "assets", "chronicle", "posts", "security", "th", "zh"];
 
 pub const BENCH_SPEEDUP_NUM: &str = "3.95";
 pub const BENCH_VRAM_CUT_ABS: &str = "39.0";
@@ -338,11 +530,21 @@ pub const NAV_TH: NavLabels = NavLabels {
     alt_btn: "EN English",
 };
 
+pub const NAV_ZH: NavLabels = NavLabels {
+    skip: "跳至主要内容",
+    cap: "运行机制",
+    res: "实证案例",
+    vis: "架构愿景",
+    chr: "起源纪要",
+    sec: "安全标准",
+    alt_btn: "EN English",
+};
+
 pub const fn nav_labels(lang: &str) -> NavLabels {
-    if lang.len() == 2 && lang.as_bytes()[0] == b't' && lang.as_bytes()[1] == b'h' {
-        NAV_TH
-    } else {
-        NAV_EN
+    match SiteLang::from_tag(lang) {
+        SiteLang::Th => NAV_TH,
+        SiteLang::Zh => NAV_ZH,
+        SiteLang::En => NAV_EN,
     }
 }
 
@@ -369,6 +571,14 @@ pub const BIF_TH: BifLabels = BifLabels {
     gate_open: "ไร้ด่านตรวจ — ปล่อยขึ้นระบบจริง",
     right_lock: "ผลลัพธ์ตรงเป้า (3.95× · พลาด\u{00A0}0)",
     right_open: "ระบบจริงพัง (-12.5% · เมมรั่ว\u{00A0}3\u{00A0}GiB)",
+};
+
+pub const BIF_ZH: BifLabels = BifLabels {
+    left: "AI 实验室声称加速（+28%）",
+    gate_lock: "结果门控拦截（$0.14 实测审计）",
+    gate_open: "无门控 — 盲目推入生产集群",
+    right_lock: "验证交付（3.95× · 0 回归）",
+    right_open: "线上事故（-12.5% · 3\u{00A0}GiB 泄漏）",
 };
 
 #[derive(Clone, Copy)]
@@ -496,6 +706,61 @@ pub const SECTORS_EN: [SectorSpec; 4] = [
     },
 ];
 
+pub const SECTORS_ZH: [SectorSpec; 4] = [
+    SectorSpec {
+        angle: -2.56,
+        side: "left",
+        shelf_y: -68,
+        sector: "01 // 离线推演",
+        drift_pre: "风险路径: ",
+        drift_val: "未加校验",
+        lock_pre: "失败分支: ",
+        lock_val: "剪枝 100%",
+        amp: 28,
+        href: "#capabilities",
+        code: "01 · 上线前离线推演 · 100% 剔除脆弱分支",
+    },
+    SectorSpec {
+        angle: 2.56,
+        side: "left",
+        shelf_y: 68,
+        sector: "02 // 宪章锁死",
+        drift_pre: "奖励劫持: ",
+        drift_val: "无法察觉",
+        lock_pre: "规则篡改: ",
+        lock_val: "0.00%",
+        amp: 28,
+        href: "#pipeline-trace",
+        code: "02 · SHA-256 不可变护栏 · 零 AI 自改规则",
+    },
+    SectorSpec {
+        angle: -0.58,
+        side: "right",
+        shelf_y: -68,
+        sector: "03 // 硅片实测",
+        drift_pre: "直接上线: ",
+        drift_val: "性能 -12.5%",
+        lock_pre: "实测交付: ",
+        lock_val: "加速 3.95×",
+        amp: 30,
+        href: "#research",
+        code: "03 · 以 $0.14 门控拦截 -12.5% 线上回归",
+    },
+    SectorSpec {
+        angle: 0.58,
+        side: "right",
+        shelf_y: 68,
+        sector: "04 // 形式证明",
+        drift_pre: "盲目轻信: ",
+        drift_val: "10 项漏洞",
+        lock_pre: "数学证明: ",
+        lock_val: "100% 通过",
+        amp: 28,
+        href: "#open-source",
+        code: "04 · 24/24 套件通过 Lean 4 (--trust=0) 验证",
+    },
+];
+
 pub use crate::svg_vprism::render_vprism_brand_mark as render_brand_mark;
 
 pub fn html_text_with_nbsp(s: &str) -> String {
@@ -554,11 +819,13 @@ fn push_lang_dict_js(out: &mut String, key: &str, sectors: &[SectorSpec; 4], bif
 /// Generates the runtime `var DICT = { ... };` block directly from Rust SSOT constants so
 /// SSR HTML (`pages_home.rs`) and live client JS (`rehoboam.js`) can never drift apart.
 pub fn build_rehoboam_dict_js() -> String {
-    let mut out = String::with_capacity(2048);
+    let mut out = String::with_capacity(3072);
     out.push_str("  var DICT = {\n");
     push_lang_dict_js(&mut out, "th", &SECTORS_TH, &BIF_TH);
     out.push_str(",\n");
     push_lang_dict_js(&mut out, "en", &SECTORS_EN, &BIF_EN);
+    out.push_str(",\n");
+    push_lang_dict_js(&mut out, "zh", &SECTORS_ZH, &BIF_ZH);
     out.push_str("\n  };\n");
     out
 }

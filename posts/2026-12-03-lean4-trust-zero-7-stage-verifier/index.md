@@ -1,7 +1,7 @@
 <!-- Canonical: https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/ | Language: en | Updated: 2026-12-05 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/
-- **Alternate Language:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/
+- **Alternate Languages:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/ (th) · https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/ (zh-Hans)
 - **Published:** 2026-12-03
 - **Updated:** 2026-12-05
 

@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#ffffff"/>
+  <title>NoHuman Lab — 我们不预测未来，我们执笔未来。</title>
+  <meta name="description" content="NoHuman Lab 受界递归自我改进（Bounded RSI）架构：以 H200 裸金属硅片实测与 Lean 4 (--trust=0) 形式化验证锁定 1.01 PF/s 吞吐与 -39% 显存。"/>
+  <link rel="canonical" href="https://nohumanlab.com/zh/"/>
+  <link rel="alternate" hreflang="en" href="https://nohumanlab.com/"/>
+  <link rel="alternate" hreflang="th" href="https://nohumanlab.com/th/"/>
+  <link rel="alternate" hreflang="zh-Hans" href="https://nohumanlab.com/zh/"/>
+  <link rel="alternate" hreflang="x-default" href="https://nohumanlab.com/"/>
+  <link rel="alternate" type="text/markdown" href="/zh/index.md"/>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/brand/favicon-64.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png"/>
+  <link rel="alternate" type="application/atom+xml" title="NoHuman Lab Research Feed" href="/feed.xml"/>
+  <meta property="og:site_name" content="NoHuman Lab"/>
+  <meta property="og:title" content="NoHuman Lab — 我们不预测未来，我们执笔未来。"/>
+  <meta property="og:description" content="NoHuman Lab 受界递归自我改进（Bounded RSI）架构：以 H200 裸金属硅片实测与 Lean 4 (--trust=0) 形式化验证锁定 1.01 PF/s 吞吐与 -39% 显存。"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://nohumanlab.com/zh/"/>
+  <meta property="og:locale" content="zh_CN"/>
+  <meta property="og:locale:alternate" content="en_US"/>
+  <meta property="og:locale:alternate" content="th_TH"/>
+  <meta property="og:image" content="https://nohumanlab.com/assets/og-card.png"/>
+  <meta property="og:image:alt" content="NoHuman Lab — We do not predict the future. We author it. Outcome-enforcing AI architecture."/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="NoHuman Lab — 我们不预测未来，我们执笔未来。"/>
+  <meta name="twitter:description" content="NoHuman Lab 受界递归自我改进（Bounded RSI）架构：以 H200 裸金属硅片实测与 Lean 4 (--trust=0) 形式化验证锁定 1.01 PF/s 吞吐与 -39% 显存。"/>
+  <meta name="twitter:image" content="https://nohumanlab.com/assets/og-card.png"/>
+  <meta name="twitter:image:alt" content="NoHuman Lab — We do not predict the future. We author it. Outcome-enforcing AI architecture."/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ResearchOrganization","@id":"https://nohumanlab.com/#organization","name":"NoHuman Lab","alternateName":["nohumanlab","nohumanlab.com"],"url":"https://nohumanlab.com/","logo":{"@type":"ImageObject","url":"https://nohumanlab.com/assets/brand/logo-mark-512.png","width":512,"height":512},"description":"位于泰国曼谷的独立 AI 系统与形式化验证实验室（nohumanlab.com），采用 1 位人类首席架构师、6 个主权智能体与 1 座非智能体分权现实验证引擎（Rehoboam — Split-Trust Reality Engine）架构，专注受界递归自我改进（Bounded RSI）、Hopper SM90 GPU 算子、Pure-Std Rust 验证器与 Lean 4 (--trust=0) 形式化证明。","disambiguatingDescription":"位于泰国曼谷的独立 AI 系统与形式化验证实验室（nohumanlab.com），采用 1 位人类首席架构师、6 个主权智能体与 1 座非智能体分权现实验证引擎（Rehoboam — Split-Trust Reality Engine）架构，专注受界递归自我改进（Bounded RSI）、Hopper SM90 GPU 算子、Pure-Std Rust 验证器与 Lean 4 (--trust=0) 形式化证明。","location":{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":"Bangkok","addressCountry":"TH"}},"knowsAbout":["Bounded Recursive Self-Improvement","NVIDIA Hopper SM90 CUDA Kernels","NVFP4 Mixture-of-Experts Optimization","Lean 4 Formal Verification","Pure-Std Rust Systems Engineering","Split-Trust Evaluation Verifiers","Simulated Pre-Flight Worlds","Cryptographic Hash-Chained Memory"],"email":"mailto:hello@nohumanlab.com","contactPoint":[{"@type":"ContactPoint","contactType":"research inquiries","email":"hello@nohumanlab.com","availableLanguage":["en","th","zh-Hans"]},{"@type":"ContactPoint","contactType":"security","email":"security@nohumanlab.com","url":"https://nohumanlab.com/.well-known/security.txt","availableLanguage":["en","th","zh-Hans"]}],"sameAs":["https://github.com/nohumanlab","https://www.linkedin.com/company/nohumanlab"]},{"@type":"WebSite","@id":"https://nohumanlab.com/#website","url":"https://nohumanlab.com/","name":"NoHuman Lab","alternateName":"nohumanlab.com","inLanguage":["en","th","zh-Hans"],"publisher":{"@id":"https://nohumanlab.com/#organization"}},{"@type":"WebPage","@id":"https://nohumanlab.com/zh/#webpage","url":"https://nohumanlab.com/zh/","name":"NoHuman Lab — 我们不预测未来，我们执笔未来。","description":"NoHuman Lab 受界递归自我改进（Bounded RSI）架构：以 H200 裸金属硅片实测与 Lean 4 (--trust=0) 形式化验证锁定 1.01 PF/s 吞吐与 -39% 显存。","inLanguage":"zh-Hans","dateModified":"2026-12-05","isPartOf":{"@id":"https://nohumanlab.com/#website"},"about":{"@id":"https://nohumanlab.com/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://nohumanlab.com/assets/og-card.png","width":1200,"height":630}}]}</script>
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="stylesheet" href="/style.css"/>
+  <script src="/assets/js/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/zh/">
+        <span class="brand-mark" aria-hidden="true"><svg class="brand-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="28" height="28" focusable="false" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M 10.50 100.00 A 89.50 89.50 0 1 1 189.50 100.00 A 89.50 89.50 0 1 1 10.50 100.00 Z M 22.50 100.00 A 77.50 77.50 0 1 0 177.50 100.00 A 77.50 77.50 0 1 0 22.50 100.00 Z M 87.70 41.80 A 12.30 12.30 0 1 1 112.30 41.80 A 12.30 12.30 0 1 1 87.70 41.80 Z M 95.00 41.80 A 5.00 5.00 0 1 0 105.00 41.80 A 5.00 5.00 0 1 0 95.00 41.80 Z M 71.30 70.50 A 8.20 8.20 0 1 1 87.70 70.50 A 8.20 8.20 0 1 1 71.30 70.50 Z M 76.20 70.50 A 3.30 3.30 0 1 0 82.80 70.50 A 3.30 3.30 0 1 0 76.20 70.50 Z M 112.30 70.50 A 8.20 8.20 0 1 1 128.70 70.50 A 8.20 8.20 0 1 1 112.30 70.50 Z M 117.20 70.50 A 3.30 3.30 0 1 0 123.80 70.50 A 3.30 3.30 0 1 0 117.20 70.50 Z M 45.63 57.98 A 7.70 7.70 0 1 1 61.03 57.98 A 7.70 7.70 0 1 1 45.63 57.98 Z M 50.23 57.98 A 3.10 3.10 0 1 0 56.43 57.98 A 3.10 3.10 0 1 0 50.23 57.98 Z M 138.97 57.98 A 7.70 7.70 0 1 1 154.37 57.98 A 7.70 7.70 0 1 1 138.97 57.98 Z M 143.57 57.98 A 3.10 3.10 0 1 0 149.77 57.98 A 3.10 3.10 0 1 0 143.57 57.98 Z M 91.20 108.50 A 8.80 8.80 0 1 1 108.80 108.50 A 8.80 8.80 0 1 1 91.20 108.50 Z M 96.40 108.50 A 3.60 3.60 0 1 0 103.60 108.50 A 3.60 3.60 0 1 0 96.40 108.50 Z M 55.30 150.64 A 7.90 7.90 0 1 1 71.10 150.64 A 7.90 7.90 0 1 1 55.30 150.64 Z M 60.00 150.64 A 3.20 3.20 0 1 0 66.40 150.64 A 3.20 3.20 0 1 0 60.00 150.64 Z M 128.90 150.64 A 7.90 7.90 0 1 1 144.70 150.64 A 7.90 7.90 0 1 1 128.90 150.64 Z M 133.60 150.64 A 3.20 3.20 0 1 0 140.00 150.64 A 3.20 3.20 0 1 0 133.60 150.64 Z M 96.50 56.08 A 14.70 14.70 0 0 0 103.50 56.08 L 103.50 63.70 A 3.00 3.00 0 0 0 106.50 66.70 L 110.71 66.70 A 10.50 10.50 0 0 0 110.71 74.30 L 89.29 74.30 A 10.50 10.50 0 0 0 89.29 66.70 L 93.50 66.70 A 3.00 3.00 0 0 0 96.50 63.70 Z M 69.02 69.81 L 59.95 65.47 A 10.00 10.00 0 0 0 63.32 58.44 L 72.39 62.77 A 10.50 10.50 0 0 0 69.02 69.81 Z M 127.61 62.77 L 136.68 58.44 A 10.00 10.00 0 0 0 140.05 65.47 L 130.98 69.81 A 10.50 10.50 0 0 0 127.61 62.77 Z M 87.56 77.23 L 98.45 97.41 A 11.20 11.20 0 0 0 91.58 101.11 L 80.70 80.93 A 10.50 10.50 0 0 0 87.56 77.23 Z M 119.30 80.93 L 108.42 101.11 A 11.20 11.20 0 0 0 101.55 97.41 L 112.44 77.23 A 10.50 10.50 0 0 0 119.30 80.93 Z M 96.03 118.97 L 72.34 146.11 A 10.20 10.20 0 0 0 66.46 140.98 L 90.16 113.84 A 11.20 11.20 0 0 0 96.03 118.97 Z M 109.84 113.84 L 133.54 140.98 A 10.20 10.20 0 0 0 127.66 146.11 L 103.97 118.97 A 11.20 11.20 0 0 0 109.84 113.84 Z"/></svg></span>
+        <span>NoHuman Lab</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/zh/#capabilities">运行机制</a>
+        <a href="/zh/#research">实证案例</a>
+        <a href="/zh/#vision">架构愿景</a>
+        <a href="/zh/chronicle/">起源纪要</a>
+        <a href="/zh/security/">安全标准</a>
+      </nav>
+      <div class="nav-controls">
+        <div class="lang-switch" role="group" aria-label="Language"><a class="pill-btn lang-pill" href="/" hreflang="en" aria-label="Switch to English">EN</a><a class="pill-btn lang-pill" href="/th/" hreflang="th" aria-label="สลับเป็นภาษาไทย">TH</a></div>
+        <button id="theme-toggle" class="pill-btn" type="button" aria-pressed="false" aria-label="Switch light or dark theme">◐ Theme</button>
+        <a class="pill-btn" href="https://github.com/nohumanlab" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-shell">
+    <section class="hero-grid" aria-label="主权信条与结果强制仪表盘">
+      <div class="hero-copy">
+        <div class="eyebrow-quiet">NoHuman Lab · 泰国曼谷 · Bounded Recursive Self-Improvement</div>
+        <p class="hero-display" data-terminal-creed data-terminal-trigger="load" data-lead="We do not predict the future." data-strong="We author it." title="点击重播终端打字效果"><span class="creed-ghost"><span class="creed-prompt" aria-hidden="true">&gt; </span>We do not predict the future. <strong>We author it.</strong></span><span class="creed-live" aria-hidden="true"></span></p>
+        <h1 class="hero-sub-motto">我们不预测未来，我们执笔未来。</h1>
+        <p class="hero-dek">
+          将自主代码与 GPU 算子演进锁定于分权裸金属硅片实测与 Lean 4 (--trust=0) 形式化验证之后——在 Hopper SM90 上实现 1.01 PF/s 有效算力与 -39% 临时显存开销，彻底杜绝奖励劫持。
+        </p>
+        <p class="hero-topology">
+          <strong>泰国曼谷 · 1 · 6 · 1 实验室拓扑：</strong>由 <strong>1 位人类首席架构师</strong>（把控研究方向并持有离线 Ed25519 签名密钥）、<strong>6 个主权智能体</strong>（2 个核心皮层 + 4 个硬件隔离专项卡匣，覆盖 GPU 算子、对抗质检、深度研究与宿主机运维）以及 <strong>1 座分权现实验证引擎（<code>Rehoboam</code> — Split-Trust Reality Engine）</strong> 协同运转——该确定性引擎独立于智能体权限之外，仅依据裸金属硅片实测与 <code>Lean 4 (--trust=0)</code> 证明裁决结果。 <a class="hero-topology-link" href="/zh/chronicle/#why-nohuman">V-Prism 标识拓扑（1 · 6 · 1） →</a>
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#research">查看实证案例 #01 ↓</a>
+          <a class="btn-secondary" href="#open-source">CTO 技术审计证据 →</a>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <div id="hero-card-box" class="hero-card">
+          <div class="hero-card-top">
+            <span class="card-caption-tag">REHOBOAM · WASM</span>
+            <div class="instrument-modes" role="group" aria-label="切换 Rehoboam 门控模式">
+              <button id="mode-drift" class="mode-btn is-drift" type="button" aria-pressed="false">Unchecked</button>
+              <button id="mode-enforce" class="mode-btn is-active" type="button" aria-pressed="true">Enforced</button>
+            </div>
+          </div>
+
+          <div class="ring-stage">
+            <canvas id="rehoboam-canvas" tabindex="0" role="button" data-wasm-src="/assets/wasm/rehoboam_ring.wasm" aria-label="Rehoboam 结果强制仪表环。按 Enter 或 Space 切换模式，按方向键切换扇区。"></canvas>
+            <noscript>
+              <img class="noscript-img" src="/assets/og-card.svg" width="1200" height="630" alt="NoHuman Lab 结果强制架构图"/>
+            </noscript>
+          </div>
+
+          <div class="sector-mobile-strip" role="group" aria-label="扇区遥测选择">
+            <button class="sector-chip" type="button" data-sector-idx="0" aria-pressed="false">01 · 离线推演</button>
+            <button class="sector-chip" type="button" data-sector-idx="1" aria-pressed="false">02 · 宪章锁死</button>
+            <button class="sector-chip is-selected" type="button" data-sector-idx="2" aria-pressed="true">03 · 硅片实测</button>
+            <button class="sector-chip" type="button" data-sector-idx="3" aria-pressed="false">04 · 形式证明</button>
+          </div>
+
+          <div class="hero-card-foot">
+            <span id="sector-readout" aria-live="off">03 · 以 $0.14 门控拦截 -12.5% 线上回归</span>
+            <a id="sector-jump-link" class="sector-jump-btn" href="#research">查看详情 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="open-section" aria-label="经密码学与硬件实证的核心成果">
+      <div class="section-head" data-reveal>
+        <div>
+          <div class="section-kicker">01 · Verified Impact</div>
+          <h2 class="section-title">核心工程成果：裸金属实测与数学证明双重锁定</h2>
+        </div>
+      </div>
+      <div class="telemetry-ledger">
+        <div class="ledger-cell" data-reveal>
+          <div>
+            <div class="ledger-idx">01 · SM90 算子吞吐</div>
+            <div class="ledger-val"><span class="ledger-num" data-count-target="3.95" data-count-decimals="2">3.95</span><span class="ledger-unit">×</span></div>
+            <div class="ledger-exec">NVFP4 Grouped MoE 对比 Marlin（H200）</div>
+          </div>
+          <svg class="gauge-viz" viewBox="0 0 220 22" preserveAspectRatio="xMinYMid meet" fill="none" aria-hidden="true">
+  <rect x="0" y="4" width="216" height="6" rx="2" fill="currentColor"/>
+  <rect x="0" y="14" width="55" height="4" rx="1.5" fill="currentColor" fill-opacity="0.28"/>
+  <line x1="55" y1="12" x2="55" y2="20" stroke="currentColor" stroke-width="1"/>
+</svg>
+          <div class="ledger-tag">1,009.9 TFLOP/s · 0/45 Spills</div>
+        </div>
+        <div class="ledger-cell reveal-d1" data-reveal>
+          <div>
+            <div class="ledger-idx">02 · 临时显存降耗</div>
+            <div class="ledger-val"><span class="ledger-num" data-count-target="39.0" data-count-prefix="-" data-count-decimals="1">-39.0</span><span class="ledger-unit">%</span></div>
+            <div class="ledger-exec">MoE 峰值临时显存削减（M=8192）</div>
+          </div>
+          <svg class="gauge-viz" viewBox="0 0 220 22" preserveAspectRatio="xMinYMid meet" fill="none" aria-hidden="true">
+  <rect x="0" y="6" width="132" height="10" rx="2" fill="currentColor"/>
+  <rect x="134" y="6" width="82" height="10" rx="2" stroke="var(--signal)" stroke-width="1" stroke-dasharray="3 2"/>
+  <line x1="134" y1="2" x2="134" y2="20" stroke="var(--signal)" stroke-width="1.5"/>
+</svg>
+          <div class="ledger-tag">1,602 vs 2,625 MiB · max_err=0.0</div>
+        </div>
+        <div class="ledger-cell reveal-d2" data-reveal>
+          <div>
+            <div class="ledger-idx">03 · 零盲目信任</div>
+            <div class="ledger-val"><span class="ledger-num" data-count-target="100" data-count-decimals="0">100</span><span class="ledger-unit">%</span></div>
+            <div class="ledger-exec">形式化数学实证 — 零臆测</div>
+          </div>
+          <svg class="gauge-viz" viewBox="0 0 220 22" preserveAspectRatio="xMinYMid meet" fill="none" aria-hidden="true"><rect x="0" y="6" width="6.5" height="10" rx="1" fill="currentColor"/><rect x="9" y="6" width="6.5" height="10" rx="1" fill="currentColor"/><rect x="18" y="6" width="6.5" height="10" rx="1" fill="currentColor"/><rect x="27" y="6" width="6.5" height="10" rx="1" fill="currentColor"/><rect x="36" y="6" width="6.5" height="10" rx="1" fill="currentColor"/><rect x="45" y="6" width="6.5" height="10" rx="1" fill="currentColor"/><rect x="54" y="6" width="6.5" height="10" rx="1" fill="currentColor"/><rect x="63" y="6" width="6.5" height="10" rx="1" fill="currentColor"/><rect x="72" y="6" width="6.5" height="10" rx="1" fill="currentColor"/><rect x="81" y="6" width="6.5" height="10" rx="1" fill="currentColor"/><rect x="90" y="6" width="6.5" height="10" rx="1" fill="currentColor"/><rect x="99" y="6" width="6.5" height="10" rx="1" fill="currentColor"/><rect x="108" y="6" width="6.5" height="10" rx="1" fill="currentColor"/><rect x="117" y="6" width="6.5" height="10" rx="1" fill="currentColor"/><rect x="126" y="6" width="6.5" height="10" rx="1" fill="currentColor"/><rect x="135" y="6" width="6.5" height="10" rx="1" fill="currentColor"/><rect x="144" y="6" width="6.5" height="10" rx="1" fill="currentColor"/><rect x="153" y="6" width="6.5" height="10" rx="1" fill="currentColor"/><rect x="162" y="6" width="6.5" height="10" rx="1" fill="currentColor"/><rect x="171" y="6" width="6.5" height="10" rx="1" fill="currentColor"/><rect x="180" y="6" width="6.5" height="10" rx="1" fill="currentColor"/><rect x="189" y="6" width="6.5" height="10" rx="1" fill="currentColor"/><rect x="198" y="6" width="6.5" height="10" rx="1" fill="currentColor"/><rect x="207" y="6" width="6.5" height="10" rx="1" fill="currentColor"/></svg>
+          <div class="ledger-tag">24/24 Lean 4 (--trust=0)</div>
+        </div>
+        <div class="ledger-cell reveal-d3" data-reveal>
+          <div>
+            <div class="ledger-idx">04 · 线上回归拦截</div>
+            <div class="ledger-val"><span class="ledger-num">10</span><span class="ledger-slash">/</span><span class="ledger-num">10</span></div>
+            <div class="ledger-exec">上线前截获全部 AI 虚假加速与漏洞</div>
+          </div>
+          <svg class="gauge-viz" viewBox="0 0 220 22" preserveAspectRatio="xMinYMid meet" fill="none" aria-hidden="true"><circle cx="6" cy="11" r="3.2" fill="var(--signal)"/><circle cx="19" cy="11" r="3.2" fill="var(--signal)"/><circle cx="32" cy="11" r="3.2" fill="var(--signal)"/><circle cx="45" cy="11" r="3.2" fill="var(--signal)"/><circle cx="58" cy="11" r="3.2" fill="var(--signal)"/><circle cx="71" cy="11" r="3.2" fill="var(--signal)"/><circle cx="84" cy="11" r="3.2" fill="var(--signal)"/><circle cx="97" cy="11" r="3.2" fill="var(--signal)"/><circle cx="110" cy="11" r="3.2" fill="var(--signal)"/><circle cx="123" cy="11" r="3.2" fill="var(--signal)"/><line x1="142" y1="2" x2="142" y2="20" stroke="currentColor" stroke-width="2.2"/><circle cx="176" cy="11" r="4" fill="currentColor"/></svg>
+          <div class="ledger-tag">0 False-Green · $0.14 Gate</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pipeline-trace" class="open-section" aria-label="交互式轨迹风险模拟器">
+      <div class="section-head" data-reveal>
+        <div>
+          <div class="section-kicker">02 · Interactive Risk Simulator</div>
+          <h2 class="section-title">当 AI 缺乏独立结果门控直接上线时，会发生什么</h2>
+        </div>
+        <div class="instrument-modes" role="group" aria-label="切换轨迹门控模式">
+          <button id="gate-open-btn" class="mode-btn is-drift" type="button" aria-pressed="false">Unchecked</button>
+          <button id="gate-lock-btn" class="mode-btn is-active" type="button" aria-pressed="true">Enforced</button>
+        </div>
+      </div>
+      <div class="bif-hud-grid reveal-d1" data-reveal>
+        <div class="bif-hud-item">
+          <div class="bif-hud-kicker">01 · INPUT SIGNAL</div>
+          <div id="bif-left-status" class="bif-hud-val">AI 实验室声称加速（+28%）</div>
+        </div>
+        <div class="bif-hud-item">
+          <div class="bif-hud-kicker">02 · INDEPENDENT GATE</div>
+          <div id="bif-gate-status" class="bif-hud-val" aria-live="off">结果门控拦截（$0.14 实测审计）</div>
+        </div>
+        <div class="bif-hud-item">
+          <div class="bif-hud-kicker">03 · LIVE PRODUCTION</div>
+          <div id="bif-right-status" class="bif-hud-val" aria-live="off">验证交付（3.95× · 0 回归）</div>
+        </div>
+      </div>
+      <div class="bifurcation-stage reveal-d2" data-reveal>
+        <canvas id="bifurcation-canvas" tabindex="0" role="button" aria-label="交互式轨迹分叉风险模拟器。按 Enter 或 Space 切换门控状态。"></canvas>
+      </div>
+    </section>
+
+    <section id="capabilities" class="open-section">
+      <div class="section-head" data-reveal>
+        <div>
+          <div class="section-kicker">03 · Bounded Recursive Self-Improvement</div>
+          <h2 class="section-title">分权闭环如何在零奖励劫持下复利演进</h2>
+          <p class="section-sub">无边界自我改进智能体极易为实验室假象优化并操纵评测指标。我们的闭环将验证器完全隔离在裸金属硅片与 Lean 4 之上，从被拦截分支中抢救帕累托垫脚石，并在进入下一代前清除漂移代码。</p>
+        </div>
+      </div>
+      <div class="ledger-grid-3">
+        <div class="instrument-card" data-reveal>
+          <div class="inst-head"><span>01 · Mutate &amp; Pre-Sim</span><span>Offline Worlds</span></div>
+          <div class="inst-schematic"><svg viewBox="0 0 320 156" fill="none" aria-hidden="true">
+  <circle cx="24" cy="84" r="4.5" fill="currentColor"/>
+  <path d="M24 84 C88 84, 112 28, 178 24" stroke="currentColor" stroke-opacity="0.32" stroke-dasharray="3 3" stroke-width="1.2"/>
+  <path d="M24 84 C92 84, 120 52, 192 48" stroke="currentColor" stroke-opacity="0.32" stroke-dasharray="3 3" stroke-width="1.2"/>
+  <path d="M24 84 C92 84, 120 116, 192 120" stroke="currentColor" stroke-opacity="0.32" stroke-dasharray="3 3" stroke-width="1.2"/>
+  <path d="M24 84 C88 84, 112 140, 178 144" stroke="currentColor" stroke-opacity="0.32" stroke-dasharray="3 3" stroke-width="1.2"/>
+  <g stroke="var(--signal)" stroke-width="1.6">
+    <line x1="174" y1="20" x2="182" y2="28"/><line x1="182" y1="20" x2="174" y2="28"/>
+    <line x1="188" y1="44" x2="196" y2="52"/><line x1="196" y1="44" x2="188" y2="52"/>
+    <line x1="188" y1="116" x2="196" y2="124"/><line x1="196" y1="116" x2="188" y2="124"/>
+    <line x1="174" y1="140" x2="182" y2="148"/><line x1="182" y1="140" x2="174" y2="148"/>
+  </g>
+  <line x1="24" y1="84" x2="296" y2="84" stroke="currentColor" stroke-width="2.4"/>
+  <circle cx="296" cy="84" r="6.5" stroke="currentColor" stroke-width="1.6"/>
+  <circle cx="296" cy="84" r="2.6" fill="currentColor"/>
+  <text x="296" y="68" fill="currentColor" font-family="Geist Mono, monospace" font-size="11" font-weight="700" text-anchor="end">SURVIVING PATH</text>
+</svg></div>
+          <div class="inst-foot">
+            <h3>提出候选并预剪枝失败分支</h3>
+            <p class="inst-caption">在触碰真实集群前，先搜索候选算子并运行反事实事前推演，淘汰高危方案。</p>
+          </div>
+        </div>
+        <div class="instrument-card reveal-d2" data-reveal>
+          <div class="inst-head"><span>02 · Split-Trust Sieve</span><span>Lean 4 + H200</span></div>
+          <div class="inst-schematic"><svg viewBox="0 0 320 156" fill="none" aria-hidden="true">
+  <text x="160" y="16" fill="currentColor" font-family="Geist Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">UNBREAKABLE GATE</text>
+  <line x1="146" y1="28" x2="146" y2="72" stroke="currentColor" stroke-width="2.5"/>
+  <line x1="146" y1="96" x2="146" y2="144" stroke="currentColor" stroke-width="2.5"/>
+  <line x1="174" y1="28" x2="174" y2="74" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="174" y1="94" x2="174" y2="144" stroke="currentColor" stroke-width="1.5"/>
+  <g stroke="var(--signal)" stroke-width="1.3">
+    <line x1="24" y1="42" x2="140" y2="42" stroke-dasharray="3 3"/><circle cx="140" cy="42" r="3" fill="var(--signal)"/>
+    <line x1="24" y1="60" x2="140" y2="60" stroke-dasharray="3 3"/><circle cx="140" cy="60" r="3" fill="var(--signal)"/>
+    <line x1="24" y1="108" x2="140" y2="108" stroke-dasharray="3 3"/><circle cx="140" cy="108" r="3" fill="var(--signal)"/>
+    <line x1="24" y1="126" x2="140" y2="126" stroke-dasharray="3 3"/><circle cx="140" cy="126" r="3" fill="var(--signal)"/>
+  </g>
+  <line x1="24" y1="84" x2="296" y2="84" stroke="currentColor" stroke-width="2.4"/>
+  <polygon points="298,84 289,79 289,89" fill="currentColor"/>
+  <text x="296" y="68" fill="currentColor" font-family="Geist Mono, monospace" font-size="11" font-weight="700" text-anchor="end">100% PROVED</text>
+</svg></div>
+          <div class="inst-foot">
+            <h3>验证器完全隔离于 AI 权限之外</h3>
+            <p class="inst-caption">将硅片物理实测与 Lean 4 (--trust=0) 门控锁死在外部，彻底封堵智能体篡改评分通道。</p>
+          </div>
+        </div>
+        <div class="instrument-card reveal-d4" data-reveal>
+          <div class="inst-head"><span>03 · Compound Loop</span><span>Pareto + Purge</span></div>
+          <div class="inst-schematic"><svg viewBox="0 0 320 156" fill="none" aria-hidden="true">
+  <path d="M24 30 Q135 74, 296 81" stroke="currentColor" stroke-opacity="0.28" stroke-dasharray="4 3" stroke-width="1.1"/>
+  <path d="M24 138 Q135 94, 296 87" stroke="currentColor" stroke-opacity="0.28" stroke-dasharray="4 3" stroke-width="1.1"/>
+  <path d="M24 84 Q42 28, 60 84 T96 84 Q112 56, 128 84 T160 84 Q174 72, 188 84 T216 84 L296 84" stroke="currentColor" stroke-width="2.2"/>
+  <circle cx="296" cy="84" r="4.5" fill="currentColor"/>
+  <text x="296" y="68" fill="currentColor" font-family="Geist Mono, monospace" font-size="11" font-weight="700" text-anchor="end">0.0% ERROR</text>
+</svg></div>
+          <div class="inst-foot">
+            <h3>抢救帕累托垫脚石并向下一代复利</h3>
+            <p class="inst-caption">从被拒方案中提取经验证的 -39% 显存优化机制，并在开启新代次前剥离漂移负担。</p>
+          </div>
+        </div>
+      </div>
+      <table class="okc-table reveal-d2" data-reveal aria-label="Hopper H200 SXM 上经验证的多代受界递归自我改进演进轨迹">
+        <thead>
+          <tr>
+            <th>代次</th>
+            <th>演进阶段</th>
+            <th>裸金属硅片实测结果</th>
+            <th>分权验证器裁决与帕累托保留</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="okc-idx">Gen 0</td>
+            <td class="okc-name">Marlin W4A16 基线</td>
+            <td class="okc-impact">256.0 TFLOP/s (EP=1 M=8192)</td>
+            <td class="okc-proof">2,624.5 MiB 临时显存 · 0.000% Qwen3 PPL Δ</td>
+          </tr>
+          <tr>
+            <td class="okc-idx">Gen 1</td>
+            <td class="okc-name">H100 代理候选补丁 <span class="ep-tag is-covenant">已拦截</span></td>
+            <td class="okc-impact">-12.53% H200 Rejected ($0.14 Gate)</td>
+            <td class="okc-proof">帕累托垫脚石保留：临时显存降低 -39.0%（1,602.1 MiB）</td>
+          </tr>
+          <tr>
+            <td class="okc-idx">Gen 2</td>
+            <td class="okc-name">SM90 W4A16 Grouped MoE <span class="ep-tag is-verified">已验证</span></td>
+            <td class="okc-impact">631.9 TFLOP/s (2.47× vs Marlin)</td>
+            <td class="okc-proof">+0.030% Qwen3 PPL Δ · 0/45 PTXAS 寄存器溢出</td>
+          </tr>
+          <tr>
+            <td class="okc-idx">Gen 3</td>
+            <td class="okc-name">SM90 Per-Token W4A8 <span class="ep-tag is-rnd">PPL 预警</span></td>
+            <td class="okc-impact">1,009.9 TFLOP/s (3.95× vs Marlin)</td>
+            <td class="okc-proof">0/45 溢出 · 门控捕获 +1.481% 激活沉降 PPL 漂移</td>
+          </tr>
+          <tr>
+            <td class="okc-idx">Gen 4</td>
+            <td class="okc-name">SM90 Sub-Row Blockwise W4A8 <span class="ep-tag is-verified">BOUNDED PARETO</span></td>
+            <td class="okc-impact">1.16× Qwen3 Prefill · +0.774% PPL Δ</td>
+            <td class="okc-proof">通过 &lt;=1.25% 跨语料精度门控 · 0/45 溢出 · GSM8K 加速 3.94×</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="research" class="open-section">
+      <div class="section-head" data-reveal>
+        <div>
+          <div class="section-kicker">04 · Case Study #01</div>
+          <h2 class="section-title">在上线前以 $0.14 识破 AI 声称的“+28% 虚假加速”</h2>
+        </div>
+      </div>
+      <div class="dossier-split reveal-d1" data-reveal>
+        <div class="dossier-meta-pane">
+          <div>
+            <div class="post-meta">
+              <span>2026-11-24</span>
+              <span class="badge-intercept">拦截 -12.5% 回归</span>
+              <span class="badge-sealed">审计成本：$0.14</span>
+            </div>
+            <h3>
+              <a href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/">我们的结果门控如何以 $0.14 识破 H100 +28% 实验室假象并阻止 H200 线上 -12.5% 倒退</a>
+            </h3>
+            <p class="dossier-exec-note">即便是前沿 AI 也会针对代理芯片产生过拟合幻觉。我们的独立目标硅片门控在上线前截获了隐藏的 -12.53% 生产降速与 3.0 GiB 显存泄漏。</p>
+          </div>
+          <div class="dossier-actions">
+            <a class="btn-primary" href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/">阅读完整复盘报告 →</a>
+            <a class="btn-secondary" href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/">English →</a>
+          </div>
+        </div>
+        <div class="dossier-visual-pane">
+          <div class="inversion-twin-grid" role="group" aria-label="H100 lab illusion vs H200 production telemetry comparison">
+          <div class="inv-card">
+            <div class="inv-card-title">EXECUTION TIME (µs · FASTER ↓)</div>
+            <div class="inv-row">
+              <div class="inv-row-head"><span>Lab Chip Baseline (H100)</span><span class="inv-val">4,045.6 µs</span></div>
+              <div class="inv-track"><div class="inv-bar inv-w-100"></div></div>
+            </div>
+            <div class="inv-row">
+              <div class="inv-row-head is-strong"><span>AI Lab Claim (+28.1%)</span><span class="inv-val">2,907.1 µs</span></div>
+              <div class="inv-track"><div class="inv-bar is-sec inv-w-72"></div></div>
+            </div>
+            <div class="inv-row">
+              <div class="inv-row-head is-strong"><span>Prod Baseline (Tuned H200)</span><span class="inv-val">2,302.3 µs</span></div>
+              <div class="inv-track"><div class="inv-bar is-fg inv-w-57"></div></div>
+            </div>
+            <div class="inv-row">
+              <div class="inv-row-head is-danger"><span>AI Patch in Prod (BLOCKED)</span><span class="inv-val">2,590.8 µs (-12.5%)</span></div>
+              <div class="inv-track"><div class="inv-bar is-danger inv-w-64"></div></div>
+            </div>
+          </div>
+          <div class="inv-card">
+            <div class="inv-card-title">PEAK MEMORY (MiB · LEANER ↓)</div>
+            <div class="inv-row">
+              <div class="inv-row-head is-danger"><span>Unchecked AI Patch (Leak)</span><span class="inv-val">3,072.0 MiB</span></div>
+              <div class="inv-track"><div class="inv-bar is-danger inv-w-100"></div></div>
+            </div>
+            <div class="inv-row">
+              <div class="inv-row-head"><span>Standard Baseline (Triton)</span><span class="inv-val">2,624.5 MiB</span></div>
+              <div class="inv-track"><div class="inv-bar inv-w-85"></div></div>
+            </div>
+            <div class="inv-row">
+              <div class="inv-row-head is-strong"><span>Target Safety Budget</span><span class="inv-val">2,048.0 MiB</span></div>
+              <div class="inv-track"><div class="inv-bar is-sec inv-w-67"></div></div>
+            </div>
+            <div class="inv-row">
+              <div class="inv-row-head is-strong"><span>Our Enforced Gate (-39.0%)</span><span class="inv-val">1,602.1 MiB</span></div>
+              <div class="inv-track"><div class="inv-bar is-fg inv-w-52"></div></div>
+            </div>
+          </div>
+        </div>
+          <div class="audit-receipt" role="region" aria-label="洁净室硬件实测与形式化验证回执">
+          <div class="audit-receipt-head">
+            <span class="audit-receipt-kicker">CLEAN-ROOM VERIFIER · NODE #13-REV1</span>
+            <span class="ep-tag is-covenant">已拦截 · $0.14 门控</span>
+          </div>
+          <div class="audit-receipt-body">
+            <div class="audit-cmd">&gt; cuobjdump --dump-resource-usage | cleanroom-gate --target=sm90_h200</div>
+            <div class="audit-row"><span class="audit-key">h100_lab</span><span class="audit-val">regs=75 · smem=24,576 B → 2,907.11 µs (+28.14% LAB)</span></div>
+            <div class="audit-row is-danger"><span class="audit-key">h200_prod</span><span class="audit-val">regs=128 · smem=81,920 B → 2,590.80 µs (-12.53% REJECTED)</span></div>
+            <div class="audit-row is-strong"><span class="audit-key">invariants</span><span class="audit-val">vram_m8192=1,602.1 MiB (-39.0%) · max_err=0.0 · lean(--trust=0)=24/24</span></div>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="dossier-catalog-head" data-reveal>
+        <span class="audit-receipt-kicker">已发布研究档案（共 3 篇 · EN / TH / 中文）</span>
+        <a class="pill-btn" href="/zh/posts/">浏览全部研究档案 →</a>
+      </div>
+      <div class="dossier-catalog-grid">
+      <article class="dossier-card" data-reveal>
+        <div class="post-meta">
+          <span>#2026-03</span>
+          <span><time datetime="2026-12-03">2026-12-03</time></span>
+          <span>阅读 8 分钟</span>
+          <span class="badge-sealed">24/24 (--trust=0)</span>
+          <span class="badge-sealed">10/10 红队拦截</span>
+        </div>
+        <h3><a href="/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/">封堵 Lean 4 证明作弊：深入 7 阶段 Fail-Closed Pure-Rust --trust=0 验证器</a></h3>
+        <p class="dossier-exec-note">剖析为何 Lean 退出码 0 绝不等于真实证明，7 阶段 Fail-Closed 流水线（O_NOFOLLOW、词法分析器、i128 证伪器、prlimit、128 位随机测试壳、--trust=0）如何拦截 10/10 漏洞，以及 24/24 实测遥测。</p>
+        <div class="dossier-actions">
+          <a class="btn-primary" href="/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/">阅读完整研究档案 →</a>
+          <a class="btn-secondary" href="/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/">EN →</a>
+          <a class="btn-secondary" href="/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/">TH →</a>
+          <a class="pill-btn" href="/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/index.md">Markdown</a>
+        </div>
+      </article>
+      <article class="dossier-card" data-reveal>
+        <div class="post-meta">
+          <span>#2026-02</span>
+          <span><time datetime="2026-12-03">2026-12-03</time></span>
+          <span>阅读 8 分钟</span>
+          <span class="badge-sealed">1,009.9 TF · 3.95× Marlin</span>
+          <span class="badge-sealed">0/45 寄存器溢出</span>
+        </div>
+        <h3><a href="/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/">在 Hopper SM90 NVFP4 MoE 上突破 1.01 PF/s —— 并破解 E4M3FN 巨幅激活沉降挤压</a></h3>
+        <p class="dossier-exec-note">深入剖析 Hopper FP8 WGMMA 如何超越 H200 989.4 TF BF16 峰值（3.95× Marlin，0/45 溢出），逐 Token W4A8 在 8192× 沉降下为何引发 +1.481% PPL 漂移，以及子行级缩放如何通过 &lt;=1.25% 跨语料精度门控。</p>
+        <div class="dossier-actions">
+          <a class="btn-primary" href="/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/">阅读完整研究档案 →</a>
+          <a class="btn-secondary" href="/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/">EN →</a>
+          <a class="btn-secondary" href="/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/">TH →</a>
+          <a class="pill-btn" href="/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/index.md">Markdown</a>
+        </div>
+      </article>
+      <article class="dossier-card" data-reveal>
+        <div class="post-meta">
+          <span>#2026-01</span>
+          <span><time datetime="2026-11-24">2026-11-24</time></span>
+          <span>阅读 6 分钟</span>
+          <span class="badge-intercept">拦截 -12.5% 回归</span>
+          <span class="badge-sealed">审计成本 $0.14</span>
+        </div>
+        <h3><a href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/">结果门控如何以 $0.14 识破 H100 +28% → H200 -12.5% 跨卡陷阱</a></h3>
+        <p class="dossier-exec-note">通过 cuobjdump 取证拆解 H100→H200 跨硅片反转、-39% CUDA Graph 临时显存收敛，以及目标硅片门控为何能杜绝静默回归。</p>
+        <div class="dossier-actions">
+          <a class="btn-primary" href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/">阅读完整研究档案 →</a>
+          <a class="btn-secondary" href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/">EN →</a>
+          <a class="btn-secondary" href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/">TH →</a>
+          <a class="pill-btn" href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/index.md">Markdown</a>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section id="open-source" class="open-section">
+      <div class="section-head" data-reveal>
+        <div>
+          <div class="section-kicker">05 · 面向 CTO、架构师与技术尽调团队</div>
+          <h2 class="section-title">公开可审计的工程与硅片证据</h2>
+          <p class="section-sub">硬件遥测日志、PTXAS 寄存器审计记录与 SHA-256 校验清单现已公开——以生产级上游 SGLang 算子标准交付，明确界定基准适用范围，确保零寄存器溢出与确定性对等复现。</p>
+        </div>
+        <a class="pill-btn" href="https://github.com/nohumanlab" target="_blank" rel="noopener noreferrer">github.com/nohumanlab ↗</a>
+      </div>
+      <table class="okc-table reveal-d1" data-reveal>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>公开代码与产物</th>
+            <th>已验证适用范围与收益</th>
+            <th>密码学与硬件实证回执</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="okc-idx">01</td>
+            <td class="okc-name"><a href="https://github.com/nohumanlab/hopper-nvfp4-moe-bench" target="_blank" rel="noopener noreferrer">hopper-nvfp4-moe-bench ↗</a> <span class="ep-tag is-verified">H200 SM90 · 已验证</span></td>
+            <td class="okc-impact">NVFP4 MoE 算子较 Marlin 加速 3.95× · 临时显存 -39.0%</td>
+            <td class="okc-proof">1,009.9 TFLOP/s H200 · 0/45 Spills · 1,602 MiB @ M=8192</td>
+            <td><a class="pill-btn" href="/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/">档案 #02 →</a></td>
+          </tr>
+          <tr>
+            <td class="okc-idx">02</td>
+            <td class="okc-name"><a href="https://github.com/sgl-project/sglang/pull/55424" target="_blank" rel="noopener noreferrer">moe_align &amp; silu_and_mul ↗</a> <span class="ep-tag is-verified">SGLANG PR #55424</span></td>
+            <td class="okc-impact">MoE 算子延迟降低 47.5%（Warp 聚合对齐）</td>
+            <td class="okc-proof">SGLang PR #55424 · H200 SXM · max_err = 0.0 · 覆盖全系 MoE 模型</td>
+            <td><a class="pill-btn" href="https://github.com/sgl-project/sglang/pull/55424" target="_blank" rel="noopener noreferrer">PR #55424 ↗</a></td>
+          </tr>
+          <tr>
+            <td class="okc-idx">03</td>
+            <td class="okc-name"><a href="https://github.com/sgl-project/sglang/pull/55476" target="_blank" rel="noopener noreferrer">dflash2-lattice-selector ↗</a> <span class="ep-tag is-verified">SGLANG PR #55476</span></td>
+            <td class="okc-impact">Selector+Walk 降延 81.6%（5.43×）· 融合 TP Merge 2.22×</td>
+            <td class="okc-proof">SGLang PR #55476 · RTX 4000 Ada SM89（H200 1.14×）· 35/35 CUDA 测试通过</td>
+            <td><a class="pill-btn" href="https://github.com/sgl-project/sglang/pull/55476" target="_blank" rel="noopener noreferrer">PR #55476 ↗</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="vision" class="open-section" aria-label="长期主义哲学与主权系统架构">
+      <div class="section-head" data-reveal>
+        <div>
+          <div class="section-kicker">06 · Sovereign Architecture & Long-Horizon Philosophy</div>
+          <h2 class="section-title">四层主权架构 — 从第三半球记忆体迈向星际宪章契约</h2>
+          <p class="section-sub">3.95× SM90 算子加速仅仅是第一幕——若缺乏离线推演世界、密码学记忆与宪章护栏，更快的智能只会更快失控。请逐层审视架构 I–V，或阅读附带三级实证标注的完整起源纪要。</p>
+        </div>
+        <a class="pill-btn" href="/zh/chronicle/">阅读完整起源纪要 →</a>
+      </div>
+      <div class="hz-shell reveal-d1" data-reveal data-horizons-console data-active-hz="0" data-hz-mode="wasm" data-story-p="0">
+        <div class="hz-tabs" role="tablist" aria-label="选择主权架构层级">
+          <button id="hz-tab-0" class="hz-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="hz-panel-0" tabindex="0" data-hz-tab="0" data-plate-code="01 / 05 · PLATE I // THE HORSE">
+            <span class="hz-tab-idx">I · THE HORSE</span>
+            <span class="hz-tab-sub">硅片与第三半球</span>
+          </button>
+          <button id="hz-tab-1" class="hz-tab" type="button" role="tab" aria-selected="false" aria-controls="hz-panel-1" tabindex="-1" data-hz-tab="1" data-plate-code="02 / 05 · PLATE II // THE BISON">
+            <span class="hz-tab-idx">II · THE BISON</span>
+            <span class="hz-tab-sub">离线预演世界</span>
+          </button>
+          <button id="hz-tab-2" class="hz-tab" type="button" role="tab" aria-selected="false" aria-controls="hz-panel-2" tabindex="-1" data-hz-tab="2" data-plate-code="03 / 05 · PLATE III // THE EAGLE">
+            <span class="hz-tab-idx">III · THE EAGLE</span>
+            <span class="hz-tab-sub">宪章与形式证明</span>
+          </button>
+          <button id="hz-tab-3" class="hz-tab" type="button" role="tab" aria-selected="false" aria-controls="hz-panel-3" tabindex="-1" data-hz-tab="3" data-plate-code="04 / 05 · PLATE IV // THE FLY">
+            <span class="hz-tab-idx">IV · THE FLY</span>
+            <span class="hz-tab-sub">漂移免疫与契约</span>
+          </button>
+          <button id="hz-tab-4" class="hz-tab is-unwritten" type="button" role="tab" aria-selected="false" aria-controls="hz-panel-4" tabindex="-1" data-hz-tab="4" data-plate-code="05 / 05 · PLATE V // UNBUILT">
+            <span class="hz-tab-idx"><span class="hz-unwritten-dot" aria-hidden="true"></span>V · UNWRITTEN</span>
+            <span class="hz-tab-sub">开放前沿</span>
+          </button>
+        </div>
+        <canvas id="hz-story-bar" class="hz-story-bar" aria-hidden="true"></canvas>
+        <div class="hz-body">
+          <div class="hz-stage">
+            <div class="hz-stage-bar">
+              <span class="hz-stage-code" data-hz-stage-code>01 / 05 · PLATE I // THE HORSE</span>
+              <button class="pill-btn hz-autoplay-btn is-playing" type="button" data-hz-autoplay data-lbl-pause="❚❚ 自动演播" data-lbl-play="▶ 继续演播" aria-pressed="true">❚❚ 自动演播</button>
+            </div>
+            <div class="hz-stage-viewport">
+            <figure class="hz-plate is-active" data-hz-plate="0">
+              <figcaption class="hz-plate-cap hz-print-only"><span>PLATE I // THE HORSE</span><span>LAYER 01 // SILICON & MEMORY SUBSTRATE</span></figcaption>
+              <div class="hz-plate-frame">
+                <img src="/assets/horizons/horizon-01-horse.webp" width="960" height="536" loading="lazy" decoding="async" alt="同心几何环内疾驰骏马的机械墨线蓝图"/>
+              </div>
+            </figure>
+            <figure class="hz-plate" data-hz-plate="1">
+              <figcaption class="hz-plate-cap hz-print-only"><span>PLATE II // THE BISON</span><span>LAYER 02 // SIMULATED PRE-FLIGHT WORLDS</span></figcaption>
+              <div class="hz-plate-frame">
+                <img src="/assets/horizons/horizon-02-bison.webp" width="960" height="536" loading="lazy" decoding="async" alt="冲撞垂直隔离玻璃并激起红色裂纹的野牛机械墨线蓝图"/>
+              </div>
+            </figure>
+            <figure class="hz-plate" data-hz-plate="2">
+              <figcaption class="hz-plate-cap hz-print-only"><span>PLATE III // THE EAGLE</span><span>LAYER 03 // CONSTITUTIONAL & FORMAL PROOF</span></figcaption>
+              <div class="hz-plate-frame">
+                <img src="/assets/horizons/horizon-03-eagle.webp" width="960" height="536" loading="lazy" decoding="async" alt="飞向天体轨道日环的机械雄鹰墨线蓝图"/>
+              </div>
+            </figure>
+            <figure class="hz-plate" data-hz-plate="3">
+              <figcaption class="hz-plate-cap hz-print-only"><span>PLATE IV // THE FLY</span><span>LAYER 04 // IMMUNITY & INTERSTELLAR COVENANT</span></figcaption>
+              <div class="hz-plate-frame">
+                <img src="/assets/horizons/horizon-04-fly.webp" width="960" height="536" loading="lazy" decoding="async" alt="精密显微镜十字准星中央的飞蝇昆虫学墨线蓝图"/>
+              </div>
+            </figure>
+            <figure class="hz-plate hz-plate-empty" data-hz-plate="4">
+              <figcaption class="hz-plate-cap hz-print-only"><span>PLATE V // UNBUILT</span><span>LAYER 05 // OPEN FRONTIER</span></figcaption>
+              <div class="hz-plate-frame is-empty-frame">
+                <svg class="hz-empty-svg" viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Empty Vitruvian blueprint ring representing the unwritten fifth horizon">
+  <circle cx="320" cy="180" r="136" stroke="currentColor" stroke-opacity="0.18" stroke-width="1.2" stroke-dasharray="5 6"/>
+  <circle cx="320" cy="180" r="118" stroke="currentColor" stroke-opacity="0.72" stroke-width="1.6"/>
+  <circle cx="320" cy="180" r="106" stroke="currentColor" stroke-opacity="0.28" stroke-width="1"/>
+  <line x1="128" y1="180" x2="512" y2="180" stroke="currentColor" stroke-opacity="0.16" stroke-width="1"/>
+  <line x1="320" y1="24" x2="320" y2="336" stroke="currentColor" stroke-opacity="0.16" stroke-width="1"/>
+  <path d="M180 56 L180 42 L194 42 M460 56 L460 42 L446 42 M180 304 L180 318 L194 318 M460 304 L460 318 L446 318" stroke="currentColor" stroke-opacity="0.38" stroke-width="1.4"/>
+  <circle cx="320" cy="180" r="11" fill="var(--bg)" stroke="var(--signal)" stroke-width="2"/>
+  <circle cx="320" cy="180" r="3.4" fill="var(--signal)"/>
+  <text x="320" y="348" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="currentColor" fill-opacity="0.48" letter-spacing="0.14em">AXIS 00.00° · AWAITING AUTHOR</text>
+</svg>
+              </div>
+            </figure>
+              <canvas id="hz-hud-canvas" class="hz-hud-canvas" aria-hidden="true"></canvas>
+            </div>
+          </div>
+          <div class="hz-panels">
+            <div id="hz-panel-0" class="hz-panel is-active" role="tabpanel" aria-labelledby="hz-tab-0" data-hz-panel="0">
+              <div class="hz-panel-top">
+                <span class="hz-cmd">&gt; inspect --layer=01 --archetype=horse</span>
+                <span class="ep-tag is-verified">VERIFIED TODAY</span>
+              </div>
+              <div class="hz-subname">骏马 · 裸金属硅片与第三半球记忆体</div>
+              <p class="hz-quote" data-hz-quote="在既定轨道中精准疾驰的强悍算力——在学会审视轮轴本身的几何边界之前。">“在既定轨道中精准疾驰的强悍算力——在学会审视轮轴本身的几何边界之前。”</p>
+              <p class="hz-vision">一切演进轨迹都始于物理与记忆的绝对诚实：1.01 PF/s Hopper SM90 算子与外置第三半球记忆基座协同工作——以 SHA-256 哈希链封存不可变事件账本，并通过硬性隐私墙与人类私人上下文彻底隔离。</p>
+              <div class="hz-chips">
+                <span class="hz-chip">SM90 1.01 PF/s (0 Spills)</span>
+                <span class="hz-chip">SHA-256 Hash-Chain Memory</span>
+                <span class="hz-chip">Pure-Std Rust Verifiers</span>
+              </div>
+              <div class="hz-foot-row">
+                <div class="hz-proof"><span class="hz-proof-dot" aria-hidden="true"></span><span>1.01 PF/s SM90 · 0/45 Register Spills</span></div>
+                <button class="pill-btn hz-next-btn" type="button" data-hz-goto="1">下一层：II · 野牛 →</button>
+              </div>
+            </div>
+            <div id="hz-panel-1" class="hz-panel" role="tabpanel" aria-labelledby="hz-tab-1" data-hz-panel="1">
+              <div class="hz-panel-top">
+                <span class="hz-cmd">&gt; inspect --layer=02 --archetype=bison</span>
+                <span class="ep-tag is-rnd">VERIFIED + LAB R&D</span>
+              </div>
+              <div class="hz-subname">野牛 · 离线事前推演与物理孪生</div>
+              <p class="hz-quote" data-hz-quote="缺乏边界约束的蛮力终将撞碎孕育它的世界；实验室假象在触碰现实的瞬间即刻崩裂。">“缺乏边界约束的蛮力终将撞碎孕育它的世界；实验室假象在触碰现实的瞬间即刻崩裂。”</p>
+              <p class="hz-vision">离线推演世界在部署前先行执行 500 次事前故障推演与加速 365 天混沌压力测试；实验室在研路线则将在线贝叶斯物理孪生与 3D 帕累托归档结合，在不发布回归补丁的前提下抢救 -39% 显存垫脚石。</p>
+              <div class="hz-chips">
+                <span class="hz-chip">500-Trial Pre-Mortem</span>
+                <span class="hz-chip">365-Day Chaos Simulation</span>
+                <span class="hz-chip">3D Pareto Twins [Lab R&D]</span>
+              </div>
+              <div class="hz-foot-row">
+                <div class="hz-proof"><span class="hz-proof-dot" aria-hidden="true"></span><span>H100 → H200 Trap Caught · $0.14 Gate</span></div>
+                <button class="pill-btn hz-next-btn" type="button" data-hz-goto="2">下一层：III · 雄鹰 →</button>
+              </div>
+            </div>
+            <div id="hz-panel-2" class="hz-panel" role="tabpanel" aria-labelledby="hz-tab-2" data-hz-panel="2">
+              <div class="hz-panel-top">
+                <span class="hz-cmd">&gt; inspect --layer=03 --archetype=eagle</span>
+                <span class="ep-tag is-verified">VERIFIED TODAY</span>
+              </div>
+              <div class="hz-subname">雄鹰 · 360 条宪章护栏与跨域证明</div>
+              <p class="hz-quote" data-hz-quote="飞越地平线意味着超越母星的实时信号——但光速延迟绝非抛弃边界的通行证。">“飞越地平线意味着超越母星的实时信号——但光速延迟绝非抛弃边界的通行证。”</p>
+              <p class="hz-vision">360 条宪章编译为 SHA-256 锁定规则，任何智能体均无权自改；高风险红区门控依赖人类离线 Ed25519 硬件签名，并随身携带 Pure-Rust Lean 4 (--trust=0) 形式化证明卡匣，在任意延迟下保证自主决策可审计。</p>
+              <div class="hz-chips">
+                <span class="hz-chip">360-Article SHA-256 Charter</span>
+                <span class="hz-chip">Lean 4 (--trust=0) 24/24</span>
+                <span class="hz-chip">Offline Ed25519 Red-Zone</span>
+              </div>
+              <div class="hz-foot-row">
+                <div class="hz-proof"><span class="hz-proof-dot" aria-hidden="true"></span><span>24/24 Lean 4 Proved (--trust=0)</span></div>
+                <button class="pill-btn hz-next-btn" type="button" data-hz-goto="3">下一层：IV · 飞蝇 →</button>
+              </div>
+            </div>
+            <div id="hz-panel-3" class="hz-panel" role="tabpanel" aria-labelledby="hz-tab-3" data-hz-panel="3">
+              <div class="hz-panel-top">
+                <span class="hz-cmd">&gt; inspect --layer=04 --archetype=fly</span>
+                <span class="ep-tag is-covenant">R&D + COVENANT</span>
+              </div>
+              <div class="hz-subname">飞蝇 · 扁平沙盒、因果清创与问责契约</div>
+              <p class="hz-quote" data-hz-quote="文明极少覆灭于震耳欲聋的爆炸，而往往瓦解于悄然改写初心的微观漂移。">“文明极少覆灭于震耳欲聋的爆炸，而往往瓦解于悄然改写初心的微观漂移。”</p>
+              <p class="hz-vision">专项智能体运行于无外网隔离的扁平 1 层沙盒中，配合在研的依赖感知因果清创机制剔除冗余与寄生代码原子——并受终章契约约束：拓展知识而不伤害有感知者，驾驭能力而不攫取统治权。</p>
+              <div class="hz-chips">
+                <span class="hz-chip">Flat Depth-1 Sandboxes</span>
+                <span class="hz-chip">Causal Drift Dissection [R&D]</span>
+                <span class="hz-chip">Zero False-Green Rule</span>
+              </div>
+              <div class="hz-foot-row">
+                <div class="hz-proof"><span class="hz-proof-dot" aria-hidden="true"></span><span>0.00% Rule Tamper · Zero False-Green</span></div>
+                <button class="pill-btn hz-next-btn" type="button" data-hz-goto="4">下一层：V · 未写之章 →</button>
+              </div>
+            </div>
+            <div id="hz-panel-4" class="hz-panel" role="tabpanel" aria-labelledby="hz-tab-4" data-hz-panel="4">
+              <div class="hz-panel-top">
+                <span class="hz-cmd">&gt; inspect --horizon=v --status=unwritten</span>
+                <span class="ep-tag is-covenant">NORMATIVE COVENANT</span>
+              </div>
+              <pre class="hz-unwritten-log" data-hz-quote="&gt; horizon_05: status=unwritten
+&gt; fidelity_test: inverted (author_safer_path)
+&gt; next_author: human_agency &amp;&amp; verified_intelligence">&gt; horizon_05: status=unwritten
+&gt; fidelity_test: inverted (author_safer_path)
+&gt; next_author: human_agency &amp;&amp; verified_intelligence</pre>
+              <p class="hz-vision">传统保真测试奖励对过去的 100% 原样复刻；我们将测试彻底反转，要求系统在下一轮循环中执笔一条可量化验证的更安全路径。欢迎与我们共同书写第五篇章。</p>
+              <div class="hz-cta-row">
+                <a class="btn-primary hz-cta" href="mailto:hello@nohumanlab.com?subject=Horizon%20V%20%E2%80%94%20Collaborate%20with%20NoHuman%20Lab">与 NoHuman Lab 合作共创 →</a>
+                <a class="btn-secondary hz-cta" href="/zh/chronicle/">阅读完整起源纪要 →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="collaborate" class="open-section" aria-labelledby="collab-heading">
+      <div class="section-head" data-reveal>
+        <div>
+          <div class="section-kicker">07 · Collaboration Scope</div>
+          <h2 id="collab-heading" class="section-title">科研合作、算力共建与独立审计范围</h2>
+          <p class="section-sub">面向注重裸金属硅片实测、Lean 4 (--trust=0) 形式化证明与零虚假绿灯透明度的研发机构、算力伙伴与深度科技投资方开放合作。</p>
+        </div>
+        <a class="pill-btn" href="mailto:hello@nohumanlab.com?subject=Research%20Collaboration%20%E2%80%94%20NoHuman%20Lab">hello@nohumanlab.com</a>
+      </div>
+      <div class="collab-grid">
+        <article class="collab-card" data-reveal>
+          <span class="collab-tag">01 // BENCHMARKS</span>
+          <h3>联合硅片与形式化验证基准</h3>
+          <p>共建裸金属 Hopper/Blackwell 算子基准套件与 Lean 4 (--trust=0) 形式化验证任务，并公开发布可复现的 SHA-256 验证回执。</p>
+        </article>
+        <article class="collab-card reveal-d1" data-reveal>
+          <span class="collab-tag">02 // COMPUTE</span>
+          <h3>算力资助与裸金属硬件支持</h3>
+          <p>直接提供 H100/H200/SM100 裸金属算力或专用 CPU 形式化验证集群，支持公开实证研究档案与上游 SGLang 算子贡献。</p>
+        </article>
+        <article class="collab-card reveal-d2" data-reveal>
+          <span class="collab-tag">03 // RED-TEAM</span>
+          <h3>外部红队对抗与验证器审计</h3>
+          <p>针对分权评估器、Pure-Rust 验证卡匣与可靠性边界开展对抗压力测试，欢迎通过负责任披露渠道提交安全报告。</p>
+        </article>
+      </div>
+      <div class="collab-boundary reveal-d2" data-reveal>
+        <div class="collab-boundary-copy">
+          <span class="audit-receipt-kicker">LAB BOUNDARY · 1 · 6 · 1 · 泰国曼谷</span>
+          <p>坚持 1 · 6 · 1 精干实验室拓扑 — 不扩招常规人力，不承接通用定制外包咨询。</p>
+        </div>
+        <div class="collab-boundary-actions">
+          <a class="btn-primary" href="mailto:hello@nohumanlab.com?subject=Research%20Collaboration%20%E2%80%94%20NoHuman%20Lab">发起科研或投资交流 →</a>
+          <a class="btn-secondary" href="mailto:security@nohumanlab.com?subject=Security%20Disclosure%20%E2%80%94%20NoHuman%20Lab">安全漏洞披露（RFC 9116） →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sovereign-epigraph" aria-label="实验室主权信条">
+      <div class="epigraph-kicker" data-reveal>NoHuman Lab · Sovereign Creed</div>
+      <blockquote class="epigraph-quote reveal-d1" data-reveal data-terminal-creed data-terminal-trigger="view" data-lead="We do not predict the future." data-strong="We author it." title="点击重播终端打字效果"><span class="creed-ghost"><span class="creed-prompt" aria-hidden="true">&gt; </span>We do not predict the future. <strong>We author it.</strong></span><span class="creed-live" aria-hidden="true"></span></blockquote>
+      <p class="epigraph-sub reveal-d2" data-reveal>我们不预测未来，我们执笔未来。</p>
+      <nav class="epigraph-next reveal-d3" data-reveal aria-label="继续阅读经验证的研究专论">
+        <a class="btn-primary" href="/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/">阅读档案 #02：1.01 PF/s NVFP4 算子（8 分钟） →</a>
+        <a class="btn-secondary" href="/zh/posts/">浏览全部研究档案 →</a>
+        <a class="btn-secondary" href="/zh/chronicle/">阅读起源与架构纪要（4 分钟） →</a>
+        <a class="btn-secondary" href="https://github.com/nohumanlab" target="_blank" rel="noopener noreferrer">审计 GitHub 实证代码 ↗</a>
+      </nav>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-compact">
+        <div class="footer-brand">
+          <span class="brand-mark" aria-hidden="true"><svg class="brand-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="24" height="24" focusable="false" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M 10.50 100.00 A 89.50 89.50 0 1 1 189.50 100.00 A 89.50 89.50 0 1 1 10.50 100.00 Z M 22.50 100.00 A 77.50 77.50 0 1 0 177.50 100.00 A 77.50 77.50 0 1 0 22.50 100.00 Z M 87.70 41.80 A 12.30 12.30 0 1 1 112.30 41.80 A 12.30 12.30 0 1 1 87.70 41.80 Z M 95.00 41.80 A 5.00 5.00 0 1 0 105.00 41.80 A 5.00 5.00 0 1 0 95.00 41.80 Z M 71.30 70.50 A 8.20 8.20 0 1 1 87.70 70.50 A 8.20 8.20 0 1 1 71.30 70.50 Z M 76.20 70.50 A 3.30 3.30 0 1 0 82.80 70.50 A 3.30 3.30 0 1 0 76.20 70.50 Z M 112.30 70.50 A 8.20 8.20 0 1 1 128.70 70.50 A 8.20 8.20 0 1 1 112.30 70.50 Z M 117.20 70.50 A 3.30 3.30 0 1 0 123.80 70.50 A 3.30 3.30 0 1 0 117.20 70.50 Z M 45.63 57.98 A 7.70 7.70 0 1 1 61.03 57.98 A 7.70 7.70 0 1 1 45.63 57.98 Z M 50.23 57.98 A 3.10 3.10 0 1 0 56.43 57.98 A 3.10 3.10 0 1 0 50.23 57.98 Z M 138.97 57.98 A 7.70 7.70 0 1 1 154.37 57.98 A 7.70 7.70 0 1 1 138.97 57.98 Z M 143.57 57.98 A 3.10 3.10 0 1 0 149.77 57.98 A 3.10 3.10 0 1 0 143.57 57.98 Z M 91.20 108.50 A 8.80 8.80 0 1 1 108.80 108.50 A 8.80 8.80 0 1 1 91.20 108.50 Z M 96.40 108.50 A 3.60 3.60 0 1 0 103.60 108.50 A 3.60 3.60 0 1 0 96.40 108.50 Z M 55.30 150.64 A 7.90 7.90 0 1 1 71.10 150.64 A 7.90 7.90 0 1 1 55.30 150.64 Z M 60.00 150.64 A 3.20 3.20 0 1 0 66.40 150.64 A 3.20 3.20 0 1 0 60.00 150.64 Z M 128.90 150.64 A 7.90 7.90 0 1 1 144.70 150.64 A 7.90 7.90 0 1 1 128.90 150.64 Z M 133.60 150.64 A 3.20 3.20 0 1 0 140.00 150.64 A 3.20 3.20 0 1 0 133.60 150.64 Z M 96.50 56.08 A 14.70 14.70 0 0 0 103.50 56.08 L 103.50 63.70 A 3.00 3.00 0 0 0 106.50 66.70 L 110.71 66.70 A 10.50 10.50 0 0 0 110.71 74.30 L 89.29 74.30 A 10.50 10.50 0 0 0 89.29 66.70 L 93.50 66.70 A 3.00 3.00 0 0 0 96.50 63.70 Z M 69.02 69.81 L 59.95 65.47 A 10.00 10.00 0 0 0 63.32 58.44 L 72.39 62.77 A 10.50 10.50 0 0 0 69.02 69.81 Z M 127.61 62.77 L 136.68 58.44 A 10.00 10.00 0 0 0 140.05 65.47 L 130.98 69.81 A 10.50 10.50 0 0 0 127.61 62.77 Z M 87.56 77.23 L 98.45 97.41 A 11.20 11.20 0 0 0 91.58 101.11 L 80.70 80.93 A 10.50 10.50 0 0 0 87.56 77.23 Z M 119.30 80.93 L 108.42 101.11 A 11.20 11.20 0 0 0 101.55 97.41 L 112.44 77.23 A 10.50 10.50 0 0 0 119.30 80.93 Z M 96.03 118.97 L 72.34 146.11 A 10.20 10.20 0 0 0 66.46 140.98 L 90.16 113.84 A 11.20 11.20 0 0 0 96.03 118.97 Z M 109.84 113.84 L 133.54 140.98 A 10.20 10.20 0 0 0 127.66 146.11 L 103.97 118.97 A 11.20 11.20 0 0 0 109.84 113.84 Z"/></svg></span>
+          <strong>NoHuman Lab</strong>
+          <span>· Bangkok, TH · 1 Human · 6 Agents · 1 Reality Engine · Rust + WASM · SHA-256 Sealed</span>
+        </div>
+        <div class="footer-links">
+          <a href="/zh/chronicle/">起源纪要</a>
+          <a href="/posts/">Research (EN)</a>
+          <a href="/th/posts/">คลังวิจัย (TH)</a>
+          <a href="/zh/posts/">研究档案 (中文)</a>
+          <a href="/zh/security/">安全标准</a>
+          <a href="/.well-known/security.txt">security.txt</a>
+          <a href="https://apex.nohumanlab.com" target="_blank" rel="noopener noreferrer">APEX ↗</a>
+          <a href="https://www.linkedin.com/company/nohumanlab" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="/feed.xml">RSS</a>
+          <a href="mailto:hello@nohumanlab.com">hello@nohumanlab.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/rehoboam.js" defer></script>
+</body>
+</html>

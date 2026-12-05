@@ -43,6 +43,24 @@
     <updated>2026-12-05T00:00:00Z</updated>
     <summary>ผ่าสถาปัตยกรรมตัวตรวจ Pure-Rust Lean 4.36 (--trust=0) 7 ด่าน สกัด 10/10 ช่องโหว่โกงบทพิสูจน์ และรับรองผลครบ 24/24 ชุดเฉลี่ย 955 ms</summary>
   </entry>
+  <entry xml:lang="zh-Hans">
+    <title>1.01 PF/s Hopper SM90 NVFP4 MoE 与 E4M3FN 沉降物理 | NoHuman Lab</title>
+    <link href="https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/" rel="alternate" type="text/html"/>
+    <link href="https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/index.md" rel="alternate" type="text/markdown"/>
+    <id>https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/</id>
+    <published>2026-12-03T00:00:00Z</published>
+    <updated>2026-12-05T00:00:00Z</updated>
+    <summary>解析 Hopper SM90 NVFP4 MoE 在 H200 突破 1,009.9 TFLOP/s（0/45 溢出）的工程机制，以及子行级 W4A8 缩放如何消除 E4M3FN 激活沉降漂移。</summary>
+  </entry>
+  <entry xml:lang="zh-Hans">
+    <title>封堵 Lean 4 证明作弊：7 阶段 --trust=0 验证器 | NoHuman Lab</title>
+    <link href="https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/" rel="alternate" type="text/html"/>
+    <link href="https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/index.md" rel="alternate" type="text/markdown"/>
+    <id>https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/</id>
+    <published>2026-12-03T00:00:00Z</published>
+    <updated>2026-12-05T00:00:00Z</updated>
+    <summary>拆解 7 阶段 Pure-Rust Lean 4.36 (--trust=0) 验证器如何拦截 10/10 红队证明作弊，并以 955 ms 中位耗时验证全部 24/24 形式化套件。</summary>
+  </entry>
   <entry xml:lang="en">
     <title>Origin &amp; Architectural Chronicle | NoHuman Lab</title>
     <link href="https://nohumanlab.com/chronicle/" rel="alternate" type="text/html"/>
@@ -61,6 +79,15 @@
     <updated>2026-12-05T00:00:00Z</updated>
     <summary>บันทึกจุดกำเนิดจริงของ NoHuman Lab พร้อมป้ายสถานะความจริง 3 ระดับ: สมองซีกที่สาม รัฐธรรมนูญ 360 มาตรา โลกจำลอง และเคอร์เนล 1.01 PF/s</summary>
   </entry>
+  <entry xml:lang="zh-Hans">
+    <title>起源与架构纪要 | NoHuman Lab</title>
+    <link href="https://nohumanlab.com/zh/chronicle/" rel="alternate" type="text/html"/>
+    <link href="https://nohumanlab.com/zh/chronicle/index.md" rel="alternate" type="text/markdown"/>
+    <id>https://nohumanlab.com/zh/chronicle/</id>
+    <published>2026-11-25T00:00:00Z</published>
+    <updated>2026-12-05T00:00:00Z</updated>
+    <summary>NoHuman Lab 真实起源与架构纪要（三级证据标注）：SHA-256 第三半球记忆体、360 条宪章护栏、离线推演世界与 1.01 PF/s Hopper SM90 硅片实证。</summary>
+  </entry>
   <entry xml:lang="en">
     <title>Catching a +28% H100 to -12.5% H200 Trap for $0.14 | NoHuman Lab</title>
     <link href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/" rel="alternate" type="text/html"/>
@@ -78,5 +105,14 @@
     <published>2026-11-24T00:00:00Z</published>
     <updated>2026-12-05T00:00:00Z</updated>
     <summary>บันทึกวิศวกรรม Bounded RSI: ด่านตรวจอิสระสกัดแพตช์ GPU +28% บน H100 หลังพบอาการช้าลง -12.5% และเมมรั่ว 3 GiB บน H200 ด้วยงบตรวจเพียง $0.14</summary>
+  </entry>
+  <entry xml:lang="zh-Hans">
+    <title>以 $0.14 识破 +28% H100 到 -12.5% H200 陷阱 | NoHuman Lab</title>
+    <link href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/" rel="alternate" type="text/html"/>
+    <link href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/index.md" rel="alternate" type="text/markdown"/>
+    <id>https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/</id>
+    <published>2026-11-24T00:00:00Z</published>
+    <updated>2026-12-05T00:00:00Z</updated>
+    <summary>受界递归自我改进实证复盘：分权验证器如何以 $0.14 成本在 H200 实测中截获隐藏于 H100 +28% 假象背后的 -12.5% 回归与 3 GiB 显存泄漏。</summary>
   </entry>
 </feed>

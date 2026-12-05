@@ -2,6 +2,7 @@
 //! Zero-dependency Markdown-to-HTML + TOC renderer for Dossier postmortems.
 
 use crate::posts_catalog::FigureSlot;
+use crate::ssot::SiteLang;
 
 pub fn html_escape(s: &str) -> String {
     let mut out = String::with_capacity(s.len() + 16);
@@ -211,7 +212,11 @@ pub fn markdown_to_article_html(
                     out.push(format!("<h2 id=\"{sec_id}\">{}</h2>", render_inline(raw_heading)));
                     for fig in figures {
                         if fig.after_h2 == h2_count {
-                            let cap = if lang == "en" { fig.caption_en } else { fig.caption_th };
+                            let cap = match SiteLang::from_tag(lang) {
+                                SiteLang::En => fig.caption_en,
+                                SiteLang::Th => fig.caption_th,
+                                SiteLang::Zh => fig.caption_zh,
+                            };
                             let esc = html_escape(cap);
                             out.push(format!(
                                 "<figure class=\"diagram\" data-reveal><img class=\"svg-light\" src=\"{}\" width=\"{}\" height=\"{}\" decoding=\"async\" alt=\"{esc}\"/><img class=\"svg-dark\" src=\"{}\" width=\"{}\" height=\"{}\" decoding=\"async\" alt=\"{esc}\"/><figcaption>{esc}</figcaption></figure>",
@@ -236,10 +241,10 @@ pub fn markdown_to_article_html(
                 let headers: Vec<&str> = tbl_lines[0].trim_matches('|').split('|').map(str::trim).collect();
                 let col_count = headers.len();
                 let hint = if col_count >= 5 {
-                    if lang == "en" {
-                        format!("<div class=\"table-scroll-hint\" aria-hidden=\"true\">← Swipe table horizontally to inspect all {col_count} columns →</div>")
-                    } else {
-                        format!("<div class=\"table-scroll-hint\" aria-hidden=\"true\">← ปัดตารางไปทางซ้ายเพื่อดูครบทั้ง {col_count} คอลัมน์ →</div>")
+                    match SiteLang::from_tag(lang) {
+                        SiteLang::En => format!("<div class=\"table-scroll-hint\" aria-hidden=\"true\">← Swipe table horizontally to inspect all {col_count} columns →</div>"),
+                        SiteLang::Th => format!("<div class=\"table-scroll-hint\" aria-hidden=\"true\">← ปัดตารางไปทางซ้ายเพื่อดูครบทั้ง {col_count} คอลัมน์ →</div>"),
+                        SiteLang::Zh => format!("<div class=\"table-scroll-hint\" aria-hidden=\"true\">← 左右滑动表格查看全部 {col_count} 列 →</div>"),
                     }
                 } else {
                     String::new()
@@ -328,6 +333,7 @@ mod tests {
             height: 300,
             caption_en: "Figure 1 — Test",
             caption_th: "รูปที่ 1 — ทดสอบ",
+            caption_zh: "图 1 — 测试",
         }];
         let md = "## 1. Intro\n\n> Quoted physics `x = 8192`.\n\n| A | B | C | D | E | F |\n| - | - | - | - | - | - |\n| 1 | 2 | 3 | 4 | 5 | 6 |\n";
         let (html, toc) = markdown_to_article_html(md, "en", &figs);
@@ -336,5 +342,8 @@ mod tests {
         assert!(html.contains("all 6 columns"));
         assert!(html.contains("/assets/test.svg\" width=\"820\" height=\"300\""));
         assert!(html.contains("/assets/test-dark.svg\" width=\"820\" height=\"300\""));
+        let (zh_html, _) = markdown_to_article_html(md, "zh-Hans", &figs);
+        assert!(zh_html.contains("查看全部 6 列"));
+        assert!(zh_html.contains("图 1 — 测试"));
     }
 }

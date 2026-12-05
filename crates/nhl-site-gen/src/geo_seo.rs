@@ -6,12 +6,13 @@ use crate::markdown::html_escape;
 use crate::pages_shell::PageMeta;
 use crate::posts_catalog::{
     find_post_by_path, post_citation_title, POSTS, POSTS_INDEX_EN_PATH, POSTS_INDEX_TH_PATH,
+    POSTS_INDEX_ZH_PATH,
 };
 use crate::ssot::{
-    BRAND_LOGO_MARK_512, CANONICAL_ORIGIN, CONTACT_EMAIL, ENTITY_ALTERNATE_NAMES,
-    ENTITY_DISAMBIGUATION_EN, ENTITY_DISAMBIGUATION_TH, ENTITY_KNOWS_ABOUT, GITHUB_ORG_URL,
-    LAB_CITY_EN, LAB_COUNTRY_CODE, LINKEDIN_COMPANY_URL, SECURITY_EMAIL, SITE_LASTMOD_DATE,
-    SITE_NAME, SITE_ROUTES,
+    SiteLang, BRAND_LOGO_MARK_512, CANONICAL_ORIGIN, CONTACT_EMAIL, ENTITY_ALTERNATE_NAMES,
+    ENTITY_DISAMBIGUATION_EN, ENTITY_DISAMBIGUATION_TH, ENTITY_DISAMBIGUATION_ZH,
+    ENTITY_KNOWS_ABOUT, GITHUB_ORG_URL, LAB_CITY_EN, LAB_COUNTRY_CODE, LINKEDIN_COMPANY_URL,
+    SECURITY_EMAIL, SITE_LASTMOD_DATE, SITE_NAME, SITE_ROUTES,
 };
 
 /// Escapes untrusted or structured text for safe embedding inside `<script type="application/ld+json">`.
@@ -77,7 +78,7 @@ pub fn build_scholar_meta_tags(meta: &PageMeta<'_>, canonical_url: &str) -> Stri
     let author_esc = html_escape(SITE_NAME);
     let pub_date_scholar = html_escape(&post.published_date.replace('-', "/"));
     let report_esc = html_escape(post.report_number);
-    let lang_esc = html_escape(meta.lang);
+    let lang_esc = html_escape(SiteLang::from_tag(meta.lang).scholar_lang());
     let url_esc = html_escape(canonical_url);
     format!(
         "\n  <meta name=\"citation_title\" content=\"{title_esc}\"/>\
@@ -113,10 +114,11 @@ pub fn build_json_ld_graph(meta: &PageMeta<'_>, canonical_url: &str) -> String {
     let city_j = json_escape(LAB_CITY_EN);
     let country_j = json_escape(LAB_COUNTRY_CODE);
 
-    let disambig_j = json_escape(if meta.lang == "th" {
-        ENTITY_DISAMBIGUATION_TH
-    } else {
-        ENTITY_DISAMBIGUATION_EN
+    let site_lang = SiteLang::from_tag(meta.lang);
+    let disambig_j = json_escape(match site_lang {
+        SiteLang::Th => ENTITY_DISAMBIGUATION_TH,
+        SiteLang::Zh => ENTITY_DISAMBIGUATION_ZH,
+        SiteLang::En => ENTITY_DISAMBIGUATION_EN,
     });
     let alt_names_j = json_string_array(&ENTITY_ALTERNATE_NAMES);
     let knows_about_j = json_string_array(&ENTITY_KNOWS_ABOUT);
@@ -141,8 +143,8 @@ pub fn build_json_ld_graph(meta: &PageMeta<'_>, canonical_url: &str) -> String {
          \"knowsAbout\":{knows_about_j},\
          \"email\":\"mailto:{contact_j}\",\
          \"contactPoint\":[\
-           {{\"@type\":\"ContactPoint\",\"contactType\":\"research inquiries\",\"email\":\"{contact_j}\",\"availableLanguage\":[\"en\",\"th\"]}},\
-           {{\"@type\":\"ContactPoint\",\"contactType\":\"security\",\"email\":\"{sec_email_j}\",\"url\":\"{origin_j}/.well-known/security.txt\",\"availableLanguage\":[\"en\",\"th\"]}}\
+           {{\"@type\":\"ContactPoint\",\"contactType\":\"research inquiries\",\"email\":\"{contact_j}\",\"availableLanguage\":[\"en\",\"th\",\"zh-Hans\"]}},\
+           {{\"@type\":\"ContactPoint\",\"contactType\":\"security\",\"email\":\"{sec_email_j}\",\"url\":\"{origin_j}/.well-known/security.txt\",\"availableLanguage\":[\"en\",\"th\",\"zh-Hans\"]}}\
          ],\
          \"sameAs\":[{same_as}]\
          }}"
@@ -155,14 +157,17 @@ pub fn build_json_ld_graph(meta: &PageMeta<'_>, canonical_url: &str) -> String {
          \"url\":\"{origin_j}/\",\
          \"name\":\"{site_j}\",\
          \"alternateName\":\"nohumanlab.com\",\
-         \"inLanguage\":[\"en\",\"th\"],\
+         \"inLanguage\":[\"en\",\"th\",\"zh-Hans\"],\
          \"publisher\":{{\"@id\":\"{origin_j}/#organization\"}}\
          }}"
     );
 
-    let is_root = meta.canonical_path == "/" || meta.canonical_path == "/th/";
+    let is_root = meta.canonical_path == "/"
+        || meta.canonical_path == "/th/"
+        || meta.canonical_path == "/zh/";
     let is_collection = meta.canonical_path == POSTS_INDEX_EN_PATH
-        || meta.canonical_path == POSTS_INDEX_TH_PATH;
+        || meta.canonical_path == POSTS_INDEX_TH_PATH
+        || meta.canonical_path == POSTS_INDEX_ZH_PATH;
     let is_post_detail = meta.canonical_path.starts_with("/posts/") && !is_collection;
     let breadcrumb_ref = if is_root {
         String::new()
@@ -203,11 +208,7 @@ pub fn build_json_ld_graph(meta: &PageMeta<'_>, canonical_url: &str) -> String {
             if idx > 0 {
                 items.push(',');
             }
-            let r = if meta.lang == "th" {
-                &post.route_th
-            } else {
-                &post.route_en
-            };
+            let r = post.route_for(site_lang);
             let item_url = json_escape(&format!("{CANONICAL_ORIGIN}{}", r.canonical_path));
             let item_name = json_escape(r.title);
             items.push_str(&format!(
@@ -250,20 +251,25 @@ pub fn build_json_ld_graph(meta: &PageMeta<'_>, canonical_url: &str) -> String {
     let breadcrumb_node = if is_root {
         String::new()
     } else {
-        let (home_name, home_url, posts_name, posts_url) = if meta.lang == "th" {
-            (
+        let (home_name, home_url, posts_name, posts_url) = match site_lang {
+            SiteLang::Th => (
                 "หน้าหลัก",
                 format!("{CANONICAL_ORIGIN}/th/"),
                 "คลังแฟ้มวิจัย",
                 format!("{CANONICAL_ORIGIN}{POSTS_INDEX_TH_PATH}"),
-            )
-        } else {
-            (
+            ),
+            SiteLang::Zh => (
+                "首页",
+                format!("{CANONICAL_ORIGIN}/zh/"),
+                "研究档案",
+                format!("{CANONICAL_ORIGIN}{POSTS_INDEX_ZH_PATH}"),
+            ),
+            SiteLang::En => (
                 "Home",
                 format!("{CANONICAL_ORIGIN}/"),
                 "Research Dossiers",
                 format!("{CANONICAL_ORIGIN}{POSTS_INDEX_EN_PATH}"),
-            )
+            ),
         };
         let home_name_j = json_escape(home_name);
         let home_url_j = json_escape(&home_url);
@@ -325,12 +331,14 @@ pub fn build_sitemap_xml() -> String {
         let loc = format!("{CANONICAL_ORIGIN}{}", r.canonical_path);
         let en_href = format!("{CANONICAL_ORIGIN}{}", r.en_path);
         let th_href = format!("{CANONICAL_ORIGIN}{}", r.th_path);
+        let zh_href = format!("{CANONICAL_ORIGIN}{}", r.zh_path);
         out.push_str(&format!(
             "  <url>\n\
              \x20   <loc>{loc}</loc>\n\
              \x20   <lastmod>{lastmod}</lastmod>\n\
              \x20   <xhtml:link rel=\"alternate\" hreflang=\"en\" href=\"{en_href}\"/>\n\
              \x20   <xhtml:link rel=\"alternate\" hreflang=\"th\" href=\"{th_href}\"/>\n\
+             \x20   <xhtml:link rel=\"alternate\" hreflang=\"zh-Hans\" href=\"{zh_href}\"/>\n\
              \x20   <xhtml:link rel=\"alternate\" hreflang=\"x-default\" href=\"{en_href}\"/>\n\
              \x20 </url>\n",
             lastmod = r.lastmod,
@@ -421,6 +429,13 @@ mod tests {
         assert!(tags_th.contains("name=\"citation_technical_report_number\" content=\"NHL-TR-2026-01\""));
         assert!(tags_th.contains("name=\"citation_language\" content=\"th\""));
 
+        let p1_zh = PageMeta::from_route(&POST_01.route_zh);
+        let url_zh = format!("{CANONICAL_ORIGIN}{}", POST_01.route_zh.canonical_path);
+        let tags_zh = build_scholar_meta_tags(&p1_zh, &url_zh);
+        assert!(tags_zh.contains("name=\"citation_publication_date\" content=\"2026/11/24\""));
+        assert!(tags_zh.contains("name=\"citation_technical_report_number\" content=\"NHL-TR-2026-01\""));
+        assert!(tags_zh.contains("name=\"citation_language\" content=\"zh\""));
+
         let home_meta = PageMeta::from_route(&ROUTE_HOME_EN);
         assert!(build_scholar_meta_tags(&home_meta, "https://nohumanlab.com/").is_empty());
 
@@ -445,15 +460,17 @@ mod tests {
         assert_eq!(xml.matches("<url>").count(), expected);
         assert_eq!(xml.matches("hreflang=\"en\"").count(), expected);
         assert_eq!(xml.matches("hreflang=\"th\"").count(), expected);
+        assert_eq!(xml.matches("hreflang=\"zh-Hans\"").count(), expected);
         assert_eq!(xml.matches("hreflang=\"x-default\"").count(), expected);
     }
 
     #[test]
-    fn feed_and_robots_cover_bilingual_endpoints() {
+    fn feed_and_robots_cover_trilingual_endpoints() {
         let feed = build_feed_xml();
         let expected_entries = SITE_ROUTES.iter().filter(|r| r.published_date.is_some()).count();
         assert!(feed.contains("xml:lang=\"en\""));
         assert!(feed.contains("xml:lang=\"th\""));
+        assert!(feed.contains("xml:lang=\"zh-Hans\""));
         assert_eq!(feed.matches("<entry ").count(), expected_entries);
         assert!(feed.contains("type=\"text/markdown\""));
 

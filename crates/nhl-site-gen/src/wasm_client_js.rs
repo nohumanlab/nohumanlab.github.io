@@ -42,7 +42,8 @@ const REHOBOAM_RING_JS: &str = r##"
     var ctx = canvas.getContext('2d');
     var cardBox = document.getElementById('hero-card-box');
 
-    var langKey = (document.documentElement.getAttribute('lang') === 'th') ? 'th' : 'en';
+    var rawLang = document.documentElement.getAttribute('lang') || 'en';
+    var langKey = (rawLang === 'th') ? 'th' : (rawLang.indexOf('zh') === 0 ? 'zh' : 'en');
     var sectors = DICT[langKey].sectors;
     var bifLabels = DICT[langKey].bif;
     var centerLocked = ["OUTCOME", "ENFORCED"];

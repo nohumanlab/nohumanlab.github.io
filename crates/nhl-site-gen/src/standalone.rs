@@ -8,7 +8,7 @@ use crate::error::SiteError;
 use crate::pages_home::build_home_main;
 use crate::ssot::{
     js_escape_str, preview_origin, render_brand_mark, APEX_URL, BRAND_FAVICON_64, CONTACT_EMAIL,
-    FOOTER_TAGLINE, GITHUB_ORG_URL, NAV_EN, NAV_TH, SITE_NAME,
+    FOOTER_TAGLINE, GITHUB_ORG_URL, NAV_EN, NAV_TH, NAV_ZH, SITE_NAME,
 };
 use crate::theme_js::THEME_AND_REVEAL_JS;
 use crate::wasm_client_js::build_rehoboam_client_js;
@@ -42,6 +42,14 @@ fn rewrite_preview_links(html: &str, preview_base: &str) -> String {
     .replace(
         "href=\"/th/chronicle/\"",
         &format!("target=\"_blank\" rel=\"noopener noreferrer\" href=\"{preview_base}/th/chronicle/\""),
+    )
+    .replace(
+        "href=\"/zh/posts/",
+        &format!("target=\"_blank\" rel=\"noopener noreferrer\" href=\"{preview_base}/zh/posts/"),
+    )
+    .replace(
+        "href=\"/zh/chronicle/\"",
+        &format!("target=\"_blank\" rel=\"noopener noreferrer\" href=\"{preview_base}/zh/chronicle/\""),
     )
 }
 
@@ -115,20 +123,30 @@ pub fn emit_standalone_html(root: &Path, out_path: &Path) -> Result<usize, SiteE
         js_escape_str(NAV_TH.alt_btn),
     );
     let nav_en_js = format!(
-        "{{ skip: \"{}\", cap: \"{}\", res: \"{}\", vis: \"{}\", chr: \"{}\", sec: \"{}\", btn: \"{}\", chrHref: \"{preview_base}/chronicle/\", secHref: \"{preview_base}/security/\" }}",
+        "{{ skip: \"{}\", cap: \"{}\", res: \"{}\", vis: \"{}\", chr: \"{}\", sec: \"{}\", btn: \"中文\", chrHref: \"{preview_base}/chronicle/\", secHref: \"{preview_base}/security/\" }}",
         js_escape_str(NAV_EN.skip),
         js_escape_str(NAV_EN.cap),
         js_escape_str(NAV_EN.res),
         js_escape_str(NAV_EN.vis),
         js_escape_str(NAV_EN.chr),
         js_escape_str(NAV_EN.sec),
-        js_escape_str(NAV_EN.alt_btn),
+    );
+    let nav_zh_js = format!(
+        "{{ skip: \"{}\", cap: \"{}\", res: \"{}\", vis: \"{}\", chr: \"{}\", sec: \"{}\", btn: \"TH ภาษาไทย\", chrHref: \"{preview_base}/zh/chronicle/\", secHref: \"{preview_base}/zh/security/\" }}",
+        js_escape_str(NAV_ZH.skip),
+        js_escape_str(NAV_ZH.cap),
+        js_escape_str(NAV_ZH.res),
+        js_escape_str(NAV_ZH.vis),
+        js_escape_str(NAV_ZH.chr),
+        js_escape_str(NAV_ZH.sec),
     );
 
     let main_th = embed_hz(rewrite_preview_links(&build_home_main("th"), &preview_base));
     let main_en = embed_hz(rewrite_preview_links(&build_home_main("en"), &preview_base));
+    let main_zh = embed_hz(rewrite_preview_links(&build_home_main("zh-Hans"), &preview_base));
     let main_th_js = js_string_literal(&main_th);
     let main_en_js = js_string_literal(&main_en);
+    let main_zh_js = js_string_literal(&main_zh);
     let rehoboam_js = build_rehoboam_client_js();
 
     let html = format!(
@@ -198,16 +216,18 @@ window.__NHL_WASM_B64__ = "{wasm_b64}";
   <script>
 {rehoboam_js}
 (function(){{
-  var PAGES = {{ th: {main_th_js}, en: {main_en_js} }};
+  var PAGES = {{ th: {main_th_js}, en: {main_en_js}, 'zh-Hans': {main_zh_js} }};
   var NAV = {{
     th: {nav_th_js},
-    en: {nav_en_js}
+    en: {nav_en_js},
+    'zh-Hans': {nav_zh_js}
   }};
   var host = document.getElementById('standalone-main-host');
   var lbtn = document.getElementById('lang-toggle');
   if (lbtn && host) {{
     lbtn.addEventListener('click', function(){{
-      var next = (document.documentElement.getAttribute('lang') === 'th') ? 'en' : 'th';
+      var cur = document.documentElement.getAttribute('lang');
+      var next = (cur === 'th') ? 'en' : ((cur === 'en') ? 'zh-Hans' : 'th');
       document.documentElement.setAttribute('lang', next);
       var n = NAV[next];
       lbtn.textContent = n.btn;

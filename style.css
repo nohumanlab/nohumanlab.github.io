@@ -44,9 +44,9 @@
 }
 
 :root, [data-theme="light"] {
-  --font-serif: "Instrument Serif", "Noto Sans Thai Looped", Georgia, serif;
-  --font-sans: "Geist", "Noto Sans Thai Looped", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "Geist Mono", "Noto Sans Thai Looped", ui-monospace, SFMono-Regular, monospace;
+  --font-serif: "Instrument Serif", "Noto Sans Thai Looped", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", "Songti SC", "Microsoft YaHei", Georgia, serif;
+  --font-sans: "Geist", "Noto Sans Thai Looped", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Geist Mono", "Noto Sans Thai Looped", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", ui-monospace, SFMono-Regular, monospace;
   --bg: #ffffff;
   --surface-subtle: #f6f6f6;
   --surface-card: #f8f8f7;
@@ -71,9 +71,9 @@
 }
 
 [data-theme="dark"] {
-  --font-serif: "Instrument Serif", "Noto Sans Thai Looped", Georgia, serif;
-  --font-sans: "Geist", "Noto Sans Thai Looped", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "Geist Mono", "Noto Sans Thai Looped", ui-monospace, SFMono-Regular, monospace;
+  --font-serif: "Instrument Serif", "Noto Sans Thai Looped", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", "Songti SC", "Microsoft YaHei", Georgia, serif;
+  --font-sans: "Geist", "Noto Sans Thai Looped", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Geist Mono", "Noto Sans Thai Looped", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", ui-monospace, SFMono-Regular, monospace;
   --bg: #080808;
   --surface-subtle: #121212;
   --surface-card: #111110;
@@ -301,6 +301,16 @@ nav.nav-links a:hover {
   display: flex;
   align-items: center;
   gap: 0.45rem;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.pill-btn.lang-pill {
+  padding: 0 0.65rem;
 }
 
 @media (max-width: 960px) {
@@ -844,12 +854,19 @@ nav.nav-links a:hover {
   margin: 0;
 }
 
-html[lang="th"] .section-title {
+html[lang="th"] .section-title,
+html[lang="zh-Hans"] .section-title {
   font-family: var(--font-sans);
   font-weight: 500;
   font-size: clamp(1.45rem, 2.2vw, 1.85rem);
   line-height: 1.28;
   letter-spacing: -0.02em;
+}
+
+html[lang="zh-Hans"] .section-title {
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.32;
 }
 
 /* Borderless 4-Column Outcome Row */
@@ -2186,11 +2203,16 @@ html.js-ready [data-reveal].is-visible {
   margin: 0 0 1.25rem;
 }
 
-html[lang="th"] .security-title {
+html[lang="th"] .security-title,
+html[lang="zh-Hans"] .security-title {
   font-family: var(--font-sans);
   font-weight: 600;
   font-size: clamp(1.65rem, 2.8vw, 2.2rem);
   line-height: 1.28;
+}
+
+html[lang="zh-Hans"] .security-title {
+  letter-spacing: 0;
 }
 
 .toc-switch-link {
@@ -2348,11 +2370,26 @@ article.prose h1 {
   margin-top: 0;
 }
 
-html[lang="th"] article.prose h1 {
+html[lang="th"] article.prose h1,
+html[lang="zh-Hans"] article.prose h1 {
   font-family: var(--font-sans);
   font-weight: 600;
   font-size: clamp(1.75rem, 3vw, 2.3rem);
   line-height: 1.26;
+}
+
+html[lang="zh-Hans"] article.prose {
+  line-height: 1.78;
+  letter-spacing: 0;
+}
+
+html[lang="zh-Hans"] article.prose h1,
+html[lang="zh-Hans"] article.prose h2,
+html[lang="zh-Hans"] .hero-sub-motto,
+html[lang="zh-Hans"] .hz-quote,
+html[lang="zh-Hans"] .chronicle-quote {
+  font-style: normal;
+  letter-spacing: 0;
 }
 
 article.prose h2 {

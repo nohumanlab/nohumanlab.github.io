@@ -32,17 +32,20 @@ fn test_01_enterprise_pages_wasm_woff2_png_and_strict_csp() -> TestResult {
         ".nojekyll", "404.html", "CNAME", "MANIFEST.sha256", "_headers", "_redirects",
         "robots.txt", "sitemap.xml", "feed.xml", "llms.txt", "llms-full.txt",
         nhl_site_gen::ssot::INDEXNOW_KEY_FILE,
-        "index.md", "th/index.md", "posts/index.md", "th/posts/index.md",
-        "chronicle/index.md", "th/chronicle/index.md", "security/index.md", "th/security/index.md",
+        "index.md", "th/index.md", "zh/index.md", "posts/index.md", "th/posts/index.md", "zh/posts/index.md",
+        "chronicle/index.md", "th/chronicle/index.md", "zh/chronicle/index.md", "security/index.md", "th/security/index.md", "zh/security/index.md",
         "posts/2026-12-03-lean4-trust-zero-7-stage-verifier/index.md",
         "posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/index.md",
+        "posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/index.md",
         "posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/index.md",
         "posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/index.md",
+        "posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/index.md",
         "posts/2026-11-24-bounded-rsi-h100-to-h200-trap/index.md",
         "posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/index.md",
-        "favicon.svg", "style.css", "index.html", "th/index.html",
-        "posts/index.html", "th/posts/index.html", "chronicle/index.html", "th/chronicle/index.html",
-        "security/index.html", "th/security/index.html", ".well-known/security.txt",
+        "posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/index.md",
+        "favicon.svg", "style.css", "index.html", "th/index.html", "zh/index.html",
+        "posts/index.html", "th/posts/index.html", "zh/posts/index.html", "chronicle/index.html", "th/chronicle/index.html", "zh/chronicle/index.html",
+        "security/index.html", "th/security/index.html", "zh/security/index.html", ".well-known/security.txt",
         "assets/og-card.svg", "assets/og-card.png",
         "assets/brand/logo-light.webp", "assets/brand/logo-dark.webp",
         "assets/brand/logo-mark-512.png", "assets/brand/favicon-64.png", "assets/brand/apple-touch-icon.png",
@@ -64,10 +67,13 @@ fn test_01_enterprise_pages_wasm_woff2_png_and_strict_csp() -> TestResult {
         "assets/fonts/noto-sans-thai-looped.woff2",
         "posts/2026-12-03-lean4-trust-zero-7-stage-verifier/index.html",
         "posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/index.html",
+        "posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/index.html",
         "posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/index.html",
         "posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/index.html",
+        "posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/index.html",
         "posts/2026-11-24-bounded-rsi-h100-to-h200-trap/index.html",
         "posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/index.html",
+        "posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/index.html",
     ];
     for rel in required {
         assert!(root.join(rel).is_file(), "Missing artifact: {rel}");
@@ -234,7 +240,8 @@ fn test_02_internal_links_hreflang_zero_inline_and_toc() -> TestResult {
                 txt.contains("<meta name=\"robots\" content=\"noindex, follow\"/>"),
                 "404.html must include robots noindex"
             );
-            assert!(txt.contains("ไม่พบหน้าเว็บ"), "404.html must include Thai bilingual notice");
+            assert!(txt.contains("ไม่พบหน้าเว็บ"), "404.html must include Thai notice");
+            assert!(txt.contains("返回中文首页"), "404.html must include Simplified Chinese notice");
             assert!(!txt.contains("rel=\"canonical\""), "404.html must not emit canonical");
             assert!(!txt.contains("hreflang="), "404.html must not emit non-reciprocal hreflang");
             assert!(!txt.contains("application/ld+json"), "404.html must not emit JSON-LD");
@@ -242,6 +249,7 @@ fn test_02_internal_links_hreflang_zero_inline_and_toc() -> TestResult {
             assert!(txt.contains("rel=\"canonical\""), "Missing canonical in {}", f.display());
             assert!(txt.contains("hreflang=\"en\""), "Missing hreflang=en in {}", f.display());
             assert!(txt.contains("hreflang=\"th\""), "Missing hreflang=th in {}", f.display());
+            assert!(txt.contains("hreflang=\"zh-Hans\""), "Missing hreflang=zh-Hans in {}", f.display());
             assert!(txt.contains("hreflang=\"x-default\""), "Missing hreflang=x-default in {}", f.display());
             assert!(
                 txt.contains("<script type=\"application/ld+json\">"),
@@ -273,7 +281,9 @@ fn test_02_internal_links_hreflang_zero_inline_and_toc() -> TestResult {
             .unwrap_or(f)
             .to_string_lossy()
             .replace('\\', "/");
-        let is_posts_index = rel_posix == "posts/index.html" || rel_posix == "th/posts/index.html";
+        let is_posts_index = rel_posix == "posts/index.html"
+            || rel_posix == "th/posts/index.html"
+            || rel_posix == "zh/posts/index.html";
         let is_post_detail = rel_posix.starts_with("posts/") && !is_posts_index;
         let is_article = is_post_detail || f.components().any(|c| c.as_os_str() == "chronicle");
         if is_posts_index {
@@ -463,7 +473,8 @@ fn test_04_wasm_sleep_engine_a11y_and_node_js_syntax() -> TestResult {
     let root = ensure_built()?;
     let en = read_utf8(&root.join("index.html"))?;
     let th = read_utf8(&root.join("th/index.html"))?;
-    for page in [&en, &th] {
+    let zh = read_utf8(&root.join("zh/index.html"))?;
+    for page in [&en, &th, &zh] {
         assert!(page.contains("class=\"hero-grid\""));
         assert!(page.contains("data-wasm-src=\"/assets/wasm/rehoboam_ring.wasm\""));
         assert!(page.contains("src=\"/assets/js/theme.js\""));
@@ -493,14 +504,19 @@ fn test_04_wasm_sleep_engine_a11y_and_node_js_syntax() -> TestResult {
 
     let chr_en = read_utf8(&root.join("chronicle/index.html"))?;
     let chr_th = read_utf8(&root.join("th/chronicle/index.html"))?;
+    let chr_zh = read_utf8(&root.join("zh/chronicle/index.html"))?;
     let sec_en = read_utf8(&root.join("security/index.html"))?;
     let sec_th = read_utf8(&root.join("th/security/index.html"))?;
+    let sec_zh = read_utf8(&root.join("zh/security/index.html"))?;
     assert!(sec_en.contains("Inspect SHA-256 Manifest"));
     assert!(sec_th.contains("เปิดตรวจไฟล์ MANIFEST.sha256"));
+    assert!(sec_zh.contains("检查 MANIFEST.sha256 校验清单"));
     assert!(chr_en.contains("instrument-serif-latin-400.woff2"));
     assert!(!chr_th.contains("instrument-serif-latin-400.woff2"));
+    assert!(!chr_zh.contains("instrument-serif-latin-400.woff2"));
     assert!(!sec_th.contains("instrument-serif-latin-400.woff2"));
-    for cpage in [&chr_en, &chr_th] {
+    assert!(!sec_zh.contains("instrument-serif-latin-400.woff2"));
+    for cpage in [&chr_en, &chr_th, &chr_zh] {
         assert!(cpage.contains("VERIFIED TODAY"));
         assert!(cpage.contains("ACTIVE LAB R&amp;D"));
         assert!(cpage.contains("NORMATIVE COVENANT"));
@@ -513,6 +529,7 @@ fn test_04_wasm_sleep_engine_a11y_and_node_js_syntax() -> TestResult {
     }
     assert!(!sec_en.contains("vprism-topology-card"));
     assert!(!sec_th.contains("vprism-topology-card"));
+    assert!(!sec_zh.contains("vprism-topology-card"));
     let synthetic_digest = nhl_site_gen::sha256_manifest::sha256_hex(b"synthetic_probe_token");
     assert!(contains_forbidden_digest("prefix synthetic_probe_token suffix", &[synthetic_digest.as_str()]));
     assert!(!contains_forbidden_digest("clean public narrative text", &[synthetic_digest.as_str()]));

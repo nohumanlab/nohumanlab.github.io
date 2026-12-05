@@ -47,7 +47,7 @@
         <a href="/security/">Security</a>
       </nav>
       <div class="nav-controls">
-        <a class="pill-btn" href="/th/">TH ภาษาไทย</a>
+        <div class="lang-switch" role="group" aria-label="Language"><a class="pill-btn lang-pill" href="/th/" aria-label="สลับเป็นภาษาไทย">TH</a><a class="pill-btn lang-pill" href="/zh/" aria-label="切换到简体中文">中文</a></div>
         <button id="theme-toggle" class="pill-btn" type="button" aria-pressed="false" aria-label="Switch light or dark theme">◐ Theme</button>
         <a class="pill-btn" href="https://github.com/nohumanlab" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
@@ -58,14 +58,15 @@
     <div>
       <div class="eyebrow">+ BOUNDARY GUARD // HTTP 404</div>
       <h1 class="security-title">Route Outside Verified Bounds</h1>
-      <p class="chronicle-lead">The requested URL does not match any SHA-256 verified artifact on NoHuman Lab. · ไม่พบหน้าเว็บหรือเอกสารที่ตรงกับรายการตรวจสอบ SHA-256 ของแล็บ</p>
+      <p class="chronicle-lead">The requested URL does not match any SHA-256 verified artifact on NoHuman Lab. · ไม่พบหน้าเว็บหรือเอกสารที่ตรงกับรายการตรวจสอบ SHA-256 ของแล็บ · 请求的路径未匹配 NoHuman Lab 任何经 SHA-256 校验的页面或文档。</p>
     </div>
     <pre class="hz-unwritten-log">&gt; status: 404_route_not_found
 &gt; policy: fail_closed_navigation
-&gt; recovery: return_to_verified_root ("/" || "/th/")</pre>
+&gt; recovery: return_to_verified_root ("/" || "/th/" || "/zh/")</pre>
     <div class="chronicle-actions">
       <a class="btn-primary" href="/">Return Home (EN) →</a>
       <a class="btn-secondary" href="/th/">กลับหน้าหลัก (TH) →</a>
+      <a class="btn-secondary" href="/zh/">返回中文首页 (中文) →</a>
     </div>
   </main>
 
@@ -81,6 +82,7 @@
           <a href="/chronicle/">Origin</a>
           <a href="/posts/">Research (EN)</a>
           <a href="/th/posts/">คลังวิจัย (TH)</a>
+          <a href="/zh/posts/">研究档案 (中文)</a>
           <a href="/security/">Security</a>
           <a href="/.well-known/security.txt">security.txt</a>
           <a href="https://apex.nohumanlab.com" target="_blank" rel="noopener noreferrer">APEX ↗</a>

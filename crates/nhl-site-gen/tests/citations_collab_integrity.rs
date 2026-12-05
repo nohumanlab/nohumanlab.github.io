@@ -14,11 +14,15 @@ type TestResult = Result<(), Box<dyn Error>>;
 fn test_scholar_meta_bibtex_citations_and_collab_scope() -> TestResult {
     let root = repo_root();
 
-    // 1. Every Research Dossier (EN + TH: #01, #02, #03) must emit complete Highwire Press
+    // 1. Every Research Dossier (EN + TH + ZH: #01, #02, #03) must emit complete Highwire Press
     //    Google Scholar meta tags, Schema.org identifier, TOC anchor, and copyable BibTeX @techreport.
     for post in &nhl_site_gen::posts_catalog::POSTS {
         let scholar_date = post.published_date.replace('-', "/");
-        for (lang, route) in [("en", &post.route_en), ("th", &post.route_th)] {
+        for (lang, scholar_lang, route) in [
+            ("en", "en", &post.route_en),
+            ("th", "th", &post.route_th),
+            ("zh-Hans", "zh", &post.route_zh),
+        ] {
             let html_rel = format!("{}index.html", route.canonical_path.trim_start_matches('/'));
             let html = read_utf8(&root.join(&html_rel))?;
             let expected_url =
@@ -26,10 +30,10 @@ fn test_scholar_meta_bibtex_citations_and_collab_scope() -> TestResult {
             let expected_title = nhl_site_gen::markdown::html_escape(
                 nhl_site_gen::citations::post_citation_title(post, lang),
             );
-            let expected_key = if lang == "th" {
-                format!("{}_th", post.bibtex_key)
-            } else {
-                post.bibtex_key.to_string()
+            let expected_key = match lang {
+                "th" => format!("{}_th", post.bibtex_key),
+                "zh-Hans" => format!("{}_zh", post.bibtex_key),
+                _ => post.bibtex_key.to_string(),
             };
 
             assert!(
@@ -64,7 +68,9 @@ fn test_scholar_meta_bibtex_citations_and_collab_scope() -> TestResult {
                 "Missing citation_technical_report_institution in {html_rel}"
             );
             assert!(
-                html.contains(&format!("<meta name=\"citation_language\" content=\"{lang}\"/>")),
+                html.contains(&format!(
+                    "<meta name=\"citation_language\" content=\"{scholar_lang}\"/>"
+                )),
                 "Missing citation_language in {html_rel}"
             );
             assert!(
@@ -108,12 +114,16 @@ fn test_scholar_meta_bibtex_citations_and_collab_scope() -> TestResult {
     for non_dossier in [
         "index.html",
         "th/index.html",
+        "zh/index.html",
         "posts/index.html",
         "th/posts/index.html",
+        "zh/posts/index.html",
         "chronicle/index.html",
         "th/chronicle/index.html",
+        "zh/chronicle/index.html",
         "security/index.html",
         "th/security/index.html",
+        "zh/security/index.html",
         "404.html",
     ] {
         let html = read_utf8(&root.join(non_dossier))?;
@@ -127,17 +137,22 @@ fn test_scholar_meta_bibtex_citations_and_collab_scope() -> TestResult {
     // 3. Collaboration Scope (#collaborate) parity across Home HTML, Home Markdown, and llms.txt.
     let en_home = read_utf8(&root.join("index.html"))?;
     let th_home = read_utf8(&root.join("th/index.html"))?;
+    let zh_home = read_utf8(&root.join("zh/index.html"))?;
     let en_md = read_utf8(&root.join("index.md"))?;
     let th_md = read_utf8(&root.join("th/index.md"))?;
+    let zh_md = read_utf8(&root.join("zh/index.md"))?;
     let llms = read_utf8(&root.join("llms.txt"))?;
     let llms_full = read_utf8(&root.join("llms-full.txt"))?;
 
     assert!(en_home.contains("id=\"collaborate\""), "Missing #collaborate on EN home");
     assert!(th_home.contains("id=\"collaborate\""), "Missing #collaborate on TH home");
+    assert!(zh_home.contains("id=\"collaborate\""), "Missing #collaborate on ZH home");
     assert!(en_home.contains(nhl_site_gen::ssot::COLLAB_BOUNDARY_EN));
     assert!(th_home.contains(nhl_site_gen::ssot::COLLAB_BOUNDARY_TH));
+    assert!(zh_home.contains(nhl_site_gen::ssot::COLLAB_BOUNDARY_ZH));
     assert!(en_md.contains(nhl_site_gen::ssot::COLLAB_BOUNDARY_EN));
     assert!(th_md.contains(nhl_site_gen::ssot::COLLAB_BOUNDARY_TH));
+    assert!(zh_md.contains(nhl_site_gen::ssot::COLLAB_BOUNDARY_ZH));
     assert!(llms.contains(nhl_site_gen::ssot::COLLAB_BOUNDARY_EN));
     for tr in &nhl_site_gen::ssot::COLLAB_TRACKS {
         assert!(
@@ -148,9 +163,14 @@ fn test_scholar_meta_bibtex_citations_and_collab_scope() -> TestResult {
             th_home.contains(tr.tag)
                 && th_home.contains(&nhl_site_gen::markdown::html_escape(tr.title_th))
         );
+        assert!(
+            zh_home.contains(tr.tag)
+                && zh_home.contains(&nhl_site_gen::markdown::html_escape(tr.title_zh))
+        );
         assert!(llms.contains(tr.title_en));
     }
     assert!(llms_full.contains("@techreport{nohumanlab2026lean4_trust_zero,"));
     assert!(llms_full.contains("@techreport{nohumanlab2026lean4_trust_zero_th,"));
+    assert!(llms_full.contains("@techreport{nohumanlab2026lean4_trust_zero_zh,"));
     Ok(())
 }

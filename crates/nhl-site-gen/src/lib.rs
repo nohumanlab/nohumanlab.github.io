@@ -13,9 +13,11 @@ pub mod indexnow;
 pub mod markdown;
 pub mod pages_chronicle_en;
 pub mod pages_chronicle_th;
+pub mod pages_chronicle_zh;
 pub mod pages_home;
 pub mod pages_home_en;
 pub mod pages_home_th;
+pub mod pages_home_zh;
 pub mod pages_horizons;
 pub mod pages_shell;
 pub mod posts_catalog;
@@ -41,15 +43,19 @@ use geo_seo::{build_feed_xml, build_robots_txt, build_sitemap_xml};
 use markdown::markdown_to_article_html;
 use pages_chronicle_en::build_chronicle_en_main;
 use pages_chronicle_th::build_chronicle_th_main;
+use pages_chronicle_zh::build_chronicle_zh_main;
 use pages_home::build_home_main;
 use pages_shell::{build_404_main, build_reader_shell, build_security_main, wrap_shell, PageMeta};
-use posts_catalog::{build_posts_index_main, POSTS, ROUTE_POSTS_EN, ROUTE_POSTS_TH};
+use posts_catalog::{
+    build_posts_index_main, POSTS, ROUTE_POSTS_EN, ROUTE_POSTS_TH, ROUTE_POSTS_ZH,
+};
 use sha256_manifest::emit_manifest_sha256;
 use ssot::{
     preview_origin, CANONICAL_ORIGIN, CSP_HEADER_VALUE, HSTS_HEADER_VALUE, IMMUTABLE_CACHE_VALUE,
     INDEXNOW_KEY, INDEXNOW_KEY_FILE, MANIFEST_SUBDIRS, MIRROR_URL, ROUTE_CHRONICLE_EN,
-    ROUTE_CHRONICLE_TH, ROUTE_HOME_EN, ROUTE_HOME_TH, ROUTE_SECURITY_EN, ROUTE_SECURITY_TH,
-    SECURITY_EMAIL, SITE_ROUTES, STAGE_TOP_FILES, WWW_ORIGIN,
+    ROUTE_CHRONICLE_TH, ROUTE_CHRONICLE_ZH, ROUTE_HOME_EN, ROUTE_HOME_TH, ROUTE_HOME_ZH,
+    ROUTE_SECURITY_EN, ROUTE_SECURITY_TH, ROUTE_SECURITY_ZH, SECURITY_EMAIL, SITE_ROUTES,
+    STAGE_TOP_FILES, WWW_ORIGIN,
 };
 use svg_assets::{build_arch_svg, build_favicon_svg, build_inversion_svg, build_og_card_svg};
 use svg_lean4::{build_lean4_pipeline_svg, build_lean4_redteam_latency_svg};
@@ -174,7 +180,7 @@ pub fn build_all(root: &Path) -> Result<(), SiteError> {
         &format!(
             "Contact: mailto:{SECURITY_EMAIL}\n\
              Expires: 2027-12-31T23:59:59.000Z\n\
-             Preferred-Languages: en, th\n\
+             Preferred-Languages: en, th, zh\n\
              Canonical: {CANONICAL_ORIGIN}/.well-known/security.txt\n"
         ),
     )?;
@@ -224,7 +230,9 @@ pub fn build_all(root: &Path) -> Result<(), SiteError> {
              /nhm-mirror {MIRROR_URL}/ 301\n\
              /nhm-mirror/* {MIRROR_URL}/:splat 301\n\
              /th/mirror {MIRROR_URL}/ 301\n\
-             /th/nhm-mirror {MIRROR_URL}/ 301\n"
+             /th/nhm-mirror {MIRROR_URL}/ 301\n\
+             /zh/mirror {MIRROR_URL}/ 301\n\
+             /zh/nhm-mirror {MIRROR_URL}/ 301\n"
         ),
     )?;
 
@@ -238,10 +246,12 @@ pub fn build_all(root: &Path) -> Result<(), SiteError> {
     for entry in &POSTS {
         let en_md = read_utf8(&root.join("content").join(entry.content_en_file))?;
         let th_md = read_utf8(&root.join("content").join(entry.content_th_file))?;
+        let zh_md = read_utf8(&root.join("content").join(entry.content_zh_file))?;
         loaded_posts.push(LoadedPost {
             entry,
             en_md,
             th_md,
+            zh_md,
         });
     }
     write_utf8(&root.join("llms.txt"), &build_llms_txt())?;
@@ -262,6 +272,11 @@ pub fn build_all(root: &Path) -> Result<(), SiteError> {
     )?;
 
     write_utf8(
+        &root.join("zh").join("index.html"),
+        &wrap_shell(&PageMeta::from_route(&ROUTE_HOME_ZH), &build_home_main("zh-Hans")),
+    )?;
+
+    write_utf8(
         &root.join("posts").join("index.html"),
         &wrap_shell(&PageMeta::from_route(&ROUTE_POSTS_EN), &build_posts_index_main("en")),
     )?;
@@ -269,6 +284,11 @@ pub fn build_all(root: &Path) -> Result<(), SiteError> {
     write_utf8(
         &root.join("th").join("posts").join("index.html"),
         &wrap_shell(&PageMeta::from_route(&ROUTE_POSTS_TH), &build_posts_index_main("th")),
+    )?;
+
+    write_utf8(
+        &root.join("zh").join("posts").join("index.html"),
+        &wrap_shell(&PageMeta::from_route(&ROUTE_POSTS_ZH), &build_posts_index_main("zh-Hans")),
     )?;
 
     write_utf8(
@@ -282,6 +302,11 @@ pub fn build_all(root: &Path) -> Result<(), SiteError> {
     )?;
 
     write_utf8(
+        &root.join("zh").join("chronicle").join("index.html"),
+        &wrap_shell(&PageMeta::from_route(&ROUTE_CHRONICLE_ZH), &build_chronicle_zh_main()),
+    )?;
+
+    write_utf8(
         &root.join("security").join("index.html"),
         &wrap_shell(&PageMeta::from_route(&ROUTE_SECURITY_EN), &build_security_main("en")),
     )?;
@@ -289,6 +314,11 @@ pub fn build_all(root: &Path) -> Result<(), SiteError> {
     write_utf8(
         &root.join("th").join("security").join("index.html"),
         &wrap_shell(&PageMeta::from_route(&ROUTE_SECURITY_TH), &build_security_main("th")),
+    )?;
+
+    write_utf8(
+        &root.join("zh").join("security").join("index.html"),
+        &wrap_shell(&PageMeta::from_route(&ROUTE_SECURITY_ZH), &build_security_main("zh-Hans")),
     )?;
 
     write_utf8(
@@ -301,9 +331,8 @@ pub fn build_all(root: &Path) -> Result<(), SiteError> {
                 canonical_path: "/404.html",
                 en_path: "/",
                 th_path: "/th/",
+                zh_path: "/zh/",
                 md_path: None,
-                alt_lang_href: "/th/",
-                alt_lang_label: "TH ภาษาไทย",
                 breadcrumb_label: "404",
                 include_rehoboam_js: false,
                 preload_serif: true,
@@ -317,6 +346,7 @@ pub fn build_all(root: &Path) -> Result<(), SiteError> {
     for lp in &loaded_posts {
         let (en_body, en_toc) = markdown_to_article_html(&lp.en_md, "en", lp.entry.figures);
         let (th_body, th_toc) = markdown_to_article_html(&lp.th_md, "th", lp.entry.figures);
+        let (zh_body, zh_toc) = markdown_to_article_html(&lp.zh_md, "zh-Hans", lp.entry.figures);
 
         write_utf8(
             &root.join("posts").join(lp.entry.en_slug).join("index.html"),
@@ -331,6 +361,14 @@ pub fn build_all(root: &Path) -> Result<(), SiteError> {
             &wrap_shell(
                 &PageMeta::from_route(&lp.entry.route_th),
                 &build_reader_shell(lp.entry, &th_body, &th_toc, "th"),
+            ),
+        )?;
+
+        write_utf8(
+            &root.join("posts").join(lp.entry.zh_slug).join("index.html"),
+            &wrap_shell(
+                &PageMeta::from_route(&lp.entry.route_zh),
+                &build_reader_shell(lp.entry, &zh_body, &zh_toc, "zh-Hans"),
             ),
         )?;
     }

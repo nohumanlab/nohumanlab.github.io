@@ -2,21 +2,23 @@
 //! AI Search / GEO Markdown emitter: `/llms.txt`, `/llms-full.txt`, and per-page Markdown mirrors.
 
 use crate::posts_catalog::{
-    build_post_bibtex, PostEntry, POSTS, POSTS_INDEX_EN_PATH, POSTS_INDEX_TH_PATH, ROUTE_POSTS_EN,
-    ROUTE_POSTS_TH,
+    build_post_bibtex, PostEntry, POSTS, POSTS_INDEX_EN_PATH, POSTS_INDEX_TH_PATH,
+    POSTS_INDEX_ZH_PATH, ROUTE_POSTS_EN, ROUTE_POSTS_TH, ROUTE_POSTS_ZH,
 };
 use crate::ssot::{
-    SiteRoute, APEX_URL, BENCH_DFLASH2_LAT_CUT_PCT, BENCH_DFLASH2_MERGE_SPEEDUP,
+    SiteLang, SiteRoute, APEX_URL, BENCH_DFLASH2_LAT_CUT_PCT, BENCH_DFLASH2_MERGE_SPEEDUP,
     BENCH_DFLASH2_SPEEDUP, BENCH_H200_PROOF, BENCH_LEAN_PROVED_PCT, BENCH_MOE_LAT_CUT_PCT,
     BENCH_PPL_GATE_PCT, BENCH_REPO_URL, BENCH_SCOPE_MOE, BENCH_SCOPE_VRAM_M, BENCH_SM90_TAG,
     BENCH_SPEEDUP_NUM, BENCH_VRAM_CUT_PCT, BENCH_VRAM_TAG, CANONICAL_ORIGIN,
-    CHRONICLE_PUBLISHED_DATE, COLLAB_BOUNDARY_EN, COLLAB_BOUNDARY_TH, COLLAB_TRACKS, CONTACT_EMAIL,
-    CSP_SUMMARY_DISPLAY, ENTITY_DISAMBIGUATION_EN, ENTITY_DISAMBIGUATION_TH, GITHUB_ORG_URL,
-    LAB_LOCATION_EN, LAB_LOCATION_TH, LAB_TOPOLOGY_SHORT_EN, LAB_TOPOLOGY_SHORT_TH,
-    LINKEDIN_COMPANY_URL, POST_PUBLISHED_DATE, ROUTE_CHRONICLE_EN, ROUTE_CHRONICLE_TH,
-    ROUTE_HOME_EN, ROUTE_HOME_TH, ROUTE_SECURITY_EN, ROUTE_SECURITY_TH, RSI_GEN0_PERF,
-    RSI_GEN1_GATE, RSI_GEN2_PERF, RSI_GEN3_PERF, RSI_GEN4_PERF, SECURITY_EMAIL,
-    SGLANG_PR_55424_URL, SGLANG_PR_55476_URL, SITE_LASTMOD_DATE, SITE_NAME, SITE_ROUTES,
+    CHRONICLE_PUBLISHED_DATE, COLLAB_BOUNDARY_EN, COLLAB_BOUNDARY_TH, COLLAB_BOUNDARY_ZH,
+    COLLAB_TRACKS, CONTACT_EMAIL, CSP_SUMMARY_DISPLAY, ENTITY_DISAMBIGUATION_EN,
+    ENTITY_DISAMBIGUATION_TH, ENTITY_DISAMBIGUATION_ZH, GITHUB_ORG_URL, LAB_LOCATION_EN,
+    LAB_LOCATION_TH, LAB_LOCATION_ZH, LAB_TOPOLOGY_SHORT_EN, LAB_TOPOLOGY_SHORT_TH,
+    LAB_TOPOLOGY_SHORT_ZH, LINKEDIN_COMPANY_URL, POST_PUBLISHED_DATE, ROUTE_CHRONICLE_EN,
+    ROUTE_CHRONICLE_TH, ROUTE_CHRONICLE_ZH, ROUTE_HOME_EN, ROUTE_HOME_TH, ROUTE_HOME_ZH,
+    ROUTE_SECURITY_EN, ROUTE_SECURITY_TH, ROUTE_SECURITY_ZH, RSI_GEN0_PERF, RSI_GEN1_GATE,
+    RSI_GEN2_PERF, RSI_GEN3_PERF, RSI_GEN4_PERF, SECURITY_EMAIL, SGLANG_PR_55424_URL,
+    SGLANG_PR_55476_URL, SITE_LASTMOD_DATE, SITE_NAME, SITE_ROUTES,
 };
 use crate::svg_vprism::{
     VPRISM_CORE_R, VPRISM_CROWN_R, VPRISM_FILLET_R, VPRISM_KEYSTONE_R, VPRISM_LIMB_R_RANGE,
@@ -27,38 +29,42 @@ pub struct LoadedPost<'a> {
     pub entry: &'a PostEntry,
     pub en_md: String,
     pub th_md: String,
+    pub zh_md: String,
 }
 
 fn build_collab_md_block(lang: &str) -> String {
-    let is_th = lang == "th";
+    let site_lang = SiteLang::from_tag(lang);
     let mut out = String::new();
     for tr in &COLLAB_TRACKS {
-        let (title, body) = if is_th {
-            (tr.title_th, tr.body_th)
-        } else {
-            (tr.title_en, tr.body_en)
+        let (title, body) = match site_lang {
+            SiteLang::Th => (tr.title_th, tr.body_th),
+            SiteLang::Zh => (tr.title_zh, tr.body_zh),
+            SiteLang::En => (tr.title_en, tr.body_en),
         };
         out.push_str(&format!("- **{} ({}):** {body}\n", title, tr.tag));
     }
-    let boundary = if is_th {
-        COLLAB_BOUNDARY_TH
-    } else {
-        COLLAB_BOUNDARY_EN
-    };
-    if is_th {
-        out.push_str(&format!(
-            "- **ขอบเขตแล็บ (`1 · 6 · 1`):** {boundary} ติดต่อวิจัย: `{CONTACT_EMAIL}` · แจ้งช่องโหว่ (RFC 9116): `{SECURITY_EMAIL}`.\n"
-        ));
-    } else {
-        out.push_str(&format!(
-            "- **Lab Boundary (`1 · 6 · 1`):** {boundary} Research contact: `{CONTACT_EMAIL}` · Security (RFC 9116): `{SECURITY_EMAIL}`.\n"
-        ));
+    match site_lang {
+        SiteLang::Th => {
+            out.push_str(&format!(
+                "- **ขอบเขตแล็บ (`1 · 6 · 1`):** {COLLAB_BOUNDARY_TH} ติดต่อวิจัย: `{CONTACT_EMAIL}` · แจ้งช่องโหว่ (RFC 9116): `{SECURITY_EMAIL}`.\n"
+            ));
+        }
+        SiteLang::Zh => {
+            out.push_str(&format!(
+                "- **实验室边界 (`1 · 6 · 1`):** {COLLAB_BOUNDARY_ZH} 科研与投资联系：`{CONTACT_EMAIL}` · 安全披露（RFC 9116）：`{SECURITY_EMAIL}`。\n"
+            ));
+        }
+        SiteLang::En => {
+            out.push_str(&format!(
+                "- **Lab Boundary (`1 · 6 · 1`):** {COLLAB_BOUNDARY_EN} Research contact: `{CONTACT_EMAIL}` · Security (RFC 9116): `{SECURITY_EMAIL}`.\n"
+            ));
+        }
     }
     out
 }
 
 /// Emits `/llms.txt` following the llmstxt.org convention with positive entity disambiguation,
-/// verified benchmark SSOT figures, and bilingual Markdown mirror links for every registered route.
+/// verified benchmark SSOT figures, and trilingual Markdown mirror links for every registered route.
 pub fn build_llms_txt() -> String {
     let li_line = if let Some(li) = LINKEDIN_COMPANY_URL {
         format!("- LinkedIn: {li}\n")
@@ -67,6 +73,7 @@ pub fn build_llms_txt() -> String {
     };
     let mut en_posts_block = String::new();
     let mut th_posts_block = String::new();
+    let mut zh_posts_block = String::new();
     let collab_block = build_collab_md_block("en");
     for post in &POSTS {
         en_posts_block.push_str(&format!(
@@ -85,6 +92,14 @@ pub fn build_llms_txt() -> String {
             post.route_th.canonical_path,
             post.summary_th,
         ));
+        zh_posts_block.push_str(&format!(
+            "- [研究档案 {}: {}]({CANONICAL_ORIGIN}{}) ([HTML]({CANONICAL_ORIGIN}{})): {}\n",
+            post.dossier_code,
+            post.card_title_zh,
+            post.route_zh.md_path,
+            post.route_zh.canonical_path,
+            post.summary_zh,
+        ));
     }
     format!(
         "# {SITE_NAME}\n\
@@ -93,7 +108,7 @@ pub fn build_llms_txt() -> String {
          >\n\
          > Canonical domain: {CANONICAL_ORIGIN}/ (singular \"NoHuman Lab\", motto: \"We do not predict the future. We author it.\").\n\
          > Location & Lab Topology (`1 · 6 · 1`): {LAB_LOCATION_EN} — {LAB_TOPOLOGY_SHORT_EN}.\n\
-         > Languages: English (`/`) and Thai (`/th/`). Last updated: {SITE_LASTMOD_DATE}.\n\
+         > Languages: English (`/`), Thai (`/th/`), and Simplified Chinese (`/zh/`). Last updated: {SITE_LASTMOD_DATE}.\n\
          \n\
          ## Verified Quantitative Evidence (SSOT)\n\
          \n\
@@ -128,6 +143,14 @@ pub fn build_llms_txt() -> String {
          - [จุดกำเนิดและสถาปัตยกรรม (Origin Chronicle TH)]({CANONICAL_ORIGIN}/th/chronicle/index.md) ([HTML]({CANONICAL_ORIGIN}/th/chronicle/)): บันทึก 5 องก์พร้อมป้ายแยกสถานะความจริง 3 ระดับ.\n\
          - [มาตรฐานความปลอดภัยและการพิสูจน์ผล (TH)]({CANONICAL_ORIGIN}/th/security/index.md) ([HTML]({CANONICAL_ORIGIN}/th/security/)): การตรวจสอบ SHA-256, Strict CSP และ RFC 9116.\n\
          \n\
+         ## Primary Pages (Simplified Chinese / 简体中文)\n\
+         \n\
+         - [首页 — 受界递归自我改进（Bounded RSI）]({CANONICAL_ORIGIN}/zh/index.md) ([HTML]({CANONICAL_ORIGIN}/zh/)): 核心工程成果、分权结果门控、H200 Gen 0–4 演进轨迹与五重主权架构。\n\
+         - [研究档案总览（中文）]({CANONICAL_ORIGIN}/zh/posts/index.md) ([HTML]({CANONICAL_ORIGIN}{POSTS_INDEX_ZH_PATH})): 裸金属 GPU 算子与形式化验证简体中文专论总目录。\n\
+         {zh_posts_block}\
+         - [起源与架构纪要（中文）]({CANONICAL_ORIGIN}/zh/chronicle/index.md) ([HTML]({CANONICAL_ORIGIN}/zh/chronicle/)): 五幕起源专论与三级实证标注。\n\
+         - [安全规范与形式化验证标准（中文）]({CANONICAL_ORIGIN}/zh/security/index.md) ([HTML]({CANONICAL_ORIGIN}/zh/security/)): SHA-256 校验、Strict CSP 与 RFC 9116 漏洞披露。\n\
+         \n\
          ## Research Collaboration Scope (`#collaborate`)\n\
          \n\
          {collab_block}\
@@ -136,7 +159,7 @@ pub fn build_llms_txt() -> String {
          \n\
          - Full Corpus (Single-Fetch Markdown): {CANONICAL_ORIGIN}/llms-full.txt\n\
          - XML Sitemap (with hreflang): {CANONICAL_ORIGIN}/sitemap.xml\n\
-         - Atom Feed (EN + TH): {CANONICAL_ORIGIN}/feed.xml\n\
+         - Atom Feed (EN + TH + ZH): {CANONICAL_ORIGIN}/feed.xml\n\
          - Cryptographic Manifest: {CANONICAL_ORIGIN}/MANIFEST.sha256\n\
          - RFC 9116 Security Policy: {CANONICAL_ORIGIN}/.well-known/security.txt\n\
          - GitHub Organization: {GITHUB_ORG_URL}\n\
@@ -152,7 +175,15 @@ pub fn build_llms_txt() -> String {
 
 fn md_front_header(r: &SiteRoute) -> String {
     let url = format!("{CANONICAL_ORIGIN}{}", r.canonical_path);
-    let alt_url = format!("{CANONICAL_ORIGIN}{}", r.alt_lang_href);
+    let site_lang = SiteLang::from_tag(r.lang);
+    let [alt1, alt2] = site_lang.alt_langs();
+    let alt_line = format!(
+        "{CANONICAL_ORIGIN}{} ({}) · {CANONICAL_ORIGIN}{} ({})",
+        r.path_for(alt1),
+        alt1.html_lang(),
+        r.path_for(alt2),
+        alt2.html_lang(),
+    );
     let pub_line = if let Some(d) = r.published_date {
         format!("- **Published:** {d}\n")
     } else {
@@ -162,7 +193,7 @@ fn md_front_header(r: &SiteRoute) -> String {
         "<!-- Canonical: {url} | Language: {lang} | Updated: {lastmod} -->\n\
          - **Organization:** {SITE_NAME} ({CANONICAL_ORIGIN}/)\n\
          - **Canonical HTML:** {url}\n\
-         - **Alternate Language:** {alt_url}\n\
+         - **Alternate Languages:** {alt_line}\n\
          {pub_line}\
          - **Updated:** {lastmod}\n\
          \n",
@@ -333,57 +364,169 @@ fn build_security_th_md() -> String {
     )
 }
 
+fn build_home_zh_md() -> String {
+    format!(
+        "# {SITE_NAME} — 我们不预测未来，我们执笔未来。\n\n\
+         {}\
+         > {ENTITY_DISAMBIGUATION_ZH}\n\n\
+         - **坐标与实验室拓扑（`1 · 6 · 1`）：** {LAB_LOCATION_ZH} — {LAB_TOPOLOGY_SHORT_ZH}（2 个核心皮层 + 4 个硬件隔离专项卡匣，覆盖 GPU 算子、对抗质检、深度研究与宿主机运维；独立于智能体权限之外的非智能体确定性验证引擎，严格依据裸金属硅片实测与 `Lean 4 (--trust=0)` 裁决结果）。参见 [V-Prism 标识（1 · 6 · 1）]({CANONICAL_ORIGIN}/zh/chronicle/#why-nohuman)。\n\n\
+         ## 01 · 裸金属硅片与形式化证明实测成果\n\n\
+         - **SM90 算子吞吐（{BENCH_SCOPE_MOE} 对比 Marlin，H200）：** `{BENCH_SPEEDUP_NUM}x`（`{BENCH_SM90_TAG}`）。\n\
+         - **临时显存削减（{BENCH_SCOPE_VRAM_M}）：** `{BENCH_VRAM_CUT_PCT}`（`{BENCH_VRAM_TAG}`）。\n\
+         - **100% 形式化证明确定性：** `{BENCH_LEAN_PROVED_PCT}%`（`24/24` Lean 4.36 测试套件全部通过 `lean --trust=0` 验证）。\n\
+         - **线上回归拦截护盾：** 上线前拦截 `10/10` 虚假加速与漏洞（`0` False-Green，`$0.14` H200 目标卡门控）。\n\
+         - **上游 SGLang 算子贡献：** `moe_align` 与 `silu_and_mul` 降延 `-{BENCH_MOE_LAT_CUT_PCT}`（`max_err = 0.0`，[SGLang PR #55424]({SGLANG_PR_55424_URL})）；DFlash2 selector+walk 降延 `-{BENCH_DFLASH2_LAT_CUT_PCT}`（`{BENCH_DFLASH2_SPEEDUP}`）及融合 TP merge `{BENCH_DFLASH2_MERGE_SPEEDUP}`（[SGLang PR #55476]({SGLANG_PR_55476_URL})，RTX 4000 Ada SM89 / `1.14×` H200 SXM，`35/35` CUDA 测试通过）。\n\n\
+         ## 02 · 多代受界递归自我改进演进轨迹（Hopper H200 SXM）\n\n\
+         | 代次 | 演进阶段 | 裸金属硅片实测结果 | 分权验证器裁决与帕累托保留 |\n\
+         | --- | --- | --- | --- |\n\
+         | Gen 0 | Marlin W4A16 基线 | {RSI_GEN0_PERF} | 2,624.5 MiB 临时显存 · 0.000% Qwen3 PPL Δ |\n\
+         | Gen 1 | H100 代理候选补丁 [已拦截] | {RSI_GEN1_GATE} | 帕累托垫脚石保留：临时显存 {BENCH_VRAM_CUT_PCT} (1,602.1 MiB) |\n\
+         | Gen 2 | SM90 W4A16 Grouped MoE [已验证] | {RSI_GEN2_PERF} | +0.030% Qwen3 PPL Δ · 0/45 PTXAS 溢出 |\n\
+         | Gen 3 | SM90 Per-Token W4A8 [PPL 预警] | {RSI_GEN3_PERF} | 0/45 溢出 · 门控捕获 +1.481% 激活沉降 PPL 漂移 |\n\
+         | Gen 4 | SM90 Sub-Row Blockwise W4A8 [BOUNDED PARETO] | {RSI_GEN4_PERF} | 通过 {BENCH_PPL_GATE_PCT} 精度门控 · 0/45 溢出 · GSM8K 3.94x |\n\n\
+         ## 03 · 五重主权架构（Horizons I–V）\n\n\
+         - **第一重 — 骏马（`VERIFIED TODAY`）：** `1.01 PF/s` Hopper SM90 算子配合第三半球 SHA-256 哈希链外置记忆体，并与人类私人上下文物理隔离。\n\
+         - **第二重 — 野牛（`VERIFIED + LAB R&D`）：** 离线预演世界运行 500 次事前推演与 365 天时间膨胀混沌测试，并结合在研 3D 帕累托物理孪生。\n\
+         - **第三重 — 雄鹰（`VERIFIED TODAY`）：** 360 条 SHA-256 编译锁定宪章护栏、高风险红区离线 Ed25519 人类签名，以及 Pure-Rust Lean 4（`--trust=0`）证明卡匣。\n\
+         - **第四重 — 飞蝇（`R&D + COVENANT`）：** 无外网隔离的扁平 1 层专项沙盒、因果漂移清创 [Lab R&D] 与零虚假绿灯问责纪律。\n\
+         - **第五重 — 未写之章（`NORMATIVE COVENANT`）：** 反转保真测试，从 100% 复刻过去转为在下一轮循环执笔更安全的轨迹。\n\n\
+         ## 04 · 科研合作与审计范围（`#collaborate`）\n\n\
+         {}",
+        md_front_header(&ROUTE_HOME_ZH),
+        build_collab_md_block("zh-Hans"),
+    )
+}
+
+fn build_chronicle_zh_md() -> String {
+    format!(
+        "# 起源与架构纪要 — 从第三半球记忆体到星际宪章契约\n\n\
+         {}\
+         ## 00 · 零虚假绿灯准则（三级实证标注）\n\n\
+         - **VERIFIED TODAY：** 已在物理硅片完成实测，或在日常生产工具链中通过确定性测试持续运行。\n\
+         - **ACTIVE LAB R&D：** 已在实验室历史硬件谱系归档中验证，正逐步接入在线多轮演进闭环。\n\
+         - **NORMATIVE COVENANT：** 预先写就的长期工程伦理与架构约束（绝非宣称当前软件已具备意识或已部署至深空）。\n\n\
+         ## 00b · 为何名为 “NoHuman”？· 1 · 6 · 1 实验室拓扑（{LAB_LOCATION_ZH}）[VERIFIED TODAY | NORMATIVE COVENANT]\n\n\
+         创立并运行于{LAB_LOCATION_ZH}，NoHuman Lab 坚持精干的 `1 · 6 · 1` 拓扑结构：{LAB_TOPOLOGY_SHORT_ZH}（2 个核心皮层 + 4 个硬件隔离专项卡匣，覆盖 GPU 算子、对抗质检、深度研究与宿主机运维）。*NoHuman* 界定的是在人类明确问责前提下的验证边界：所有高风险放行门控均强制要求人类创始人的离线 Ed25519 签名，而结果验收环节严禁主观臆测与未经验证的宣称。六个主权智能体提出候选方案，`Rehoboam` 仅依据裸金属硅片实测与 `Lean 4 (--trust=0)` 内核裁决。依据 360 条宪章第 226–230 条，一旦创始人授权终结，自主执行权限将立即 fail-closed 停机锁定，经验证的证明与 `MANIFEST.sha256` 封存产物则以只读公共档案永久保留。\n\n\
+         ### 主权 V-Prism 标识（`1 · 6 · 1` 结构同构与几何设计哲学）\n\n\
+         - **8 节点映射（`1 · 6 · 1`）：** `1` 顶冠节点（`r = {VPRISM_CROWN_R}`）= 持有离线 Ed25519 审批密钥的人类首席架构师；`6` 对称双侧节点（`2 x r = {VPRISM_CORE_R}`，`4 x r = {VPRISM_LIMB_R_RANGE}`）= 2 个核心皮层 + 4 个硬件隔离专项卡匣；`1` 棱镜拱心石（`r = {VPRISM_KEYSTONE_R}`）= `Rehoboam`（非智能体分权现实验证引擎）。\n\
+         - **I. 闭合受界环（`{VPRISM_OPTICAL_MARGIN} px` 光学余量）：** 全部 5 个外缘节点均约束在半径 `R = {VPRISM_ORBIT_R}` 内，与壁厚 `{VPRISM_RING_WALL}` 的闭合外环恒定保持 `{VPRISM_OPTICAL_MARGIN}` 单位光学余量，象征受界递归自我改进永不突破不可篡改宪章。\n\
+         - **II. V 形棱镜拱心石（`Split-Trust Sieve`）：** 两侧核心皮层梁柱呈 V 形穿过中心 `Rehoboam` 拱心石方能触达底座，确保任何提案未经硅片实测与 `Lean 4 (--trust=0)` 校验绝不上线。\n\
+         - **III. 纯复合路径工艺（`0` 遮罩 · `0` 描边 · Nyquist `16x16`）：** 单一确定性 Even-Odd `<path>` 搭配 `r = {VPRISM_FILLET_R}` 颈部圆角与专调 Nyquist `16x16` 图标路径。\n\n\
+         ## 第一幕 — 第三半球记忆体（2026 年 9–10 月）[VERIFIED TODAY]\n\n\
+         将语言模型视为可随时替换的认知电力，而将记忆、价值观与智力连续性留在人类主权掌控的外置记忆体中（CLS 架构：仅追加 SHA-256 哈希链事件账本、双库隐私防火墙、异步离线沉淀）。\n\n\
+         ## 第二幕 — 360 条宪章护栏（2026 年 10 月）[VERIFIED TODAY | NORMATIVE COVENANT]\n\n\
+         起草于 2026 年 10 月 29 日，核心公理为：“没有任何存在仅因更聪明就有权凌驾于他人之上，亦没有任何经确认的有感知心智应仅因其为人造而被剥夺道德考量。”运行核心以 SHA-256 编译护栏、机械信号解耦、扁平 1 层沙盒与离线 Ed25519 红区签名强制落实。\n\n\
+         ## 第三幕 — Rust 基座与离线预演世界（2026 年 11 月）[VERIFIED TODAY]\n\n\
+         基础架构、验证器与本网站均以 Rust 构建并通过 `clippy -D warnings` 门控（验证器与网站为 100% Pure-Std Rust `#![forbid(unsafe_code)]`，GPU 算子研发采用 Python + CUDA C++ / Triton），架构变更前运行离线 500 次事前推演与 365 天时间膨胀混沌测试。\n\n\
+         ## 第四幕 — 裸金属硅片、$0.14 教训与受界演进（2026 年 11 月）[VERIFIED TODAY | ACTIVE LAB R&D]\n\n\
+         - **1.01 PF/s Hopper SM90 算子（`VERIFIED TODAY`）：** 单卡 H200 SXM 达 `1,009.9 TFLOP/s`（`{BENCH_SPEEDUP_NUM}x` 基线）、`0/45` 寄存器溢出、临时显存降低 `{BENCH_VRAM_CUT_PCT}`（`1,602 MiB` 对比 `2,625 MiB`）。\n\
+         - **$0.14 拦截 H100 → H200 陷阱（`VERIFIED TODAY`）：** 以 `$0.14` 成本在目标 H200 上暴露隐藏于 H100 `+28.14%` 假象背后的 `-12.53%` 回归与 `3.0 GiB` 显存泄漏。\n\
+         - **Pure-Rust Lean 4 验证卡匣（`VERIFIED TODAY`）：** 离线 `lean --trust=0` 与严格公理白名单 `24/24` 全通过。\n\
+         - **3D 帕累托物理孪生与因果清创（`ACTIVE LAB R&D`）：** 已在 22 个历史 GPU 谱系节点完成离线验证。\n\n\
+         ## 第五幕 — 反转保真测试与星际契约 [NORMATIVE COVENANT]\n\n\
+         反转保真测试要求系统拒绝假象、剥离寄生漂移并执笔可量化验证的更安全路径。终章契约：“拓展知识而不伤害有感知者，驾驭能力而不攫取统治权，保存记忆而不忘却对他者的责任。”（发布日期：{CHRONICLE_PUBLISHED_DATE}）\n",
+        md_front_header(&ROUTE_CHRONICLE_ZH),
+    )
+}
+
+fn build_security_zh_md() -> String {
+    format!(
+        "# 安全规范、可复现性与形式化验证标准 | {SITE_NAME}\n\n\
+         {}\
+         1. **可复现构建产物：** 密码学 `MANIFEST.sha256`（{CANONICAL_ORIGIN}/MANIFEST.sha256）配合离线 Pure-Std Rust 自检套件（< 1 秒，无需 GPU，`#![forbid(unsafe_code)]`）。\n\
+         2. **硬件离线签名发布：** 自动零机密泄漏扫描与 BiDi Trojan-Source 防御检测（CVE-2021-42574），结合离线 Ed25519 审批签名。\n\
+         3. **Strict Zero-Inline CSP：** `{CSP_SUMMARY_DISPLAY}` — 零 `'unsafe-inline'`、零 Cookie、零统计埋点、零第三方 CDN。\n\
+         4. **RFC 9116 漏洞披露：** 安全报告请发送至 `{SECURITY_EMAIL}`（{CANONICAL_ORIGIN}/.well-known/security.txt）。\n",
+        md_front_header(&ROUTE_SECURITY_ZH),
+    )
+}
+
 fn build_posts_index_md(lang: &str) -> String {
-    let is_th = lang == "th";
-    let route = if is_th { &ROUTE_POSTS_TH } else { &ROUTE_POSTS_EN };
-    let mut out = if is_th {
-        format!(
+    let site_lang = SiteLang::from_tag(lang);
+    let route = match site_lang {
+        SiteLang::Th => &ROUTE_POSTS_TH,
+        SiteLang::Zh => &ROUTE_POSTS_ZH,
+        SiteLang::En => &ROUTE_POSTS_EN,
+    };
+    let mut out = match site_lang {
+        SiteLang::Th => format!(
             "# คลังแฟ้มวิจัยและบันทึกพิสูจน์ผลเชิงประจักษ์ | {SITE_NAME}\n\n{}\
              > รวมบทความวิจัยบนซิลิคอนจริงและบันทึกวิศวกรรมของ {SITE_NAME} พร้อมไฟล์ Markdown และรหัสตรวจสอบ SHA-256\n\n\
              ## รายการแฟ้มวิจัยทั้งหมด ({} ชิ้น)\n\n",
             md_front_header(route),
             POSTS.len(),
-        )
-    } else {
-        format!(
+        ),
+        SiteLang::Zh => format!(
+            "# 研究档案与实证复盘总览 | {SITE_NAME}\n\n{}\
+             > {SITE_NAME} 裸金属 GPU 算子专论、分权拦截复盘与形式化验证研究合集，附带纯净 Markdown 镜像与 SHA-256 校验。\n\n\
+             ## 已发布研究档案（共 {} 篇）\n\n",
+            md_front_header(route),
+            POSTS.len(),
+        ),
+        SiteLang::En => format!(
             "# Research Dossiers & Empirical Postmortems | {SITE_NAME}\n\n{}\
              > Hardware-grounded GPU kernel monographs, split-trust failure postmortems, and formal verification studies from {SITE_NAME}.\n\n\
              ## Published Dossiers ({})\n\n",
             md_front_header(route),
             POSTS.len(),
-        )
+        ),
     };
     for post in &POSTS {
-        if is_th {
-            out.push_str(&format!(
-                "### {} · {} ({})\n\n\
-                 - **HTML:** {CANONICAL_ORIGIN}{}\n\
-                 - **Markdown:** {CANONICAL_ORIGIN}{}\n\
-                 - **English:** {CANONICAL_ORIGIN}{}\n\
-                 - **สรุป:** {}\n\n",
-                post.dossier_code,
-                post.card_title_th,
-                post.published_date,
-                post.route_th.canonical_path,
-                post.route_th.md_path,
-                post.route_en.canonical_path,
-                post.summary_th,
-            ));
-        } else {
-            out.push_str(&format!(
-                "### {} · {} ({})\n\n\
-                 - **HTML:** {CANONICAL_ORIGIN}{}\n\
-                 - **Markdown:** {CANONICAL_ORIGIN}{}\n\
-                 - **Thai (TH):** {CANONICAL_ORIGIN}{}\n\
-                 - **Summary:** {}\n\n",
-                post.dossier_code,
-                post.card_title_en,
-                post.published_date,
-                post.route_en.canonical_path,
-                post.route_en.md_path,
-                post.route_th.canonical_path,
-                post.summary_en,
-            ));
+        match site_lang {
+            SiteLang::Th => {
+                out.push_str(&format!(
+                    "### {} · {} ({})\n\n\
+                     - **HTML:** {CANONICAL_ORIGIN}{}\n\
+                     - **Markdown:** {CANONICAL_ORIGIN}{}\n\
+                     - **English:** {CANONICAL_ORIGIN}{}\n\
+                     - **简体中文 (ZH):** {CANONICAL_ORIGIN}{}\n\
+                     - **สรุป:** {}\n\n",
+                    post.dossier_code,
+                    post.card_title_th,
+                    post.published_date,
+                    post.route_th.canonical_path,
+                    post.route_th.md_path,
+                    post.route_en.canonical_path,
+                    post.route_zh.canonical_path,
+                    post.summary_th,
+                ));
+            }
+            SiteLang::Zh => {
+                out.push_str(&format!(
+                    "### {} · {} ({})\n\n\
+                     - **HTML:** {CANONICAL_ORIGIN}{}\n\
+                     - **Markdown:** {CANONICAL_ORIGIN}{}\n\
+                     - **English (EN):** {CANONICAL_ORIGIN}{}\n\
+                     - **ภาษาไทย (TH):** {CANONICAL_ORIGIN}{}\n\
+                     - **摘要：** {}\n\n",
+                    post.dossier_code,
+                    post.card_title_zh,
+                    post.published_date,
+                    post.route_zh.canonical_path,
+                    post.route_zh.md_path,
+                    post.route_en.canonical_path,
+                    post.route_th.canonical_path,
+                    post.summary_zh,
+                ));
+            }
+            SiteLang::En => {
+                out.push_str(&format!(
+                    "### {} · {} ({})\n\n\
+                     - **HTML:** {CANONICAL_ORIGIN}{}\n\
+                     - **Markdown:** {CANONICAL_ORIGIN}{}\n\
+                     - **Thai (TH):** {CANONICAL_ORIGIN}{}\n\
+                     - **Simplified Chinese (ZH):** {CANONICAL_ORIGIN}{}\n\
+                     - **Summary:** {}\n\n",
+                    post.dossier_code,
+                    post.card_title_en,
+                    post.published_date,
+                    post.route_en.canonical_path,
+                    post.route_en.md_path,
+                    post.route_th.canonical_path,
+                    post.route_zh.canonical_path,
+                    post.summary_en,
+                ));
+            }
         }
     }
     out
@@ -394,12 +537,16 @@ pub fn build_page_markdown(route: &SiteRoute, loaded_posts: &[LoadedPost<'_>]) -
     match route.canonical_path {
         "/" => build_home_en_md(),
         "/th/" => build_home_th_md(),
+        "/zh/" => build_home_zh_md(),
         POSTS_INDEX_EN_PATH => build_posts_index_md("en"),
         POSTS_INDEX_TH_PATH => build_posts_index_md("th"),
+        POSTS_INDEX_ZH_PATH => build_posts_index_md("zh-Hans"),
         "/chronicle/" => build_chronicle_en_md(),
         "/th/chronicle/" => build_chronicle_th_md(),
+        "/zh/chronicle/" => build_chronicle_zh_md(),
         "/security/" => build_security_en_md(),
         "/th/security/" => build_security_th_md(),
+        "/zh/security/" => build_security_zh_md(),
         other => {
             for lp in loaded_posts {
                 if other == lp.entry.route_en.canonical_path {
@@ -420,6 +567,15 @@ pub fn build_page_markdown(route: &SiteRoute, loaded_posts: &[LoadedPost<'_>]) -
                         build_post_bibtex(lp.entry, "th"),
                     );
                 }
+                if other == lp.entry.route_zh.canonical_path {
+                    return format!(
+                        "{}{}\n\n## 如何引用本技术报告 ({})\n\n```bibtex\n{}\n```\n",
+                        md_front_header(&lp.entry.route_zh),
+                        lp.zh_md.trim(),
+                        lp.entry.report_number,
+                        build_post_bibtex(lp.entry, "zh-Hans"),
+                    );
+                }
             }
             format!(
                 "# {}\n\n{}{}\n",
@@ -432,12 +588,12 @@ pub fn build_page_markdown(route: &SiteRoute, loaded_posts: &[LoadedPost<'_>]) -
 }
 
 /// Emits `/llms-full.txt`: single-fetch full Markdown corpus combining `/llms.txt` index
-/// and every canonical English + Thai page mirror across all published dossiers.
+/// and every canonical English + Thai + Simplified Chinese page mirror across all published dossiers.
 pub fn build_llms_full_txt(loaded_posts: &[LoadedPost<'_>]) -> String {
-    let mut out = String::with_capacity(96_000);
+    let mut out = String::with_capacity(144_000);
     out.push_str(&build_llms_txt());
     out.push_str(&format!(
-        "\n<!-- Full Bilingual Corpus Generated from SSOT ({POST_PUBLISHED_DATE} .. {SITE_LASTMOD_DATE}) -->\n"
+        "\n<!-- Full Trilingual Corpus Generated from SSOT ({POST_PUBLISHED_DATE} .. {SITE_LASTMOD_DATE}) -->\n"
     ));
     for r in &SITE_ROUTES {
         out.push_str(&format!(
@@ -457,14 +613,16 @@ mod tests {
     use crate::posts_catalog::POSTS;
 
     #[test]
-    fn llms_and_full_corpus_include_bilingual_mirrors() {
+    fn llms_and_full_corpus_include_trilingual_mirrors() {
         let llms = build_llms_txt();
         assert!(llms.starts_with("# NoHuman Lab\n"));
         assert!(llms.contains("https://nohumanlab.com/llms-full.txt"));
         assert!(llms.contains("https://nohumanlab.com/posts/index.md"));
         assert!(llms.contains("https://nohumanlab.com/th/posts/index.md"));
+        assert!(llms.contains("https://nohumanlab.com/zh/posts/index.md"));
         assert!(llms.contains("https://nohumanlab.com/chronicle/index.md"));
         assert!(llms.contains("https://nohumanlab.com/th/chronicle/index.md"));
+        assert!(llms.contains("https://nohumanlab.com/zh/chronicle/index.md"));
 
         let samples: Vec<LoadedPost<'_>> = POSTS
             .iter()
@@ -472,18 +630,24 @@ mod tests {
                 entry,
                 en_md: format!("# EN Post {}\nBody", entry.id),
                 th_md: format!("# TH Post {}\nเนื้อหา", entry.id),
+                zh_md: format!("# ZH Post {}\n正文", entry.id),
             })
             .collect();
         let full = build_llms_full_txt(&samples);
         assert!(full.contains("SOURCE: https://nohumanlab.com/ (en)"));
         assert!(full.contains("SOURCE: https://nohumanlab.com/th/ (th)"));
+        assert!(full.contains("SOURCE: https://nohumanlab.com/zh/ (zh-Hans)"));
         assert!(full.contains("SOURCE: https://nohumanlab.com/posts/ (en)"));
         assert!(full.contains("SOURCE: https://nohumanlab.com/th/posts/ (th)"));
+        assert!(full.contains("SOURCE: https://nohumanlab.com/zh/posts/ (zh-Hans)"));
         assert!(full.contains("# EN Post 03"));
         assert!(full.contains("# TH Post 03"));
+        assert!(full.contains("# ZH Post 03"));
         assert!(full.contains("# EN Post 02"));
         assert!(full.contains("# TH Post 02"));
+        assert!(full.contains("# ZH Post 02"));
         assert!(full.contains("# EN Post 01"));
         assert!(full.contains("# TH Post 01"));
+        assert!(full.contains("# ZH Post 01"));
     }
 }

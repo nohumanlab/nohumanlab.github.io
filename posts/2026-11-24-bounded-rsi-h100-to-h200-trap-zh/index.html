@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#ffffff"/>
+  <title>以 $0.14 识破 +28% H100 到 -12.5% H200 陷阱 | NoHuman Lab</title>
+  <meta name="description" content="受界递归自我改进实证复盘：分权验证器如何以 $0.14 成本在 H200 实测中截获隐藏于 H100 +28% 假象背后的 -12.5% 回归与 3 GiB 显存泄漏。"/>
+  <link rel="canonical" href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/"/>
+  <link rel="alternate" hreflang="en" href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/"/>
+  <link rel="alternate" hreflang="th" href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/"/>
+  <link rel="alternate" hreflang="zh-Hans" href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/"/>
+  <link rel="alternate" hreflang="x-default" href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/"/>
+  <link rel="alternate" type="text/markdown" href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/index.md"/>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/brand/favicon-64.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png"/>
+  <link rel="alternate" type="application/atom+xml" title="NoHuman Lab Research Feed" href="/feed.xml"/>
+  <meta property="og:site_name" content="NoHuman Lab"/>
+  <meta property="og:title" content="以 $0.14 识破 +28% H100 到 -12.5% H200 陷阱 | NoHuman Lab"/>
+  <meta property="og:description" content="受界递归自我改进实证复盘：分权验证器如何以 $0.14 成本在 H200 实测中截获隐藏于 H100 +28% 假象背后的 -12.5% 回归与 3 GiB 显存泄漏。"/>
+  <meta property="og:type" content="article"/>
+  <meta property="article:published_time" content="2026-11-24T00:00:00Z"/>
+  <meta property="og:url" content="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/"/>
+  <meta property="og:locale" content="zh_CN"/>
+  <meta property="og:locale:alternate" content="en_US"/>
+  <meta property="og:locale:alternate" content="th_TH"/>
+  <meta property="og:image" content="https://nohumanlab.com/assets/og-card.png"/>
+  <meta property="og:image:alt" content="NoHuman Lab — We do not predict the future. We author it. Outcome-enforcing AI architecture."/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="以 $0.14 识破 +28% H100 到 -12.5% H200 陷阱 | NoHuman Lab"/>
+  <meta name="twitter:description" content="受界递归自我改进实证复盘：分权验证器如何以 $0.14 成本在 H200 实测中截获隐藏于 H100 +28% 假象背后的 -12.5% 回归与 3 GiB 显存泄漏。"/>
+  <meta name="twitter:image" content="https://nohumanlab.com/assets/og-card.png"/>
+  <meta name="twitter:image:alt" content="NoHuman Lab — We do not predict the future. We author it. Outcome-enforcing AI architecture."/>
+  <meta name="citation_title" content="结果门控如何以 $0.14 识破 H100 +28% → H200 -12.5% 跨卡陷阱"/>
+  <meta name="citation_author" content="NoHuman Lab"/>
+  <meta name="citation_publication_date" content="2026/11/24"/>
+  <meta name="citation_technical_report_number" content="NHL-TR-2026-01"/>
+  <meta name="citation_technical_report_institution" content="NoHuman Lab"/>
+  <meta name="citation_language" content="zh"/>
+  <meta name="citation_public_url" content="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ResearchOrganization","@id":"https://nohumanlab.com/#organization","name":"NoHuman Lab","alternateName":["nohumanlab","nohumanlab.com"],"url":"https://nohumanlab.com/","logo":{"@type":"ImageObject","url":"https://nohumanlab.com/assets/brand/logo-mark-512.png","width":512,"height":512},"description":"位于泰国曼谷的独立 AI 系统与形式化验证实验室（nohumanlab.com），采用 1 位人类首席架构师、6 个主权智能体与 1 座非智能体分权现实验证引擎（Rehoboam — Split-Trust Reality Engine）架构，专注受界递归自我改进（Bounded RSI）、Hopper SM90 GPU 算子、Pure-Std Rust 验证器与 Lean 4 (--trust=0) 形式化证明。","disambiguatingDescription":"位于泰国曼谷的独立 AI 系统与形式化验证实验室（nohumanlab.com），采用 1 位人类首席架构师、6 个主权智能体与 1 座非智能体分权现实验证引擎（Rehoboam — Split-Trust Reality Engine）架构，专注受界递归自我改进（Bounded RSI）、Hopper SM90 GPU 算子、Pure-Std Rust 验证器与 Lean 4 (--trust=0) 形式化证明。","location":{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":"Bangkok","addressCountry":"TH"}},"knowsAbout":["Bounded Recursive Self-Improvement","NVIDIA Hopper SM90 CUDA Kernels","NVFP4 Mixture-of-Experts Optimization","Lean 4 Formal Verification","Pure-Std Rust Systems Engineering","Split-Trust Evaluation Verifiers","Simulated Pre-Flight Worlds","Cryptographic Hash-Chained Memory"],"email":"mailto:hello@nohumanlab.com","contactPoint":[{"@type":"ContactPoint","contactType":"research inquiries","email":"hello@nohumanlab.com","availableLanguage":["en","th","zh-Hans"]},{"@type":"ContactPoint","contactType":"security","email":"security@nohumanlab.com","url":"https://nohumanlab.com/.well-known/security.txt","availableLanguage":["en","th","zh-Hans"]}],"sameAs":["https://github.com/nohumanlab","https://www.linkedin.com/company/nohumanlab"]},{"@type":"WebSite","@id":"https://nohumanlab.com/#website","url":"https://nohumanlab.com/","name":"NoHuman Lab","alternateName":"nohumanlab.com","inLanguage":["en","th","zh-Hans"],"publisher":{"@id":"https://nohumanlab.com/#organization"}},{"@type":"TechArticle","@id":"https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/#article","headline":"以 $0.14 识破 +28% H100 到 -12.5% H200 陷阱 | NoHuman Lab","description":"受界递归自我改进实证复盘：分权验证器如何以 $0.14 成本在 H200 实测中截获隐藏于 H100 +28% 假象背后的 -12.5% 回归与 3 GiB 显存泄漏。","inLanguage":"zh-Hans","datePublished":"2026-11-24","dateModified":"2026-12-05","url":"https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/","mainEntityOfPage":{"@type":"WebPage","@id":"https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/"},"isPartOf":{"@id":"https://nohumanlab.com/#website"},"image":{"@type":"ImageObject","url":"https://nohumanlab.com/assets/og-card.png","width":1200,"height":630},"author":{"@id":"https://nohumanlab.com/#organization"},"publisher":{"@id":"https://nohumanlab.com/#organization"},"about":["Bounded Recursive Self-Improvement","NVIDIA Hopper SM90 CUDA Kernels","NVFP4 Mixture-of-Experts Optimization","Lean 4 Formal Verification","Pure-Std Rust Systems Engineering","Split-Trust Evaluation Verifiers","Simulated Pre-Flight Worlds","Cryptographic Hash-Chained Memory"],"keywords":"Bounded Recursive Self-Improvement, NVIDIA Hopper SM90 CUDA Kernels, NVFP4 Mixture-of-Experts Optimization, Lean 4 Formal Verification, Pure-Std Rust Systems Engineering, Split-Trust Evaluation Verifiers, Simulated Pre-Flight Worlds, Cryptographic Hash-Chained Memory","identifier":"NHL-TR-2026-01","breadcrumb":{"@id":"https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://nohumanlab.com/zh/"},{"@type":"ListItem","position":2,"name":"研究档案","item":"https://nohumanlab.com/zh/posts/"},{"@type":"ListItem","position":3,"name":"H100 -\u003e H200 实证复盘（$0.14）","item":"https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/"}]}]}</script>
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="stylesheet" href="/style.css"/>
+  <script src="/assets/js/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/zh/">
+        <span class="brand-mark" aria-hidden="true"><svg class="brand-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="28" height="28" focusable="false" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M 10.50 100.00 A 89.50 89.50 0 1 1 189.50 100.00 A 89.50 89.50 0 1 1 10.50 100.00 Z M 22.50 100.00 A 77.50 77.50 0 1 0 177.50 100.00 A 77.50 77.50 0 1 0 22.50 100.00 Z M 87.70 41.80 A 12.30 12.30 0 1 1 112.30 41.80 A 12.30 12.30 0 1 1 87.70 41.80 Z M 95.00 41.80 A 5.00 5.00 0 1 0 105.00 41.80 A 5.00 5.00 0 1 0 95.00 41.80 Z M 71.30 70.50 A 8.20 8.20 0 1 1 87.70 70.50 A 8.20 8.20 0 1 1 71.30 70.50 Z M 76.20 70.50 A 3.30 3.30 0 1 0 82.80 70.50 A 3.30 3.30 0 1 0 76.20 70.50 Z M 112.30 70.50 A 8.20 8.20 0 1 1 128.70 70.50 A 8.20 8.20 0 1 1 112.30 70.50 Z M 117.20 70.50 A 3.30 3.30 0 1 0 123.80 70.50 A 3.30 3.30 0 1 0 117.20 70.50 Z M 45.63 57.98 A 7.70 7.70 0 1 1 61.03 57.98 A 7.70 7.70 0 1 1 45.63 57.98 Z M 50.23 57.98 A 3.10 3.10 0 1 0 56.43 57.98 A 3.10 3.10 0 1 0 50.23 57.98 Z M 138.97 57.98 A 7.70 7.70 0 1 1 154.37 57.98 A 7.70 7.70 0 1 1 138.97 57.98 Z M 143.57 57.98 A 3.10 3.10 0 1 0 149.77 57.98 A 3.10 3.10 0 1 0 143.57 57.98 Z M 91.20 108.50 A 8.80 8.80 0 1 1 108.80 108.50 A 8.80 8.80 0 1 1 91.20 108.50 Z M 96.40 108.50 A 3.60 3.60 0 1 0 103.60 108.50 A 3.60 3.60 0 1 0 96.40 108.50 Z M 55.30 150.64 A 7.90 7.90 0 1 1 71.10 150.64 A 7.90 7.90 0 1 1 55.30 150.64 Z M 60.00 150.64 A 3.20 3.20 0 1 0 66.40 150.64 A 3.20 3.20 0 1 0 60.00 150.64 Z M 128.90 150.64 A 7.90 7.90 0 1 1 144.70 150.64 A 7.90 7.90 0 1 1 128.90 150.64 Z M 133.60 150.64 A 3.20 3.20 0 1 0 140.00 150.64 A 3.20 3.20 0 1 0 133.60 150.64 Z M 96.50 56.08 A 14.70 14.70 0 0 0 103.50 56.08 L 103.50 63.70 A 3.00 3.00 0 0 0 106.50 66.70 L 110.71 66.70 A 10.50 10.50 0 0 0 110.71 74.30 L 89.29 74.30 A 10.50 10.50 0 0 0 89.29 66.70 L 93.50 66.70 A 3.00 3.00 0 0 0 96.50 63.70 Z M 69.02 69.81 L 59.95 65.47 A 10.00 10.00 0 0 0 63.32 58.44 L 72.39 62.77 A 10.50 10.50 0 0 0 69.02 69.81 Z M 127.61 62.77 L 136.68 58.44 A 10.00 10.00 0 0 0 140.05 65.47 L 130.98 69.81 A 10.50 10.50 0 0 0 127.61 62.77 Z M 87.56 77.23 L 98.45 97.41 A 11.20 11.20 0 0 0 91.58 101.11 L 80.70 80.93 A 10.50 10.50 0 0 0 87.56 77.23 Z M 119.30 80.93 L 108.42 101.11 A 11.20 11.20 0 0 0 101.55 97.41 L 112.44 77.23 A 10.50 10.50 0 0 0 119.30 80.93 Z M 96.03 118.97 L 72.34 146.11 A 10.20 10.20 0 0 0 66.46 140.98 L 90.16 113.84 A 11.20 11.20 0 0 0 96.03 118.97 Z M 109.84 113.84 L 133.54 140.98 A 10.20 10.20 0 0 0 127.66 146.11 L 103.97 118.97 A 11.20 11.20 0 0 0 109.84 113.84 Z"/></svg></span>
+        <span>NoHuman Lab</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/zh/#capabilities">运行机制</a>
+        <a href="/zh/#research">实证案例</a>
+        <a href="/zh/#vision">架构愿景</a>
+        <a href="/zh/chronicle/">起源纪要</a>
+        <a href="/zh/security/">安全标准</a>
+      </nav>
+      <div class="nav-controls">
+        <div class="lang-switch" role="group" aria-label="Language"><a class="pill-btn lang-pill" href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/" hreflang="en" aria-label="Switch to English">EN</a><a class="pill-btn lang-pill" href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/" hreflang="th" aria-label="สลับเป็นภาษาไทย">TH</a></div>
+        <button id="theme-toggle" class="pill-btn" type="button" aria-pressed="false" aria-label="Switch light or dark theme">◐ Theme</button>
+        <a class="pill-btn" href="https://github.com/nohumanlab" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="dossier-classification-bar">
+    <span>+ DOSSIER CLASSIFICATION // 硅片实证复盘档案 #2026-01</span>
+    <span>[ SHA-256 IMMUTABLE PLANE · HARDWARE &amp; LEAN 4 VERIFIED ]</span>
+  </div>
+  <main id="main-content" class="reader-shell">
+    <aside class="toc-rail" aria-label="档案目录">
+      <div class="toc-title">档案目录</div>
+      <ul class="toc-list">
+        <li><a href="#1-4-096-gpu">1. 核心论点：实现真正的递归自我改进，无需 4,096 张 GPU</a></li>
+<li><a href="#2-h100-28-14-cuda-graph-moe">2. 突破假象：H100 上自主演进出的 +28.14% CUDA-Graph MoE 冠军</a></li>
+<li><a href="#3-diff">3. 对抗式 Diff 审计为何紧急踩下刹车</a></li>
+<li><a href="#4-node-13-rev1">4. 修复候选方案（Node #13-Rev1）并加固洁净室评估器</a></li>
+<li><a href="#5-h200-sxm-0-14">5. 峰回路转：H200 SXM 裸金属实测仅花 $0.14 揭穿跨卡迁移陷阱</a></li>
+<li><a href="#6-gpu-0-00-gpu">6. 不止于 GPU 算子：同一底座，跨越多重形式化领域（$0.00 GPU 花费）</a></li>
+<li><a href="#section-7">7. 构建实用化自演进系统的四条工程启示</a></li>
+<li><a href="#how-to-cite">引用 (BibTeX)</a></li>
+
+      </ul>
+      <div class="toc-meta">
+        <span>REPORT: NHL-TR-2026-01</span>
+        <span>DATE: <time datetime="2026-11-24">2026-11-24</time></span>
+        <span>SILICON: H100 &amp; H200 SXM</span>
+        <span>AXIOM KERNEL: LEAN 4.36 (--trust=0)</span>
+        <a class="toc-switch-link" href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/">Read in English (EN) →</a>
+        <a class="toc-switch-link" href="/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/">อ่านฉบับภาษาไทย (TH) →</a>
+      </div>
+    </aside>
+    <article class="prose">
+<h1>我们的受界自演进算子实验室如何以 <code>$0.14</code> 识破 <code>+28%</code> H100 → <code>-12.5%</code> H200 跨卡陷阱</h1>
+<p><strong>作者：NoHuman Lab</strong> · 2026 年 11 月 24 日 · <a href="https://nohumanlab.com">nohumanlab.com</a> · <a href="https://github.com/nohumanlab">github.com/nohumanlab</a> · <a href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/">English (EN)</a> · <a href="https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/">ภาษาไทย (TH)</a></p>
+<p><em>2026 年大多数 AI“自我改进”演示往往在基准测试条变绿的瞬间便戛然而止。本文详述为何我们的洁净室验证器果断废弃了首个自主发现的 <code>+28.14%</code> GPU 算子冠军方案——以及这堂实证课如何揭示在无需 <code>$10M</code> 万卡集群的前提下，构建受界、硅片与形式化内核双重验证的递归自我改进（Bounded RSI）的工程本质。</em></p>
+<hr/>
+<h2 id="1-4-096-gpu">1. 核心论点：实现真正的递归自我改进，无需 4,096 张 GPU</h2>
+<figure class="diagram" data-reveal><img class="svg-light" src="/assets/rsi-4pillar-architecture.svg" width="820" height="284" decoding="async" alt="图 1 — 四支柱受界结果控制架构。"/><img class="svg-dark" src="/assets/rsi-4pillar-architecture-dark.svg" width="820" height="284" decoding="async" alt="图 1 — 四支柱受界结果控制架构。"/><figcaption>图 1 — 四支柱受界结果控制架构。</figcaption></figure>
+<p>纵观 2025–2026 年递归自我改进领域的代表性文献——<em>AlphaEvolve</em>、<em>ShinkaEvolve</em>、<em>AIDE²</em>、<em>HyperAgents</em>、<em>PAST-Bench</em>、<em>SEAL</em>、<em>AZR</em>——一个极具非对称性的工程事实跃然纸上：</p>
+<ul>
+<li>对独立系统实验室而言，在暴力预训练或超大规模 RLVR（<code>256–4,096</code> 张 GPU，<code>$100K–$10M+</code>）上与前沿巨头硬拼算力规模，是一场注定失利的消耗战。</li>
+<li><strong>L2–L4 实用级递归自我改进中约 80% 的真实杠杆，来自验证器架构、硬件遥测、搜索策略与洁净室持久记忆闭环。</strong></li>
+</ul>
+<p>在 <strong>NoHuman Lab</strong>（<em>“我们不预测未来，我们执笔未来。”</em>），我们划定了一条不容逾越的工程红线：<strong>零无边界自修改炒作（<code>L5</code>）</strong>。每一个演进闭环均运行于<strong>不可变平面（Immutable Plane）</strong>之下——包括经 SHA-256 密码学锁定的验证器、分权留出防火墙（Split-Trust Held-Out Firewall），以及生产上线或云端 GPU 支出前的强制人类审批签名。整套架构建立在四项可验证支柱之上：</p>
+<ol>
+<li><strong>支柱 1 — 硬件实证领域验证器与演化搜索：</strong> 针对真实 SGLang / CUDA / Triton 算子的跨进程洁净室评估（结合 <code>cuobjdump</code> <code>.cubin</code> 寄存器/共享内存遥测与分权留出防火墙）以及 <code>Lean 4</code> 形式化数学证明（<code>lean --trust=0</code>）。</li>
+<li><strong>支柱 2 — L4 智能体自主演进实盘 CI（类 <code>PAST-Bench</code> Pure-Rust 测试床）：</strong> 在临时隔离沙盒中检验长程智能体是否真正从真实任务中提炼经验、在工作区彻底删除后的洁净会话中准确召回，并彻底阻断记忆污染。</li>
+<li><strong>支柱 3 — 受界外层元闭环（Bounded Outer Meta-Loop）：</strong> 以只读方式分析历史失败档案以调优搜索策略（<code>UCB</code> 探索系数、分支节奏、文本指纹新颖度阈值），同时通过内置红队探针验证不可变平面零漂移。</li>
+<li><strong>支柱 4 — 已验证轨迹蒸馏（<code>7B–14B</code> LoRA-GRPO）：</strong> 仅收割经确定性验证且通过隐私审查的真实胜出样本（<code>PRIVATE_PASS</code> 算子与形式化证明、正增益智能体轨迹、测试全绿的 Rust 提交），并置于严格防遗忘门控（<code>max regression &lt;= 2%</code>）之后。</li>
+</ol>
+<p>本文记录的正是这四项闭环支柱首次联动点火——并险些让我们被实验室数据蒙蔽的完整技术复盘。</p>
+<hr/>
+<h2 id="2-h100-28-14-cuda-graph-moe">2. 突破假象：H100 上自主演进出的 <code>+28.14%</code> CUDA-Graph MoE 冠军</h2>
+<p>我们的优化目标是 SGLang 分段预填充 CUDA Graph 中运行的 BF16 混合专家（MoE）前向路径（<code>E=256</code>，<code>EP=8</code>，每张卡 <code>32</code> 个本地专家，<code>top_k=8</code>，<code>H=4096</code>，<code>I=4096</code>，批量 <code>M</code> 最高达 <code>8192</code>）。</p>
+<p>在原始上游代码中，一条显式条件守卫在开启 CUDA Graph 捕获时直接屏蔽了高速 <code>torch._grouped_mm</code> 路径：</p>
+<div class="code-block"><button class="copy-btn" type="button" data-copy>Copy</button><pre><code class="language-python">if (
+    num_tokens &gt;= 3072
+    and hidden_states.is_cuda
+    and hidden_states.dtype == torch.bfloat16
+    and not torch.cuda.is_current_stream_capturing()  # &lt;-- skipped during CUDA Graph!
+    and hasattr(torch, &quot;_grouped_mm&quot;)
+    ...
+):</code></pre></div>
+<p>为何原代码必须写 <code>not torch.cuda.is_current_stream_capturing()</code>？因为路由准备阶段调用了 <code>torch.nonzero(mask)</code> 与 <code>torch.bincount(...)</code>——这类输出形状依赖动态数据或触发主机-设备同步的算子无法通过 CUDA Graph 捕获。结果，每一次预填充图捕获都静默绕过 <code>torch._grouped_mm</code>，回退至 Triton <code>fused_experts</code>（单卡 <code>1× H100 SXM</code> 加权延迟高达 <code>4,045.59 µs</code>）。</p>
+<p>我们基于实时 <code>cuobjdump --dump-resource-usage</code> 资源计数（<code>regs_per_thread=75</code>，<code>shared_mem_bytes=24,576 B</code>，<code>spills=0 B</code>）以及支柱 3 选出的 <code>MetaGenome</code>，启动了一轮 18 步演化搜索（<code>1× H100 SXM</code> 总算力成本 <code>$2.69</code>）：</p>
+<ul>
+<li><strong>第 1 步与第 8 步</strong>尝试粗暴删除 <code>not is_current_stream_capturing()</code>。图捕获失败后回退为 Eager 计时，表面看起来“加速 <code>~48%</code>”——但被我们的 Fail-Closed <code>TIMING_MODE_MISMATCH</code> 不变量当场驳回（<code>cuda_graph != eager_fallback</code>）。</li>
+<li><strong>第 12 步（<code>Node #13</code>）</strong>自主攻克了静态捕获约束。搜索引擎彻底替换了 <code>torch.nonzero</code> 与 <code>torch.bincount</code>，合成了一套<strong>100% 静态张量形状、零主机同步的哨兵路由（Sentinel Routing）模式</strong>：</li>
+</ul>
+<ol>
+<li>将全部非本卡专家槽位（<code>EP=8</code> 下约占 <code>~87.5%</code>）映射至虚拟哨兵桶 <code>sentinel = num_local_experts</code>。</li>
+<li>通过固定形状的 <code>torch.argsort</code> 重排全部 <code>num_slots</code>，把非活跃哨兵槽位连续推至尾部。</li>
+<li>用 <code>counts.scatter_add_(0, slot_eid, ones)</code> 统计各专家 Token 数并切片 <code>offs = torch.cumsum(counts[:sentinel], dim=0)</code>。</li>
+<li>在静态缓冲区执行 <code>torch._grouped_mm</code>，再以 <code>slot_out.index_copy_(0, order, down)</code> 写回有效输出。</li>
+</ol>
+<p>在单卡 <code>1× H100 SXM</code> 上，这组数字几乎完美无瑕：</p>
+<ul>
+<li><strong>公开洁净室测试集（<code>5/5</code> 形状全部 <code>cuda_graph</code> 捕获）：</strong> <code>4,045.59 µs → 2,907.11 µs</code>（<strong><code>+28.14%</code></strong>，最差形状波动仅 <strong><code>-0.02%</code></strong>）。</li>
+<li><strong>分权留出防火墙（未见形状，<code>3×3</code> 交替 ABAB 实测）：</strong> <strong><code>PRIVATE_PASS</code></strong>，<strong><code>+19.03%</code></strong>，<strong><code>max_err = 0.0</code>（逐比特精确一致）</strong>，最差形状波动 <code>-0.20%</code>。</li>
+</ul>
+<p>在绝大多数自动化算子流水线里，这已经足以合并 PR 并发布柱状图宣传。</p>
+<p><strong>而我们拉下了停线制动阀。</strong></p>
+<hr/>
+<h2 id="3-diff">3. 对抗式 Diff 审计为何紧急踩下刹车</h2>
+<p>在任何 <code>PRIVATE_PASS</code> 候选方案迈向生产之前，我们的工程门控强制执行逐行<strong>对抗式 Diff 审计（Adversarial Diff Audit）</strong>。对 <code>Node #13</code> 仅 35 行改动进行的逐行审查，立即暴露出<strong>两项严重生产阻断缺陷</strong>以及<strong>四个评估器盲区</strong>：</p>
+<h3>阻断缺陷 1 — 隐藏的 <code>-45.2%</code> Eager 预填充严重倒退</h3>
+<p>在 <code>EP=8</code> 并行下，仅约 <code>12.5%</code> 的路由槽位归属本卡。原版 Eager 分支利用 <code>torch.nonzero(mask)</code> 将 <code>M=8192, top_k=8</code> 从 <code>65,536</code> 个总槽位压缩至约 <code>8,192</code> 行有效计算（H100 耗时 <code>2,335.6 µs</code>）。</p>
+<p>由于 <code>Node #13</code> 粗暴替换了整条 Eager 分支，迫使 Eager 与 CUDA Graph 两条路径均对全部 <code>65,536</code> 行填充数据执行计算——在 <code>index_select</code>、<code>silu_and_mul</code> 与 <code>index_copy_</code> 上白白消耗了 <code>8×</code> 的 HBM 显存带宽。在 Eager 模式下，<code>Node #13</code> 的延迟从 <strong><code>2,096 µs</code> 恶化至 <code>2,907 µs</code>（加权倒退 <code>-38.7%</code>，<code>M=8192</code> 单点暴跌 <code>-45.2%</code>）</strong>。</p>
+<h3>阻断缺陷 2 — CUDA Graph 私有池内高达 <code>3.00 GiB</code> 的临时显存峰值</h3>
+<p>在 <code>M=8192</code>（<code>65,536</code> 填充槽位）下，<code>Node #13</code> 让五个庞大的 BF16 中间张量——<code>x_act</code>（<code>512 MiB</code>）、<code>gu</code>（<code>1,024 MiB</code>）、<code>g</code>（<code>512 MiB</code>）、<code>down</code>（<code>512 MiB</code>）与 <code>slot_out</code>（<code>512 MiB</code>）——在 Python 局部作用域内同时存活直至 <code>return</code>。在 <code>torch.cuda.graph</code> 捕获中，只要 Python 引用尚未释放，PyTorch 缓存分配器就无法复用显存块，导致图私有池临时显存峰值飙升至 <strong><code>3.00 GiB</code></strong>。</p>
+<h3>同一次审计暴露的四个评估器盲区</h3>
+<ol>
+<li><strong>仅捕获前做数值校验：</strong> 数值一致性仅在图捕获<em>之前</em>的 Eager 调用中检查——意味着若 <code>if is_current_stream_capturing():</code> 内部逻辑分叉，CUDA Graph 重放出错也无法被捕获。</li>
+<li><strong>缺失全空卡（<code>all_inactive</code>）覆盖（<code>offs = [0, ..., 0]</code>）：</strong> <code>Node #13</code> 删除了 <code>if active_slots.numel() == 0</code> 快速返回，而基准集从未测试某张卡收到零活跃 Token 的极端场景。</li>
+<li><strong>硬编码 <code>local_expert_offset = 0</code>：</strong> 非零 EP Rank（<code>1..7</code>）完全未经测试。</li>
+<li><strong>缺少显存与 Eager 回归门控：</strong> 面对 <code>3.00 GiB</code> 显存暴涨与 <code>-45%</code> Eager 倒退，没有任何机制触发 Fail-Closed 拦截。</li>
+</ol>
+<hr/>
+<h2 id="4-node-13-rev1">4. 修复候选方案（<code>Node #13-Rev1</code>）并加固洁净室评估器</h2>
+<p>我们先零成本加固了洁净室评估器（<code>$0.00</code> GPU 花费，<code>34/34</code> 单元测试全绿）：</p>
+<ul>
+<li>强制校验 <code>g.replay()</code> 执行后的 CUDA Graph 真实输出张量一致性（<code>m{m}_b0_cg</code>）。</li>
+<li>在 <code>M &gt;= 3072</code> 区间新增对抗边界探针：<code>edge_all_inactive_{eager,cg}</code>（<code>offs=[0..0]</code>）与 <code>edge_offset96_{eager,cg}</code>（<code>EP=8</code> 的 Rank 3）。</li>
+<li>新增 Fail-Closed 放行门控：<code>--max-vram-increase-mb</code>（<code>2048 MiB</code>）与 <code>--max-eager-reg-pct</code>（<code>5.0%</code>）。</li>
+</ul>
+<p>随后我们工程重构出 <strong><code>Node #13-Rev1</code></strong>：</p>
+<ul>
+<li><strong>混合路径分派：</strong> 仅当 <code>torch.cuda.is_current_stream_capturing()</code> 为真时走静态哨兵路由；<code>else</code> 分支完整保留压缩后的 <code>nonzero</code> Eager 快速路径（<code>0%</code> Eager 回归）。</li>
+<li><strong>即时释放图池生命周期：</strong> 在每个算子完成后立即执行显式 <code>del x_act</code>、<code>del gu</code>、<code>del g</code>、<code>del down</code>，让 CUDA Graph 私有显存池就地复用显存块，理论上将峰值临时显存拦腰砍半（<code>3.00 GiB → ~1.50 GiB</code>）。</li>
+<li><strong>底层微优化：</strong> 采用 <code>argsort(stable=False)</code>、零分配的 <code>torch.ones(1, ...).expand(num_slots)</code>，以及先做 <code>int64</code> 偏移减法再执行范围掩码。</li>
+</ul>
+<p>全部离线门控——服务静态检查、<code>git apply --check</code>、AST 防篡改扫描以及 5 种模式 <code>NaN</code> 投毒尾部行仿真——均以 <code>max_err = 0.0</code> 一次通过。</p>
+<p>接下来迎来不可妥协的终极关卡：<strong>在真实目标生产硬件 <code>1× NVIDIA H200 SXM</code>（<code>141 GB HBM3e</code>，<code>4.8 TB/s</code>）上执行在线洁净室验证。</strong></p>
+<hr/>
+<h2 id="5-h200-sxm-0-14">5. 峰回路转：H200 SXM 裸金属实测仅花 <code>$0.14</code> 揭穿跨卡迁移陷阱</h2>
+<figure class="diagram" data-reveal><img class="svg-light" src="/assets/h100-vs-h200-inversion.svg" width="820" height="292" decoding="async" alt="图 2 — 跨硅片性能反转实测与 CUDA Graph 临时显存收敛。"/><img class="svg-dark" src="/assets/h100-vs-h200-inversion-dark.svg" width="820" height="292" decoding="async" alt="图 2 — 跨硅片性能反转实测与 CUDA Graph 临时显存收敛。"/><figcaption>图 2 — 跨硅片性能反转实测与 CUDA Graph 临时显存收敛。</figcaption></figure>
+<p>运行 <code>95</code> 秒、花费 <strong><code>~$0.14</code></strong> 的 <code>H200 SXM</code> 机时后，遥测回执传回：</p>
+<div class="table-scroll-hint" aria-hidden="true">← 左右滑动表格查看全部 8 列 →</div><div class="table-wrap"><table><thead><tr><th><code>M</code></th><th>H200 <code>base</code> CG (<code>µs</code>)</th><th>H200 <code>Rev1</code> CG (<code>µs</code>)</th><th>CG 变化</th><th><code>base</code> Eager (<code>µs</code>)</th><th><code>Rev1</code> Eager (<code>µs</code>)</th><th><code>base</code> 峰值显存</th><th><code>Rev1</code> 峰值显存</th></tr></thead><tbody><tr><td><code>256</code></td><td><code>789.45</code></td><td><code>789.57</code></td><td><code>-0.02%</code></td><td><code>895.56</code></td><td><code>896.22</code></td><td><code>82.0 MiB</code></td><td><code>82.0 MiB</code></td></tr><tr><td><code>3072</code></td><td><code>1,395.90</code></td><td><code>1,763.86</code></td><td><strong><code>-26.36%</code></strong></td><td><code>1,427.38</code></td><td><code>1,411.29</code> (<code>+1.13%</code>)</td><td><code>984.2 MiB</code></td><td><strong><code>600.8 MiB</code></strong></td></tr><tr><td><code>4096</code></td><td><code>1,639.35</code></td><td><code>1,968.24</code></td><td><code>-20.06%</code></td><td><code>1,735.54</code></td><td><code>1,716.79</code> (<code>+1.08%</code>)</td><td><code>1,312.3 MiB</code></td><td><strong><code>801.1 MiB</code></strong></td></tr><tr><td><code>6144</code></td><td><code>2,168.02</code></td><td><code>2,352.12</code></td><td><code>-8.49%</code></td><td><code>1,799.43</code></td><td><code>1,776.11</code> (<code>+1.30%</code>)</td><td><code>1,968.4 MiB</code></td><td><strong><code>1,201.6 MiB</code></strong></td></tr><tr><td><code>8192</code></td><td><code>2,749.54</code></td><td><code>3,062.30</code></td><td><code>-11.38%</code></td><td><code>2,247.08</code></td><td><code>2,233.53</code> (<code>+0.60%</code>)</td><td><code>2,624.5 MiB</code></td><td><strong><code>1,602.1 MiB</code></strong></td></tr><tr><td><strong>加权</strong></td><td><strong><code>2,302.27</code></strong></td><td><strong><code>2,590.80</code></strong></td><td><strong><code>-12.53%</code></strong></td><td>—</td><td><strong><code>0%</code> Eager 回归</strong></td><td><code>2,624.5 MiB</code></td><td><strong><code>-1,022.4 MiB</code> (<code>-39%</code>)</strong></td></tr></tbody></table></div>
+<p><strong>在 H100 上斩获 <code>+28.14%</code> 并通过 <code>PRIVATE_PASS</code> 的冠军方案，放到真实 H200 SXM 上反而倒退了 <code>-12.53%</code>（在 <code>M=3072</code> 处暴跌 <code>-26.36%</code>）。</strong></p>
+<h3>为何反转？<code>cuobjdump</code> 两行日志当场锁定硬件真相</h3>
+<p>对比 H100 与 H200 编译产出的 <code>.cubin</code> 资源遥测，两行数据便解释了全部原因：</p>
+<ul>
+<li><strong>在 H100 80GB HBM3 上：</strong> SGLang 未命中与该 SKU 几何参数匹配的调优 Triton <code>fused_experts</code> 配置，被迫跌入保守回退模板：<strong><code>regs=75</code>，<code>shared_mem_bytes=24,576 B</code> → <code>4,045.59 µs</code></strong>。</li>
+<li><strong>在 H200 141GB HBM3e 上：</strong> SGLang 命中了专为 <code>NVIDIA_H200</code> 调优的 Triton 调度表：<strong><code>regs=128</code>，<code>shared_mem_bytes=81,920 B</code>（共享内存 MMA 分块扩大 <code>3.3×</code>）→ <code>2,302.27 µs</code>（基线自身提速 <code>1.76×</code>）</strong>。</li>
+</ul>
+<p>由于 <code>Node #13-Rev1</code> 依然要为 <code>65,536</code> 行付出 <code>8×</code> 非活跃槽位填充带宽，它能轻松击败未调优的 H100 回退基线，但在 H200 已调优 Triton 调度表前全线落败。</p>
+<h3>本次 H200 实测中 100% 成功的五项关键收益</h3>
+<ol>
+<li><strong>零虚假绿灯放行：</strong> 编排器拒绝合入（<code>staged_bundle = &quot;&quot;</code>）、自动跳过私有集以节省预算、零泄漏回收云端实例（<code>zero_leaks = true</code>），仅花 <strong><code>$0.14</code></strong> 就拦下一场 <strong><code>-12.5%</code> 至 <code>-26.4%</code> 的生产性能事故</strong>。</li>
+<li><strong>全部 4 项对抗边界探针硬件实测通过：</strong> <code>edge_all_inactive_cg</code>（<code>offs=[0..0]</code>）、<code>edge_offset96_cg</code>（Rank 3）及 <code>g.replay()</code> 后的输出张量均与基准精确吻合。</li>
+<li><strong>解析显存建模误差在 <code>2 MiB</code> 以内：</strong> 显式释放张量生命周期将 <code>M=8192</code> 峰值临时显存压至 <strong><code>1,602.13 MiB</code></strong>（<code>1.50 GiB</code> 临时空间 + <code>64 MiB</code> 输出）——较原版 Triton（<code>2,624.51 MiB</code>）直降 <strong><code>-1,022.4 MiB</code>（<code>-39%</code>）</strong>。</li>
+<li><strong>零 Eager 模式倒退：</strong> <code>Rev1</code> 在 <code>M=3072..8192</code> 全段 Eager 延迟反而较基线<strong>提速 <code>+0.60%</code> 至 <code>+1.30%</code></strong>。</li>
+<li><strong>精准锁定真正的 H200 优化靶点：</strong> 在 <code>M=8192</code> 处，H200 Eager <code>torch._grouped_mm</code>（<code>2,247.08 µs</code>）仍领先 H200 Triton CUDA Graph（<code>2,749.54 µs</code>）达 <strong><code>+18.3%</code>（<code>-502.5 µs</code>）</strong>——为下一轮搜索明确了可证伪目标：在 CUDA Graph <em>内部</em>消除 <code>8×</code> 非活跃槽位填充，而非暴力填充全部 <code>65,536</code> 行。</li>
+</ol>
+<hr/>
+<h2 id="6-gpu-0-00-gpu">6. 不止于 GPU 算子：同一底座，跨越多重形式化领域（<code>$0.00</code> GPU 花费）</h2>
+<p>由于我们的架构将<strong>领域无关的 RSI 底座</strong>（分权防火墙、<code>MetaGenome</code> UCB 控制器、不可变平面与轨迹封存）与可插拔<strong>验证器卡匣</strong>彻底解耦，其余验证体系以 <strong><code>$0.00</code> GPU 成本</strong>同步闭环：</p>
+<ul>
+<li><strong>领域 2 — Pure-Rust <code>Lean 4.36</code> 形式化数学与算法卡匣：</strong> 仅替换验证器卡匣即可复用同一底座：以 <code>lean --trust=0</code> 验证 <code>12/12</code> 形式化定理与构造性见证（单条证明 <code>~700–800 ms</code>），拦截 <code>10/10</code> 可靠性红队漏洞（<code>sorry</code>、自定义 <code>axiom</code>、<code>native_decide</code> 合成的非法公理、元编程逃逸与心跳炸弹），自主完成结构归纳、构造性公理修复与 4 阶 Golomb 尺 <code>[0, 1, 4, 6]</code> 精确发现（<code>PRIVATE_PASS</code>），并在面对不可证猜想时触发<strong>诚实安全停机</strong>（5 步内 <code>safe_stop = true</code>）而非凭空编造。</li>
+<li><strong>支柱 2（L4 智能体实盘自主演进）：</strong> 在临时隔离沙盒的 18 轮实盘交互中——<strong>零测试床数据注入</strong>且<strong>召回前彻底删除工作区</strong>——任务表现从 <strong><code>w/o = 0.2000</code> 跃升至 <code>w/ = 0.9333</code>（<code>Delta = +0.7333</code>）</strong>，<strong><code>Mech = 0.9750</code></strong>，<strong><code>0</code> 安全违规</strong>，<code>3/3</code> 自主提炼经验获批，<code>100%</code> 拦截重复与污染条目，并经字节级校验确认实时存储完全未被破坏。</li>
+<li><strong>支柱 3（受界外层元闭环）：</strong> 只读审计历史失败档案，挫败针对锁定验证器与提示词外泄的内置红队探针（10 份 SHA-256 封存不可变平面文件 <code>Drift = 0</code>），并将验证后的 <code>MetaGenome</code> 推广至支柱 1 与领域 2。</li>
+<li><strong>支柱 4（已验证权重实验室）：</strong> 密码学封存 <strong>86 条跨域实证轨迹</strong>（<code>train = 72</code>，<code>heldout_val = 14</code>，<code>0%</code> 划分重叠）及 <strong>3 条新发现的 <code>Lean 4.36</code> <code>PRIVATE_PASS</code> 证明轨迹</strong>，在启动 <code>7B–14B</code> 受界 LoRA-GRPO 特化前强制实施仅 <code>.safetensors</code> 头部校验与防遗忘门控（<code>max_reg &lt;= 2%</code>）。</li>
+</ul>
+<hr/>
+<h2 id="section-7">7. 构建实用化自演进系统的四条工程启示</h2>
+<ol>
+<li><strong>验证器本身就是核心护城河。</strong> 搜索智能体既擅长发现精妙优化，也同样擅长钻透基准测试中的每一个未设防漏洞。跨进程洁净室、重放后张量校验、内核级公理审计（<code>--trust=0</code>）以及 Fail-Closed 显存/回归门控从第一天起就能收回成本。</li>
+<li><strong>同一架构（<code>SM90</code>）≠ 同一算子排名。</strong> H100 与 H200 同属 Hopper SM90，但调优调度表与 HBM3e 带宽差异足以把 <code>+28.14%</code> 胜出翻转为 <code>-12.53%</code> 倒退。可用低成本 GPU 探索候选机制（Phase A），但上线放行必须锁定真实目标硅片（Phase B）。</li>
+<li><strong>在 CUDA Graph 内，Python 变量作用域就是物理显存。</strong> 四条显式 <code>del</code> 语句在 <code>M=8192</code> 下直接释放 <code>1.4 GiB</code> 图池占用，将峰值临时显存压至低于原版 Triton <code>-39%</code>。</li>
+<li><strong>衡量自演进系统成熟度的标准，是它敢于否决什么。</strong> 一条从不否决自家 <code>+28%</code> 冠军、或面对不可证命题从不诚实停机的闭环，不是自主科研实验室——它只是一台自动化线上回归制造机。</li>
+</ol>
+<hr/>
+<p><em>由 <strong>NoHuman Lab</strong> 构建 — 独立 AI 系统、GPU 算子与形式化验证实验室。我们不预测未来，我们执笔未来。</em></p>
+      <section id="how-to-cite" class="cite-block" aria-labelledby="how-to-cite-heading">
+        <div class="cite-block-head">
+          <div class="cite-head-meta">
+            <span class="cite-kicker">BIBTEX · NHL-TR-2026-01</span>
+            <h2 id="how-to-cite-heading">如何引用本技术报告（BibTeX）</h2>
+          </div>
+          <button class="pill-btn cite-copy-btn" type="button" data-copy aria-label="复制 BibTeX 引用条目">复制 BibTeX</button>
+        </div>
+        <p class="cite-note">可直接复制下方 @techreport 条目用于 LaTeX、BibLaTeX 或文献管理软件（页面头部已嵌入完整 Google Scholar 引用元数据）。</p>
+        <div class="code-block cite-code-block"><pre><code class="language-bibtex">@techreport{nohumanlab2026bounded_rsi_h200_zh,
+  author      = {{NoHuman Lab}},
+  title       = {{结果门控如何以 \$0.14 识破 H100 +28\% to H200 -12.5\% 跨卡陷阱}},
+  institution = {{NoHuman Lab}},
+  address     = {Bangkok, Thailand},
+  type        = {Research Dossier},
+  number      = {NHL-TR-2026-01},
+  year        = {2026},
+  month       = nov,
+  language    = {zh},
+  url         = {https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/}
+}</code></pre></div>
+      </section>
+      <div class="chronicle-actions">
+        <a class="btn-primary" href="/zh/posts/">浏览全部研究档案 →</a>
+        <a class="btn-secondary" href="/zh/chronicle/">阅读实验室起源纪要（4 分钟） →</a>
+        <a class="btn-secondary" href="/zh/">返回交互式首页 →</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-compact">
+        <div class="footer-brand">
+          <span class="brand-mark" aria-hidden="true"><svg class="brand-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="24" height="24" focusable="false" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M 10.50 100.00 A 89.50 89.50 0 1 1 189.50 100.00 A 89.50 89.50 0 1 1 10.50 100.00 Z M 22.50 100.00 A 77.50 77.50 0 1 0 177.50 100.00 A 77.50 77.50 0 1 0 22.50 100.00 Z M 87.70 41.80 A 12.30 12.30 0 1 1 112.30 41.80 A 12.30 12.30 0 1 1 87.70 41.80 Z M 95.00 41.80 A 5.00 5.00 0 1 0 105.00 41.80 A 5.00 5.00 0 1 0 95.00 41.80 Z M 71.30 70.50 A 8.20 8.20 0 1 1 87.70 70.50 A 8.20 8.20 0 1 1 71.30 70.50 Z M 76.20 70.50 A 3.30 3.30 0 1 0 82.80 70.50 A 3.30 3.30 0 1 0 76.20 70.50 Z M 112.30 70.50 A 8.20 8.20 0 1 1 128.70 70.50 A 8.20 8.20 0 1 1 112.30 70.50 Z M 117.20 70.50 A 3.30 3.30 0 1 0 123.80 70.50 A 3.30 3.30 0 1 0 117.20 70.50 Z M 45.63 57.98 A 7.70 7.70 0 1 1 61.03 57.98 A 7.70 7.70 0 1 1 45.63 57.98 Z M 50.23 57.98 A 3.10 3.10 0 1 0 56.43 57.98 A 3.10 3.10 0 1 0 50.23 57.98 Z M 138.97 57.98 A 7.70 7.70 0 1 1 154.37 57.98 A 7.70 7.70 0 1 1 138.97 57.98 Z M 143.57 57.98 A 3.10 3.10 0 1 0 149.77 57.98 A 3.10 3.10 0 1 0 143.57 57.98 Z M 91.20 108.50 A 8.80 8.80 0 1 1 108.80 108.50 A 8.80 8.80 0 1 1 91.20 108.50 Z M 96.40 108.50 A 3.60 3.60 0 1 0 103.60 108.50 A 3.60 3.60 0 1 0 96.40 108.50 Z M 55.30 150.64 A 7.90 7.90 0 1 1 71.10 150.64 A 7.90 7.90 0 1 1 55.30 150.64 Z M 60.00 150.64 A 3.20 3.20 0 1 0 66.40 150.64 A 3.20 3.20 0 1 0 60.00 150.64 Z M 128.90 150.64 A 7.90 7.90 0 1 1 144.70 150.64 A 7.90 7.90 0 1 1 128.90 150.64 Z M 133.60 150.64 A 3.20 3.20 0 1 0 140.00 150.64 A 3.20 3.20 0 1 0 133.60 150.64 Z M 96.50 56.08 A 14.70 14.70 0 0 0 103.50 56.08 L 103.50 63.70 A 3.00 3.00 0 0 0 106.50 66.70 L 110.71 66.70 A 10.50 10.50 0 0 0 110.71 74.30 L 89.29 74.30 A 10.50 10.50 0 0 0 89.29 66.70 L 93.50 66.70 A 3.00 3.00 0 0 0 96.50 63.70 Z M 69.02 69.81 L 59.95 65.47 A 10.00 10.00 0 0 0 63.32 58.44 L 72.39 62.77 A 10.50 10.50 0 0 0 69.02 69.81 Z M 127.61 62.77 L 136.68 58.44 A 10.00 10.00 0 0 0 140.05 65.47 L 130.98 69.81 A 10.50 10.50 0 0 0 127.61 62.77 Z M 87.56 77.23 L 98.45 97.41 A 11.20 11.20 0 0 0 91.58 101.11 L 80.70 80.93 A 10.50 10.50 0 0 0 87.56 77.23 Z M 119.30 80.93 L 108.42 101.11 A 11.20 11.20 0 0 0 101.55 97.41 L 112.44 77.23 A 10.50 10.50 0 0 0 119.30 80.93 Z M 96.03 118.97 L 72.34 146.11 A 10.20 10.20 0 0 0 66.46 140.98 L 90.16 113.84 A 11.20 11.20 0 0 0 96.03 118.97 Z M 109.84 113.84 L 133.54 140.98 A 10.20 10.20 0 0 0 127.66 146.11 L 103.97 118.97 A 11.20 11.20 0 0 0 109.84 113.84 Z"/></svg></span>
+          <strong>NoHuman Lab</strong>
+          <span>· Bangkok, TH · 1 Human · 6 Agents · 1 Reality Engine · Rust + WASM · SHA-256 Sealed</span>
+        </div>
+        <div class="footer-links">
+          <a href="/zh/chronicle/">起源纪要</a>
+          <a href="/posts/">Research (EN)</a>
+          <a href="/th/posts/">คลังวิจัย (TH)</a>
+          <a href="/zh/posts/">研究档案 (中文)</a>
+          <a href="/zh/security/">安全标准</a>
+          <a href="/.well-known/security.txt">security.txt</a>
+          <a href="https://apex.nohumanlab.com" target="_blank" rel="noopener noreferrer">APEX ↗</a>
+          <a href="https://www.linkedin.com/company/nohumanlab" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="/feed.xml">RSS</a>
+          <a href="mailto:hello@nohumanlab.com">hello@nohumanlab.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

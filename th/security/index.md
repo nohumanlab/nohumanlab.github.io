@@ -3,7 +3,7 @@
 <!-- Canonical: https://nohumanlab.com/th/security/ | Language: th | Updated: 2026-12-05 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/th/security/
-- **Alternate Language:** https://nohumanlab.com/security/
+- **Alternate Languages:** https://nohumanlab.com/security/ (en) · https://nohumanlab.com/zh/security/ (zh-Hans)
 - **Updated:** 2026-12-05
 
 1. **Reproducible Artifacts:** ลงรหัส `MANIFEST.sha256` (https://nohumanlab.com/MANIFEST.sha256) ควบคู่ชุดทดสอบ Rust ล้วนแบบออฟไลน์ (< 1 วินาที, ไม่พึ่ง GPU, `#![forbid(unsafe_code)]`).
