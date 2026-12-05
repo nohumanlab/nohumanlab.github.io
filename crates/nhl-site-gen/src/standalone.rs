@@ -36,20 +36,20 @@ fn rewrite_preview_links(html: &str, preview_base: &str) -> String {
         &format!("target=\"_blank\" rel=\"noopener noreferrer\" href=\"{preview_base}/th/posts/"),
     )
     .replace(
-        "href=\"/chronicle/\"",
-        &format!("target=\"_blank\" rel=\"noopener noreferrer\" href=\"{preview_base}/chronicle/\""),
+        "href=\"/chronicle/",
+        &format!("target=\"_blank\" rel=\"noopener noreferrer\" href=\"{preview_base}/chronicle/"),
     )
     .replace(
-        "href=\"/th/chronicle/\"",
-        &format!("target=\"_blank\" rel=\"noopener noreferrer\" href=\"{preview_base}/th/chronicle/\""),
+        "href=\"/th/chronicle/",
+        &format!("target=\"_blank\" rel=\"noopener noreferrer\" href=\"{preview_base}/th/chronicle/"),
     )
     .replace(
         "href=\"/zh/posts/",
         &format!("target=\"_blank\" rel=\"noopener noreferrer\" href=\"{preview_base}/zh/posts/"),
     )
     .replace(
-        "href=\"/zh/chronicle/\"",
-        &format!("target=\"_blank\" rel=\"noopener noreferrer\" href=\"{preview_base}/zh/chronicle/\""),
+        "href=\"/zh/chronicle/",
+        &format!("target=\"_blank\" rel=\"noopener noreferrer\" href=\"{preview_base}/zh/chronicle/"),
     )
 }
 
@@ -205,6 +205,7 @@ window.__NHL_WASM_B64__ = "{wasm_b64}";
           <a id="foot-chr" href="{preview_base}/th/chronicle/" target="_blank" rel="noopener noreferrer">{chr_th}</a>
           <a href="{preview_base}/posts/" target="_blank" rel="noopener noreferrer">Research (EN)</a>
           <a href="{preview_base}/th/posts/" target="_blank" rel="noopener noreferrer">คลังวิจัย (TH)</a>
+          <a href="{preview_base}/zh/posts/" target="_blank" rel="noopener noreferrer">研究档案 (中文)</a>
           <a id="foot-sec" href="{preview_base}/th/security/" target="_blank" rel="noopener noreferrer">{sec_th}</a>
           <a href="{APEX_URL}" target="_blank" rel="noopener noreferrer">APEX ↗</a>
           <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>

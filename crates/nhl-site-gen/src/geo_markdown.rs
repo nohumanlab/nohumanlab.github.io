@@ -433,10 +433,10 @@ fn build_security_zh_md() -> String {
     format!(
         "# 安全规范、可复现性与形式化验证标准 | {SITE_NAME}\n\n\
          {}\
-         1. **可复现构建产物：** 密码学 `MANIFEST.sha256`（{CANONICAL_ORIGIN}/MANIFEST.sha256）配合离线 Pure-Std Rust 自检套件（< 1 秒，无需 GPU，`#![forbid(unsafe_code)]`）。\n\
+         1. **可复现构建产物：** 密码学 [`MANIFEST.sha256`]({CANONICAL_ORIGIN}/MANIFEST.sha256) 配合离线 Pure-Std Rust 自检套件（< 1 秒，无需 GPU，`#![forbid(unsafe_code)]`）。\n\
          2. **硬件离线签名发布：** 自动零机密泄漏扫描与 BiDi Trojan-Source 防御检测（CVE-2021-42574），结合离线 Ed25519 审批签名。\n\
          3. **Strict Zero-Inline CSP：** `{CSP_SUMMARY_DISPLAY}` — 零 `'unsafe-inline'`、零 Cookie、零统计埋点、零第三方 CDN。\n\
-         4. **RFC 9116 漏洞披露：** 安全报告请发送至 `{SECURITY_EMAIL}`（{CANONICAL_ORIGIN}/.well-known/security.txt）。\n",
+         4. **RFC 9116 漏洞披露：** 安全报告请发送至 `{SECURITY_EMAIL}`，详见 [`security.txt`]({CANONICAL_ORIGIN}/.well-known/security.txt)。\n",
         md_front_header(&ROUTE_SECURITY_ZH),
     )
 }
