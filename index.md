@@ -1,21 +1,21 @@
 # NoHuman Lab — We Do Not Predict the Future. We Author It.
 
-<!-- Canonical: https://nohumanlab.com/ | Language: en | Updated: 2026-12-05 -->
+<!-- Canonical: https://nohumanlab.com/ | Language: en | Updated: 2026-12-06 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/
 - **Alternate Languages:** https://nohumanlab.com/th/ (th) · https://nohumanlab.com/zh/ (zh-Hans)
-- **Updated:** 2026-12-05
+- **Updated:** 2026-12-06
 
 > Independent AI systems and formal verification research lab in Bangkok, Thailand (nohumanlab.com) operated by 1 Human Principal, 6 Sovereign Agents, and 1 non-agentic Split-Trust Reality Engine (Rehoboam) engineering Bounded Recursive Self-Improvement, Hopper SM90 GPU kernels, Pure-Std Rust verifiers, and Lean 4 (--trust=0) proofs.
 
 - **Location & Lab Topology (`1 · 6 · 1`):** Bangkok, Thailand — 1 Human Principal · 6 Sovereign Agents · 1 Split-Trust Reality Engine (Rehoboam) (2 core cortexes + 4 hardware-isolated specialist cartridges across GPU kernels, adversarial QA, deep research, and host operations; non-agentic deterministic verifier enforcing bare-metal silicon and `Lean 4 (--trust=0)` outside agent reach). See [V-Prism Mark (1 · 6 · 1)](https://nohumanlab.com/chronicle/#why-nohuman).
 
-## 01 · Verified Impact (Bare-Metal Silicon & Formal Proof)
+## 01 · Verified Foundation (Today's 1% — Bare-Metal Silicon & Formal Proof)
 
-- **SM90 Kernel Speed (NVFP4 Grouped MoE vs Marlin on H200):** `3.95x` (`1,009.9 TFLOP/s · 0/45 Spills`).
+- **SM90 Kernel Speed (NVFP4 Grouped MoE vs Marlin on H200, M=8192):** `3.95x` (`1,009.9 TFLOP/s · 0/45 Spills`).
 - **Workspace VRAM Reduction (M=8192):** `-39.0%` (`1,602 vs 2,625 MiB · max_err=0.0`).
-- **Formal Proof Certainty:** `100%` (`24/24` Lean 4.36 suites under `lean --trust=0`).
-- **Outcome Enforcement:** `10/10` synthetic & real lab illusions intercepted (`0` False-Green, `$0.14` H200 gate).
+- **Formal Proof Certainty:** `100%` (`191 Lean 4 (--trust=0) · 224 Sealed` — `191` `Lean 4 (--trust=0)` formal proofs across `224` sealed truths; `24/24` verifier cold-start suites in Dossier #03).
+- **Outcome Enforcement:** `10/10` synthetic & real lab illusions intercepted (`0 False-Green · $0.14 VoI Gate`).
 - **Additional Verified Tracks:** `-47.5%` MoE latency reduction ([SGLang PR #55424](https://github.com/sgl-project/sglang/pull/55424)), `-81.6%` (`5.43×`) DFlash2 selector+walk & `2.22×` fused TP merge ([SGLang PR #55476](https://github.com/sgl-project/sglang/pull/55476), RTX 4000 Ada SM89 / `1.14×` H200 SXM, `35/35` CUDA tests), `1,009.9 TFLOP/s H200 · 0/45 Spills · 1,602 MiB @ M=8192`.
 
 ## 02 · Multi-Generation Bounded RSI Trajectory (Hopper H200 SXM)
@@ -40,15 +40,25 @@
 - **H200 Live Target (BLOCKED):** `regs=128`, `smem=81,920 B` -> `2,590.80 us` (`-12.53%` regression vs `2,302.3 us` tuned H200 baseline) + `3,072.0 MiB` leak.
 - **Enforced Invariants:** `vram_m8192=1,602.1 MiB` (`-39.0%`), `max_err=0.0`, `lean --trust=0 = 24/24`.
 
-## 05 · Five Architectural Horizons (Layers I–V)
+## 05 · Beyond Today's 1% — The 99% Architecture (`#roadmap-99`)
+
+Single-kernel prefill speed (`M=8192`), scratch-VRAM reductions, and static proof gates are table stakes — the `1%` admission ticket against self-deception. The remaining `99%` compounds across five system-level pillars:
+
+- **01 · Algorithm–Silicon–Proof Co-Synthesis (`25%` · `ACTIVE LAB R&D`):** Compiling `Lean 4 (--trust=0)` error-bounded operator reductions into zero-Python GPU binaries alongside SHA-256 frozen-span AST subtree annealing.
+- **02 · Tri-Axis Closed-Loop RSI — `Intelligence × Memory × Identity` (`25%` · `ACTIVE LAB R&D`):** Outcome-weighted counterfactual recall, sleep-time distillation of failures into executable Rust gates, and orthogonal null-space identity shields.
+- **03 · End-to-End System Physics & Verifier-Gated Stigmergy (`20%` · `SHADOW SOAK` / `LAB R&D`):** Integer RSS end-to-end latency/error budgets, Zero-PCIe sub-4-bit table compression for single-stream (`cc=1`) decode, and receipt-gated stigmergic coordination.
+- **04 · Specification Grounding & Active Reality Probing (`15%` · `VERIFIED TODAY`):** Closing the formal spec-vs-silicon gap via `$0.14` VoI probes, 500-trial sandbox cutset pre-mortems, `191` `Lean 4 (--trust=0)` proofs (`224` sealed), and martingale drift servos.
+- **05 · Expand-to-Compress & `1 · 6 · 1` Sovereignty (`15%` · `VERIFIED TODAY` / `COVENANT`):** Using burst cloud GPUs strictly as temporary scaffolding to distill durable capability into Pure-Std Rust and local silicon under post-quantum shields and offline Ed25519 sign-off.
+
+## 06 · Five Architectural Horizons (Layers I–V)
 
 - **Horizon I — The Horse (`VERIFIED TODAY`):** `1.01 PF/s` Hopper SM90 kernels paired with an externalized Third Hemisphere SHA-256 hash-chained memory substrate isolated from personal human context.
 - **Horizon II — The Bison (`VERIFIED + LAB R&D`):** Offline Simulated Pre-Flight Worlds running 500-trial pre-mortems and 365-day time-dilation chaos, paired with Lab R&D 3D Pareto physics twins.
-- **Horizon III — The Eagle (`VERIFIED TODAY`):** 360-article SHA-256-compiled constitutional guardrails, offline Ed25519 human sign-off for high-risk gates, and Pure-Rust Lean 4 (`--trust=0`) proof cartridges.
+- **Horizon III — The Eagle (`VERIFIED TODAY`):** 360-article SHA-256-compiled constitutional guardrails, offline Ed25519 human sign-off for high-risk gates, and Pure-Rust Lean 4 (`--trust=0`) proof cartridges (`191 Lean 4 (--trust=0) · 224 Sealed`).
 - **Horizon IV — The Fly (`R&D + COVENANT`):** Network-isolated flat specialist guilds (max spawn depth 1), causal drift dissection [Lab R&D], and zero false-green accountability.
 - **Horizon V — Unwritten (`NORMATIVE COVENANT`):** Inverting the Fidelity Test from repeating the past 100% identically to authoring a measurably safer path on the next loop.
 
-## 06 · Research Collaboration Scope (`#collaborate`)
+## 07 · Research Collaboration Scope (`#collaborate`)
 
 - **Joint Silicon & Formal-Proof Benchmarks (01 // BENCHMARKS):** Shared bare-metal Hopper/Blackwell kernel suites and Lean 4 (--trust=0) verification tasks published with reproducible SHA-256 receipts.
 - **Compute & Bare-Metal Hardware Grants (02 // COMPUTE):** Direct H100/H200/SM100 silicon allocation or dedicated CPU verification compute backing public empirical dossiers and upstream SGLang kernels.

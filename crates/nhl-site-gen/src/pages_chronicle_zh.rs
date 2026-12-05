@@ -128,7 +128,7 @@ pub fn build_chronicle_zh_main() -> String {
       <ul>
         <li><span class="ep-tag is-verified">VERIFIED TODAY</span> <strong>1.01 PF/s Hopper SM90 算子：</strong>基于 Warp 特化 WGMMA + TMA 的 NVFP4 混合专家（MoE）算子在单卡 NVIDIA H200 SXM 上实测达到 <code>1,009.9 TFLOP/s</code>（较 Marlin 基线提升 <code>3.95×</code>），实现 <code>0/45</code> PTXAS 寄存器溢出，并将峰值临时显存压降 <code>-39.0%</code>（<code>1,602 MiB</code> 对比 <code>2,625 MiB</code>）。</li>
         <li><span class="ep-tag is-verified">VERIFIED TODAY</span> <strong>$0.14 拦截 H100 → H200 跨卡陷阱：</strong>自主演进搜索在 H100 代理卡上发现一项声称提速 <code>+28.14%</code> 的补丁；在合入前，我们的分权目标卡门控在调优 H200 上暴露了 <code>-12.53%</code> 生产降速与 <code>3.0 GiB</code> CUDA Graph 显存泄漏，全流程验证成本仅 <code>$0.14</code>。</li>
-        <li><span class="ep-tag is-verified">VERIFIED TODAY</span> <strong>Pure-Rust Lean 4 验证卡匣：</strong>离线执行 <code>lean --trust=0</code> 零信任形式化验证与严格公理白名单校验，<code>24/24</code> 套件全部通过。</li>
+        <li><span class="ep-tag is-verified">VERIFIED TODAY</span> <strong>Pure-Rust Lean 4 验证卡匣：</strong>离线执行 <code>lean --trust=0</code> 零信任形式化验证与严格公理白名单校验——已在 <code>Rehoboam</code> 账本封存 <code>191</code> 项形式化证明（共 <code>224</code> 项实证真值），并保持 <code>24/24</code> 冷启动基准套件 <code>955 ms</code> 中位耗时。</li>
         <li><span class="ep-tag is-rnd">ACTIVE LAB R&amp;D</span> <strong>3D 帕累托物理孪生与因果漂移剥离：</strong>已在 22 个历史 GPU 谱系节点完成离线回放验证并正接入多轮实盘闭环——结合 16 维在线贝叶斯物理孪生（以 <code>$0.00</code> 成本在 CPU 剪枝低价值候选）、3D 帕累托归档（在不发布回归补丁的前提下抢救 <code>-39%</code> 显存机制作为垫脚石）以及依赖感知差分调试，将冗余与寄生代码剥离至最小因果基因。</li>
       </ul>
 

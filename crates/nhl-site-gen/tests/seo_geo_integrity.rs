@@ -632,3 +632,45 @@ fn test_dossier_03_investor_safe_zero_internal_or_db_leak() -> TestResult {
     assert!(home.contains("id=\"collaborate\"") && !home.contains("name=\"citation_title\""));
     Ok(())
 }
+
+#[test]
+fn test_191_lean0_and_99pct_thesis_trilingual_parity() -> TestResult {
+    let root = ensure_built()?;
+    for rel in ["index.html", "th/index.html", "zh/index.html"] {
+        let html = read_utf8(&root.join(rel))?;
+        assert!(
+            html.contains(nhl_site_gen::ssot::BENCH_LEAN_TAG),
+            "Missing BENCH_LEAN_TAG in {rel}"
+        );
+        assert!(
+            html.contains(nhl_site_gen::ssot::BENCH_GATE_TAG),
+            "Missing BENCH_GATE_TAG in {rel}"
+        );
+        assert!(
+            html.contains("id=\"roadmap-99\""),
+            "Missing #roadmap-99 99% architecture section in {rel}"
+        );
+        assert!(
+            !html.contains("<div class=\"ledger-tag\">24/24 Lean 4 (--trust=0)</div>"),
+            "Stale lab-wide 24/24 Lean 4 ledger-tag still present in {rel}"
+        );
+    }
+    for rel in ["index.md", "th/index.md", "zh/index.md", "llms.txt", "llms-full.txt"] {
+        let doc = read_utf8(&root.join(rel))?;
+        assert!(
+            doc.contains(nhl_site_gen::ssot::BENCH_LEAN0_PROOFS),
+            "Missing BENCH_LEAN0_PROOFS ({}) in {rel}",
+            nhl_site_gen::ssot::BENCH_LEAN0_PROOFS
+        );
+        assert!(
+            doc.contains(nhl_site_gen::ssot::BENCH_SEALED_TRUTHS),
+            "Missing BENCH_SEALED_TRUTHS ({}) in {rel}",
+            nhl_site_gen::ssot::BENCH_SEALED_TRUTHS
+        );
+        assert!(
+            doc.contains("#roadmap-99"),
+            "Missing #roadmap-99 anchor reference in {rel}"
+        );
+    }
+    Ok(())
+}

@@ -8,7 +8,7 @@
         {"angle":-2.56,"side":"left","shelfY":-68,"sector":"01 // จำลองอนาคต","driftPre":"ความเสี่ยง: ","driftVal":"ปล่อยหลุด","lockPre":"ทางพลาด: ","lockVal":"ตัดทิ้ง 100%","amp":28,"href":"#capabilities","code":"01 · จำลองก่อนลงมือจริง · ตัดทางเลือกที่ล้มเหลวทิ้ง 100%"},
         {"angle":2.56,"side":"left","shelfY":68,"sector":"02 // กติกาล็อกตาย","driftPre":"AI ลักไก่: ","driftVal":"จับไม่ได้","lockPre":"แก้ไขกติกา: ","lockVal":"0.00%","amp":28,"href":"#pipeline-trace","code":"02 · กติกาล็อกตาย (SHA-256) · ปิดช่อง AI ปั้นตัวเลขหลอก"},
         {"angle":-0.58,"side":"right","shelfY":-68,"sector":"03 // คุมผลลัพธ์จริง","driftPre":"ขึ้นงานจริง: ","driftVal":"พัง -12.5%","lockPre":"พิสูจน์จริง: ","lockVal":"เร็วขึ้น 3.95×","amp":30,"href":"#research","code":"03 · สกัดความพัง -12.5% ก่อนขึ้นระบบจริง ($0.14)"},
-        {"angle":0.58,"side":"right","shelfY":68,"sector":"04 // พิสูจน์สมการ","driftPre":"เชื่อคำอ้าง: ","driftVal":"หลุด 10 จุด","lockPre":"คณิตศาสตร์: ","lockVal":"100% แท้","amp":28,"href":"#open-source","code":"04 · พิสูจน์คณิตศาสตร์ครบ 24/24 ข้อ (lean --trust=0)"}
+        {"angle":0.58,"side":"right","shelfY":68,"sector":"04 // พิสูจน์สมการ","driftPre":"เชื่อคำอ้าง: ","driftVal":"หลุด 10 จุด","lockPre":"คณิตศาสตร์: ","lockVal":"100% แท้","amp":28,"href":"#open-source","code":"04 · พิสูจน์คณิตศาสตร์แท้ 191 บท (lean --trust=0 · 224 รายการ)"}
       ],
       bif: {
         "gateLock":"ด่านคุมผลลัพธ์ทำงาน ($0.14)",
@@ -22,7 +22,7 @@
         {"angle":-2.56,"side":"left","shelfY":-68,"sector":"01 // SIMULATION","driftPre":"BAD PATHS: ","driftVal":"UNCHECKED","lockPre":"FAILURES: ","lockVal":"CUT 100%","amp":28,"href":"#capabilities","code":"01 · Pre-launch simulation · failing paths eliminated"},
         {"angle":2.56,"side":"left","shelfY":68,"sector":"02 // GOVERNANCE","driftPre":"AI GAMING: ","driftVal":"UNDETECTED","lockPre":"RULE TAMPER: ","lockVal":"0.00%","amp":28,"href":"#pipeline-trace","code":"02 · Immutable guardrail · zero AI self-modification"},
         {"angle":-0.58,"side":"right","shelfY":-68,"sector":"03 // EXECUTION","driftPre":"LIVE DEPLOY: ","driftVal":"-12.5% LOSS","lockPre":"VERIFIED: ","lockVal":"3.95× FASTER","amp":30,"href":"#research","code":"03 · Prevented -12.5% prod loss ($0.14 gate)"},
-        {"angle":0.58,"side":"right","shelfY":68,"sector":"04 // CERTAINTY","driftPre":"BLIND TRUST: ","driftVal":"10 FLAWS","lockPre":"MATH PROOF: ","lockVal":"100%","amp":28,"href":"#open-source","code":"04 · 24/24 mathematical proofs (lean --trust=0)"}
+        {"angle":0.58,"side":"right","shelfY":68,"sector":"04 // CERTAINTY","driftPre":"BLIND TRUST: ","driftVal":"10 FLAWS","lockPre":"MATH PROOF: ","lockVal":"100%","amp":28,"href":"#open-source","code":"04 · 191 Lean 4 (--trust=0) proofs · 224 sealed truths"}
       ],
       bif: {
         "gateLock":"Outcome Gate Engaged ($0.14 Audit)",
@@ -36,7 +36,7 @@
         {"angle":-2.56,"side":"left","shelfY":-68,"sector":"01 // 离线推演","driftPre":"风险路径: ","driftVal":"未加校验","lockPre":"失败分支: ","lockVal":"剪枝 100%","amp":28,"href":"#capabilities","code":"01 · 上线前离线推演 · 100% 剔除脆弱分支"},
         {"angle":2.56,"side":"left","shelfY":68,"sector":"02 // 宪章锁死","driftPre":"奖励劫持: ","driftVal":"无法察觉","lockPre":"规则篡改: ","lockVal":"0.00%","amp":28,"href":"#pipeline-trace","code":"02 · SHA-256 不可变护栏 · 零 AI 自改规则"},
         {"angle":-0.58,"side":"right","shelfY":-68,"sector":"03 // 硅片实测","driftPre":"直接上线: ","driftVal":"性能 -12.5%","lockPre":"实测交付: ","lockVal":"加速 3.95×","amp":30,"href":"#research","code":"03 · 以 $0.14 门控拦截 -12.5% 线上回归"},
-        {"angle":0.58,"side":"right","shelfY":68,"sector":"04 // 形式证明","driftPre":"盲目轻信: ","driftVal":"10 项漏洞","lockPre":"数学证明: ","lockVal":"100% 通过","amp":28,"href":"#open-source","code":"04 · 24/24 套件通过 Lean 4 (--trust=0) 验证"}
+        {"angle":0.58,"side":"right","shelfY":68,"sector":"04 // 形式证明","driftPre":"盲目轻信: ","driftVal":"10 项漏洞","lockPre":"数学证明: ","lockVal":"100% 通过","amp":28,"href":"#open-source","code":"04 · 191 项 Lean 4 (--trust=0) 证明 · 224 项封存真值"}
       ],
       bif: {
         "gateLock":"结果门控拦截（$0.14 实测审计）",

@@ -1,11 +1,11 @@
 # 起源与架构纪要 — 从第三半球记忆体到星际宪章契约
 
-<!-- Canonical: https://nohumanlab.com/zh/chronicle/ | Language: zh-Hans | Updated: 2026-12-05 -->
+<!-- Canonical: https://nohumanlab.com/zh/chronicle/ | Language: zh-Hans | Updated: 2026-12-06 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/zh/chronicle/
 - **Alternate Languages:** https://nohumanlab.com/chronicle/ (en) · https://nohumanlab.com/th/chronicle/ (th)
 - **Published:** 2026-11-25
-- **Updated:** 2026-12-05
+- **Updated:** 2026-12-06
 
 ## 00 · 零虚假绿灯准则（三级实证标注）
 
@@ -40,7 +40,7 @@
 
 - **1.01 PF/s Hopper SM90 算子（`VERIFIED TODAY`）：** 单卡 H200 SXM 达 `1,009.9 TFLOP/s`（`3.95x` 基线）、`0/45` 寄存器溢出、临时显存降低 `-39.0%`（`1,602 MiB` 对比 `2,625 MiB`）。
 - **$0.14 拦截 H100 → H200 陷阱（`VERIFIED TODAY`）：** 以 `$0.14` 成本在目标 H200 上暴露隐藏于 H100 `+28.14%` 假象背后的 `-12.53%` 回归与 `3.0 GiB` 显存泄漏。
-- **Pure-Rust Lean 4 验证卡匣（`VERIFIED TODAY`）：** 离线 `lean --trust=0` 与严格公理白名单 `24/24` 全通过。
+- **Pure-Rust Lean 4 验证卡匣（`VERIFIED TODAY`）：** 离线 `lean --trust=0` 与严格公理白名单已在 `Rehoboam` 封存 `191` 项形式化证明（共 `224` 项真值，冷启动基准套件 `24/24` 全通过）。
 - **3D 帕累托物理孪生与因果清创（`ACTIVE LAB R&D`）：** 已在 22 个历史 GPU 谱系节点完成离线验证。
 
 ## 第五幕 — 反转保真测试与星际契约 [NORMATIVE COVENANT]

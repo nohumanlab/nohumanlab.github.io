@@ -1,21 +1,21 @@
 # NoHuman Lab — 我们不预测未来，我们执笔未来。
 
-<!-- Canonical: https://nohumanlab.com/zh/ | Language: zh-Hans | Updated: 2026-12-05 -->
+<!-- Canonical: https://nohumanlab.com/zh/ | Language: zh-Hans | Updated: 2026-12-06 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/zh/
 - **Alternate Languages:** https://nohumanlab.com/ (en) · https://nohumanlab.com/th/ (th)
-- **Updated:** 2026-12-05
+- **Updated:** 2026-12-06
 
 > 位于泰国曼谷的独立 AI 系统与形式化验证实验室（nohumanlab.com），采用 1 位人类首席架构师、6 个主权智能体与 1 座非智能体分权现实验证引擎（Rehoboam — Split-Trust Reality Engine）架构，专注受界递归自我改进（Bounded RSI）、Hopper SM90 GPU 算子、Pure-Std Rust 验证器与 Lean 4 (--trust=0) 形式化证明。
 
 - **坐标与实验室拓扑（`1 · 6 · 1`）：** 泰国曼谷 — 1 位人类首席架构师 · 6 个主权智能体 · 1 座分权现实验证引擎（Rehoboam — Split-Trust Reality Engine）（2 个核心皮层 + 4 个硬件隔离专项卡匣，覆盖 GPU 算子、对抗质检、深度研究与宿主机运维；独立于智能体权限之外的非智能体确定性验证引擎，严格依据裸金属硅片实测与 `Lean 4 (--trust=0)` 裁决结果）。参见 [V-Prism 标识（1 · 6 · 1）](https://nohumanlab.com/zh/chronicle/#why-nohuman)。
 
-## 01 · 裸金属硅片与形式化证明实测成果
+## 01 · 已验证基石（今日之 1% — 裸金属硅片与形式化证明）
 
-- **SM90 算子吞吐（NVFP4 Grouped MoE 对比 Marlin，H200）：** `3.95x`（`1,009.9 TFLOP/s · 0/45 Spills`）。
+- **SM90 算子吞吐（NVFP4 Grouped MoE 对比 Marlin，H200, M=8192）：** `3.95x`（`1,009.9 TFLOP/s · 0/45 Spills`）。
 - **临时显存削减（M=8192）：** `-39.0%`（`1,602 vs 2,625 MiB · max_err=0.0`）。
-- **100% 形式化证明确定性：** `100%`（`24/24` Lean 4.36 测试套件全部通过 `lean --trust=0` 验证）。
-- **线上回归拦截护盾：** 上线前拦截 `10/10` 虚假加速与漏洞（`0` False-Green，`$0.14` H200 目标卡门控）。
+- **100% 形式化证明确定性：** `100%`（`191 Lean 4 (--trust=0) · 224 Sealed` — 已封存 `191` 项 `Lean 4 (--trust=0)` 证明，共 `224` 项真值；档案 #03 冷启动基准套件 `24/24` 全通过）。
+- **线上回归拦截护盾：** 上线前拦截 `10/10` 虚假加速与漏洞（`0 False-Green · $0.14 VoI Gate`）。
 - **上游 SGLang 算子贡献：** `moe_align` 与 `silu_and_mul` 降延 `-47.5%`（`max_err = 0.0`，[SGLang PR #55424](https://github.com/sgl-project/sglang/pull/55424)）；DFlash2 selector+walk 降延 `-81.6%`（`5.43×`）及融合 TP merge `2.22×`（[SGLang PR #55476](https://github.com/sgl-project/sglang/pull/55476)，RTX 4000 Ada SM89 / `1.14×` H200 SXM，`35/35` CUDA 测试通过）。
 
 ## 02 · 多代受界递归自我改进演进轨迹（Hopper H200 SXM）
@@ -28,15 +28,23 @@
 | Gen 3 | SM90 Per-Token W4A8 [PPL 预警] | 1,009.9 TFLOP/s (3.95× vs Marlin) | 0/45 溢出 · 门控捕获 +1.481% 激活沉降 PPL 漂移 |
 | Gen 4 | SM90 Sub-Row Blockwise W4A8 [BOUNDED PARETO] | 1.16× Qwen3 Prefill · +0.774% PPL Δ | 通过 <=1.25% 精度门控 · 0/45 溢出 · GSM8K 3.94x |
 
-## 03 · 五重主权架构（Horizons I–V）
+## 03 · 超越今日之 1% — 99% 五维复利架构（`#roadmap-99`）
+
+- **01 · Algorithm–Silicon–Proof Co-Synthesis（`25%` · `ACTIVE LAB R&D`）：** 将 `Lean 4 (--trust=0)` 证明误差上界的算子直接编译为零 Python GPU 二进制，配合 SHA-256 冻结跨度的 AST 局部子树退火。
+- **02 · Tri-Axis Closed-Loop RSI（智能 × 记忆 × 身份，`25%` · `ACTIVE LAB R&D`）：** 基于反事实显著性的召回、离线休眠将失败蒸馏为可执行 Rust 门控，并以正交零空间护盾锁定多代身份不变性。
+- **03 · End-to-End System Physics & Verifier-Gated Stigmergy（`20%` · `SHADOW SOAK` / `LAB R&D`）：** 全链路整数 RSS 预算、面向单流解码（`cc=1`）的零 PCIe 亚 4-bit 压缩与混合投机解码，以及验证回执驱动的去聊天化协作场。
+- **04 · Specification Grounding & Active Reality Probing（`15%` · `VERIFIED TODAY`）：** `$0.14` VoI 硬件证伪探针、500 次沙盒割集事前推演、`191` 项 `Lean 4 (--trust=0)` 证明（`224` 项封存）与鞅漂移伺服。
+- **05 · Expand-to-Compress & `1 · 6 · 1` Sovereignty（`15%` · `VERIFIED TODAY` / `COVENANT`）：** 仅将云端 GPU 作为临时脚手架，将验证成果蒸馏回 Pure-Std Rust 与本地主权硬件，并配以后量子护盾与离线 Ed25519 签批。
+
+## 04 · 五重主权架构（Horizons I–V）
 
 - **第一重 — 骏马（`VERIFIED TODAY`）：** `1.01 PF/s` Hopper SM90 算子配合第三半球 SHA-256 哈希链外置记忆体，并与人类私人上下文物理隔离。
 - **第二重 — 野牛（`VERIFIED + LAB R&D`）：** 离线预演世界运行 500 次事前推演与 365 天时间膨胀混沌测试，并结合在研 3D 帕累托物理孪生。
-- **第三重 — 雄鹰（`VERIFIED TODAY`）：** 360 条 SHA-256 编译锁定宪章护栏、高风险红区离线 Ed25519 人类签名，以及 Pure-Rust Lean 4（`--trust=0`）证明卡匣。
+- **第三重 — 雄鹰（`VERIFIED TODAY`）：** 360 条 SHA-256 编译锁定宪章护栏、高风险红区离线 Ed25519 人类签名，以及 Pure-Rust Lean 4（`--trust=0`：`191 Lean 4 (--trust=0) · 224 Sealed`）证明卡匣。
 - **第四重 — 飞蝇（`R&D + COVENANT`）：** 无外网隔离的扁平 1 层专项沙盒、因果漂移清创 [Lab R&D] 与零虚假绿灯问责纪律。
 - **第五重 — 未写之章（`NORMATIVE COVENANT`）：** 反转保真测试，从 100% 复刻过去转为在下一轮循环执笔更安全的轨迹。
 
-## 04 · 科研合作与审计范围（`#collaborate`）
+## 05 · 科研合作与审计范围（`#collaborate`）
 
 - **联合硅片与形式化验证基准 (01 // BENCHMARKS):** 共建裸金属 Hopper/Blackwell 算子基准套件与 Lean 4 (--trust=0) 形式化验证任务，并公开发布可复现的 SHA-256 验证回执。
 - **算力资助与裸金属硬件支持 (02 // COMPUTE):** 直接提供 H100/H200/SM100 裸金属算力或专用 CPU 形式化验证集群，支持公开实证研究档案与上游 SGLang 算子贡献。

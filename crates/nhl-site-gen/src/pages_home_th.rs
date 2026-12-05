@@ -2,18 +2,18 @@
 //! Thai home page markup with Strict Zero-Inline CSP, orphan-free Thai phrasing, and zero-CLS dimensions.
 
 use crate::pages_home::{
-    build_audit_receipt, build_bif_hud_html, build_collab_scope_section,
-    build_rsi_trajectory_table, INVERSION_TWIN_HTML,
+    build_99pct_thesis_section, build_audit_receipt, build_bif_hud_html,
+    build_collab_scope_section, build_rsi_trajectory_table, INVERSION_TWIN_HTML,
 };
 use crate::pages_horizons::build_horizons_section;
 use crate::posts_catalog::{build_home_dossier_strip, POST_02_TH_PATH};
 use crate::ssot::{
     html_text_with_nbsp, BENCH_DFLASH2_LAT_CUT_PCT, BENCH_DFLASH2_MERGE_SPEEDUP,
-    BENCH_DFLASH2_SPEEDUP, BENCH_H200_PROOF, BENCH_LEAN_PROVED_PCT, BENCH_MOE_LAT_CUT_PCT,
-    BENCH_REPO_URL, BENCH_SCOPE_MOE, BENCH_SCOPE_VRAM_M, BENCH_SM90_TAG, BENCH_SPEEDUP_NUM,
-    BENCH_VRAM_CUT_ABS, BENCH_VRAM_CUT_PCT, BENCH_VRAM_TAG, BIF_TH, GITHUB_ORG_URL,
-    LAB_LOCATION_TH, SECTORS_TH, SGLANG_PR_55424_TAG, SGLANG_PR_55424_URL, SGLANG_PR_55476_TAG,
-    SGLANG_PR_55476_URL, WASM_ASSET_PATH,
+    BENCH_DFLASH2_SPEEDUP, BENCH_GATE_TAG, BENCH_H200_PROOF, BENCH_LEAN_PROVED_PCT,
+    BENCH_LEAN_TAG, BENCH_MOE_LAT_CUT_PCT, BENCH_REPO_URL, BENCH_SCOPE_MOE, BENCH_SCOPE_VRAM_M,
+    BENCH_SM90_TAG, BENCH_SPEEDUP_NUM, BENCH_VRAM_CUT_ABS, BENCH_VRAM_CUT_PCT, BENCH_VRAM_TAG,
+    BIF_TH, GITHUB_ORG_URL, LAB_LOCATION_TH, SECTORS_TH, SGLANG_PR_55424_TAG,
+    SGLANG_PR_55424_URL, SGLANG_PR_55476_TAG, SGLANG_PR_55476_URL, WASM_ASSET_PATH,
 };
 use crate::svg_assets::{
     gauge_3_svg, gauge_4_svg, GAUGE_1_SVG, GAUGE_2_SVG, SCHEMATIC_LOOP_SVG, SCHEMATIC_SIEVE_SVG,
@@ -30,6 +30,7 @@ pub(crate) fn build_home_th_main() -> String {
     let bif_hud_html = build_bif_hud_html(&BIF_TH);
     let rsi_trajectory_table = build_rsi_trajectory_table("th");
     let dossier_strip = build_home_dossier_strip("th");
+    let thesis_99_html = build_99pct_thesis_section("th");
     let collab_scope = build_collab_scope_section("th");
 
     format!(
@@ -86,8 +87,9 @@ pub(crate) fn build_home_th_main() -> String {
     <section class="open-section" aria-label="ผลลัพธ์ธุรกิจและรหัสพิสูจน์จริง">
       <div class="section-head" data-reveal>
         <div>
-          <div class="section-kicker">01 · Verified Impact</div>
-          <h2 class="section-title">ผลลัพธ์ระดับผู้บริหาร พร้อมหลักฐานพิสูจน์ทางคณิตศาสตร์</h2>
+          <div class="section-kicker">01 · Verified Foundation (Today’s 1%)</div>
+          <h2 class="section-title">รากฐานที่พิสูจน์แล้ว (1% แรก) — เงื่อนไขตั้งต้นก่อนเดินเครื่อง 99%</h2>
+          <p class="section-sub">ความเร็วเคอร์เนลเดี่ยวช่วง Prefill (M=8192), การลดแรมชั่วคราว, บทพิสูจน์คณิตศาสตร์ และด่านสกัดผลลวงคือบัตรผ่าน 1% แรกเพื่อไม่ให้ระบบหลอกตัวเอง ก่อนต่อยอดสู่สถาปัตยกรรมทบต้น 99% ทั้ง 5 แกนด้านล่าง</p>
         </div>
       </div>
       <div class="telemetry-ledger">
@@ -95,7 +97,7 @@ pub(crate) fn build_home_th_main() -> String {
           <div>
             <div class="ledger-idx">01 · ความเร็วเคอร์เนล SM90</div>
             <div class="ledger-val"><span class="ledger-num" data-count-target="{BENCH_SPEEDUP_NUM}" data-count-decimals="2">{BENCH_SPEEDUP_NUM}</span><span class="ledger-unit">×</span></div>
-            <div class="ledger-exec">{BENCH_SCOPE_MOE} เทียบ Marlin (H200)</div>
+            <div class="ledger-exec">{BENCH_SCOPE_MOE} เทียบ Marlin (H200, {BENCH_SCOPE_VRAM_M})</div>
           </div>
           {GAUGE_1_SVG}
           <div class="ledger-tag">{BENCH_SM90_TAG}</div>
@@ -116,7 +118,7 @@ pub(crate) fn build_home_th_main() -> String {
             <div class="ledger-exec">พิสูจน์ด้วยคณิตศาสตร์แท้ ไม่มโน</div>
           </div>
           {g3}
-          <div class="ledger-tag">24/24 Lean 4 (--trust=0)</div>
+          <div class="ledger-tag">{BENCH_LEAN_TAG}</div>
         </div>
         <div class="ledger-cell reveal-d3" data-reveal>
           <div>
@@ -125,7 +127,7 @@ pub(crate) fn build_home_th_main() -> String {
             <div class="ledger-exec">จับภาพลวงตา AI ได้ก่อนขึ้นงานจริง</div>
           </div>
           {g4}
-          <div class="ledger-tag">0 False-Green · $0.14 Gate</div>
+          <div class="ledger-tag">{BENCH_GATE_TAG}</div>
         </div>
       </div>
     </section>
@@ -261,6 +263,8 @@ pub(crate) fn build_home_th_main() -> String {
         </tbody>
       </table>
     </section>
+
+{thesis_99_html}
 
 {horizons_html}
 

@@ -1,7 +1,7 @@
 // Copyright 2026 nohumanlab. SPDX-License-Identifier: Apache-2.0
 //! Section 06: Interactive 5-Tab Long-Horizon Philosophy & Sovereign Architecture Console.
 
-use crate::ssot::{SiteLang, BENCH_SPEEDUP_NUM};
+use crate::ssot::{SiteLang, BENCH_LEAN_TAG, BENCH_SPEEDUP_NUM};
 
 const EMPTY_RING_SVG: &str = r##"<svg class="hz-empty-svg" viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Empty Vitruvian blueprint ring representing the unwritten fifth horizon">
   <circle cx="320" cy="180" r="136" stroke="currentColor" stroke-opacity="0.18" stroke-width="1.2" stroke-dasharray="5 6"/>
@@ -276,10 +276,10 @@ pub fn build_horizons_section(lang: &str) -> String {
                 vision: "360 条宪章编译为 SHA-256 锁定规则，任何智能体均无权自改；高风险红区门控依赖人类离线 Ed25519 硬件签名，并随身携带 Pure-Rust Lean 4 (--trust=0) 形式化证明卡匣，在任意延迟下保证自主决策可审计。",
                 chips: [
                     "360-Article SHA-256 Charter",
-                    "Lean 4 (--trust=0) 24/24",
+                    "Lean 4 (--trust=0) 191 项证明",
                     "Offline Ed25519 Red-Zone",
                 ],
-                metric: "24/24 Lean 4 Proved (--trust=0)",
+                metric: BENCH_LEAN_TAG,
                 next_label: "下一层：IV · 飞蝇 →",
                 img_src: "/assets/horizons/horizon-03-eagle.webp",
                 img_alt: "飞向天体轨道日环的机械雄鹰墨线蓝图",
@@ -309,12 +309,12 @@ pub fn build_horizons_section(lang: &str) -> String {
             },
         ];
         let bridge_note_zh = format!(
-            "{BENCH_SPEEDUP_NUM}× SM90 算子加速仅仅是第一幕——若缺乏离线推演世界、密码学记忆与宪章护栏，更快的智能只会更快失控。请逐层审视架构 I–V，或阅读附带三级实证标注的完整起源纪要。"
+            "{BENCH_SPEEDUP_NUM}× SM90 算子加速仅仅是第一幕（今日之 1% 基石）——若缺乏离线推演世界、密码学记忆与宪章护栏，更快的智能只会更快失控。请逐层审视迈向 99% 的五重架构 I–V，或阅读附带三级实证标注的完整起源纪要。"
         );
         return render_horizons_html(
             &HorizonsPageCopy {
                 section_aria: "长期主义哲学与主权系统架构",
-                kicker: "06 · Sovereign Architecture & Long-Horizon Philosophy",
+                kicker: "07 · Sovereign Architecture & Long-Horizon Philosophy",
                 heading: "四层主权架构 — 从第三半球记忆体迈向星际宪章契约",
                 bridge_note: &bridge_note_zh,
                 tablist_aria: "选择主权架构层级",
@@ -396,10 +396,10 @@ pub fn build_horizons_section(lang: &str) -> String {
                 vision: "A 360-article charter compiles into SHA-256 locked rules that no agent can self-edit, backed by offline Ed25519 human sign-off for high-risk gates and Pure-Rust Lean 4 (--trust=0) proof cartridges for autonomous verification across any latency.",
                 chips: [
                     "360-Article SHA-256 Charter",
-                    "Lean 4 (--trust=0) 24/24",
+                    "191 Lean 4 (--trust=0) Proofs",
                     "Offline Ed25519 Red-Zone",
                 ],
-                metric: "24/24 Lean 4 Proved (--trust=0)",
+                metric: BENCH_LEAN_TAG,
                 next_label: "Next: IV · The Fly →",
                 img_src: "/assets/horizons/horizon-03-eagle.webp",
                 img_alt: "Mechanical ink blueprint of a soaring eagle ascending toward a celestial orbital solar ring",
@@ -429,12 +429,12 @@ pub fn build_horizons_section(lang: &str) -> String {
             },
         ];
         let bridge_note_en = format!(
-            "{BENCH_SPEEDUP_NUM}× SM90 kernel speed is only Act I — faster intelligence without simulated worlds, cryptographic memory, and constitutional rules merely fails faster. Step through Layers I–V or read the full verified origin chronicle."
+            "{BENCH_SPEEDUP_NUM}× SM90 prefill speed is only Act I (today’s 1% foundation) — faster intelligence without simulated worlds, cryptographic memory, and constitutional rules merely fails faster. Step through Layers I–V or read the full verified origin chronicle."
         );
         return render_horizons_html(
             &HorizonsPageCopy {
                 section_aria: "Long-Horizon Philosophy and Sovereign Architecture",
-                kicker: "06 · Sovereign Architecture & Long-Horizon Philosophy",
+                kicker: "07 · Sovereign Architecture & Long-Horizon Philosophy",
                 heading: "Four Architectural Layers — From the Third Hemisphere to an Interstellar Covenant",
                 bridge_note: &bridge_note_en,
                 tablist_aria: "Select an architectural horizon",
@@ -515,10 +515,10 @@ pub fn build_horizons_section(lang: &str) -> String {
             vision: "คอมไพล์รัฐธรรมนูญ 360 มาตราผูกค่า SHA-256 ปิดช่องไม่ให้ AI แก้กติกาตัวเอง ล็อกโซนเสี่ยงสูงด้วยลายเซ็นฮาร์ดแวร์ออฟไลน์ Ed25519 และพกตัวตรวจพิสูจน์คณิตศาสตร์ Lean 4 (--trust=0) เพื่อให้การตัดสินใจระยะไกลตรวจสอบย้อนกลับได้เสมอ",
             chips: [
                 "360-Article SHA-256 Charter",
-                "Lean 4 (--trust=0) 24/24",
+                "191 บทพิสูจน์ Lean 4 (--trust=0)",
                 "Offline Ed25519 Red-Zone",
             ],
-            metric: "24/24 Lean 4 Proved (--trust=0)",
+            metric: BENCH_LEAN_TAG,
             next_label: "บทถัดไป: IV · แมลงวัน →",
             img_src: "/assets/horizons/horizon-03-eagle.webp",
             img_alt: "ภาพลายเส้นหมึกพิมพ์เขียวนกอินทรีกางปีกบินสู่วงโคจรสุริยะ",
@@ -548,12 +548,12 @@ pub fn build_horizons_section(lang: &str) -> String {
         },
     ];
     let bridge_note_th = format!(
-        "ความเร็วเคอร์เนล SM90 ระดับ {BENCH_SPEEDUP_NUM}× เป็นเพียงบทแรก — ปัญญาที่เร็วขึ้นโดยไร้โลกจำลอง ไร้ความทรงจำที่ซื่อสัตย์ และไร้รัฐธรรมนูญ ยิ่งเร่งให้ระบบพังเร็วขึ้น กดไล่ดูทั้ง 5 บท หรืออ่านเรื่องราวต้นกำเนิดฉบับเต็มพร้อมป้ายกำกับความจริงทุกข้อ"
+        "ความเร็วเคอร์เนล SM90 ระดับ {BENCH_SPEEDUP_NUM}× เป็นเพียงบทแรก (ฐาน 1% แรก) — ปัญญาที่เร็วขึ้นโดยไร้โลกจำลอง ไร้ความทรงจำที่ซื่อสัตย์ และไร้รัฐธรรมนูญ ยิ่งเร่งให้ระบบพังเร็วขึ้น กดไล่ดูสถาปัตยกรรม 99% ทั้ง 5 บท หรืออ่านเรื่องราวต้นกำเนิดฉบับเต็มพร้อมป้ายกำกับความจริงทุกข้อ"
     );
     render_horizons_html(
         &HorizonsPageCopy {
             section_aria: "สถาปัตยกรรมอธิปไตยและวิสัยทัศน์ระยะยาว",
-            kicker: "06 · Sovereign Architecture & Long-Horizon Philosophy",
+            kicker: "07 · Sovereign Architecture & Long-Horizon Philosophy",
             heading: "สถาปัตยกรรม 4 ชั้น — จากสมองซีกที่สาม สู่พันธสัญญาข้ามดวงดาว",
             bridge_note: &bridge_note_th,
             tablist_aria: "เลือกชั้นสถาปัตยกรรมและวิสัยทัศน์ระยะยาว",

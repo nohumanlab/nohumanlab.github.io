@@ -4,7 +4,7 @@
 >
 > Canonical domain: https://nohumanlab.com/ (singular "NoHuman Lab", motto: "We do not predict the future. We author it.").
 > Location & Lab Topology (`1 · 6 · 1`): Bangkok, Thailand — 1 Human Principal · 6 Sovereign Agents · 1 Split-Trust Reality Engine (Rehoboam).
-> Languages: English (`/`), Thai (`/th/`), and Simplified Chinese (`/zh/`). Last updated: 2026-12-05.
+> Languages: English (`/`), Thai (`/th/`), and Simplified Chinese (`/zh/`). Last updated: 2026-12-06.
 
 ## Verified Quantitative Evidence (SSOT)
 
@@ -20,7 +20,8 @@
   - Gen 3: `1,009.9 TFLOP/s (3.95× vs Marlin)` (0/45 spills, gate flagged +1.481% sink PPL drift)
   - Gen 4: `1.16× Qwen3 Prefill · +0.774% PPL Δ` (<=1.25% cross-corpus accuracy gate passed, 0/45 spills, 3.94x GSM8K)
 - **Upstream SGLang Kernel Tracks:** `-47.5%` MoE latency reduction ([SGLang PR #55424](https://github.com/sgl-project/sglang/pull/55424), H200 SXM, `max_err = 0.0`) and `-81.6%` (`5.43×`) DFlash2 selector+walk + `2.22×` fused TP merge ([SGLang PR #55476](https://github.com/sgl-project/sglang/pull/55476), RTX 4000 Ada SM89 / `1.14×` H200 SXM, `35/35` CUDA tests).
-- **Formal Proof Verification:** `100%` (`24/24` Lean 4.36 test suites verified under `lean --trust=0` with strict axiom allowlisting).
+- **Formal Proof Verification:** `100%` (`191 Lean 4 (--trust=0) · 224 Sealed` — `191` `Lean 4 (--trust=0)` formal proofs across `224` sealed truths, plus `24/24` cold-start verifier benchmark suites at `955 ms` median).
+- **Beyond Today's 1% — The 99% Architecture (`#roadmap-99`):** Treats single-kernel `M=8192` prefill speed, scratch-VRAM cuts, and static proof gates as the `1%` admission ticket against self-deception; the remaining `99%` compounds across 5 system pillars: (1) Algorithm–Silicon–Proof Co-Synthesis (`25%`), (2) Tri-Axis Closed-Loop RSI `Intelligence x Memory x Identity` (`25%`), (3) End-to-End System Physics & Verifier-Gated Stigmergy (`20%`), (4) Specification Grounding & Active `$0.14` VoI Reality Probing (`15%`), and (5) Expand-to-Compress Economics & `1 · 6 · 1` Sovereignty (`15%`).
 - **Cryptographic & Site Guarantees:** 100% Pure-Std Rust (`#![forbid(unsafe_code)]`, zero external Cargo crates), Strict Zero-Inline CSP (`default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'`), zero trackers, zero cookies, FIPS 180-4 `MANIFEST.sha256` sealed.
 
 ## Primary Pages (English)

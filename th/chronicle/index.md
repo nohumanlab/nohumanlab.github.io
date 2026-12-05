@@ -1,11 +1,11 @@
 # จุดกำเนิดและสถาปัตยกรรม — จากสมองซีกที่สาม สู่พันธสัญญาข้ามดวงดาว
 
-<!-- Canonical: https://nohumanlab.com/th/chronicle/ | Language: th | Updated: 2026-12-05 -->
+<!-- Canonical: https://nohumanlab.com/th/chronicle/ | Language: th | Updated: 2026-12-06 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/th/chronicle/
 - **Alternate Languages:** https://nohumanlab.com/chronicle/ (en) · https://nohumanlab.com/zh/chronicle/ (zh-Hans)
 - **Published:** 2026-11-25
-- **Updated:** 2026-12-05
+- **Updated:** 2026-12-06
 
 ## 00 · กฎ Zero False-Green (แยกสถานะความจริง 3 ระดับ)
 
@@ -40,7 +40,7 @@ NoHuman Lab ตั้งอยู่ที่กรุงเทพฯ, ประ
 
 - **1.01 PF/s Hopper SM90 Kernels (`VERIFIED TODAY`):** แตะ `1,009.9 TFLOP/s` (`3.95x`) บน H200 SXM, `0/45` register spills, ลด VRAM ชั่วคราว `-39.0%` (`1,602 MiB` เทียบ `2,625 MiB`)
 - **การสกัดความพังในงบ $0.14 (`VERIFIED TODAY`):** จับอาการช้าลง `-12.53%` และเมมรั่ว `3.0 GiB` บน H200 หลังแพตช์อ้างชนะ `+28.14%` บน H100
-- **ตัวตรวจ Lean 4 (`VERIFIED TODAY`):** Pure-Rust `lean --trust=0` ผ่านครบ `24/24` ชุดทดสอบ
+- **ตัวตรวจ Lean 4 (`VERIFIED TODAY`):** Pure-Rust `lean --trust=0` ปิดผนึกแล้ว `191` บทพิสูจน์แท้จาก `224` รายการความจริงใน `Rehoboam` (ควบคู่ชุดวัดความเร็วสตาร์ทเย็น `24/24` ชุด มัธยฐาน `955 ms`)
 - **แบบจำลองฟิสิกส์จำเพาะ & เส้นขอบ 3D Pareto (`ACTIVE LAB R&D`):** พิสูจน์ย้อนหลังบนคลังข้อมูลจริง 22 โหนด
 
 ## องก์ที่ 5 — การพลิกนิยาม Fidelity Test และพันธสัญญาข้ามดวงดาว [NORMATIVE COVENANT]

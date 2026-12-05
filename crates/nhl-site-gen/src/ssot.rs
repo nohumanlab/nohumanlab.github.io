@@ -225,7 +225,7 @@ pub const COLLAB_BOUNDARY_TH: &str =
 pub const COLLAB_BOUNDARY_ZH: &str =
     "坚持 1 · 6 · 1 精干实验室拓扑 — 不扩招常规人力，不承接通用定制外包咨询。";
 
-pub const SITE_LASTMOD_DATE: &str = "2026-12-05";
+pub const SITE_LASTMOD_DATE: &str = "2026-12-06";
 pub const CHRONICLE_PUBLISHED_DATE: &str = "2026-11-25";
 
 pub const ENTITY_ALTERNATE_NAMES: [&str; 2] = ["nohumanlab", "nohumanlab.com"];
@@ -478,6 +478,10 @@ pub const BENCH_DFLASH2_LAT_CUT_PCT: &str = "81.6%";
 pub const BENCH_DFLASH2_SPEEDUP: &str = "5.43×";
 pub const BENCH_DFLASH2_MERGE_SPEEDUP: &str = "2.22×";
 pub const BENCH_LEAN_PROVED_PCT: &str = "100";
+pub const BENCH_LEAN0_PROOFS: &str = "191";
+pub const BENCH_SEALED_TRUTHS: &str = "224";
+pub const BENCH_LEAN_TAG: &str = "191 Lean 4 (--trust=0) · 224 Sealed";
+pub const BENCH_GATE_TAG: &str = "0 False-Green · $0.14 VoI Gate";
 pub const BENCH_SM90_TAG: &str = "1,009.9 TFLOP/s · 0/45 Spills";
 pub const BENCH_VRAM_TAG: &str = "1,602 vs 2,625 MiB · max_err=0.0";
 pub const BENCH_H200_PROOF: &str = "1,009.9 TFLOP/s H200 · 0/45 Spills · 1,602 MiB @ M=8192";
@@ -654,7 +658,7 @@ pub const SECTORS_TH: [SectorSpec; 4] = [
         lock_val: "100% แท้",
         amp: 28,
         href: "#open-source",
-        code: "04 · พิสูจน์คณิตศาสตร์ครบ 24/24 ข้อ (lean --trust=0)",
+        code: "04 · พิสูจน์คณิตศาสตร์แท้ 191 บท (lean --trust=0 · 224 รายการ)",
     },
 ];
 
@@ -709,7 +713,7 @@ pub const SECTORS_EN: [SectorSpec; 4] = [
         lock_val: "100%",
         amp: 28,
         href: "#open-source",
-        code: "04 · 24/24 mathematical proofs (lean --trust=0)",
+        code: "04 · 191 Lean 4 (--trust=0) proofs · 224 sealed truths",
     },
 ];
 
@@ -764,7 +768,7 @@ pub const SECTORS_ZH: [SectorSpec; 4] = [
         lock_val: "100% 通过",
         amp: 28,
         href: "#open-source",
-        code: "04 · 24/24 套件通过 Lean 4 (--trust=0) 验证",
+        code: "04 · 191 项 Lean 4 (--trust=0) 证明 · 224 项封存真值",
     },
 ];
 

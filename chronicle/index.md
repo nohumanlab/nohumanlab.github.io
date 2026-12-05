@@ -1,11 +1,11 @@
 # Origin & Architectural Chronicle — From the Third Hemisphere to an Interstellar Covenant
 
-<!-- Canonical: https://nohumanlab.com/chronicle/ | Language: en | Updated: 2026-12-05 -->
+<!-- Canonical: https://nohumanlab.com/chronicle/ | Language: en | Updated: 2026-12-06 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/chronicle/
 - **Alternate Languages:** https://nohumanlab.com/th/chronicle/ (th) · https://nohumanlab.com/zh/chronicle/ (zh-Hans)
 - **Published:** 2026-11-25
-- **Updated:** 2026-12-05
+- **Updated:** 2026-12-06
 
 ## 00 · Epistemic Standard (Zero False-Green Disclosure)
 
@@ -40,7 +40,7 @@ Core infrastructure, verifiers, and this site use Rust under zero-warning `clipp
 
 - **1.01 PF/s Hopper SM90 Kernels (`VERIFIED TODAY`):** Warp-specialized WGMMA + TMA NVFP4 MoE reaching `1,009.9 TFLOP/s` (`3.95x` baseline) on H200 SXM, `0/45` PTXAS register spills, and `-39.0%` lower peak temporary VRAM (`1,602 MiB` vs `2,625 MiB`).
 - **The $0.14 H100 -> H200 Intercept (`VERIFIED TODAY`):** Caught a `-12.53%` regression and `3.0 GiB` CUDA-Graph leak on tuned H200 behind a `+28.14%` H100 claim for `$0.14`.
-- **Pure-Rust Lean 4 Verifier (`VERIFIED TODAY`):** Offline `lean --trust=0` with strict axiom allowlisting passing `24/24` suites.
+- **Pure-Rust Lean 4 Verifier (`VERIFIED TODAY`):** Offline `lean --trust=0` with strict axiom allowlisting sealing `191` formal proofs across `224` verified truths in `Rehoboam` (plus `24/24` cold-start benchmark suites at `955 ms` median).
 - **3D Pareto Twins & Causal Drift Purification (`ACTIVE LAB R&D`):** 16-feature online Bayesian physics twins (`$0.00` CPU pruning), 3D Pareto stepping-stone rescue, and dependency-aware delta debugging validated across 22 historical GPU lineage nodes.
 
 ## Act V — Inverting the Fidelity Test & the Interstellar Covenant [NORMATIVE COVENANT]

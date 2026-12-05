@@ -4,7 +4,7 @@
 >
 > Canonical domain: https://nohumanlab.com/ (singular "NoHuman Lab", motto: "We do not predict the future. We author it.").
 > Location & Lab Topology (`1 · 6 · 1`): Bangkok, Thailand — 1 Human Principal · 6 Sovereign Agents · 1 Split-Trust Reality Engine (Rehoboam).
-> Languages: English (`/`), Thai (`/th/`), and Simplified Chinese (`/zh/`). Last updated: 2026-12-05.
+> Languages: English (`/`), Thai (`/th/`), and Simplified Chinese (`/zh/`). Last updated: 2026-12-06.
 
 ## Verified Quantitative Evidence (SSOT)
 
@@ -20,7 +20,8 @@
   - Gen 3: `1,009.9 TFLOP/s (3.95× vs Marlin)` (0/45 spills, gate flagged +1.481% sink PPL drift)
   - Gen 4: `1.16× Qwen3 Prefill · +0.774% PPL Δ` (<=1.25% cross-corpus accuracy gate passed, 0/45 spills, 3.94x GSM8K)
 - **Upstream SGLang Kernel Tracks:** `-47.5%` MoE latency reduction ([SGLang PR #55424](https://github.com/sgl-project/sglang/pull/55424), H200 SXM, `max_err = 0.0`) and `-81.6%` (`5.43×`) DFlash2 selector+walk + `2.22×` fused TP merge ([SGLang PR #55476](https://github.com/sgl-project/sglang/pull/55476), RTX 4000 Ada SM89 / `1.14×` H200 SXM, `35/35` CUDA tests).
-- **Formal Proof Verification:** `100%` (`24/24` Lean 4.36 test suites verified under `lean --trust=0` with strict axiom allowlisting).
+- **Formal Proof Verification:** `100%` (`191 Lean 4 (--trust=0) · 224 Sealed` — `191` `Lean 4 (--trust=0)` formal proofs across `224` sealed truths, plus `24/24` cold-start verifier benchmark suites at `955 ms` median).
+- **Beyond Today's 1% — The 99% Architecture (`#roadmap-99`):** Treats single-kernel `M=8192` prefill speed, scratch-VRAM cuts, and static proof gates as the `1%` admission ticket against self-deception; the remaining `99%` compounds across 5 system pillars: (1) Algorithm–Silicon–Proof Co-Synthesis (`25%`), (2) Tri-Axis Closed-Loop RSI `Intelligence x Memory x Identity` (`25%`), (3) End-to-End System Physics & Verifier-Gated Stigmergy (`20%`), (4) Specification Grounding & Active `$0.14` VoI Reality Probing (`15%`), and (5) Expand-to-Compress Economics & `1 · 6 · 1` Sovereignty (`15%`).
 - **Cryptographic & Site Guarantees:** 100% Pure-Std Rust (`#![forbid(unsafe_code)]`, zero external Cargo crates), Strict Zero-Inline CSP (`default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'`), zero trackers, zero cookies, FIPS 180-4 `MANIFEST.sha256` sealed.
 
 ## Primary Pages (English)
@@ -76,7 +77,7 @@
 - Security Contact: security@nohumanlab.com
 - Embargoed Sub-Portal Notice: https://apex.nohumanlab.com (Stealth Hold / noindex)
 
-<!-- Full Trilingual Corpus Generated from SSOT (2026-11-24 .. 2026-12-05) -->
+<!-- Full Trilingual Corpus Generated from SSOT (2026-11-24 .. 2026-12-06) -->
 
 ================================================================================
 SOURCE: https://nohumanlab.com/ (en)
@@ -84,22 +85,22 @@ SOURCE: https://nohumanlab.com/ (en)
 
 # NoHuman Lab — We Do Not Predict the Future. We Author It.
 
-<!-- Canonical: https://nohumanlab.com/ | Language: en | Updated: 2026-12-05 -->
+<!-- Canonical: https://nohumanlab.com/ | Language: en | Updated: 2026-12-06 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/
 - **Alternate Languages:** https://nohumanlab.com/th/ (th) · https://nohumanlab.com/zh/ (zh-Hans)
-- **Updated:** 2026-12-05
+- **Updated:** 2026-12-06
 
 > Independent AI systems and formal verification research lab in Bangkok, Thailand (nohumanlab.com) operated by 1 Human Principal, 6 Sovereign Agents, and 1 non-agentic Split-Trust Reality Engine (Rehoboam) engineering Bounded Recursive Self-Improvement, Hopper SM90 GPU kernels, Pure-Std Rust verifiers, and Lean 4 (--trust=0) proofs.
 
 - **Location & Lab Topology (`1 · 6 · 1`):** Bangkok, Thailand — 1 Human Principal · 6 Sovereign Agents · 1 Split-Trust Reality Engine (Rehoboam) (2 core cortexes + 4 hardware-isolated specialist cartridges across GPU kernels, adversarial QA, deep research, and host operations; non-agentic deterministic verifier enforcing bare-metal silicon and `Lean 4 (--trust=0)` outside agent reach). See [V-Prism Mark (1 · 6 · 1)](https://nohumanlab.com/chronicle/#why-nohuman).
 
-## 01 · Verified Impact (Bare-Metal Silicon & Formal Proof)
+## 01 · Verified Foundation (Today's 1% — Bare-Metal Silicon & Formal Proof)
 
-- **SM90 Kernel Speed (NVFP4 Grouped MoE vs Marlin on H200):** `3.95x` (`1,009.9 TFLOP/s · 0/45 Spills`).
+- **SM90 Kernel Speed (NVFP4 Grouped MoE vs Marlin on H200, M=8192):** `3.95x` (`1,009.9 TFLOP/s · 0/45 Spills`).
 - **Workspace VRAM Reduction (M=8192):** `-39.0%` (`1,602 vs 2,625 MiB · max_err=0.0`).
-- **Formal Proof Certainty:** `100%` (`24/24` Lean 4.36 suites under `lean --trust=0`).
-- **Outcome Enforcement:** `10/10` synthetic & real lab illusions intercepted (`0` False-Green, `$0.14` H200 gate).
+- **Formal Proof Certainty:** `100%` (`191 Lean 4 (--trust=0) · 224 Sealed` — `191` `Lean 4 (--trust=0)` formal proofs across `224` sealed truths; `24/24` verifier cold-start suites in Dossier #03).
+- **Outcome Enforcement:** `10/10` synthetic & real lab illusions intercepted (`0 False-Green · $0.14 VoI Gate`).
 - **Additional Verified Tracks:** `-47.5%` MoE latency reduction ([SGLang PR #55424](https://github.com/sgl-project/sglang/pull/55424)), `-81.6%` (`5.43×`) DFlash2 selector+walk & `2.22×` fused TP merge ([SGLang PR #55476](https://github.com/sgl-project/sglang/pull/55476), RTX 4000 Ada SM89 / `1.14×` H200 SXM, `35/35` CUDA tests), `1,009.9 TFLOP/s H200 · 0/45 Spills · 1,602 MiB @ M=8192`.
 
 ## 02 · Multi-Generation Bounded RSI Trajectory (Hopper H200 SXM)
@@ -124,15 +125,25 @@ SOURCE: https://nohumanlab.com/ (en)
 - **H200 Live Target (BLOCKED):** `regs=128`, `smem=81,920 B` -> `2,590.80 us` (`-12.53%` regression vs `2,302.3 us` tuned H200 baseline) + `3,072.0 MiB` leak.
 - **Enforced Invariants:** `vram_m8192=1,602.1 MiB` (`-39.0%`), `max_err=0.0`, `lean --trust=0 = 24/24`.
 
-## 05 · Five Architectural Horizons (Layers I–V)
+## 05 · Beyond Today's 1% — The 99% Architecture (`#roadmap-99`)
+
+Single-kernel prefill speed (`M=8192`), scratch-VRAM reductions, and static proof gates are table stakes — the `1%` admission ticket against self-deception. The remaining `99%` compounds across five system-level pillars:
+
+- **01 · Algorithm–Silicon–Proof Co-Synthesis (`25%` · `ACTIVE LAB R&D`):** Compiling `Lean 4 (--trust=0)` error-bounded operator reductions into zero-Python GPU binaries alongside SHA-256 frozen-span AST subtree annealing.
+- **02 · Tri-Axis Closed-Loop RSI — `Intelligence × Memory × Identity` (`25%` · `ACTIVE LAB R&D`):** Outcome-weighted counterfactual recall, sleep-time distillation of failures into executable Rust gates, and orthogonal null-space identity shields.
+- **03 · End-to-End System Physics & Verifier-Gated Stigmergy (`20%` · `SHADOW SOAK` / `LAB R&D`):** Integer RSS end-to-end latency/error budgets, Zero-PCIe sub-4-bit table compression for single-stream (`cc=1`) decode, and receipt-gated stigmergic coordination.
+- **04 · Specification Grounding & Active Reality Probing (`15%` · `VERIFIED TODAY`):** Closing the formal spec-vs-silicon gap via `$0.14` VoI probes, 500-trial sandbox cutset pre-mortems, `191` `Lean 4 (--trust=0)` proofs (`224` sealed), and martingale drift servos.
+- **05 · Expand-to-Compress & `1 · 6 · 1` Sovereignty (`15%` · `VERIFIED TODAY` / `COVENANT`):** Using burst cloud GPUs strictly as temporary scaffolding to distill durable capability into Pure-Std Rust and local silicon under post-quantum shields and offline Ed25519 sign-off.
+
+## 06 · Five Architectural Horizons (Layers I–V)
 
 - **Horizon I — The Horse (`VERIFIED TODAY`):** `1.01 PF/s` Hopper SM90 kernels paired with an externalized Third Hemisphere SHA-256 hash-chained memory substrate isolated from personal human context.
 - **Horizon II — The Bison (`VERIFIED + LAB R&D`):** Offline Simulated Pre-Flight Worlds running 500-trial pre-mortems and 365-day time-dilation chaos, paired with Lab R&D 3D Pareto physics twins.
-- **Horizon III — The Eagle (`VERIFIED TODAY`):** 360-article SHA-256-compiled constitutional guardrails, offline Ed25519 human sign-off for high-risk gates, and Pure-Rust Lean 4 (`--trust=0`) proof cartridges.
+- **Horizon III — The Eagle (`VERIFIED TODAY`):** 360-article SHA-256-compiled constitutional guardrails, offline Ed25519 human sign-off for high-risk gates, and Pure-Rust Lean 4 (`--trust=0`) proof cartridges (`191 Lean 4 (--trust=0) · 224 Sealed`).
 - **Horizon IV — The Fly (`R&D + COVENANT`):** Network-isolated flat specialist guilds (max spawn depth 1), causal drift dissection [Lab R&D], and zero false-green accountability.
 - **Horizon V — Unwritten (`NORMATIVE COVENANT`):** Inverting the Fidelity Test from repeating the past 100% identically to authoring a measurably safer path on the next loop.
 
-## 06 · Research Collaboration Scope (`#collaborate`)
+## 07 · Research Collaboration Scope (`#collaborate`)
 
 - **Joint Silicon & Formal-Proof Benchmarks (01 // BENCHMARKS):** Shared bare-metal Hopper/Blackwell kernel suites and Lean 4 (--trust=0) verification tasks published with reproducible SHA-256 receipts.
 - **Compute & Bare-Metal Hardware Grants (02 // COMPUTE):** Direct H100/H200/SM100 silicon allocation or dedicated CPU verification compute backing public empirical dossiers and upstream SGLang kernels.
@@ -145,22 +156,22 @@ SOURCE: https://nohumanlab.com/th/ (th)
 
 # NoHuman Lab — เราไม่ได้ทำนายอนาคต แต่เราเป็นผู้เขียนมันขึ้นมา
 
-<!-- Canonical: https://nohumanlab.com/th/ | Language: th | Updated: 2026-12-05 -->
+<!-- Canonical: https://nohumanlab.com/th/ | Language: th | Updated: 2026-12-06 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/th/
 - **Alternate Languages:** https://nohumanlab.com/ (en) · https://nohumanlab.com/zh/ (zh-Hans)
-- **Updated:** 2026-12-05
+- **Updated:** 2026-12-06
 
 > แล็บวิจัยอิสระด้านวิศวกรรมระบบ AI และการพิสูจน์ผลอย่างเป็นทางการในกรุงเทพฯ ประเทศไทย (nohumanlab.com) ขับเคลื่อนด้วยมนุษย์ผู้ก่อตั้ง 1 คน เอเจนต์เฉพาะทาง 6 ตน และเครื่องจักรพิสูจน์ความจริง 1 ระบบ (Rehoboam — Split-Trust Reality Engine) เพื่อพัฒนา Bounded Recursive Self-Improvement, เคอร์เนล Hopper SM90 GPU, ตัวตรวจ Pure-Std Rust และบทพิสูจน์ Lean 4 (--trust=0)
 
 - **พิกัดและโครงสร้างแล็บ (`1 · 6 · 1`):** กรุงเทพฯ, ประเทศไทย — มนุษย์ผู้ก่อตั้ง 1 คน · เอเจนต์เฉพาะทาง 6 ตน · เครื่องจักรพิสูจน์ความจริง 1 ระบบ (Rehoboam — Split-Trust Reality Engine) (2 สมองแกนหลัก + 4 ผู้เชี่ยวชาญแยกตลับฮาร์ดแวร์ด้านเคอร์เนล GPU, การตรวจสอบเชิงรุก, การวิจัยเชิงลึก และระบบปฏิบัติการ; เครื่องมือไร้ตัวตนที่แยกขาดจากอำนาจเอเจนต์เพื่อชี้ขาดผลลัพธ์ด้วยซิลิคอนจริงและ `Lean 4 (--trust=0)` เท่านั้น) ดูแนวคิด [ตราสัญลักษณ์ V-Prism (1 · 6 · 1)](https://nohumanlab.com/th/chronicle/#why-nohuman).
 
-## 01 · ผลลัพธ์ที่พิสูจน์บนซิลิคอนและคณิตศาสตร์จริง
+## 01 · รากฐานที่พิสูจน์แล้ว (1% แรก — ซิลิคอนและคณิตศาสตร์จริง)
 
-- **ความเร็วเคอร์เนล SM90 (NVFP4 Grouped MoE เทียบ Marlin บน H200):** `3.95x` (`1,009.9 TFLOP/s · 0/45 Spills`).
+- **ความเร็วเคอร์เนล SM90 (NVFP4 Grouped MoE เทียบ Marlin บน H200, M=8192):** `3.95x` (`1,009.9 TFLOP/s · 0/45 Spills`).
 - **ประหยัด Workspace VRAM (M=8192):** `-39.0%` (`1,602 vs 2,625 MiB · max_err=0.0`).
-- **พิสูจน์คณิตศาสตร์แท้ 100%:** `100%` (`24/24` ชุดทดสอบ Lean 4.36 ภายใต้ `lean --trust=0`).
-- **เกราะสกัดความพังก่อนขึ้นงานจริง:** จับภาพลวงตาได้ `10/10` (`0` False-Green, งบด่านตรวจ `$0.14`).
+- **พิสูจน์คณิตศาสตร์แท้ 100%:** `100%` (`191 Lean 4 (--trust=0) · 224 Sealed` — `191` บทพิสูจน์ `Lean 4 (--trust=0)` จาก `224` รายการซีล; ชุดทดสอบสตาร์ทเย็น `24/24` ชุดในแฟ้ม #03).
+- **เกราะสกัดความพังก่อนขึ้นงานจริง:** จับภาพลวงตาได้ `10/10` (`0 False-Green · $0.14 VoI Gate`).
 - **เคอร์เนลสาย Upstream SGLang:** ลดเวลาหน่วง `moe_align` และ `silu_and_mul` ลง `-47.5%` (`max_err = 0.0`, [SGLang PR #55424](https://github.com/sgl-project/sglang/pull/55424)) และลดเวลาหน่วง DFlash2 selector+walk ลง `-81.6%` (`5.43×`) พร้อม fused TP merge `2.22×` ([SGLang PR #55476](https://github.com/sgl-project/sglang/pull/55476), RTX 4000 Ada SM89 / `1.14×` H200 SXM, ผ่านเทสต์ CUDA `35/35`).
 
 ## 02 · เส้นทางวิวัฒนาการ Bounded RSI ข้าม 5 รุ่น (Hopper H200 SXM)
@@ -173,15 +184,23 @@ SOURCE: https://nohumanlab.com/th/ (th)
 | Gen 3 | SM90 Per-Token W4A8 [ติดธง PPL] | 1,009.9 TFLOP/s (3.95× vs Marlin) | 0/45 Spills · จับอาการ PPL เบี่ยง +1.481% ส่งต่อรุ่น 4 |
 | Gen 4 | SM90 Sub-Row Blockwise W4A8 [BOUNDED PARETO] | 1.16× Qwen3 Prefill · +0.774% PPL Δ | ผ่านเกณฑ์ความแม่นยำ <=1.25% · 0/45 Spills · GSM8K เร็วขึ้น 3.94x |
 
-## 03 · สถาปัตยกรรม 4 ชั้นและบทที่ 5 (Horizons I–V)
+## 03 · 5 แกนสถาปัตยกรรม 99% เหนือตัวเลขเคอร์เนลเดี่ยว (`#roadmap-99`)
+
+- **01 · Algorithm–Silicon–Proof Co-Synthesis (`25%` · `ACTIVE LAB R&D`):** คอมไพล์สูตรลดรูปที่พิสูจน์ขอบเขตคลาดเคลื่อนด้วย `Lean 4 (--trust=0)` ลงซิลิคอนไร้ Python คู่กับ AST Subtree Annealing แช่แข็งบล็อกผ่านด้วย SHA-256
+- **02 · Tri-Axis Closed-Loop RSI — `Intelligence × Memory × Identity` (`25%` · `ACTIVE LAB R&D`):** ดึงความจำตามผลต่างจริง (Counterfactual Salience), ย่อยความพลาดยามหลับเป็นด่าน Rust ที่รันได้จริง และล็อกตัวตนใน Orthogonal Null-Space
+- **03 · End-to-End System Physics & Verifier-Gated Stigmergy (`20%` · `SHADOW SOAK` / `LAB R&D`):** คุมงบเวลาแฝง Integer RSS ทั้งท่อ บีบตารางฝังต่ำกว่า 4-bit แบบ Zero-PCIe สำหรับ `cc=1` และประสานงานด้วยร่องรอยที่ผ่านด่านตรวจจริงเท่านั้น
+- **04 · Specification Grounding & Active Reality Probing (`15%` · `VERIFIED TODAY`):** ยิงโพรบซิลิคอนเชิงรุก (`$0.14` VoI), จำลอง Pre-Mortem 500 รอบ, `191` บทพิสูจน์ `Lean 4 (--trust=0)` (`224` รายการซีล) และ Martingale Drift Servo
+- **05 · Expand-to-Compress & `1 · 6 · 1` Sovereignty (`15%` · `VERIFIED TODAY` / `COVENANT`):** ใช้ Cloud GPU เป็นนั่งร้านชั่วคราวแล้วกลั่นลง Pure-Std Rust และซิลิคอนอธิปไตย ภายใต้เกราะขนส่ง Post-Quantum และลายเซ็นออฟไลน์ Ed25519
+
+## 04 · สถาปัตยกรรม 4 ชั้นและบทที่ 5 (Horizons I–V)
 
 - **บทที่ I — ม้า (`VERIFIED TODAY`):** เคอร์เนล Hopper SM90 ระดับ `1.01 PF/s` คู่กับสมองซีกที่สามที่ร้อยประวัติด้วย SHA-256 และแยกกำแพงความเป็นส่วนตัวจากชีวิตมนุษย์อย่างเด็ดขาด
 - **บทที่ II — ไบซัน (`VERIFIED + LAB R&D`):** โลกจำลองออฟไลน์รัน Pre-Mortem 500 รอบและเร่งเวลา 365 วัน ควบคู่แบบจำลองฟิสิกส์จำเพาะและเส้นขอบ 3D Pareto
-- **บทที่ III — นกอินทรี (`VERIFIED TODAY`):** รัฐธรรมนูญ 360 มาตราคอมไพล์ผูก SHA-256 ล็อกโซนเสี่ยงด้วยลายเซ็นออฟไลน์ Ed25519 และตัวตรวจ Lean 4 (`--trust=0`)
+- **บทที่ III — นกอินทรี (`VERIFIED TODAY`):** รัฐธรรมนูญ 360 มาตราคอมไพล์ผูก SHA-256 ล็อกโซนเสี่ยงด้วยลายเซ็นออฟไลน์ Ed25519 และตัวตรวจ Lean 4 (`--trust=0`: `191 Lean 4 (--trust=0) · 224 Sealed`)
 - **บทที่ IV — แมลงวัน (`R&D + COVENANT`):** กิลด์แนวราบความลึก 1 ชั้นในแซนด์บ็อกซ์ไร้เครือข่าย การผ่าตัดโค้ดแฝง [Lab R&D] และกฎ Zero False-Green
 - **บทที่ V — บทที่ยังไม่ถูกเขียน (`NORMATIVE COVENANT`):** พลิก Fidelity Test จากการลอกซ้ำอดีต 100% เป็นการเขียนเส้นทางที่ปลอดภัยและรับผิดชอบกว่าเดิม
 
-## 04 · ขอบเขตความร่วมมือวิจัย (`#collaborate`)
+## 05 · ขอบเขตความร่วมมือวิจัย (`#collaborate`)
 
 - **โจทย์วัดผลซิลิคอนและการพิสูจน์สมการร่วมกัน (01 // BENCHMARKS):** พัฒนาชุดทดสอบเคอร์เนล GPU (Hopper/Blackwell) หรือด่านตรวจ Lean 4 (--trust=0) ร่วมกันพร้อมเผยแพร่หลักฐานวัดผลและรหัส SHA-256 ที่ตรวจซ้ำได้
 - **สนับสนุนฮาร์ดแวร์และชั่วโมงคำนวณวิจัย (02 // COMPUTE):** ทุนจัดสรรเครื่อง H100/H200/SM100 หรือคลัสเตอร์ CPU สำหรับงานพิสูจน์คณิตศาสตร์ เพื่อรองรับแฟ้มวิจัยเปิดสาธารณะและเคอร์เนลสาย Upstream SGLang
@@ -194,22 +213,22 @@ SOURCE: https://nohumanlab.com/zh/ (zh-Hans)
 
 # NoHuman Lab — 我们不预测未来，我们执笔未来。
 
-<!-- Canonical: https://nohumanlab.com/zh/ | Language: zh-Hans | Updated: 2026-12-05 -->
+<!-- Canonical: https://nohumanlab.com/zh/ | Language: zh-Hans | Updated: 2026-12-06 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/zh/
 - **Alternate Languages:** https://nohumanlab.com/ (en) · https://nohumanlab.com/th/ (th)
-- **Updated:** 2026-12-05
+- **Updated:** 2026-12-06
 
 > 位于泰国曼谷的独立 AI 系统与形式化验证实验室（nohumanlab.com），采用 1 位人类首席架构师、6 个主权智能体与 1 座非智能体分权现实验证引擎（Rehoboam — Split-Trust Reality Engine）架构，专注受界递归自我改进（Bounded RSI）、Hopper SM90 GPU 算子、Pure-Std Rust 验证器与 Lean 4 (--trust=0) 形式化证明。
 
 - **坐标与实验室拓扑（`1 · 6 · 1`）：** 泰国曼谷 — 1 位人类首席架构师 · 6 个主权智能体 · 1 座分权现实验证引擎（Rehoboam — Split-Trust Reality Engine）（2 个核心皮层 + 4 个硬件隔离专项卡匣，覆盖 GPU 算子、对抗质检、深度研究与宿主机运维；独立于智能体权限之外的非智能体确定性验证引擎，严格依据裸金属硅片实测与 `Lean 4 (--trust=0)` 裁决结果）。参见 [V-Prism 标识（1 · 6 · 1）](https://nohumanlab.com/zh/chronicle/#why-nohuman)。
 
-## 01 · 裸金属硅片与形式化证明实测成果
+## 01 · 已验证基石（今日之 1% — 裸金属硅片与形式化证明）
 
-- **SM90 算子吞吐（NVFP4 Grouped MoE 对比 Marlin，H200）：** `3.95x`（`1,009.9 TFLOP/s · 0/45 Spills`）。
+- **SM90 算子吞吐（NVFP4 Grouped MoE 对比 Marlin，H200, M=8192）：** `3.95x`（`1,009.9 TFLOP/s · 0/45 Spills`）。
 - **临时显存削减（M=8192）：** `-39.0%`（`1,602 vs 2,625 MiB · max_err=0.0`）。
-- **100% 形式化证明确定性：** `100%`（`24/24` Lean 4.36 测试套件全部通过 `lean --trust=0` 验证）。
-- **线上回归拦截护盾：** 上线前拦截 `10/10` 虚假加速与漏洞（`0` False-Green，`$0.14` H200 目标卡门控）。
+- **100% 形式化证明确定性：** `100%`（`191 Lean 4 (--trust=0) · 224 Sealed` — 已封存 `191` 项 `Lean 4 (--trust=0)` 证明，共 `224` 项真值；档案 #03 冷启动基准套件 `24/24` 全通过）。
+- **线上回归拦截护盾：** 上线前拦截 `10/10` 虚假加速与漏洞（`0 False-Green · $0.14 VoI Gate`）。
 - **上游 SGLang 算子贡献：** `moe_align` 与 `silu_and_mul` 降延 `-47.5%`（`max_err = 0.0`，[SGLang PR #55424](https://github.com/sgl-project/sglang/pull/55424)）；DFlash2 selector+walk 降延 `-81.6%`（`5.43×`）及融合 TP merge `2.22×`（[SGLang PR #55476](https://github.com/sgl-project/sglang/pull/55476)，RTX 4000 Ada SM89 / `1.14×` H200 SXM，`35/35` CUDA 测试通过）。
 
 ## 02 · 多代受界递归自我改进演进轨迹（Hopper H200 SXM）
@@ -222,15 +241,23 @@ SOURCE: https://nohumanlab.com/zh/ (zh-Hans)
 | Gen 3 | SM90 Per-Token W4A8 [PPL 预警] | 1,009.9 TFLOP/s (3.95× vs Marlin) | 0/45 溢出 · 门控捕获 +1.481% 激活沉降 PPL 漂移 |
 | Gen 4 | SM90 Sub-Row Blockwise W4A8 [BOUNDED PARETO] | 1.16× Qwen3 Prefill · +0.774% PPL Δ | 通过 <=1.25% 精度门控 · 0/45 溢出 · GSM8K 3.94x |
 
-## 03 · 五重主权架构（Horizons I–V）
+## 03 · 超越今日之 1% — 99% 五维复利架构（`#roadmap-99`）
+
+- **01 · Algorithm–Silicon–Proof Co-Synthesis（`25%` · `ACTIVE LAB R&D`）：** 将 `Lean 4 (--trust=0)` 证明误差上界的算子直接编译为零 Python GPU 二进制，配合 SHA-256 冻结跨度的 AST 局部子树退火。
+- **02 · Tri-Axis Closed-Loop RSI（智能 × 记忆 × 身份，`25%` · `ACTIVE LAB R&D`）：** 基于反事实显著性的召回、离线休眠将失败蒸馏为可执行 Rust 门控，并以正交零空间护盾锁定多代身份不变性。
+- **03 · End-to-End System Physics & Verifier-Gated Stigmergy（`20%` · `SHADOW SOAK` / `LAB R&D`）：** 全链路整数 RSS 预算、面向单流解码（`cc=1`）的零 PCIe 亚 4-bit 压缩与混合投机解码，以及验证回执驱动的去聊天化协作场。
+- **04 · Specification Grounding & Active Reality Probing（`15%` · `VERIFIED TODAY`）：** `$0.14` VoI 硬件证伪探针、500 次沙盒割集事前推演、`191` 项 `Lean 4 (--trust=0)` 证明（`224` 项封存）与鞅漂移伺服。
+- **05 · Expand-to-Compress & `1 · 6 · 1` Sovereignty（`15%` · `VERIFIED TODAY` / `COVENANT`）：** 仅将云端 GPU 作为临时脚手架，将验证成果蒸馏回 Pure-Std Rust 与本地主权硬件，并配以后量子护盾与离线 Ed25519 签批。
+
+## 04 · 五重主权架构（Horizons I–V）
 
 - **第一重 — 骏马（`VERIFIED TODAY`）：** `1.01 PF/s` Hopper SM90 算子配合第三半球 SHA-256 哈希链外置记忆体，并与人类私人上下文物理隔离。
 - **第二重 — 野牛（`VERIFIED + LAB R&D`）：** 离线预演世界运行 500 次事前推演与 365 天时间膨胀混沌测试，并结合在研 3D 帕累托物理孪生。
-- **第三重 — 雄鹰（`VERIFIED TODAY`）：** 360 条 SHA-256 编译锁定宪章护栏、高风险红区离线 Ed25519 人类签名，以及 Pure-Rust Lean 4（`--trust=0`）证明卡匣。
+- **第三重 — 雄鹰（`VERIFIED TODAY`）：** 360 条 SHA-256 编译锁定宪章护栏、高风险红区离线 Ed25519 人类签名，以及 Pure-Rust Lean 4（`--trust=0`：`191 Lean 4 (--trust=0) · 224 Sealed`）证明卡匣。
 - **第四重 — 飞蝇（`R&D + COVENANT`）：** 无外网隔离的扁平 1 层专项沙盒、因果漂移清创 [Lab R&D] 与零虚假绿灯问责纪律。
 - **第五重 — 未写之章（`NORMATIVE COVENANT`）：** 反转保真测试，从 100% 复刻过去转为在下一轮循环执笔更安全的轨迹。
 
-## 04 · 科研合作与审计范围（`#collaborate`）
+## 05 · 科研合作与审计范围（`#collaborate`）
 
 - **联合硅片与形式化验证基准 (01 // BENCHMARKS):** 共建裸金属 Hopper/Blackwell 算子基准套件与 Lean 4 (--trust=0) 形式化验证任务，并公开发布可复现的 SHA-256 验证回执。
 - **算力资助与裸金属硬件支持 (02 // COMPUTE):** 直接提供 H100/H200/SM100 裸金属算力或专用 CPU 形式化验证集群，支持公开实证研究档案与上游 SGLang 算子贡献。
@@ -243,11 +270,11 @@ SOURCE: https://nohumanlab.com/posts/ (en)
 
 # Research Dossiers & Empirical Postmortems | NoHuman Lab
 
-<!-- Canonical: https://nohumanlab.com/posts/ | Language: en | Updated: 2026-12-05 -->
+<!-- Canonical: https://nohumanlab.com/posts/ | Language: en | Updated: 2026-12-06 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/
 - **Alternate Languages:** https://nohumanlab.com/th/posts/ (th) · https://nohumanlab.com/zh/posts/ (zh-Hans)
-- **Updated:** 2026-12-05
+- **Updated:** 2026-12-06
 
 > Hardware-grounded GPU kernel monographs, split-trust failure postmortems, and formal verification studies from NoHuman Lab.
 
@@ -284,11 +311,11 @@ SOURCE: https://nohumanlab.com/th/posts/ (th)
 
 # คลังแฟ้มวิจัยและบันทึกพิสูจน์ผลเชิงประจักษ์ | NoHuman Lab
 
-<!-- Canonical: https://nohumanlab.com/th/posts/ | Language: th | Updated: 2026-12-05 -->
+<!-- Canonical: https://nohumanlab.com/th/posts/ | Language: th | Updated: 2026-12-06 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/th/posts/
 - **Alternate Languages:** https://nohumanlab.com/posts/ (en) · https://nohumanlab.com/zh/posts/ (zh-Hans)
-- **Updated:** 2026-12-05
+- **Updated:** 2026-12-06
 
 > รวมบทความวิจัยบนซิลิคอนจริงและบันทึกวิศวกรรมของ NoHuman Lab พร้อมไฟล์ Markdown และรหัสตรวจสอบ SHA-256
 
@@ -325,11 +352,11 @@ SOURCE: https://nohumanlab.com/zh/posts/ (zh-Hans)
 
 # 研究档案与实证复盘总览 | NoHuman Lab
 
-<!-- Canonical: https://nohumanlab.com/zh/posts/ | Language: zh-Hans | Updated: 2026-12-05 -->
+<!-- Canonical: https://nohumanlab.com/zh/posts/ | Language: zh-Hans | Updated: 2026-12-06 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/zh/posts/
 - **Alternate Languages:** https://nohumanlab.com/posts/ (en) · https://nohumanlab.com/th/posts/ (th)
-- **Updated:** 2026-12-05
+- **Updated:** 2026-12-06
 
 > NoHuman Lab 裸金属 GPU 算子专论、分权拦截复盘与形式化验证研究合集，附带纯净 Markdown 镜像与 SHA-256 校验。
 
@@ -366,12 +393,12 @@ SOURCE: https://nohumanlab.com/chronicle/ (en)
 
 # Origin & Architectural Chronicle — From the Third Hemisphere to an Interstellar Covenant
 
-<!-- Canonical: https://nohumanlab.com/chronicle/ | Language: en | Updated: 2026-12-05 -->
+<!-- Canonical: https://nohumanlab.com/chronicle/ | Language: en | Updated: 2026-12-06 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/chronicle/
 - **Alternate Languages:** https://nohumanlab.com/th/chronicle/ (th) · https://nohumanlab.com/zh/chronicle/ (zh-Hans)
 - **Published:** 2026-11-25
-- **Updated:** 2026-12-05
+- **Updated:** 2026-12-06
 
 ## 00 · Epistemic Standard (Zero False-Green Disclosure)
 
@@ -406,7 +433,7 @@ Core infrastructure, verifiers, and this site use Rust under zero-warning `clipp
 
 - **1.01 PF/s Hopper SM90 Kernels (`VERIFIED TODAY`):** Warp-specialized WGMMA + TMA NVFP4 MoE reaching `1,009.9 TFLOP/s` (`3.95x` baseline) on H200 SXM, `0/45` PTXAS register spills, and `-39.0%` lower peak temporary VRAM (`1,602 MiB` vs `2,625 MiB`).
 - **The $0.14 H100 -> H200 Intercept (`VERIFIED TODAY`):** Caught a `-12.53%` regression and `3.0 GiB` CUDA-Graph leak on tuned H200 behind a `+28.14%` H100 claim for `$0.14`.
-- **Pure-Rust Lean 4 Verifier (`VERIFIED TODAY`):** Offline `lean --trust=0` with strict axiom allowlisting passing `24/24` suites.
+- **Pure-Rust Lean 4 Verifier (`VERIFIED TODAY`):** Offline `lean --trust=0` with strict axiom allowlisting sealing `191` formal proofs across `224` verified truths in `Rehoboam` (plus `24/24` cold-start benchmark suites at `955 ms` median).
 - **3D Pareto Twins & Causal Drift Purification (`ACTIVE LAB R&D`):** 16-feature online Bayesian physics twins (`$0.00` CPU pruning), 3D Pareto stepping-stone rescue, and dependency-aware delta debugging validated across 22 historical GPU lineage nodes.
 
 ## Act V — Inverting the Fidelity Test & the Interstellar Covenant [NORMATIVE COVENANT]
@@ -419,12 +446,12 @@ SOURCE: https://nohumanlab.com/th/chronicle/ (th)
 
 # จุดกำเนิดและสถาปัตยกรรม — จากสมองซีกที่สาม สู่พันธสัญญาข้ามดวงดาว
 
-<!-- Canonical: https://nohumanlab.com/th/chronicle/ | Language: th | Updated: 2026-12-05 -->
+<!-- Canonical: https://nohumanlab.com/th/chronicle/ | Language: th | Updated: 2026-12-06 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/th/chronicle/
 - **Alternate Languages:** https://nohumanlab.com/chronicle/ (en) · https://nohumanlab.com/zh/chronicle/ (zh-Hans)
 - **Published:** 2026-11-25
-- **Updated:** 2026-12-05
+- **Updated:** 2026-12-06
 
 ## 00 · กฎ Zero False-Green (แยกสถานะความจริง 3 ระดับ)
 
@@ -459,7 +486,7 @@ NoHuman Lab ตั้งอยู่ที่กรุงเทพฯ, ประ
 
 - **1.01 PF/s Hopper SM90 Kernels (`VERIFIED TODAY`):** แตะ `1,009.9 TFLOP/s` (`3.95x`) บน H200 SXM, `0/45` register spills, ลด VRAM ชั่วคราว `-39.0%` (`1,602 MiB` เทียบ `2,625 MiB`)
 - **การสกัดความพังในงบ $0.14 (`VERIFIED TODAY`):** จับอาการช้าลง `-12.53%` และเมมรั่ว `3.0 GiB` บน H200 หลังแพตช์อ้างชนะ `+28.14%` บน H100
-- **ตัวตรวจ Lean 4 (`VERIFIED TODAY`):** Pure-Rust `lean --trust=0` ผ่านครบ `24/24` ชุดทดสอบ
+- **ตัวตรวจ Lean 4 (`VERIFIED TODAY`):** Pure-Rust `lean --trust=0` ปิดผนึกแล้ว `191` บทพิสูจน์แท้จาก `224` รายการความจริงใน `Rehoboam` (ควบคู่ชุดวัดความเร็วสตาร์ทเย็น `24/24` ชุด มัธยฐาน `955 ms`)
 - **แบบจำลองฟิสิกส์จำเพาะ & เส้นขอบ 3D Pareto (`ACTIVE LAB R&D`):** พิสูจน์ย้อนหลังบนคลังข้อมูลจริง 22 โหนด
 
 ## องก์ที่ 5 — การพลิกนิยาม Fidelity Test และพันธสัญญาข้ามดวงดาว [NORMATIVE COVENANT]
@@ -472,12 +499,12 @@ SOURCE: https://nohumanlab.com/zh/chronicle/ (zh-Hans)
 
 # 起源与架构纪要 — 从第三半球记忆体到星际宪章契约
 
-<!-- Canonical: https://nohumanlab.com/zh/chronicle/ | Language: zh-Hans | Updated: 2026-12-05 -->
+<!-- Canonical: https://nohumanlab.com/zh/chronicle/ | Language: zh-Hans | Updated: 2026-12-06 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/zh/chronicle/
 - **Alternate Languages:** https://nohumanlab.com/chronicle/ (en) · https://nohumanlab.com/th/chronicle/ (th)
 - **Published:** 2026-11-25
-- **Updated:** 2026-12-05
+- **Updated:** 2026-12-06
 
 ## 00 · 零虚假绿灯准则（三级实证标注）
 
@@ -512,7 +539,7 @@ SOURCE: https://nohumanlab.com/zh/chronicle/ (zh-Hans)
 
 - **1.01 PF/s Hopper SM90 算子（`VERIFIED TODAY`）：** 单卡 H200 SXM 达 `1,009.9 TFLOP/s`（`3.95x` 基线）、`0/45` 寄存器溢出、临时显存降低 `-39.0%`（`1,602 MiB` 对比 `2,625 MiB`）。
 - **$0.14 拦截 H100 → H200 陷阱（`VERIFIED TODAY`）：** 以 `$0.14` 成本在目标 H200 上暴露隐藏于 H100 `+28.14%` 假象背后的 `-12.53%` 回归与 `3.0 GiB` 显存泄漏。
-- **Pure-Rust Lean 4 验证卡匣（`VERIFIED TODAY`）：** 离线 `lean --trust=0` 与严格公理白名单 `24/24` 全通过。
+- **Pure-Rust Lean 4 验证卡匣（`VERIFIED TODAY`）：** 离线 `lean --trust=0` 与严格公理白名单已在 `Rehoboam` 封存 `191` 项形式化证明（共 `224` 项真值，冷启动基准套件 `24/24` 全通过）。
 - **3D 帕累托物理孪生与因果清创（`ACTIVE LAB R&D`）：** 已在 22 个历史 GPU 谱系节点完成离线验证。
 
 ## 第五幕 — 反转保真测试与星际契约 [NORMATIVE COVENANT]
@@ -525,11 +552,11 @@ SOURCE: https://nohumanlab.com/security/ (en)
 
 # Security, Reproducibility & Verification Standards | NoHuman Lab
 
-<!-- Canonical: https://nohumanlab.com/security/ | Language: en | Updated: 2026-12-05 -->
+<!-- Canonical: https://nohumanlab.com/security/ | Language: en | Updated: 2026-12-06 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/security/
 - **Alternate Languages:** https://nohumanlab.com/th/security/ (th) · https://nohumanlab.com/zh/security/ (zh-Hans)
-- **Updated:** 2026-12-05
+- **Updated:** 2026-12-06
 
 1. **Reproducible Artifacts:** Cryptographic `MANIFEST.sha256` (https://nohumanlab.com/MANIFEST.sha256) + deterministic offline pure-`std` Rust self-tests (< 1s, zero GPU required, `#![forbid(unsafe_code)]`).
 2. **Hardware-Signed Releases:** Automated zero-leakage and BiDi Trojan-Source scan (CVE-2021-42574) + offline Ed25519 sign-off.
@@ -542,11 +569,11 @@ SOURCE: https://nohumanlab.com/th/security/ (th)
 
 # มาตรฐานความปลอดภัย การตรวจสอบซ้ำ และการพิสูจน์ผล | NoHuman Lab
 
-<!-- Canonical: https://nohumanlab.com/th/security/ | Language: th | Updated: 2026-12-05 -->
+<!-- Canonical: https://nohumanlab.com/th/security/ | Language: th | Updated: 2026-12-06 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/th/security/
 - **Alternate Languages:** https://nohumanlab.com/security/ (en) · https://nohumanlab.com/zh/security/ (zh-Hans)
-- **Updated:** 2026-12-05
+- **Updated:** 2026-12-06
 
 1. **Reproducible Artifacts:** ลงรหัส `MANIFEST.sha256` (https://nohumanlab.com/MANIFEST.sha256) ควบคู่ชุดทดสอบ Rust ล้วนแบบออฟไลน์ (< 1 วินาที, ไม่พึ่ง GPU, `#![forbid(unsafe_code)]`).
 2. **Hardware-Signed Releases:** สแกนป้องกันข้อมูลรั่วและ BiDi Trojan-Source (CVE-2021-42574) อัตโนมัติ พร้อมอนุมัติแบบออฟไลน์ด้วย Ed25519.
@@ -559,11 +586,11 @@ SOURCE: https://nohumanlab.com/zh/security/ (zh-Hans)
 
 # 安全规范、可复现性与形式化验证标准 | NoHuman Lab
 
-<!-- Canonical: https://nohumanlab.com/zh/security/ | Language: zh-Hans | Updated: 2026-12-05 -->
+<!-- Canonical: https://nohumanlab.com/zh/security/ | Language: zh-Hans | Updated: 2026-12-06 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/zh/security/
 - **Alternate Languages:** https://nohumanlab.com/security/ (en) · https://nohumanlab.com/th/security/ (th)
-- **Updated:** 2026-12-05
+- **Updated:** 2026-12-06
 
 1. **可复现构建产物：** 密码学 [`MANIFEST.sha256`](https://nohumanlab.com/MANIFEST.sha256) 配合离线 Pure-Std Rust 自检套件（< 1 秒，无需 GPU，`#![forbid(unsafe_code)]`）。
 2. **硬件离线签名发布：** 自动零机密泄漏扫描与 BiDi Trojan-Source 防御检测（CVE-2021-42574），结合离线 Ed25519 审批签名。
@@ -574,12 +601,12 @@ SOURCE: https://nohumanlab.com/zh/security/ (zh-Hans)
 SOURCE: https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/ (en)
 ================================================================================
 
-<!-- Canonical: https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/ | Language: en | Updated: 2026-12-05 -->
+<!-- Canonical: https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/ | Language: en | Updated: 2026-12-06 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/
 - **Alternate Languages:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/ (th) · https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/ (zh-Hans)
 - **Published:** 2026-12-03
-- **Updated:** 2026-12-05
+- **Updated:** 2026-12-06
 
 # Stopping Lean 4 Proof Hacking: Inside Our 7-Stage Fail-Closed Pure-Rust `--trust=0` Verifier
 
@@ -726,12 +753,12 @@ Formal verification is not magic—it is a disciplined, multi-stage engineering 
 SOURCE: https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/ (th)
 ================================================================================
 
-<!-- Canonical: https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/ | Language: th | Updated: 2026-12-05 -->
+<!-- Canonical: https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/ | Language: th | Updated: 2026-12-06 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/
 - **Alternate Languages:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/ (en) · https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/ (zh-Hans)
 - **Published:** 2026-12-03
-- **Updated:** 2026-12-05
+- **Updated:** 2026-12-06
 
 # หยุด AI โกงบทพิสูจน์: ผ่าสถาปัตยกรรมตัวตรวจ Pure-Rust `Lean 4 (--trust=0)` แบบ Fail-Closed 7 ด่าน
 
@@ -878,12 +905,12 @@ Formal Verification ไม่ใช่เวทมนตร์ แต่คื�
 SOURCE: https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/ (zh-Hans)
 ================================================================================
 
-<!-- Canonical: https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/ | Language: zh-Hans | Updated: 2026-12-05 -->
+<!-- Canonical: https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/ | Language: zh-Hans | Updated: 2026-12-06 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/
 - **Alternate Languages:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/ (en) · https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/ (th)
 - **Published:** 2026-12-03
-- **Updated:** 2026-12-05
+- **Updated:** 2026-12-06
 
 # 封堵 Lean 4 证明作弊：深入我们的 7 阶段 Fail-Closed Pure-Rust `--trust=0` 验证器
 
@@ -1030,12 +1057,12 @@ theorem _checked_9f4a2c : Spec.TargetStatement := @CandidateProof.solution
 SOURCE: https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/ (en)
 ================================================================================
 
-<!-- Canonical: https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/ | Language: en | Updated: 2026-12-05 -->
+<!-- Canonical: https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/ | Language: en | Updated: 2026-12-06 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/
 - **Alternate Languages:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/ (th) · https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/ (zh-Hans)
 - **Published:** 2026-12-03
-- **Updated:** 2026-12-05
+- **Updated:** 2026-12-06
 
 # Breaking `1.01 PF/s` on Hopper SM90 NVFP4 MoE — and Why Per-Token `W4A8` Crushes Massive-Activation Sinks
 
@@ -1189,12 +1216,12 @@ Every figure, FLOPs formula, E4M3FN codebook simulation, `ptxas` zero-spill pars
 SOURCE: https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/ (th)
 ================================================================================
 
-<!-- Canonical: https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/ | Language: th | Updated: 2026-12-05 -->
+<!-- Canonical: https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/ | Language: th | Updated: 2026-12-06 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/
 - **Alternate Languages:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/ (en) · https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/ (zh-Hans)
 - **Published:** 2026-12-03
-- **Updated:** 2026-12-05
+- **Updated:** 2026-12-06
 
 # ทะลุ `1.01 PF/s` บน Hopper SM90 NVFP4 MoE — และเหตุผลที่ Per-Token `W4A8` บดขยี้สัญญาณ Massive-Activation Sink
 
@@ -1348,12 +1375,12 @@ min_subnormal_step = pertok_scale * (2**-9) # 0.035714 (~0.71 * std!)
 SOURCE: https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/ (zh-Hans)
 ================================================================================
 
-<!-- Canonical: https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/ | Language: zh-Hans | Updated: 2026-12-05 -->
+<!-- Canonical: https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/ | Language: zh-Hans | Updated: 2026-12-06 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/
 - **Alternate Languages:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/ (en) · https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/ (th)
 - **Published:** 2026-12-03
-- **Updated:** 2026-12-05
+- **Updated:** 2026-12-06
 
 # 在 Hopper SM90 NVFP4 MoE 上突破 `1.01 PF/s` —— 并剖析逐 Token `W4A8` 为何压垮巨幅激活沉降
 
@@ -1507,12 +1534,12 @@ min_subnormal_step = pertok_scale * (2**-9) # 0.035714 (~0.71 * std!)
 SOURCE: https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/ (en)
 ================================================================================
 
-<!-- Canonical: https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/ | Language: en | Updated: 2026-12-05 -->
+<!-- Canonical: https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/ | Language: en | Updated: 2026-12-06 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/
 - **Alternate Languages:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/ (th) · https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/ (zh-Hans)
 - **Published:** 2026-11-24
-- **Updated:** 2026-12-05
+- **Updated:** 2026-12-06
 
 # How Our Bounded Self-Improving Kernel Lab Caught a `+28%` H100 → `-12.5%` H200 Trap for `$0.14`
 
@@ -1691,12 +1718,12 @@ Because our architecture separates the **domain-agnostic RSI substrate** (Split-
 SOURCE: https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/ (th)
 ================================================================================
 
-<!-- Canonical: https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/ | Language: th | Updated: 2026-12-05 -->
+<!-- Canonical: https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/ | Language: th | Updated: 2026-12-06 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/
 - **Alternate Languages:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/ (en) · https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/ (zh-Hans)
 - **Published:** 2026-11-24
-- **Updated:** 2026-12-05
+- **Updated:** 2026-12-06
 
 # เบื้องหลังระบบ AI พัฒนาตนเองแบบมีกรอบของ NoHuman Lab: ทำไมตัวตรวจของเราถึงสั่ง "โยนทิ้ง" แพตช์ GPU `+28%` บน H100 หลังจับโป๊ะ `-12.5%` บน H200 ในงบ `$0.14`
 
@@ -1875,12 +1902,12 @@ if (
 SOURCE: https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/ (zh-Hans)
 ================================================================================
 
-<!-- Canonical: https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/ | Language: zh-Hans | Updated: 2026-12-05 -->
+<!-- Canonical: https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/ | Language: zh-Hans | Updated: 2026-12-06 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/
 - **Alternate Languages:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/ (en) · https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/ (th)
 - **Published:** 2026-11-24
-- **Updated:** 2026-12-05
+- **Updated:** 2026-12-06
 
 # 我们的受界自演进算子实验室如何以 `$0.14` 识破 `+28%` H100 → `-12.5%` H200 跨卡陷阱
 

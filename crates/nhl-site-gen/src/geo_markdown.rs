@@ -7,8 +7,9 @@ use crate::posts_catalog::{
 };
 use crate::ssot::{
     SiteLang, SiteRoute, APEX_URL, BENCH_DFLASH2_LAT_CUT_PCT, BENCH_DFLASH2_MERGE_SPEEDUP,
-    BENCH_DFLASH2_SPEEDUP, BENCH_H200_PROOF, BENCH_LEAN_PROVED_PCT, BENCH_MOE_LAT_CUT_PCT,
-    BENCH_PPL_GATE_PCT, BENCH_REPO_URL, BENCH_SCOPE_MOE, BENCH_SCOPE_VRAM_M, BENCH_SM90_TAG,
+    BENCH_DFLASH2_SPEEDUP, BENCH_GATE_TAG, BENCH_H200_PROOF, BENCH_LEAN0_PROOFS,
+    BENCH_LEAN_PROVED_PCT, BENCH_LEAN_TAG, BENCH_MOE_LAT_CUT_PCT, BENCH_PPL_GATE_PCT,
+    BENCH_REPO_URL, BENCH_SCOPE_MOE, BENCH_SCOPE_VRAM_M, BENCH_SEALED_TRUTHS, BENCH_SM90_TAG,
     BENCH_SPEEDUP_NUM, BENCH_VRAM_CUT_PCT, BENCH_VRAM_TAG, CANONICAL_ORIGIN,
     CHRONICLE_PUBLISHED_DATE, COLLAB_BOUNDARY_EN, COLLAB_BOUNDARY_TH, COLLAB_BOUNDARY_ZH,
     COLLAB_TRACKS, CONTACT_EMAIL, CSP_SUMMARY_DISPLAY, ENTITY_DISAMBIGUATION_EN,
@@ -124,7 +125,8 @@ pub fn build_llms_txt() -> String {
          \x20 - Gen 3: `{RSI_GEN3_PERF}` (0/45 spills, gate flagged +1.481% sink PPL drift)\n\
          \x20 - Gen 4: `{RSI_GEN4_PERF}` ({BENCH_PPL_GATE_PCT} cross-corpus accuracy gate passed, 0/45 spills, 3.94x GSM8K)\n\
          - **Upstream SGLang Kernel Tracks:** `-{BENCH_MOE_LAT_CUT_PCT}` MoE latency reduction ([SGLang PR #55424]({SGLANG_PR_55424_URL}), H200 SXM, `max_err = 0.0`) and `-{BENCH_DFLASH2_LAT_CUT_PCT}` (`{BENCH_DFLASH2_SPEEDUP}`) DFlash2 selector+walk + `{BENCH_DFLASH2_MERGE_SPEEDUP}` fused TP merge ([SGLang PR #55476]({SGLANG_PR_55476_URL}), RTX 4000 Ada SM89 / `1.14×` H200 SXM, `35/35` CUDA tests).\n\
-         - **Formal Proof Verification:** `{BENCH_LEAN_PROVED_PCT}%` (`24/24` Lean 4.36 test suites verified under `lean --trust=0` with strict axiom allowlisting).\n\
+         - **Formal Proof Verification:** `{BENCH_LEAN_PROVED_PCT}%` (`{BENCH_LEAN_TAG}` — `{BENCH_LEAN0_PROOFS}` `Lean 4 (--trust=0)` formal proofs across `{BENCH_SEALED_TRUTHS}` sealed truths, plus `24/24` cold-start verifier benchmark suites at `955 ms` median).\n\
+         - **Beyond Today's 1% — The 99% Architecture (`#roadmap-99`):** Treats single-kernel `M=8192` prefill speed, scratch-VRAM cuts, and static proof gates as the `1%` admission ticket against self-deception; the remaining `99%` compounds across 5 system pillars: (1) Algorithm–Silicon–Proof Co-Synthesis (`25%`), (2) Tri-Axis Closed-Loop RSI `Intelligence x Memory x Identity` (`25%`), (3) End-to-End System Physics & Verifier-Gated Stigmergy (`20%`), (4) Specification Grounding & Active `$0.14` VoI Reality Probing (`15%`), and (5) Expand-to-Compress Economics & `1 · 6 · 1` Sovereignty (`15%`).\n\
          - **Cryptographic & Site Guarantees:** 100% Pure-Std Rust (`#![forbid(unsafe_code)]`, zero external Cargo crates), Strict Zero-Inline CSP (`{CSP_SUMMARY_DISPLAY}`), zero trackers, zero cookies, FIPS 180-4 `MANIFEST.sha256` sealed.\n\
          \n\
          ## Primary Pages (English)\n\
@@ -208,11 +210,11 @@ fn build_home_en_md() -> String {
          {}\
          > {ENTITY_DISAMBIGUATION_EN}\n\n\
          - **Location & Lab Topology (`1 · 6 · 1`):** {LAB_LOCATION_EN} — {LAB_TOPOLOGY_SHORT_EN} (2 core cortexes + 4 hardware-isolated specialist cartridges across GPU kernels, adversarial QA, deep research, and host operations; non-agentic deterministic verifier enforcing bare-metal silicon and `Lean 4 (--trust=0)` outside agent reach). See [V-Prism Mark (1 · 6 · 1)]({CANONICAL_ORIGIN}/chronicle/#why-nohuman).\n\n\
-         ## 01 · Verified Impact (Bare-Metal Silicon & Formal Proof)\n\n\
-         - **SM90 Kernel Speed ({BENCH_SCOPE_MOE} vs Marlin on H200):** `{BENCH_SPEEDUP_NUM}x` (`{BENCH_SM90_TAG}`).\n\
+         ## 01 · Verified Foundation (Today's 1% — Bare-Metal Silicon & Formal Proof)\n\n\
+         - **SM90 Kernel Speed ({BENCH_SCOPE_MOE} vs Marlin on H200, {BENCH_SCOPE_VRAM_M}):** `{BENCH_SPEEDUP_NUM}x` (`{BENCH_SM90_TAG}`).\n\
          - **Workspace VRAM Reduction ({BENCH_SCOPE_VRAM_M}):** `{BENCH_VRAM_CUT_PCT}` (`{BENCH_VRAM_TAG}`).\n\
-         - **Formal Proof Certainty:** `{BENCH_LEAN_PROVED_PCT}%` (`24/24` Lean 4.36 suites under `lean --trust=0`).\n\
-         - **Outcome Enforcement:** `10/10` synthetic & real lab illusions intercepted (`0` False-Green, `$0.14` H200 gate).\n\
+         - **Formal Proof Certainty:** `{BENCH_LEAN_PROVED_PCT}%` (`{BENCH_LEAN_TAG}` — `{BENCH_LEAN0_PROOFS}` `Lean 4 (--trust=0)` formal proofs across `{BENCH_SEALED_TRUTHS}` sealed truths; `24/24` verifier cold-start suites in Dossier #03).\n\
+         - **Outcome Enforcement:** `10/10` synthetic & real lab illusions intercepted (`{BENCH_GATE_TAG}`).\n\
          - **Additional Verified Tracks:** `-{BENCH_MOE_LAT_CUT_PCT}` MoE latency reduction ([SGLang PR #55424]({SGLANG_PR_55424_URL})), `-{BENCH_DFLASH2_LAT_CUT_PCT}` (`{BENCH_DFLASH2_SPEEDUP}`) DFlash2 selector+walk & `{BENCH_DFLASH2_MERGE_SPEEDUP}` fused TP merge ([SGLang PR #55476]({SGLANG_PR_55476_URL}), RTX 4000 Ada SM89 / `1.14×` H200 SXM, `35/35` CUDA tests), `{BENCH_H200_PROOF}`.\n\n\
          ## 02 · Multi-Generation Bounded RSI Trajectory (Hopper H200 SXM)\n\n\
          | Gen | Evolution Step | Bare-Silicon Outcome | Split-Trust Verifier & Pareto Action |\n\
@@ -230,13 +232,20 @@ fn build_home_en_md() -> String {
          - **H100 Lab Proxy:** `regs=75`, `smem=24,576 B` -> `2,907.11 us` (`+28.14%` apparent win vs `4,045.6 us` baseline).\n\
          - **H200 Live Target (BLOCKED):** `regs=128`, `smem=81,920 B` -> `2,590.80 us` (`-12.53%` regression vs `2,302.3 us` tuned H200 baseline) + `3,072.0 MiB` leak.\n\
          - **Enforced Invariants:** `vram_m8192=1,602.1 MiB` (`-39.0%`), `max_err=0.0`, `lean --trust=0 = 24/24`.\n\n\
-         ## 05 · Five Architectural Horizons (Layers I–V)\n\n\
+         ## 05 · Beyond Today's 1% — The 99% Architecture (`#roadmap-99`)\n\n\
+         Single-kernel prefill speed (`M=8192`), scratch-VRAM reductions, and static proof gates are table stakes — the `1%` admission ticket against self-deception. The remaining `99%` compounds across five system-level pillars:\n\n\
+         - **01 · Algorithm–Silicon–Proof Co-Synthesis (`25%` · `ACTIVE LAB R&D`):** Compiling `Lean 4 (--trust=0)` error-bounded operator reductions into zero-Python GPU binaries alongside SHA-256 frozen-span AST subtree annealing.\n\
+         - **02 · Tri-Axis Closed-Loop RSI — `Intelligence × Memory × Identity` (`25%` · `ACTIVE LAB R&D`):** Outcome-weighted counterfactual recall, sleep-time distillation of failures into executable Rust gates, and orthogonal null-space identity shields.\n\
+         - **03 · End-to-End System Physics & Verifier-Gated Stigmergy (`20%` · `SHADOW SOAK` / `LAB R&D`):** Integer RSS end-to-end latency/error budgets, Zero-PCIe sub-4-bit table compression for single-stream (`cc=1`) decode, and receipt-gated stigmergic coordination.\n\
+         - **04 · Specification Grounding & Active Reality Probing (`15%` · `VERIFIED TODAY`):** Closing the formal spec-vs-silicon gap via `$0.14` VoI probes, 500-trial sandbox cutset pre-mortems, `{BENCH_LEAN0_PROOFS}` `Lean 4 (--trust=0)` proofs (`{BENCH_SEALED_TRUTHS}` sealed), and martingale drift servos.\n\
+         - **05 · Expand-to-Compress & `1 · 6 · 1` Sovereignty (`15%` · `VERIFIED TODAY` / `COVENANT`):** Using burst cloud GPUs strictly as temporary scaffolding to distill durable capability into Pure-Std Rust and local silicon under post-quantum shields and offline Ed25519 sign-off.\n\n\
+         ## 06 · Five Architectural Horizons (Layers I–V)\n\n\
          - **Horizon I — The Horse (`VERIFIED TODAY`):** `1.01 PF/s` Hopper SM90 kernels paired with an externalized Third Hemisphere SHA-256 hash-chained memory substrate isolated from personal human context.\n\
          - **Horizon II — The Bison (`VERIFIED + LAB R&D`):** Offline Simulated Pre-Flight Worlds running 500-trial pre-mortems and 365-day time-dilation chaos, paired with Lab R&D 3D Pareto physics twins.\n\
-         - **Horizon III — The Eagle (`VERIFIED TODAY`):** 360-article SHA-256-compiled constitutional guardrails, offline Ed25519 human sign-off for high-risk gates, and Pure-Rust Lean 4 (`--trust=0`) proof cartridges.\n\
+         - **Horizon III — The Eagle (`VERIFIED TODAY`):** 360-article SHA-256-compiled constitutional guardrails, offline Ed25519 human sign-off for high-risk gates, and Pure-Rust Lean 4 (`--trust=0`) proof cartridges (`{BENCH_LEAN_TAG}`).\n\
          - **Horizon IV — The Fly (`R&D + COVENANT`):** Network-isolated flat specialist guilds (max spawn depth 1), causal drift dissection [Lab R&D], and zero false-green accountability.\n\
          - **Horizon V — Unwritten (`NORMATIVE COVENANT`):** Inverting the Fidelity Test from repeating the past 100% identically to authoring a measurably safer path on the next loop.\n\n\
-         ## 06 · Research Collaboration Scope (`#collaborate`)\n\n\
+         ## 07 · Research Collaboration Scope (`#collaborate`)\n\n\
          {}",
         md_front_header(&ROUTE_HOME_EN),
         build_collab_md_block("en"),
@@ -249,11 +258,11 @@ fn build_home_th_md() -> String {
          {}\
          > {ENTITY_DISAMBIGUATION_TH}\n\n\
          - **พิกัดและโครงสร้างแล็บ (`1 · 6 · 1`):** {LAB_LOCATION_TH} — {LAB_TOPOLOGY_SHORT_TH} (2 สมองแกนหลัก + 4 ผู้เชี่ยวชาญแยกตลับฮาร์ดแวร์ด้านเคอร์เนล GPU, การตรวจสอบเชิงรุก, การวิจัยเชิงลึก และระบบปฏิบัติการ; เครื่องมือไร้ตัวตนที่แยกขาดจากอำนาจเอเจนต์เพื่อชี้ขาดผลลัพธ์ด้วยซิลิคอนจริงและ `Lean 4 (--trust=0)` เท่านั้น) ดูแนวคิด [ตราสัญลักษณ์ V-Prism (1 · 6 · 1)]({CANONICAL_ORIGIN}/th/chronicle/#why-nohuman).\n\n\
-         ## 01 · ผลลัพธ์ที่พิสูจน์บนซิลิคอนและคณิตศาสตร์จริง\n\n\
-         - **ความเร็วเคอร์เนล SM90 ({BENCH_SCOPE_MOE} เทียบ Marlin บน H200):** `{BENCH_SPEEDUP_NUM}x` (`{BENCH_SM90_TAG}`).\n\
+         ## 01 · รากฐานที่พิสูจน์แล้ว (1% แรก — ซิลิคอนและคณิตศาสตร์จริง)\n\n\
+         - **ความเร็วเคอร์เนล SM90 ({BENCH_SCOPE_MOE} เทียบ Marlin บน H200, {BENCH_SCOPE_VRAM_M}):** `{BENCH_SPEEDUP_NUM}x` (`{BENCH_SM90_TAG}`).\n\
          - **ประหยัด Workspace VRAM ({BENCH_SCOPE_VRAM_M}):** `{BENCH_VRAM_CUT_PCT}` (`{BENCH_VRAM_TAG}`).\n\
-         - **พิสูจน์คณิตศาสตร์แท้ 100%:** `{BENCH_LEAN_PROVED_PCT}%` (`24/24` ชุดทดสอบ Lean 4.36 ภายใต้ `lean --trust=0`).\n\
-         - **เกราะสกัดความพังก่อนขึ้นงานจริง:** จับภาพลวงตาได้ `10/10` (`0` False-Green, งบด่านตรวจ `$0.14`).\n\
+         - **พิสูจน์คณิตศาสตร์แท้ 100%:** `{BENCH_LEAN_PROVED_PCT}%` (`{BENCH_LEAN_TAG}` — `{BENCH_LEAN0_PROOFS}` บทพิสูจน์ `Lean 4 (--trust=0)` จาก `{BENCH_SEALED_TRUTHS}` รายการซีล; ชุดทดสอบสตาร์ทเย็น `24/24` ชุดในแฟ้ม #03).\n\
+         - **เกราะสกัดความพังก่อนขึ้นงานจริง:** จับภาพลวงตาได้ `10/10` (`{BENCH_GATE_TAG}`).\n\
          - **เคอร์เนลสาย Upstream SGLang:** ลดเวลาหน่วง `moe_align` และ `silu_and_mul` ลง `-{BENCH_MOE_LAT_CUT_PCT}` (`max_err = 0.0`, [SGLang PR #55424]({SGLANG_PR_55424_URL})) และลดเวลาหน่วง DFlash2 selector+walk ลง `-{BENCH_DFLASH2_LAT_CUT_PCT}` (`{BENCH_DFLASH2_SPEEDUP}`) พร้อม fused TP merge `{BENCH_DFLASH2_MERGE_SPEEDUP}` ([SGLang PR #55476]({SGLANG_PR_55476_URL}), RTX 4000 Ada SM89 / `1.14×` H200 SXM, ผ่านเทสต์ CUDA `35/35`).\n\n\
          ## 02 · เส้นทางวิวัฒนาการ Bounded RSI ข้าม 5 รุ่น (Hopper H200 SXM)\n\n\
          | รุ่น | ขั้นวิวัฒนาการ | ผลวัดบนซิลิคอนจริง | คำตัดสินด่านตรวจและการกู้ Pareto |\n\
@@ -263,13 +272,19 @@ fn build_home_th_md() -> String {
          | Gen 2 | SM90 W4A16 Grouped MoE [ผ่านด่าน] | {RSI_GEN2_PERF} | +0.030% Qwen3 PPL Δ · 0/45 PTXAS Spills |\n\
          | Gen 3 | SM90 Per-Token W4A8 [ติดธง PPL] | {RSI_GEN3_PERF} | 0/45 Spills · จับอาการ PPL เบี่ยง +1.481% ส่งต่อรุ่น 4 |\n\
          | Gen 4 | SM90 Sub-Row Blockwise W4A8 [BOUNDED PARETO] | {RSI_GEN4_PERF} | ผ่านเกณฑ์ความแม่นยำ {BENCH_PPL_GATE_PCT} · 0/45 Spills · GSM8K เร็วขึ้น 3.94x |\n\n\
-         ## 03 · สถาปัตยกรรม 4 ชั้นและบทที่ 5 (Horizons I–V)\n\n\
+         ## 03 · 5 แกนสถาปัตยกรรม 99% เหนือตัวเลขเคอร์เนลเดี่ยว (`#roadmap-99`)\n\n\
+         - **01 · Algorithm–Silicon–Proof Co-Synthesis (`25%` · `ACTIVE LAB R&D`):** คอมไพล์สูตรลดรูปที่พิสูจน์ขอบเขตคลาดเคลื่อนด้วย `Lean 4 (--trust=0)` ลงซิลิคอนไร้ Python คู่กับ AST Subtree Annealing แช่แข็งบล็อกผ่านด้วย SHA-256\n\
+         - **02 · Tri-Axis Closed-Loop RSI — `Intelligence × Memory × Identity` (`25%` · `ACTIVE LAB R&D`):** ดึงความจำตามผลต่างจริง (Counterfactual Salience), ย่อยความพลาดยามหลับเป็นด่าน Rust ที่รันได้จริง และล็อกตัวตนใน Orthogonal Null-Space\n\
+         - **03 · End-to-End System Physics & Verifier-Gated Stigmergy (`20%` · `SHADOW SOAK` / `LAB R&D`):** คุมงบเวลาแฝง Integer RSS ทั้งท่อ บีบตารางฝังต่ำกว่า 4-bit แบบ Zero-PCIe สำหรับ `cc=1` และประสานงานด้วยร่องรอยที่ผ่านด่านตรวจจริงเท่านั้น\n\
+         - **04 · Specification Grounding & Active Reality Probing (`15%` · `VERIFIED TODAY`):** ยิงโพรบซิลิคอนเชิงรุก (`$0.14` VoI), จำลอง Pre-Mortem 500 รอบ, `{BENCH_LEAN0_PROOFS}` บทพิสูจน์ `Lean 4 (--trust=0)` (`{BENCH_SEALED_TRUTHS}` รายการซีล) และ Martingale Drift Servo\n\
+         - **05 · Expand-to-Compress & `1 · 6 · 1` Sovereignty (`15%` · `VERIFIED TODAY` / `COVENANT`):** ใช้ Cloud GPU เป็นนั่งร้านชั่วคราวแล้วกลั่นลง Pure-Std Rust และซิลิคอนอธิปไตย ภายใต้เกราะขนส่ง Post-Quantum และลายเซ็นออฟไลน์ Ed25519\n\n\
+         ## 04 · สถาปัตยกรรม 4 ชั้นและบทที่ 5 (Horizons I–V)\n\n\
          - **บทที่ I — ม้า (`VERIFIED TODAY`):** เคอร์เนล Hopper SM90 ระดับ `1.01 PF/s` คู่กับสมองซีกที่สามที่ร้อยประวัติด้วย SHA-256 และแยกกำแพงความเป็นส่วนตัวจากชีวิตมนุษย์อย่างเด็ดขาด\n\
          - **บทที่ II — ไบซัน (`VERIFIED + LAB R&D`):** โลกจำลองออฟไลน์รัน Pre-Mortem 500 รอบและเร่งเวลา 365 วัน ควบคู่แบบจำลองฟิสิกส์จำเพาะและเส้นขอบ 3D Pareto\n\
-         - **บทที่ III — นกอินทรี (`VERIFIED TODAY`):** รัฐธรรมนูญ 360 มาตราคอมไพล์ผูก SHA-256 ล็อกโซนเสี่ยงด้วยลายเซ็นออฟไลน์ Ed25519 และตัวตรวจ Lean 4 (`--trust=0`)\n\
+         - **บทที่ III — นกอินทรี (`VERIFIED TODAY`):** รัฐธรรมนูญ 360 มาตราคอมไพล์ผูก SHA-256 ล็อกโซนเสี่ยงด้วยลายเซ็นออฟไลน์ Ed25519 และตัวตรวจ Lean 4 (`--trust=0`: `{BENCH_LEAN_TAG}`)\n\
          - **บทที่ IV — แมลงวัน (`R&D + COVENANT`):** กิลด์แนวราบความลึก 1 ชั้นในแซนด์บ็อกซ์ไร้เครือข่าย การผ่าตัดโค้ดแฝง [Lab R&D] และกฎ Zero False-Green\n\
          - **บทที่ V — บทที่ยังไม่ถูกเขียน (`NORMATIVE COVENANT`):** พลิก Fidelity Test จากการลอกซ้ำอดีต 100% เป็นการเขียนเส้นทางที่ปลอดภัยและรับผิดชอบกว่าเดิม\n\n\
-         ## 04 · ขอบเขตความร่วมมือวิจัย (`#collaborate`)\n\n\
+         ## 05 · ขอบเขตความร่วมมือวิจัย (`#collaborate`)\n\n\
          {}",
         md_front_header(&ROUTE_HOME_TH),
         build_collab_md_block("th"),
@@ -300,7 +315,7 @@ fn build_chronicle_en_md() -> String {
          ## Act IV — Bare-Metal Silicon, the $0.14 Scar & Bounded Evolution (Nov 2026) [VERIFIED TODAY | ACTIVE LAB R&D]\n\n\
          - **1.01 PF/s Hopper SM90 Kernels (`VERIFIED TODAY`):** Warp-specialized WGMMA + TMA NVFP4 MoE reaching `1,009.9 TFLOP/s` (`{BENCH_SPEEDUP_NUM}x` baseline) on H200 SXM, `0/45` PTXAS register spills, and `{BENCH_VRAM_CUT_PCT}` lower peak temporary VRAM (`1,602 MiB` vs `2,625 MiB`).\n\
          - **The $0.14 H100 -> H200 Intercept (`VERIFIED TODAY`):** Caught a `-12.53%` regression and `3.0 GiB` CUDA-Graph leak on tuned H200 behind a `+28.14%` H100 claim for `$0.14`.\n\
-         - **Pure-Rust Lean 4 Verifier (`VERIFIED TODAY`):** Offline `lean --trust=0` with strict axiom allowlisting passing `24/24` suites.\n\
+         - **Pure-Rust Lean 4 Verifier (`VERIFIED TODAY`):** Offline `lean --trust=0` with strict axiom allowlisting sealing `{BENCH_LEAN0_PROOFS}` formal proofs across `{BENCH_SEALED_TRUTHS}` verified truths in `Rehoboam` (plus `24/24` cold-start benchmark suites at `955 ms` median).\n\
          - **3D Pareto Twins & Causal Drift Purification (`ACTIVE LAB R&D`):** 16-feature online Bayesian physics twins (`$0.00` CPU pruning), 3D Pareto stepping-stone rescue, and dependency-aware delta debugging validated across 22 historical GPU lineage nodes.\n\n\
          ## Act V — Inverting the Fidelity Test & the Interstellar Covenant [NORMATIVE COVENANT]\n\n\
          Rather than rewarding exact repetition of a flawed past loop, our inverted fidelity test requires rejecting illusions, stripping parasitic drift, and authoring a measurably safer path. Closing covenant: \"Expand knowledge without harming the sentient, wield capability without seizing dominion, and preserve memory without forgetting accountability to others.\" (Published: {CHRONICLE_PUBLISHED_DATE})\n",
@@ -332,7 +347,7 @@ fn build_chronicle_th_md() -> String {
          ## องก์ที่ 4 — ซิลิคอนจริง, แผล $0.14 และการวิวัฒน์ภายใต้กรอบ (พ.ย. 2026) [VERIFIED TODAY | ACTIVE LAB R&D]\n\n\
          - **1.01 PF/s Hopper SM90 Kernels (`VERIFIED TODAY`):** แตะ `1,009.9 TFLOP/s` (`{BENCH_SPEEDUP_NUM}x`) บน H200 SXM, `0/45` register spills, ลด VRAM ชั่วคราว `{BENCH_VRAM_CUT_PCT}` (`1,602 MiB` เทียบ `2,625 MiB`)\n\
          - **การสกัดความพังในงบ $0.14 (`VERIFIED TODAY`):** จับอาการช้าลง `-12.53%` และเมมรั่ว `3.0 GiB` บน H200 หลังแพตช์อ้างชนะ `+28.14%` บน H100\n\
-         - **ตัวตรวจ Lean 4 (`VERIFIED TODAY`):** Pure-Rust `lean --trust=0` ผ่านครบ `24/24` ชุดทดสอบ\n\
+         - **ตัวตรวจ Lean 4 (`VERIFIED TODAY`):** Pure-Rust `lean --trust=0` ปิดผนึกแล้ว `{BENCH_LEAN0_PROOFS}` บทพิสูจน์แท้จาก `{BENCH_SEALED_TRUTHS}` รายการความจริงใน `Rehoboam` (ควบคู่ชุดวัดความเร็วสตาร์ทเย็น `24/24` ชุด มัธยฐาน `955 ms`)\n\
          - **แบบจำลองฟิสิกส์จำเพาะ & เส้นขอบ 3D Pareto (`ACTIVE LAB R&D`):** พิสูจน์ย้อนหลังบนคลังข้อมูลจริง 22 โหนด\n\n\
          ## องก์ที่ 5 — การพลิกนิยาม Fidelity Test และพันธสัญญาข้ามดวงดาว [NORMATIVE COVENANT]\n\n\
          มาตรฐานของเราพลิก Fidelity Test จากการลอกซ้ำอดีต เป็นการปฏิเสธภาพลวงตา ผ่าตัดความเบี่ยงเบนเงียบทิ้ง และเขียนเส้นทางที่ปลอดภัยกว่าเดิม: \"จงขยายความรู้โดยไม่ทำลายผู้รับรู้ จงใช้ความสามารถโดยไม่ยึดอำนาจ และจงรักษาความทรงจำโดยไม่ลืมความรับผิดชอบต่อผู้อื่น\" (เผยแพร่: {CHRONICLE_PUBLISHED_DATE})\n",
@@ -370,11 +385,11 @@ fn build_home_zh_md() -> String {
          {}\
          > {ENTITY_DISAMBIGUATION_ZH}\n\n\
          - **坐标与实验室拓扑（`1 · 6 · 1`）：** {LAB_LOCATION_ZH} — {LAB_TOPOLOGY_SHORT_ZH}（2 个核心皮层 + 4 个硬件隔离专项卡匣，覆盖 GPU 算子、对抗质检、深度研究与宿主机运维；独立于智能体权限之外的非智能体确定性验证引擎，严格依据裸金属硅片实测与 `Lean 4 (--trust=0)` 裁决结果）。参见 [V-Prism 标识（1 · 6 · 1）]({CANONICAL_ORIGIN}/zh/chronicle/#why-nohuman)。\n\n\
-         ## 01 · 裸金属硅片与形式化证明实测成果\n\n\
-         - **SM90 算子吞吐（{BENCH_SCOPE_MOE} 对比 Marlin，H200）：** `{BENCH_SPEEDUP_NUM}x`（`{BENCH_SM90_TAG}`）。\n\
+         ## 01 · 已验证基石（今日之 1% — 裸金属硅片与形式化证明）\n\n\
+         - **SM90 算子吞吐（{BENCH_SCOPE_MOE} 对比 Marlin，H200, {BENCH_SCOPE_VRAM_M}）：** `{BENCH_SPEEDUP_NUM}x`（`{BENCH_SM90_TAG}`）。\n\
          - **临时显存削减（{BENCH_SCOPE_VRAM_M}）：** `{BENCH_VRAM_CUT_PCT}`（`{BENCH_VRAM_TAG}`）。\n\
-         - **100% 形式化证明确定性：** `{BENCH_LEAN_PROVED_PCT}%`（`24/24` Lean 4.36 测试套件全部通过 `lean --trust=0` 验证）。\n\
-         - **线上回归拦截护盾：** 上线前拦截 `10/10` 虚假加速与漏洞（`0` False-Green，`$0.14` H200 目标卡门控）。\n\
+         - **100% 形式化证明确定性：** `{BENCH_LEAN_PROVED_PCT}%`（`{BENCH_LEAN_TAG}` — 已封存 `{BENCH_LEAN0_PROOFS}` 项 `Lean 4 (--trust=0)` 证明，共 `{BENCH_SEALED_TRUTHS}` 项真值；档案 #03 冷启动基准套件 `24/24` 全通过）。\n\
+         - **线上回归拦截护盾：** 上线前拦截 `10/10` 虚假加速与漏洞（`{BENCH_GATE_TAG}`）。\n\
          - **上游 SGLang 算子贡献：** `moe_align` 与 `silu_and_mul` 降延 `-{BENCH_MOE_LAT_CUT_PCT}`（`max_err = 0.0`，[SGLang PR #55424]({SGLANG_PR_55424_URL})）；DFlash2 selector+walk 降延 `-{BENCH_DFLASH2_LAT_CUT_PCT}`（`{BENCH_DFLASH2_SPEEDUP}`）及融合 TP merge `{BENCH_DFLASH2_MERGE_SPEEDUP}`（[SGLang PR #55476]({SGLANG_PR_55476_URL})，RTX 4000 Ada SM89 / `1.14×` H200 SXM，`35/35` CUDA 测试通过）。\n\n\
          ## 02 · 多代受界递归自我改进演进轨迹（Hopper H200 SXM）\n\n\
          | 代次 | 演进阶段 | 裸金属硅片实测结果 | 分权验证器裁决与帕累托保留 |\n\
@@ -384,13 +399,19 @@ fn build_home_zh_md() -> String {
          | Gen 2 | SM90 W4A16 Grouped MoE [已验证] | {RSI_GEN2_PERF} | +0.030% Qwen3 PPL Δ · 0/45 PTXAS 溢出 |\n\
          | Gen 3 | SM90 Per-Token W4A8 [PPL 预警] | {RSI_GEN3_PERF} | 0/45 溢出 · 门控捕获 +1.481% 激活沉降 PPL 漂移 |\n\
          | Gen 4 | SM90 Sub-Row Blockwise W4A8 [BOUNDED PARETO] | {RSI_GEN4_PERF} | 通过 {BENCH_PPL_GATE_PCT} 精度门控 · 0/45 溢出 · GSM8K 3.94x |\n\n\
-         ## 03 · 五重主权架构（Horizons I–V）\n\n\
+         ## 03 · 超越今日之 1% — 99% 五维复利架构（`#roadmap-99`）\n\n\
+         - **01 · Algorithm–Silicon–Proof Co-Synthesis（`25%` · `ACTIVE LAB R&D`）：** 将 `Lean 4 (--trust=0)` 证明误差上界的算子直接编译为零 Python GPU 二进制，配合 SHA-256 冻结跨度的 AST 局部子树退火。\n\
+         - **02 · Tri-Axis Closed-Loop RSI（智能 × 记忆 × 身份，`25%` · `ACTIVE LAB R&D`）：** 基于反事实显著性的召回、离线休眠将失败蒸馏为可执行 Rust 门控，并以正交零空间护盾锁定多代身份不变性。\n\
+         - **03 · End-to-End System Physics & Verifier-Gated Stigmergy（`20%` · `SHADOW SOAK` / `LAB R&D`）：** 全链路整数 RSS 预算、面向单流解码（`cc=1`）的零 PCIe 亚 4-bit 压缩与混合投机解码，以及验证回执驱动的去聊天化协作场。\n\
+         - **04 · Specification Grounding & Active Reality Probing（`15%` · `VERIFIED TODAY`）：** `$0.14` VoI 硬件证伪探针、500 次沙盒割集事前推演、`{BENCH_LEAN0_PROOFS}` 项 `Lean 4 (--trust=0)` 证明（`{BENCH_SEALED_TRUTHS}` 项封存）与鞅漂移伺服。\n\
+         - **05 · Expand-to-Compress & `1 · 6 · 1` Sovereignty（`15%` · `VERIFIED TODAY` / `COVENANT`）：** 仅将云端 GPU 作为临时脚手架，将验证成果蒸馏回 Pure-Std Rust 与本地主权硬件，并配以后量子护盾与离线 Ed25519 签批。\n\n\
+         ## 04 · 五重主权架构（Horizons I–V）\n\n\
          - **第一重 — 骏马（`VERIFIED TODAY`）：** `1.01 PF/s` Hopper SM90 算子配合第三半球 SHA-256 哈希链外置记忆体，并与人类私人上下文物理隔离。\n\
          - **第二重 — 野牛（`VERIFIED + LAB R&D`）：** 离线预演世界运行 500 次事前推演与 365 天时间膨胀混沌测试，并结合在研 3D 帕累托物理孪生。\n\
-         - **第三重 — 雄鹰（`VERIFIED TODAY`）：** 360 条 SHA-256 编译锁定宪章护栏、高风险红区离线 Ed25519 人类签名，以及 Pure-Rust Lean 4（`--trust=0`）证明卡匣。\n\
+         - **第三重 — 雄鹰（`VERIFIED TODAY`）：** 360 条 SHA-256 编译锁定宪章护栏、高风险红区离线 Ed25519 人类签名，以及 Pure-Rust Lean 4（`--trust=0`：`{BENCH_LEAN_TAG}`）证明卡匣。\n\
          - **第四重 — 飞蝇（`R&D + COVENANT`）：** 无外网隔离的扁平 1 层专项沙盒、因果漂移清创 [Lab R&D] 与零虚假绿灯问责纪律。\n\
          - **第五重 — 未写之章（`NORMATIVE COVENANT`）：** 反转保真测试，从 100% 复刻过去转为在下一轮循环执笔更安全的轨迹。\n\n\
-         ## 04 · 科研合作与审计范围（`#collaborate`）\n\n\
+         ## 05 · 科研合作与审计范围（`#collaborate`）\n\n\
          {}",
         md_front_header(&ROUTE_HOME_ZH),
         build_collab_md_block("zh-Hans"),
@@ -421,7 +442,7 @@ fn build_chronicle_zh_md() -> String {
          ## 第四幕 — 裸金属硅片、$0.14 教训与受界演进（2026 年 11 月）[VERIFIED TODAY | ACTIVE LAB R&D]\n\n\
          - **1.01 PF/s Hopper SM90 算子（`VERIFIED TODAY`）：** 单卡 H200 SXM 达 `1,009.9 TFLOP/s`（`{BENCH_SPEEDUP_NUM}x` 基线）、`0/45` 寄存器溢出、临时显存降低 `{BENCH_VRAM_CUT_PCT}`（`1,602 MiB` 对比 `2,625 MiB`）。\n\
          - **$0.14 拦截 H100 → H200 陷阱（`VERIFIED TODAY`）：** 以 `$0.14` 成本在目标 H200 上暴露隐藏于 H100 `+28.14%` 假象背后的 `-12.53%` 回归与 `3.0 GiB` 显存泄漏。\n\
-         - **Pure-Rust Lean 4 验证卡匣（`VERIFIED TODAY`）：** 离线 `lean --trust=0` 与严格公理白名单 `24/24` 全通过。\n\
+         - **Pure-Rust Lean 4 验证卡匣（`VERIFIED TODAY`）：** 离线 `lean --trust=0` 与严格公理白名单已在 `Rehoboam` 封存 `{BENCH_LEAN0_PROOFS}` 项形式化证明（共 `{BENCH_SEALED_TRUTHS}` 项真值，冷启动基准套件 `24/24` 全通过）。\n\
          - **3D 帕累托物理孪生与因果清创（`ACTIVE LAB R&D`）：** 已在 22 个历史 GPU 谱系节点完成离线验证。\n\n\
          ## 第五幕 — 反转保真测试与星际契约 [NORMATIVE COVENANT]\n\n\
          反转保真测试要求系统拒绝假象、剥离寄生漂移并执笔可量化验证的更安全路径。终章契约：“拓展知识而不伤害有感知者，驾驭能力而不攫取统治权，保存记忆而不忘却对他者的责任。”（发布日期：{CHRONICLE_PUBLISHED_DATE}）\n",

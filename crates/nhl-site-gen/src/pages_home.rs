@@ -6,10 +6,11 @@ use crate::pages_home_en::build_home_en_main;
 use crate::pages_home_th::build_home_th_main;
 use crate::pages_home_zh::build_home_zh_main;
 use crate::ssot::{
-    html_text_with_nbsp, BifLabels, SiteLang, BENCH_PPL_GATE_PCT, BENCH_VRAM_CUT_PCT,
-    COLLAB_BOUNDARY_EN, COLLAB_BOUNDARY_TH, COLLAB_BOUNDARY_ZH, COLLAB_TRACKS, CONTACT_EMAIL,
-    LAB_LOCATION_EN, LAB_LOCATION_TH, LAB_LOCATION_ZH, RSI_GEN0_PERF, RSI_GEN1_GATE,
-    RSI_GEN2_PERF, RSI_GEN3_PERF, RSI_GEN4_PERF, SECURITY_EMAIL,
+    html_text_with_nbsp, BifLabels, SiteLang, BENCH_LEAN0_PROOFS, BENCH_PPL_GATE_PCT,
+    BENCH_SEALED_TRUTHS, BENCH_VRAM_CUT_PCT, COLLAB_BOUNDARY_EN, COLLAB_BOUNDARY_TH,
+    COLLAB_BOUNDARY_ZH, COLLAB_TRACKS, CONTACT_EMAIL, LAB_LOCATION_EN, LAB_LOCATION_TH,
+    LAB_LOCATION_ZH, RSI_GEN0_PERF, RSI_GEN1_GATE, RSI_GEN2_PERF, RSI_GEN3_PERF, RSI_GEN4_PERF,
+    SECURITY_EMAIL,
 };
 
 pub(crate) const INVERSION_TWIN_HTML: &str = r##"<div class="inversion-twin-grid" role="group" aria-label="H100 lab illusion vs H200 production telemetry comparison">
@@ -254,12 +255,176 @@ pub(crate) fn build_rsi_trajectory_table(lang: &str) -> String {
     }
 }
 
+pub(crate) fn build_99pct_thesis_section(lang: &str) -> String {
+    match SiteLang::from_tag(lang) {
+        SiteLang::Th => format!(
+            r##"    <section id="roadmap-99" class="open-section" aria-labelledby="roadmap-99-heading">
+      <div class="section-head" data-reveal>
+        <div>
+          <div class="section-kicker">06 · Beyond Today’s 1% — The 99% Architecture</div>
+          <h2 id="roadmap-99-heading" class="section-title">5 แกนสถาปัตยกรรม 99% เหนือตัวเลขเคอร์เนลเดี่ยว</h2>
+          <p class="section-sub">เคอร์เนล Prefill ระดับ 1.01 PF/s (M=8192), การลดแรมชั่วคราว -39.0%, บทพิสูจน์ Lean 4 (--trust=0) {BENCH_LEAN0_PROOFS} บท และด่านสกัด $0.14 เป็นเพียงบัตรผ่าน 1% แรกเพื่อตัดการหลอกตัวเอง — พื้นที่อีก 99% ที่ตัดสินผลลัพธ์ระยะยาวอยู่ที่การทบต้นทั้ง 5 แกนระดับระบบด้านล่าง</p>
+        </div>
+      </div>
+      <table class="okc-table reveal-d1" data-reveal aria-label="สถาปัตยกรรม 99% ทั้ง 5 แกนของ NoHuman Lab">
+        <thead>
+          <tr>
+            <th>แกน</th>
+            <th>พื้นที่สถาปัตยกรรมและสถานะ</th>
+            <th>คอขวดของระบบยุค 1%</th>
+            <th>กลไกทบต้นของ NoHuman Lab</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="okc-idx">01 · 25%</td>
+            <td class="okc-name">Algorithm–Silicon–Proof Co-Synthesis <span class="ep-tag is-rnd">ACTIVE LAB R&amp;D</span></td>
+            <td class="okc-impact">จูนสมการ Transformer เดิมจนชนเพดานเหล็ก และเขียนโค้ดใหม่ซ้ำทั้งไฟล์ 60–85%</td>
+            <td class="okc-proof">คอมไพล์สูตรลดรูปที่พิสูจน์ขอบเขตคลาดเคลื่อนด้วย Lean 4 (--trust=0) ลงซิลิคอนไร้ Python คู่กับ AST Subtree Annealing แช่แข็งบล็อกที่ผ่านด้วย SHA-256</td>
+          </tr>
+          <tr>
+            <td class="okc-idx">02 · 25%</td>
+            <td class="okc-name">Tri-Axis Closed-Loop RSI (Intelligence × Memory × Identity) <span class="ep-tag is-rnd">ACTIVE LAB R&amp;D</span></td>
+            <td class="okc-impact">เร่งแต่ความฉลาดจนความจำล้นตีกัน แพร่เชื้อผิดพลาดข้ามเอเจนต์ และตัวตนเพี้ยนข้ามรุ่น</td>
+            <td class="okc-proof">ดึงความจำตามผลต่างจริง (Counterfactual Salience), ย่อยความพลาดยามหลับเป็นด่าน Rust ที่รันได้จริง และล็อกตัวตนใน Orthogonal Null-Space</td>
+          </tr>
+          <tr>
+            <td class="okc-idx">03 · 20%</td>
+            <td class="okc-name">End-to-End System Physics &amp; Verifier-Gated Stigmergy <span class="ep-tag is-verified">SHADOW SOAK</span> <span class="ep-tag is-rnd">LAB R&amp;D</span></td>
+            <td class="okc-impact">ชนะใน Microbenchmark แต่แพ้จริงเพราะ Python overhead, PCIe spill และแชตยาวระหว่างเอเจนต์</td>
+            <td class="okc-proof">คุมงบความหน่วงแบบ Integer RSS ทั้งท่อ บีบตารางฝังต่ำกว่า 4-bit แบบ Zero-PCIe สำหรับ single-stream (cc=1) และประสานงานด้วยร่องรอยที่ผ่านด่านตรวจจริงเท่านั้น</td>
+          </tr>
+          <tr>
+            <td class="okc-idx">04 · 15%</td>
+            <td class="okc-name">Specification Grounding &amp; Active Reality Probing <span class="ep-tag is-verified">VERIFIED TODAY</span></td>
+            <td class="okc-impact">บทพิสูจน์คณิตศาสตร์ยืนยันเพียง A ⇒ B แต่ไม่รับประกันว่าฮาร์ดแวร์จริงตรงตามสมมติฐาน A</td>
+            <td class="okc-proof">ยิงโพรบซิลิคอนเชิงรุก ($0.14 VoI), จำลอง Pre-Mortem 500 รอบ, บทพิสูจน์ Lean 4 (--trust=0) {BENCH_LEAN0_PROOFS} บท ({BENCH_SEALED_TRUTHS} รายการซีล) และ Martingale Drift Servo</td>
+          </tr>
+          <tr>
+            <td class="okc-idx">05 · 15%</td>
+            <td class="okc-name">Expand-to-Compress &amp; 1 · 6 · 1 Sovereignty <span class="ep-tag is-verified">VERIFIED TODAY</span> <span class="ep-tag is-covenant">COVENANT</span></td>
+            <td class="okc-impact">ขยายคลัสเตอร์จนต้นทุนบานปลายและมนุษย์ตรวจสอบย้อนหลังไม่ได้จริง</td>
+            <td class="okc-proof">ใช้ Cloud GPU เป็นนั่งร้านชั่วคราวแล้วกลั่นลง Pure-Std Rust และซิลิคอนอธิปไตย ภายใต้เกราะขนส่ง Post-Quantum และลายเซ็นออฟไลน์ Ed25519</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>"##
+        ),
+        SiteLang::Zh => format!(
+            r##"    <section id="roadmap-99" class="open-section" aria-labelledby="roadmap-99-heading">
+      <div class="section-head" data-reveal>
+        <div>
+          <div class="section-kicker">06 · Beyond Today’s 1% — The 99% Architecture</div>
+          <h2 id="roadmap-99-heading" class="section-title">超越单点基准的 99% 五维复利架构</h2>
+          <p class="section-sub">1.01 PF/s 预填充算子（M=8192）、-39.0% 临时显存、{BENCH_LEAN0_PROOFS} 项 Lean 4 (--trust=0) 证明与 $0.14 门控只是防止自欺的 1% 入场券——决定长期护城河的 99% 在于以下五维系统闭环。</p>
+        </div>
+      </div>
+      <table class="okc-table reveal-d1" data-reveal aria-label="NoHuman Lab 99% 五维系统架构">
+        <thead>
+          <tr>
+            <th>维度</th>
+            <th>架构支柱与实证状态</th>
+            <th>1% 时代的结构性瓶颈</th>
+            <th>NoHuman Lab 复利演进机制</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="okc-idx">01 · 25%</td>
+            <td class="okc-name">Algorithm–Silicon–Proof Co-Synthesis <span class="ep-tag is-rnd">ACTIVE LAB R&amp;D</span></td>
+            <td class="okc-impact">在既有 Transformer 方程上逼近硅片极限，且局部报错触发 60–85% 全文件重写</td>
+            <td class="okc-proof">将经 Lean 4 (--trust=0) 证明误差上界的化简算子直接编译为零 Python GPU 二进制，并结合 SHA-256 冻结跨度的 AST 局部子树退火</td>
+          </tr>
+          <tr>
+            <td class="okc-idx">02 · 25%</td>
+            <td class="okc-name">Tri-Axis Closed-Loop RSI（智能 × 记忆 × 身份） <span class="ep-tag is-rnd">ACTIVE LAB R&amp;D</span></td>
+            <td class="okc-impact">单轴加速智能导致记忆堆积冲突、跨智能体错误传染与多代微调身份漂移</td>
+            <td class="okc-proof">基于反事实显著性的结果加权召回、离线休眠将失败蒸馏为可执行 Rust 门控，并以正交零空间护盾锁定多代身份不变性</td>
+          </tr>
+          <tr>
+            <td class="okc-idx">03 · 20%</td>
+            <td class="okc-name">End-to-End System Physics &amp; Verifier-Gated Stigmergy <span class="ep-tag is-verified">SHADOW SOAK</span> <span class="ep-tag is-rnd">LAB R&amp;D</span></td>
+            <td class="okc-impact">微基准领先却被 Python 调度、PCIe 搬运与高噪声自然语言群聊吞噬</td>
+            <td class="okc-proof">全链路整数 RSS 延迟/误差预算、面向单流解码（cc=1）的零 PCIe 亚 4-bit 压缩与混合投机解码，以及仅由验证回执驱动的去聊天化协作场</td>
+          </tr>
+          <tr>
+            <td class="okc-idx">04 · 15%</td>
+            <td class="okc-name">Specification Grounding &amp; Active Reality Probing <span class="ep-tag is-verified">VERIFIED TODAY</span></td>
+            <td class="okc-impact">形式化验证仅证明 A ⇒ B，无法保证物理硬件与现实世界满足前提 A</td>
+            <td class="okc-proof">主动价值信息（$0.14 VoI）硬件证伪探针、500 次沙盒割集事前推演、{BENCH_LEAN0_PROOFS} 项 Lean 4 (--trust=0) 证明（{BENCH_SEALED_TRUTHS} 项封存）与鞅漂移伺服</td>
+          </tr>
+          <tr>
+            <td class="okc-idx">05 · 15%</td>
+            <td class="okc-name">Expand-to-Compress &amp; 1 · 6 · 1 Sovereignty <span class="ep-tag is-verified">VERIFIED TODAY</span> <span class="ep-tag is-covenant">COVENANT</span></td>
+            <td class="okc-impact">无限堆叠集群推高单位推理成本，并削弱人类可审计的主权边界</td>
+            <td class="okc-proof">仅将云端 GPU 作为临时探索脚手架，将验证成果蒸馏回 Pure-Std Rust 与本地主权硬件，并配以后量子传输护盾与离线 Ed25519 人工签批</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>"##
+        ),
+        SiteLang::En => format!(
+            r##"    <section id="roadmap-99" class="open-section" aria-labelledby="roadmap-99-heading">
+      <div class="section-head" data-reveal>
+        <div>
+          <div class="section-kicker">06 · Beyond Today’s 1% — The 99% Architecture</div>
+          <h2 id="roadmap-99-heading" class="section-title">Five Compounding Pillars Beyond Point-Benchmarks</h2>
+          <p class="section-sub">A 1.01 PF/s prefill kernel (M=8192), -39.0% scratch VRAM, {BENCH_LEAN0_PROOFS} Lean 4 (--trust=0) proofs, and a $0.14 gate are table stakes — the 1% admission ticket against self-deception. The remaining 99% compounds across five system-level pillars.</p>
+        </div>
+      </div>
+      <table class="okc-table reveal-d1" data-reveal aria-label="Five compounding pillars of the 99% architecture">
+        <thead>
+          <tr>
+            <th>Pillar</th>
+            <th>Architectural Frontier &amp; Tier</th>
+            <th>1% Era Bottleneck</th>
+            <th>NoHuman Lab Compounding Mechanism</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="okc-idx">01 · 25%</td>
+            <td class="okc-name">Algorithm–Silicon–Proof Co-Synthesis <span class="ep-tag is-rnd">ACTIVE LAB R&amp;D</span></td>
+            <td class="okc-impact">Tuning fixed dense Transformer equations hits silicon roofline; full-file rewrites waste 60–85% of tokens</td>
+            <td class="okc-proof">Compile Lean 4 (--trust=0) error-bounded operator reductions directly into zero-Python GPU binaries alongside SHA-256 frozen-span AST subtree annealing</td>
+          </tr>
+          <tr>
+            <td class="okc-idx">02 · 25%</td>
+            <td class="okc-name">Tri-Axis Closed-Loop RSI (Intelligence × Memory × Identity) <span class="ep-tag is-rnd">ACTIVE LAB R&amp;D</span></td>
+            <td class="okc-impact">Single-axis intelligence scaling drives append-only memory interference, multi-agent contagion, and silent persona drift</td>
+            <td class="okc-proof">Outcome-weighted counterfactual recall, sleep-time distillation of failures into executable Rust gates, and orthogonal null-space shields locking identity invariants</td>
+          </tr>
+          <tr>
+            <td class="okc-idx">03 · 20%</td>
+            <td class="okc-name">End-to-End System Physics &amp; Verifier-Gated Stigmergy <span class="ep-tag is-verified">SHADOW SOAK</span> <span class="ep-tag is-rnd">LAB R&amp;D</span></td>
+            <td class="okc-impact">Microbenchmark wins vanish under Python dispatch overhead, PCIe stalls, and high-noise conversational agent chat</td>
+            <td class="okc-proof">Integer Root-Sum-Square (RSS) end-to-end latency/error budgets, Zero-PCIe sub-4-bit table compression for single-stream (cc=1) decode, and receipt-gated stigmergic fields</td>
+          </tr>
+          <tr>
+            <td class="okc-idx">04 · 15%</td>
+            <td class="okc-name">Specification Grounding &amp; Active Reality Probing <span class="ep-tag is-verified">VERIFIED TODAY</span></td>
+            <td class="okc-impact">Formal verification proves A ⇒ B, yet never guarantees physical silicon satisfies premise A</td>
+            <td class="okc-proof">Active $0.14 Value-of-Information (VoI) silicon probes, 500-trial sandbox cutset pre-mortems, {BENCH_LEAN0_PROOFS} Lean 4 (--trust=0) proofs ({BENCH_SEALED_TRUTHS} sealed), and martingale drift servos</td>
+          </tr>
+          <tr>
+            <td class="okc-idx">05 · 15%</td>
+            <td class="okc-name">Expand-to-Compress &amp; 1 · 6 · 1 Sovereignty <span class="ep-tag is-verified">VERIFIED TODAY</span> <span class="ep-tag is-covenant">COVENANT</span></td>
+            <td class="okc-impact">Unbounded cluster expansion drives rising marginal compute cost and erodes human auditability</td>
+            <td class="okc-proof">Use burst cloud GPUs strictly as temporary scaffolding to distill durable capability into Pure-Std Rust and local silicon under post-quantum shields and offline Ed25519 sign-off</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>"##
+        ),
+    }
+}
+
 pub(crate) fn build_collab_scope_section(lang: &str) -> String {
     let site_lang = SiteLang::from_tag(lang);
     let (kicker, title, sub, boundary_kicker, boundary_txt, mail_cta, sec_cta, location) =
         match site_lang {
             SiteLang::Th => (
-                "07 · Collaboration Scope",
+                "08 · Collaboration Scope",
                 "ขอบเขตความร่วมมือวิจัยและทดสอบเชิงประจักษ์",
                 "เปิดรับความร่วมมือทางวิศวกรรมที่วัดผลบนฮาร์ดแวร์และสมการจริงภายใต้กรอบความโปร่งใส Zero False-Green",
                 "LAB BOUNDARY · 1 · 6 · 1",
@@ -269,7 +434,7 @@ pub(crate) fn build_collab_scope_section(lang: &str) -> String {
                 LAB_LOCATION_TH,
             ),
             SiteLang::Zh => (
-                "07 · Collaboration Scope",
+                "08 · Collaboration Scope",
                 "科研合作、算力共建与独立审计范围",
                 "面向注重裸金属硅片实测、Lean 4 (--trust=0) 形式化证明与零虚假绿灯透明度的研发机构、算力伙伴与深度科技投资方开放合作。",
                 "LAB BOUNDARY · 1 · 6 · 1",
@@ -279,7 +444,7 @@ pub(crate) fn build_collab_scope_section(lang: &str) -> String {
                 LAB_LOCATION_ZH,
             ),
             SiteLang::En => (
-                "07 · Collaboration Scope",
+                "08 · Collaboration Scope",
                 "Research Collaboration & Hardware Scope",
                 "Targeted technical partnerships grounded in bare-metal silicon telemetry, Lean 4 (--trust=0) proofs, and open empirical reproducibility.",
                 "LAB BOUNDARY · 1 · 6 · 1",
