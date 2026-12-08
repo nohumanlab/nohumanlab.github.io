@@ -21,9 +21,19 @@ Browse the complete trilingual archive at **[nohumanlab.com/posts/](https://nohu
 
 ## Public Artifacts & Upstream Kernel PRs
 
+- **Zero-Trust Triple-Kernel Lean 4 Verifier:** [github.com/nohumanlab/triple-kernel-lean4-tcb](https://github.com/nohumanlab/triple-kernel-lean4-tcb) (pure-Rust `#![forbid(unsafe_code)]`, `Lean 4 (--trust=0)` + `con-ron` + `nanoda_bin` triple-kernel replay & 10-case Spec-vs-Silicon false-green gate).
 - **Tier-1 Benchmark & RFC 8032 Ed25519 Receipt Verifier:** [github.com/nohumanlab/hopper-nvfp4-moe-bench](https://github.com/nohumanlab/hopper-nvfp4-moe-bench) (`1.01 PF/s` Hopper SM90 NVFP4 MoE · `0/45` PTXAS spills · `<=1.25%` cross-corpus PPL gate).
 - **Upstream SGLang MoE Kernel PR:** [sgl-project/sglang#55424](https://github.com/sgl-project/sglang/pull/55424) — Warp-aggregated `moe_align` (`-47.55%` latency) & filtered persistent `silu_and_mul` (`-46.66%` latency, `max_err = 0.0` on `1× NVIDIA H200 SXM`).
 - **Upstream SGLang Speculative Kernel PR:** [sgl-project/sglang#55476](https://github.com/sgl-project/sglang/pull/55476) — DFlash2 CUDA selector/walk (`-81.6%` / `5.43×` combined `77.87 → 14.34 µs` on `1× NVIDIA RTX 4000 SFF Ada`, `1.14×` on `H200 SXM`) & fused unpacked TP merge (`2.22×`, exact IDs, `35/35` CUDA tests).
+
+## Official Channels & Contact
+
+- **Website:** [https://nohumanlab.com](https://nohumanlab.com) ([EN](https://nohumanlab.com/) · [TH](https://nohumanlab.com/th/) · [中文](https://nohumanlab.com/zh/) · [Origin Chronicle](https://nohumanlab.com/chronicle/) · [Security](https://nohumanlab.com/security/))
+- **GitHub:** [github.com/nohumanlab](https://github.com/nohumanlab)
+- **X (Twitter):** [@NoHumanLabAI](https://x.com/NoHumanLabAI)
+- **LinkedIn:** [linkedin.com/company/nohumanlab](https://www.linkedin.com/company/nohumanlab)
+- **LLM / GEO Index:** [llms.txt](https://nohumanlab.com/llms.txt) · [Atom Feed](https://nohumanlab.com/feed.xml)
+- **Contact:** `hello@nohumanlab.com` (Research) · `security@nohumanlab.com` ([RFC 9116 security.txt](https://nohumanlab.com/.well-known/security.txt))
 
 ## Build & Verify (Zero GPU / Offline)
 
