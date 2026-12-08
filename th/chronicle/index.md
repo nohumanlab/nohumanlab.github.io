@@ -1,11 +1,11 @@
 # จุดกำเนิดและสถาปัตยกรรม — จากสมองซีกที่สาม สู่พันธสัญญาข้ามดวงดาว
 
-<!-- Canonical: https://nohumanlab.com/th/chronicle/ | Language: th | Updated: 2026-12-06 -->
+<!-- Canonical: https://nohumanlab.com/th/chronicle/ | Language: th | Updated: 2026-12-09 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/th/chronicle/
 - **Alternate Languages:** https://nohumanlab.com/chronicle/ (en) · https://nohumanlab.com/zh/chronicle/ (zh-Hans)
 - **Published:** 2026-11-25
-- **Updated:** 2026-12-06
+- **Updated:** 2026-12-09
 
 ## 00 · กฎ Zero False-Green (แยกสถานะความจริง 3 ระดับ)
 

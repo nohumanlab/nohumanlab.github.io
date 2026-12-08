@@ -159,6 +159,8 @@ pub const SGLANG_PR_55476_URL: &str = "https://github.com/sgl-project/sglang/pul
 pub const SGLANG_PR_55476_TAG: &str = "SGLANG PR #55476";
 pub const BENCH_PPL_GATE_PCT: &str = "<=1.25%";
 pub const LINKEDIN_COMPANY_URL: Option<&str> = Some("https://www.linkedin.com/company/nohumanlab");
+pub const X_PROFILE_URL: Option<&str> = Some("https://x.com/NoHumanLabAI");
+pub const X_HANDLE: Option<&str> = Some("@NoHumanLabAI");
 pub const APEX_URL: &str = "https://apex.nohumanlab.com";
 pub const MIRROR_URL: &str = "https://mirror.nohumanlab.com";
 pub const CONTACT_EMAIL: &str = "hello@nohumanlab.com";
@@ -243,7 +245,7 @@ pub const COLLAB_BOUNDARY_TH: &str =
 pub const COLLAB_BOUNDARY_ZH: &str =
     "坚持 1 · 6 · 1 精干实验室拓扑 — 不扩招常规人力，不承接通用定制外包咨询。";
 
-pub const SITE_LASTMOD_DATE: &str = "2026-12-06";
+pub const SITE_LASTMOD_DATE: &str = "2026-12-09";
 pub const CHRONICLE_PUBLISHED_DATE: &str = "2026-11-25";
 
 pub const ENTITY_ALTERNATE_NAMES: [&str; 2] = ["nohumanlab", "nohumanlab.com"];

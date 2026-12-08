@@ -1,9 +1,9 @@
-<!-- Canonical: https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/ | Language: zh-Hans | Updated: 2026-12-06 -->
+<!-- Canonical: https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/ | Language: zh-Hans | Updated: 2026-12-09 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/
 - **Alternate Languages:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/ (en) · https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/ (th)
 - **Published:** 2026-12-03
-- **Updated:** 2026-12-06
+- **Updated:** 2026-12-09
 
 # 在 Hopper SM90 NVFP4 MoE 上突破 `1.01 PF/s` —— 并剖析逐 Token `W4A8` 为何压垮巨幅激活沉降
 

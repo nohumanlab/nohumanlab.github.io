@@ -1,10 +1,10 @@
 # Research Dossiers & Empirical Postmortems | NoHuman Lab
 
-<!-- Canonical: https://nohumanlab.com/posts/ | Language: en | Updated: 2026-12-06 -->
+<!-- Canonical: https://nohumanlab.com/posts/ | Language: en | Updated: 2026-12-09 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/
 - **Alternate Languages:** https://nohumanlab.com/th/posts/ (th) · https://nohumanlab.com/zh/posts/ (zh-Hans)
-- **Updated:** 2026-12-06
+- **Updated:** 2026-12-09
 
 > Hardware-grounded GPU kernel monographs, split-trust failure postmortems, and formal verification studies from NoHuman Lab.
 

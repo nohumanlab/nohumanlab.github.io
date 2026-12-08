@@ -1,9 +1,9 @@
-<!-- Canonical: https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/ | Language: th | Updated: 2026-12-06 -->
+<!-- Canonical: https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/ | Language: th | Updated: 2026-12-09 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/
 - **Alternate Languages:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/ (en) · https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/ (zh-Hans)
 - **Published:** 2026-12-03
-- **Updated:** 2026-12-06
+- **Updated:** 2026-12-09
 
 # หยุด AI โกงบทพิสูจน์: ผ่าสถาปัตยกรรมตัวตรวจ Pure-Rust `Lean 4 (--trust=0)` แบบ Fail-Closed 7 ด่าน
 

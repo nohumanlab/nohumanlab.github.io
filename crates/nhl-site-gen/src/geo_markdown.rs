@@ -20,7 +20,7 @@ use crate::ssot::{
     ROUTE_CHRONICLE_TH, ROUTE_CHRONICLE_ZH, ROUTE_HOME_EN, ROUTE_HOME_TH, ROUTE_HOME_ZH,
     ROUTE_SECURITY_EN, ROUTE_SECURITY_TH, ROUTE_SECURITY_ZH, RSI_GEN0_PERF, RSI_GEN1_GATE,
     RSI_GEN2_PERF, RSI_GEN3_PERF, RSI_GEN4_PERF, SECURITY_EMAIL, SGLANG_PR_55424_URL,
-    SGLANG_PR_55476_URL, SITE_LASTMOD_DATE, SITE_NAME, SITE_ROUTES,
+    SGLANG_PR_55476_URL, SITE_LASTMOD_DATE, SITE_NAME, SITE_ROUTES, X_HANDLE, X_PROFILE_URL,
 };
 use crate::svg_vprism::{
     VPRISM_CORE_R, VPRISM_CROWN_R, VPRISM_FILLET_R, VPRISM_KEYSTONE_R, VPRISM_LIMB_R_RANGE,
@@ -72,6 +72,11 @@ pub fn build_llms_txt() -> String {
         format!("- LinkedIn: {li}\n")
     } else {
         String::new()
+    };
+    let x_line = match (X_PROFILE_URL, X_HANDLE) {
+        (Some(url), Some(handle)) => format!("- X (Twitter): {url} ({handle})\n"),
+        (Some(url), None) => format!("- X (Twitter): {url}\n"),
+        _ => String::new(),
     };
     let mut en_posts_block = String::new();
     let mut th_posts_block = String::new();
@@ -170,6 +175,7 @@ pub fn build_llms_txt() -> String {
          - Upstream SGLang Kernel PR (#55424): {SGLANG_PR_55424_URL}\n\
          - Upstream SGLang Kernel PR (#55476): {SGLANG_PR_55476_URL}\n\
          {li_line}\
+         {x_line}\
          - Research Contact: {CONTACT_EMAIL}\n\
          - Security Contact: {SECURITY_EMAIL}\n\
          - Embargoed Sub-Portal Notice: {APEX_URL} (Stealth Hold / noindex)\n"

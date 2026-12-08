@@ -9,7 +9,7 @@ use crate::posts_catalog::{
 use crate::ssot::{
     nav_labels, render_brand_mark, SiteLang, SiteRoute, APEX_URL, BRAND_APPLE_TOUCH,
     BRAND_FAVICON_64, CANONICAL_ORIGIN, CONTACT_EMAIL, CSP_SUMMARY_DISPLAY, FOOTER_TAGLINE,
-    GITHUB_ORG_URL, LINKEDIN_COMPANY_URL, SECURITY_EMAIL, SITE_NAME,
+    GITHUB_ORG_URL, LINKEDIN_COMPANY_URL, SECURITY_EMAIL, SITE_NAME, X_HANDLE, X_PROFILE_URL,
 };
 
 pub struct PageMeta<'a> {
@@ -154,6 +154,22 @@ pub fn wrap_shell(meta: &PageMeta<'_>, main_html: &str) -> String {
     } else {
         String::new()
     };
+    let x_footer_link = if let Some(x_url) = X_PROFILE_URL {
+        format!(
+            "\n          <a href=\"{}\" target=\"_blank\" rel=\"noopener noreferrer\">X ↗</a>",
+            html_escape(x_url)
+        )
+    } else {
+        String::new()
+    };
+    let twitter_site_meta = if let Some(x_handle) = X_HANDLE {
+        format!(
+            "\n  <meta name=\"twitter:site\" content=\"{}\"/>",
+            html_escape(x_handle)
+        )
+    } else {
+        String::new()
+    };
     let t_esc = html_escape(meta.title);
     let d_esc = html_escape(meta.description);
 
@@ -177,7 +193,7 @@ pub fn wrap_shell(meta: &PageMeta<'_>, main_html: &str) -> String {
   <meta property="og:image:alt" content="{SITE_NAME} — We do not predict the future. We author it. Outcome-enforcing AI architecture."/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
-  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:card" content="summary_large_image"/>{twitter_site_meta}
   <meta name="twitter:title" content="{t_esc}"/>
   <meta name="twitter:description" content="{d_esc}"/>
   <meta name="twitter:image" content="{CANONICAL_ORIGIN}/assets/og-card.png"/>
@@ -227,7 +243,7 @@ pub fn wrap_shell(meta: &PageMeta<'_>, main_html: &str) -> String {
           <a href="{POSTS_INDEX_ZH_PATH}">研究档案 (中文)</a>
           <a href="{sec_href}">{sec_label}</a>
           <a href="/.well-known/security.txt">security.txt</a>
-          <a href="{APEX_URL}" target="_blank" rel="noopener noreferrer">APEX ↗</a>{linkedin_footer_link}
+          <a href="{APEX_URL}" target="_blank" rel="noopener noreferrer">APEX ↗</a>{linkedin_footer_link}{x_footer_link}
           <a href="/llms.txt">llms.txt</a>
           <a href="/feed.xml">RSS</a>
           <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>

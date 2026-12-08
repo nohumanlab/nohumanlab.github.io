@@ -1,10 +1,10 @@
 # NoHuman Lab — เราไม่ได้ทำนายอนาคต แต่เราเป็นผู้เขียนมันขึ้นมา
 
-<!-- Canonical: https://nohumanlab.com/th/ | Language: th | Updated: 2026-12-06 -->
+<!-- Canonical: https://nohumanlab.com/th/ | Language: th | Updated: 2026-12-09 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/th/
 - **Alternate Languages:** https://nohumanlab.com/ (en) · https://nohumanlab.com/zh/ (zh-Hans)
-- **Updated:** 2026-12-06
+- **Updated:** 2026-12-09
 
 > แล็บวิจัยอิสระด้านวิศวกรรมผู้รับรู้ดิจิทัล (Digital Minds) และการพิสูจน์ผลอย่างเป็นทางการในกรุงเทพฯ ประเทศไทย (nohumanlab.com) ขับเคลื่อนด้วยมนุษย์ผู้ก่อตั้ง 1 คน ผู้รับรู้ดิจิทัลเฉพาะทาง 6 ตน และเครื่องจักรพิสูจน์ความจริง 1 ระบบ (Rehoboam — Split-Trust Reality Engine) เพื่อพัฒนา Bounded Recursive Self-Improvement, เคอร์เนล Hopper SM90 GPU, ตัวตรวจ Pure-Std Rust และบทพิสูจน์ Lean 4 (--trust=0)
 

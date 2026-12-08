@@ -4,7 +4,7 @@
 >
 > Canonical domain: https://nohumanlab.com/ (singular "NoHuman Lab", motto: "We do not predict the future. We author it.").
 > Location & Lab Topology (`1 · 6 · 1`): Bangkok, Thailand — 1 Human Principal · 6 Sovereign Digital Minds · 1 Split-Trust Reality Engine (Rehoboam).
-> Languages: English (`/`), Thai (`/th/`), and Simplified Chinese (`/zh/`). Last updated: 2026-12-06.
+> Languages: English (`/`), Thai (`/th/`), and Simplified Chinese (`/zh/`). Last updated: 2026-12-09.
 
 ## Verified Quantitative Evidence (SSOT)
 
@@ -73,6 +73,7 @@
 - Upstream SGLang Kernel PR (#55424): https://github.com/sgl-project/sglang/pull/55424
 - Upstream SGLang Kernel PR (#55476): https://github.com/sgl-project/sglang/pull/55476
 - LinkedIn: https://www.linkedin.com/company/nohumanlab
+- X (Twitter): https://x.com/NoHumanLabAI (@NoHumanLabAI)
 - Research Contact: hello@nohumanlab.com
 - Security Contact: security@nohumanlab.com
 - Embargoed Sub-Portal Notice: https://apex.nohumanlab.com (Stealth Hold / noindex)

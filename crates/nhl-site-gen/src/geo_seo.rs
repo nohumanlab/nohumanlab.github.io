@@ -12,7 +12,7 @@ use crate::ssot::{
     SiteLang, BRAND_LOGO_MARK_512, CANONICAL_ORIGIN, CONTACT_EMAIL, ENTITY_ALTERNATE_NAMES,
     ENTITY_DISAMBIGUATION_EN, ENTITY_DISAMBIGUATION_TH, ENTITY_DISAMBIGUATION_ZH,
     ENTITY_KNOWS_ABOUT, GITHUB_ORG_URL, LAB_CITY_EN, LAB_COUNTRY_CODE, LINKEDIN_COMPANY_URL,
-    SECURITY_EMAIL, SITE_LASTMOD_DATE, SITE_NAME, SITE_ROUTES,
+    SECURITY_EMAIL, SITE_LASTMOD_DATE, SITE_NAME, SITE_ROUTES, X_PROFILE_URL,
 };
 
 /// Escapes untrusted or structured text for safe embedding inside `<script type="application/ld+json">`.
@@ -123,11 +123,12 @@ pub fn build_json_ld_graph(meta: &PageMeta<'_>, canonical_url: &str) -> String {
     let alt_names_j = json_string_array(&ENTITY_ALTERNATE_NAMES);
     let knows_about_j = json_string_array(&ENTITY_KNOWS_ABOUT);
 
-    let same_as = if let Some(li_url) = LINKEDIN_COMPANY_URL {
-        format!("\"{GITHUB_ORG_URL}\",\"{}\"", json_escape(li_url))
-    } else {
-        format!("\"{GITHUB_ORG_URL}\"")
-    };
+    let same_as = [Some(GITHUB_ORG_URL), LINKEDIN_COMPANY_URL, X_PROFILE_URL]
+        .into_iter()
+        .flatten()
+        .map(|u| format!("\"{}\"", json_escape(u)))
+        .collect::<Vec<_>>()
+        .join(",");
 
     let org_node = format!(
         "{{\

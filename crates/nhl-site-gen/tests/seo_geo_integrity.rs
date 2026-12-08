@@ -462,16 +462,48 @@ fn test_launch_copy_zero_okc_embargo_and_ssot_scopes() -> TestResult {
                 "Missing SSOT scope/counter/RSI token '{token}' on {lang} home page"
             );
         }
+        let expected_same_as = [
+            Some(nhl_site_gen::ssot::GITHUB_ORG_URL),
+            nhl_site_gen::ssot::LINKEDIN_COMPANY_URL,
+            nhl_site_gen::ssot::X_PROFILE_URL,
+        ]
+        .into_iter()
+        .flatten()
+        .map(|u| format!("\"{u}\""))
+        .collect::<Vec<_>>()
+        .join(",");
+        assert!(
+            page.contains(&format!("\"sameAs\":[{expected_same_as}]")),
+            "Missing SSOT social URLs in JSON-LD sameAs on {lang} home page"
+        );
         if let Some(li_url) = nhl_site_gen::ssot::LINKEDIN_COMPANY_URL {
-            assert!(
-                page.contains(&format!("\"sameAs\":[\"{}\",\"{li_url}\"]", nhl_site_gen::ssot::GITHUB_ORG_URL)),
-                "Missing LinkedIn URL in JSON-LD sameAs on {lang} home page"
-            );
             assert!(
                 page.contains(&format!("href=\"{li_url}\"")) && page.contains("LinkedIn ↗"),
                 "Missing LinkedIn footer link on {lang} home page"
             );
         }
+        if let Some(x_url) = nhl_site_gen::ssot::X_PROFILE_URL {
+            assert!(
+                page.contains(&format!("href=\"{x_url}\"")) && page.contains(">X ↗</a>"),
+                "Missing X footer link on {lang} home page"
+            );
+        }
+        if let Some(x_handle) = nhl_site_gen::ssot::X_HANDLE {
+            assert!(
+                page.contains(&format!("<meta name=\"twitter:site\" content=\"{x_handle}\"/>")),
+                "Missing twitter:site meta tag on {lang} home page"
+            );
+        }
+    }
+    let llms = read_utf8(&root.join("llms.txt"))?;
+    if let (Some(x_url), Some(x_handle)) = (
+        nhl_site_gen::ssot::X_PROFILE_URL,
+        nhl_site_gen::ssot::X_HANDLE,
+    ) {
+        assert!(
+            llms.contains(&format!("- X (Twitter): {x_url} ({x_handle})\n")),
+            "Missing X (Twitter) SSOT entry in llms.txt"
+        );
     }
     Ok(())
 }
