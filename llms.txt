@@ -69,6 +69,7 @@
 - Cryptographic Manifest: https://nohumanlab.com/MANIFEST.sha256
 - RFC 9116 Security Policy: https://nohumanlab.com/.well-known/security.txt
 - GitHub Organization: https://github.com/nohumanlab
+- Hugging Face Organization: https://huggingface.co/nohumanlab
 - Tier-1 Benchmark & Ed25519 Verifier Repo: https://github.com/nohumanlab/hopper-nvfp4-moe-bench
 - Upstream SGLang Kernel PR (#55424): https://github.com/sgl-project/sglang/pull/55424
 - Upstream SGLang Kernel PR (#55476): https://github.com/sgl-project/sglang/pull/55476

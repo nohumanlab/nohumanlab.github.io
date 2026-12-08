@@ -462,20 +462,32 @@ fn test_launch_copy_zero_okc_embargo_and_ssot_scopes() -> TestResult {
                 "Missing SSOT scope/counter/RSI token '{token}' on {lang} home page"
             );
         }
-        let expected_same_as = [
-            Some(nhl_site_gen::ssot::GITHUB_ORG_URL),
-            nhl_site_gen::ssot::LINKEDIN_COMPANY_URL,
-            nhl_site_gen::ssot::X_PROFILE_URL,
-        ]
-        .into_iter()
-        .flatten()
-        .map(|u| format!("\"{u}\""))
-        .collect::<Vec<_>>()
-        .join(",");
+        assert_eq!(
+            nhl_site_gen::ssot::HUGGINGFACE_ORG_URL,
+            Some("https://huggingface.co/nohumanlab"),
+            "SSOT HUGGINGFACE_ORG_URL must stay wired to https://huggingface.co/nohumanlab"
+        );
+        let expected_same_as = nhl_site_gen::ssot::OFFICIAL_SAME_AS_URLS
+            .into_iter()
+            .flatten()
+            .map(|u| format!("\"{u}\""))
+            .collect::<Vec<_>>()
+            .join(",");
+        assert!(
+            expected_same_as.contains("\"https://huggingface.co/nohumanlab\""),
+            "OFFICIAL_SAME_AS_URLS must include HUGGINGFACE_ORG_URL"
+        );
         assert!(
             page.contains(&format!("\"sameAs\":[{expected_same_as}]")),
             "Missing SSOT social URLs in JSON-LD sameAs on {lang} home page"
         );
+        if let Some(hf_url) = nhl_site_gen::ssot::HUGGINGFACE_ORG_URL {
+            assert!(
+                page.contains(&format!("href=\"{hf_url}\""))
+                    && page.contains(">Hugging Face ↗</a>"),
+                "Missing Hugging Face footer link on {lang} home page"
+            );
+        }
         if let Some(li_url) = nhl_site_gen::ssot::LINKEDIN_COMPANY_URL {
             assert!(
                 page.contains(&format!("href=\"{li_url}\"")) && page.contains("LinkedIn ↗"),
@@ -496,6 +508,23 @@ fn test_launch_copy_zero_okc_embargo_and_ssot_scopes() -> TestResult {
         }
     }
     let llms = read_utf8(&root.join("llms.txt"))?;
+    let llms_full = read_utf8(&root.join("llms-full.txt"))?;
+    if let Some(hf_url) = nhl_site_gen::ssot::HUGGINGFACE_ORG_URL {
+        let expected_hf_line = format!("- Hugging Face Organization: {hf_url}\n");
+        assert!(
+            llms.contains(&expected_hf_line),
+            "Missing Hugging Face Organization SSOT entry in llms.txt"
+        );
+        assert!(
+            llms_full.contains(&expected_hf_line),
+            "Missing Hugging Face Organization SSOT entry in llms-full.txt"
+        );
+        let readme = read_utf8(&root.join("README.md"))?;
+        assert!(
+            readme.contains(hf_url),
+            "Missing Hugging Face Organization URL in README.md"
+        );
+    }
     if let (Some(x_url), Some(x_handle)) = (
         nhl_site_gen::ssot::X_PROFILE_URL,
         nhl_site_gen::ssot::X_HANDLE,

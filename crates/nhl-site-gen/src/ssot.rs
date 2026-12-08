@@ -161,6 +161,13 @@ pub const BENCH_PPL_GATE_PCT: &str = "<=1.25%";
 pub const LINKEDIN_COMPANY_URL: Option<&str> = Some("https://www.linkedin.com/company/nohumanlab");
 pub const X_PROFILE_URL: Option<&str> = Some("https://x.com/NoHumanLabAI");
 pub const X_HANDLE: Option<&str> = Some("@NoHumanLabAI");
+pub const HUGGINGFACE_ORG_URL: Option<&str> = Some("https://huggingface.co/nohumanlab");
+pub const OFFICIAL_SAME_AS_URLS: [Option<&str>; 4] = [
+    Some(GITHUB_ORG_URL),
+    HUGGINGFACE_ORG_URL,
+    LINKEDIN_COMPANY_URL,
+    X_PROFILE_URL,
+];
 pub const APEX_URL: &str = "https://apex.nohumanlab.com";
 pub const MIRROR_URL: &str = "https://mirror.nohumanlab.com";
 pub const CONTACT_EMAIL: &str = "hello@nohumanlab.com";

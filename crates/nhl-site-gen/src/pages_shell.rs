@@ -9,7 +9,8 @@ use crate::posts_catalog::{
 use crate::ssot::{
     nav_labels, render_brand_mark, SiteLang, SiteRoute, APEX_URL, BRAND_APPLE_TOUCH,
     BRAND_FAVICON_64, CANONICAL_ORIGIN, CONTACT_EMAIL, CSP_SUMMARY_DISPLAY, FOOTER_TAGLINE,
-    GITHUB_ORG_URL, LINKEDIN_COMPANY_URL, SECURITY_EMAIL, SITE_NAME, X_HANDLE, X_PROFILE_URL,
+    GITHUB_ORG_URL, HUGGINGFACE_ORG_URL, LINKEDIN_COMPANY_URL, SECURITY_EMAIL, SITE_NAME, X_HANDLE,
+    X_PROFILE_URL,
 };
 
 pub struct PageMeta<'a> {
@@ -53,6 +54,17 @@ impl<'a> PageMeta<'a> {
             SiteLang::Th => self.th_path,
             SiteLang::Zh => self.zh_path,
         }
+    }
+}
+
+fn render_optional_footer_link(url: Option<&str>, label: &str) -> String {
+    match url {
+        Some(u) => format!(
+            "\n          <a href=\"{}\" target=\"_blank\" rel=\"noopener noreferrer\">{}</a>",
+            html_escape(u),
+            html_escape(label),
+        ),
+        None => String::new(),
     }
 }
 
@@ -146,22 +158,9 @@ pub fn wrap_shell(meta: &PageMeta<'_>, main_html: &str) -> String {
     } else {
         ""
     };
-    let linkedin_footer_link = if let Some(li_url) = LINKEDIN_COMPANY_URL {
-        format!(
-            "\n          <a href=\"{}\" target=\"_blank\" rel=\"noopener noreferrer\">LinkedIn ↗</a>",
-            html_escape(li_url)
-        )
-    } else {
-        String::new()
-    };
-    let x_footer_link = if let Some(x_url) = X_PROFILE_URL {
-        format!(
-            "\n          <a href=\"{}\" target=\"_blank\" rel=\"noopener noreferrer\">X ↗</a>",
-            html_escape(x_url)
-        )
-    } else {
-        String::new()
-    };
+    let hf_footer_link = render_optional_footer_link(HUGGINGFACE_ORG_URL, "Hugging Face ↗");
+    let linkedin_footer_link = render_optional_footer_link(LINKEDIN_COMPANY_URL, "LinkedIn ↗");
+    let x_footer_link = render_optional_footer_link(X_PROFILE_URL, "X ↗");
     let twitter_site_meta = if let Some(x_handle) = X_HANDLE {
         format!(
             "\n  <meta name=\"twitter:site\" content=\"{}\"/>",
@@ -243,7 +242,7 @@ pub fn wrap_shell(meta: &PageMeta<'_>, main_html: &str) -> String {
           <a href="{POSTS_INDEX_ZH_PATH}">研究档案 (中文)</a>
           <a href="{sec_href}">{sec_label}</a>
           <a href="/.well-known/security.txt">security.txt</a>
-          <a href="{APEX_URL}" target="_blank" rel="noopener noreferrer">APEX ↗</a>{linkedin_footer_link}{x_footer_link}
+          <a href="{APEX_URL}" target="_blank" rel="noopener noreferrer">APEX ↗</a>{hf_footer_link}{linkedin_footer_link}{x_footer_link}
           <a href="/llms.txt">llms.txt</a>
           <a href="/feed.xml">RSS</a>
           <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>
@@ -445,4 +444,27 @@ pub fn build_404_main() -> &'static str {
       <a class="btn-secondary" href="/zh/">返回中文首页 (中文) →</a>
     </div>
   </main>"##
+}
+
+#[cfg(test)]
+mod tests {
+    use super::render_optional_footer_link;
+
+    #[test]
+    fn optional_footer_link_omits_none_and_escapes_some() {
+        assert!(render_optional_footer_link(None, "Hugging Face ↗").is_empty());
+        let hf = render_optional_footer_link(
+            Some("https://huggingface.co/nohumanlab"),
+            "Hugging Face ↗",
+        );
+        assert!(hf.contains("href=\"https://huggingface.co/nohumanlab\""));
+        assert!(hf.contains("rel=\"noopener noreferrer\""));
+        assert!(hf.contains(">Hugging Face ↗</a>"));
+        let xss = render_optional_footer_link(
+            Some("https://example.com/\" onclick=\"alert(1)"),
+            "<script>",
+        );
+        assert!(!xss.contains("<script>"));
+        assert!(!xss.contains("onclick=\"alert"));
+    }
 }

@@ -14,9 +14,10 @@ use crate::ssot::{
     CHRONICLE_PUBLISHED_DATE, COLLAB_BOUNDARY_EN, COLLAB_BOUNDARY_TH, COLLAB_BOUNDARY_ZH,
     COLLAB_TRACKS, CONTACT_EMAIL, CSP_SUMMARY_DISPLAY, DIGITAL_MINDS_EN, DIGITAL_MINDS_TH,
     DIGITAL_MINDS_ZH, ENTITY_DISAMBIGUATION_EN, ENTITY_DISAMBIGUATION_TH, ENTITY_DISAMBIGUATION_ZH,
-    GITHUB_ORG_URL, LAB_LOCATION_EN, LAB_LOCATION_TH, LAB_LOCATION_ZH, LAB_MINDS_EN,
-    LAB_MINDS_TH_SHORT, LAB_MINDS_ZH_SHORT, LAB_TOPOLOGY_SHORT_EN, LAB_TOPOLOGY_SHORT_TH,
-    LAB_TOPOLOGY_SHORT_ZH, LINKEDIN_COMPANY_URL, POST_PUBLISHED_DATE, ROUTE_CHRONICLE_EN,
+    GITHUB_ORG_URL, HUGGINGFACE_ORG_URL, LAB_LOCATION_EN, LAB_LOCATION_TH, LAB_LOCATION_ZH,
+    LAB_MINDS_EN, LAB_MINDS_TH_SHORT, LAB_MINDS_ZH_SHORT, LAB_TOPOLOGY_SHORT_EN,
+    LAB_TOPOLOGY_SHORT_TH, LAB_TOPOLOGY_SHORT_ZH, LINKEDIN_COMPANY_URL, POST_PUBLISHED_DATE,
+    ROUTE_CHRONICLE_EN,
     ROUTE_CHRONICLE_TH, ROUTE_CHRONICLE_ZH, ROUTE_HOME_EN, ROUTE_HOME_TH, ROUTE_HOME_ZH,
     ROUTE_SECURITY_EN, ROUTE_SECURITY_TH, ROUTE_SECURITY_ZH, RSI_GEN0_PERF, RSI_GEN1_GATE,
     RSI_GEN2_PERF, RSI_GEN3_PERF, RSI_GEN4_PERF, SECURITY_EMAIL, SGLANG_PR_55424_URL,
@@ -65,14 +66,18 @@ fn build_collab_md_block(lang: &str) -> String {
     out
 }
 
+fn format_optional_llms_line(label: &str, url: Option<&str>) -> String {
+    match url {
+        Some(u) => format!("- {label}: {u}\n"),
+        None => String::new(),
+    }
+}
+
 /// Emits `/llms.txt` following the llmstxt.org convention with positive entity disambiguation,
 /// verified benchmark SSOT figures, and trilingual Markdown mirror links for every registered route.
 pub fn build_llms_txt() -> String {
-    let li_line = if let Some(li) = LINKEDIN_COMPANY_URL {
-        format!("- LinkedIn: {li}\n")
-    } else {
-        String::new()
-    };
+    let hf_line = format_optional_llms_line("Hugging Face Organization", HUGGINGFACE_ORG_URL);
+    let li_line = format_optional_llms_line("LinkedIn", LINKEDIN_COMPANY_URL);
     let x_line = match (X_PROFILE_URL, X_HANDLE) {
         (Some(url), Some(handle)) => format!("- X (Twitter): {url} ({handle})\n"),
         (Some(url), None) => format!("- X (Twitter): {url}\n"),
@@ -171,6 +176,7 @@ pub fn build_llms_txt() -> String {
          - Cryptographic Manifest: {CANONICAL_ORIGIN}/MANIFEST.sha256\n\
          - RFC 9116 Security Policy: {CANONICAL_ORIGIN}/.well-known/security.txt\n\
          - GitHub Organization: {GITHUB_ORG_URL}\n\
+         {hf_line}\
          - Tier-1 Benchmark & Ed25519 Verifier Repo: {BENCH_REPO_URL}\n\
          - Upstream SGLang Kernel PR (#55424): {SGLANG_PR_55424_URL}\n\
          - Upstream SGLang Kernel PR (#55476): {SGLANG_PR_55476_URL}\n\
@@ -637,8 +643,20 @@ pub fn build_llms_full_txt(loaded_posts: &[LoadedPost<'_>]) -> String {
 
 #[cfg(test)]
 mod tests {
-    use super::{build_llms_full_txt, build_llms_txt, LoadedPost};
+    use super::{build_llms_full_txt, build_llms_txt, format_optional_llms_line, LoadedPost};
     use crate::posts_catalog::POSTS;
+
+    #[test]
+    fn optional_llms_line_omits_none_and_formats_some() {
+        assert!(format_optional_llms_line("Hugging Face Organization", None).is_empty());
+        assert_eq!(
+            format_optional_llms_line(
+                "Hugging Face Organization",
+                Some("https://huggingface.co/nohumanlab"),
+            ),
+            "- Hugging Face Organization: https://huggingface.co/nohumanlab\n"
+        );
+    }
 
     #[test]
     fn llms_and_full_corpus_include_trilingual_mirrors() {

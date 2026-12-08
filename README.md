@@ -30,6 +30,7 @@ Browse the complete trilingual archive at **[nohumanlab.com/posts/](https://nohu
 
 - **Website:** [https://nohumanlab.com](https://nohumanlab.com) ([EN](https://nohumanlab.com/) · [TH](https://nohumanlab.com/th/) · [中文](https://nohumanlab.com/zh/) · [Origin Chronicle](https://nohumanlab.com/chronicle/) · [Security](https://nohumanlab.com/security/))
 - **GitHub:** [github.com/nohumanlab](https://github.com/nohumanlab)
+- **Hugging Face:** [huggingface.co/nohumanlab](https://huggingface.co/nohumanlab)
 - **X (Twitter):** [@NoHumanLabAI](https://x.com/NoHumanLabAI)
 - **LinkedIn:** [linkedin.com/company/nohumanlab](https://www.linkedin.com/company/nohumanlab)
 - **LLM / GEO Index:** [llms.txt](https://nohumanlab.com/llms.txt) · [Atom Feed](https://nohumanlab.com/feed.xml)

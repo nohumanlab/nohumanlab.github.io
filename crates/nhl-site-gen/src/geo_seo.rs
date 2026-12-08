@@ -11,8 +11,8 @@ use crate::posts_catalog::{
 use crate::ssot::{
     SiteLang, BRAND_LOGO_MARK_512, CANONICAL_ORIGIN, CONTACT_EMAIL, ENTITY_ALTERNATE_NAMES,
     ENTITY_DISAMBIGUATION_EN, ENTITY_DISAMBIGUATION_TH, ENTITY_DISAMBIGUATION_ZH,
-    ENTITY_KNOWS_ABOUT, GITHUB_ORG_URL, LAB_CITY_EN, LAB_COUNTRY_CODE, LINKEDIN_COMPANY_URL,
-    SECURITY_EMAIL, SITE_LASTMOD_DATE, SITE_NAME, SITE_ROUTES, X_PROFILE_URL,
+    ENTITY_KNOWS_ABOUT, LAB_CITY_EN, LAB_COUNTRY_CODE, OFFICIAL_SAME_AS_URLS, SECURITY_EMAIL,
+    SITE_LASTMOD_DATE, SITE_NAME, SITE_ROUTES,
 };
 
 /// Escapes untrusted or structured text for safe embedding inside `<script type="application/ld+json">`.
@@ -63,6 +63,15 @@ fn xml_escape(s: &str) -> String {
         }
     }
     out
+}
+
+pub(crate) fn format_same_as_json(urls: &[Option<&str>]) -> String {
+    urls.iter()
+        .copied()
+        .flatten()
+        .map(|u| format!("\"{}\"", json_escape(u)))
+        .collect::<Vec<_>>()
+        .join(",")
 }
 
 /// Emits Google Scholar (Highwire Press) citation `<meta>` tags strictly on Research Dossier pages
@@ -123,12 +132,7 @@ pub fn build_json_ld_graph(meta: &PageMeta<'_>, canonical_url: &str) -> String {
     let alt_names_j = json_string_array(&ENTITY_ALTERNATE_NAMES);
     let knows_about_j = json_string_array(&ENTITY_KNOWS_ABOUT);
 
-    let same_as = [Some(GITHUB_ORG_URL), LINKEDIN_COMPANY_URL, X_PROFILE_URL]
-        .into_iter()
-        .flatten()
-        .map(|u| format!("\"{}\"", json_escape(u)))
-        .collect::<Vec<_>>()
-        .join(",");
+    let same_as = format_same_as_json(&OFFICIAL_SAME_AS_URLS);
 
     let org_node = format!(
         "{{\
@@ -404,7 +408,8 @@ pub fn build_feed_xml() -> String {
 #[cfg(test)]
 mod tests {
     use super::{
-        build_feed_xml, build_robots_txt, build_scholar_meta_tags, build_sitemap_xml, json_escape,
+        build_feed_xml, build_robots_txt, build_scholar_meta_tags, build_sitemap_xml,
+        format_same_as_json, json_escape,
     };
     use crate::pages_shell::PageMeta;
     use crate::posts_catalog::{POST_01, POST_03};
@@ -442,6 +447,25 @@ mod tests {
 
         let chr_meta = PageMeta::from_route(&ROUTE_CHRONICLE_EN);
         assert!(build_scholar_meta_tags(&chr_meta, "https://nohumanlab.com/chronicle/").is_empty());
+    }
+
+    #[test]
+    fn format_same_as_json_omits_none_and_escapes_script_breakout() {
+        let omitted = format_same_as_json(&[
+            Some("https://github.com/nohumanlab"),
+            None,
+            Some("https://x.com/NoHumanLabAI"),
+        ]);
+        assert_eq!(
+            omitted,
+            "\"https://github.com/nohumanlab\",\"https://x.com/NoHumanLabAI\""
+        );
+        assert!(!omitted.contains("huggingface"));
+        assert!(!omitted.contains(",,"));
+        assert!(format_same_as_json(&[None, None]).is_empty());
+        let escaped = format_same_as_json(&[Some("https://example.com/</script>")]);
+        assert!(!escaped.contains("</script>"));
+        assert!(escaped.contains("\\u003c/script\\u003e"));
     }
 
     #[test]
