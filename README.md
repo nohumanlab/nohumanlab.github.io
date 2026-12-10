@@ -33,6 +33,7 @@ Browse the complete trilingual archive at **[nohumanlab.com/posts/](https://nohu
 - **Hugging Face:** [huggingface.co/nohumanlab](https://huggingface.co/nohumanlab)
 - **X (Twitter):** [@NoHumanLabAI](https://x.com/NoHumanLabAI)
 - **LinkedIn:** [linkedin.com/company/nohumanlab](https://www.linkedin.com/company/nohumanlab)
+- **Facebook:** [facebook.com/nohumanlab](https://www.facebook.com/nohumanlab)
 - **LLM / GEO Index:** [llms.txt](https://nohumanlab.com/llms.txt) · [Atom Feed](https://nohumanlab.com/feed.xml)
 - **Contact:** `hello@nohumanlab.com` (Research) · `security@nohumanlab.com` ([RFC 9116 security.txt](https://nohumanlab.com/.well-known/security.txt))
 

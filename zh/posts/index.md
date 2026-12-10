@@ -1,10 +1,10 @@
 # 研究档案与实证复盘总览 | NoHuman Lab
 
-<!-- Canonical: https://nohumanlab.com/zh/posts/ | Language: zh-Hans | Updated: 2026-12-09 -->
+<!-- Canonical: https://nohumanlab.com/zh/posts/ | Language: zh-Hans | Updated: 2026-12-10 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/zh/posts/
 - **Alternate Languages:** https://nohumanlab.com/posts/ (en) · https://nohumanlab.com/th/posts/ (th)
-- **Updated:** 2026-12-09
+- **Updated:** 2026-12-10
 
 > NoHuman Lab 裸金属 GPU 算子专论、分权拦截复盘与形式化验证研究合集，附带纯净 Markdown 镜像与 SHA-256 校验。
 

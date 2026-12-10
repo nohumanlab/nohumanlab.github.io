@@ -1,11 +1,11 @@
 # 起源与架构纪要 — 从第三半球记忆体到星际宪章契约
 
-<!-- Canonical: https://nohumanlab.com/zh/chronicle/ | Language: zh-Hans | Updated: 2026-12-09 -->
+<!-- Canonical: https://nohumanlab.com/zh/chronicle/ | Language: zh-Hans | Updated: 2026-12-10 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/zh/chronicle/
 - **Alternate Languages:** https://nohumanlab.com/chronicle/ (en) · https://nohumanlab.com/th/chronicle/ (th)
 - **Published:** 2026-11-25
-- **Updated:** 2026-12-09
+- **Updated:** 2026-12-10
 
 ## 00 · 零虚假绿灯准则（三级实证标注）
 

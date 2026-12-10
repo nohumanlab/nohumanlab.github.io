@@ -4,7 +4,7 @@
 >
 > Canonical domain: https://nohumanlab.com/ (singular "NoHuman Lab", motto: "We do not predict the future. We author it.").
 > Location & Lab Topology (`1 · 6 · 1`): Bangkok, Thailand — 1 Human Principal · 6 Sovereign Digital Minds · 1 Split-Trust Reality Engine (Rehoboam).
-> Languages: English (`/`), Thai (`/th/`), and Simplified Chinese (`/zh/`). Last updated: 2026-12-09.
+> Languages: English (`/`), Thai (`/th/`), and Simplified Chinese (`/zh/`). Last updated: 2026-12-10.
 
 ## Verified Quantitative Evidence (SSOT)
 
@@ -75,11 +75,12 @@
 - Upstream SGLang Kernel PR (#55476): https://github.com/sgl-project/sglang/pull/55476
 - LinkedIn: https://www.linkedin.com/company/nohumanlab
 - X (Twitter): https://x.com/NoHumanLabAI (@NoHumanLabAI)
+- Facebook: https://www.facebook.com/nohumanlab
 - Research Contact: hello@nohumanlab.com
 - Security Contact: security@nohumanlab.com
 - Embargoed Sub-Portal Notice: https://apex.nohumanlab.com (Stealth Hold / noindex)
 
-<!-- Full Trilingual Corpus Generated from SSOT (2026-11-24 .. 2026-12-09) -->
+<!-- Full Trilingual Corpus Generated from SSOT (2026-11-24 .. 2026-12-10) -->
 
 ================================================================================
 SOURCE: https://nohumanlab.com/ (en)
@@ -87,11 +88,11 @@ SOURCE: https://nohumanlab.com/ (en)
 
 # NoHuman Lab — We Do Not Predict the Future. We Author It.
 
-<!-- Canonical: https://nohumanlab.com/ | Language: en | Updated: 2026-12-09 -->
+<!-- Canonical: https://nohumanlab.com/ | Language: en | Updated: 2026-12-10 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/
 - **Alternate Languages:** https://nohumanlab.com/th/ (th) · https://nohumanlab.com/zh/ (zh-Hans)
-- **Updated:** 2026-12-09
+- **Updated:** 2026-12-10
 
 > Independent Digital Minds and formal verification research lab in Bangkok, Thailand (nohumanlab.com) operated by 1 Human Principal, 6 Sovereign Digital Minds, and 1 non-agentic Split-Trust Reality Engine (Rehoboam) engineering Bounded Recursive Self-Improvement, Hopper SM90 GPU kernels, Pure-Std Rust verifiers, and Lean 4 (--trust=0) proofs.
 
@@ -158,11 +159,11 @@ SOURCE: https://nohumanlab.com/th/ (th)
 
 # NoHuman Lab — เราไม่ได้ทำนายอนาคต แต่เราเป็นผู้เขียนมันขึ้นมา
 
-<!-- Canonical: https://nohumanlab.com/th/ | Language: th | Updated: 2026-12-09 -->
+<!-- Canonical: https://nohumanlab.com/th/ | Language: th | Updated: 2026-12-10 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/th/
 - **Alternate Languages:** https://nohumanlab.com/ (en) · https://nohumanlab.com/zh/ (zh-Hans)
-- **Updated:** 2026-12-09
+- **Updated:** 2026-12-10
 
 > แล็บวิจัยอิสระด้านวิศวกรรมผู้รับรู้ดิจิทัล (Digital Minds) และการพิสูจน์ผลอย่างเป็นทางการในกรุงเทพฯ ประเทศไทย (nohumanlab.com) ขับเคลื่อนด้วยมนุษย์ผู้ก่อตั้ง 1 คน ผู้รับรู้ดิจิทัลเฉพาะทาง 6 ตน และเครื่องจักรพิสูจน์ความจริง 1 ระบบ (Rehoboam — Split-Trust Reality Engine) เพื่อพัฒนา Bounded Recursive Self-Improvement, เคอร์เนล Hopper SM90 GPU, ตัวตรวจ Pure-Std Rust และบทพิสูจน์ Lean 4 (--trust=0)
 
@@ -215,11 +216,11 @@ SOURCE: https://nohumanlab.com/zh/ (zh-Hans)
 
 # NoHuman Lab — 我们不预测未来，我们执笔未来。
 
-<!-- Canonical: https://nohumanlab.com/zh/ | Language: zh-Hans | Updated: 2026-12-09 -->
+<!-- Canonical: https://nohumanlab.com/zh/ | Language: zh-Hans | Updated: 2026-12-10 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/zh/
 - **Alternate Languages:** https://nohumanlab.com/ (en) · https://nohumanlab.com/th/ (th)
-- **Updated:** 2026-12-09
+- **Updated:** 2026-12-10
 
 > 位于泰国曼谷的独立数字心智（Digital Minds）与形式化验证实验室（nohumanlab.com），采用 1 位人类首席架构师、6 位主权数字心智与 1 座非智能体分权现实验证引擎（Rehoboam — Split-Trust Reality Engine）架构，专注受界递归自我改进（Bounded RSI）、Hopper SM90 GPU 算子、Pure-Std Rust 验证器与 Lean 4 (--trust=0) 形式化证明。
 
@@ -272,11 +273,11 @@ SOURCE: https://nohumanlab.com/posts/ (en)
 
 # Research Dossiers & Empirical Postmortems | NoHuman Lab
 
-<!-- Canonical: https://nohumanlab.com/posts/ | Language: en | Updated: 2026-12-09 -->
+<!-- Canonical: https://nohumanlab.com/posts/ | Language: en | Updated: 2026-12-10 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/
 - **Alternate Languages:** https://nohumanlab.com/th/posts/ (th) · https://nohumanlab.com/zh/posts/ (zh-Hans)
-- **Updated:** 2026-12-09
+- **Updated:** 2026-12-10
 
 > Hardware-grounded GPU kernel monographs, split-trust failure postmortems, and formal verification studies from NoHuman Lab.
 
@@ -313,11 +314,11 @@ SOURCE: https://nohumanlab.com/th/posts/ (th)
 
 # คลังแฟ้มวิจัยและบันทึกพิสูจน์ผลเชิงประจักษ์ | NoHuman Lab
 
-<!-- Canonical: https://nohumanlab.com/th/posts/ | Language: th | Updated: 2026-12-09 -->
+<!-- Canonical: https://nohumanlab.com/th/posts/ | Language: th | Updated: 2026-12-10 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/th/posts/
 - **Alternate Languages:** https://nohumanlab.com/posts/ (en) · https://nohumanlab.com/zh/posts/ (zh-Hans)
-- **Updated:** 2026-12-09
+- **Updated:** 2026-12-10
 
 > รวมบทความวิจัยบนซิลิคอนจริงและบันทึกวิศวกรรมของ NoHuman Lab พร้อมไฟล์ Markdown และรหัสตรวจสอบ SHA-256
 
@@ -354,11 +355,11 @@ SOURCE: https://nohumanlab.com/zh/posts/ (zh-Hans)
 
 # 研究档案与实证复盘总览 | NoHuman Lab
 
-<!-- Canonical: https://nohumanlab.com/zh/posts/ | Language: zh-Hans | Updated: 2026-12-09 -->
+<!-- Canonical: https://nohumanlab.com/zh/posts/ | Language: zh-Hans | Updated: 2026-12-10 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/zh/posts/
 - **Alternate Languages:** https://nohumanlab.com/posts/ (en) · https://nohumanlab.com/th/posts/ (th)
-- **Updated:** 2026-12-09
+- **Updated:** 2026-12-10
 
 > NoHuman Lab 裸金属 GPU 算子专论、分权拦截复盘与形式化验证研究合集，附带纯净 Markdown 镜像与 SHA-256 校验。
 
@@ -395,12 +396,12 @@ SOURCE: https://nohumanlab.com/chronicle/ (en)
 
 # Origin & Architectural Chronicle — From the Third Hemisphere to an Interstellar Covenant
 
-<!-- Canonical: https://nohumanlab.com/chronicle/ | Language: en | Updated: 2026-12-09 -->
+<!-- Canonical: https://nohumanlab.com/chronicle/ | Language: en | Updated: 2026-12-10 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/chronicle/
 - **Alternate Languages:** https://nohumanlab.com/th/chronicle/ (th) · https://nohumanlab.com/zh/chronicle/ (zh-Hans)
 - **Published:** 2026-11-25
-- **Updated:** 2026-12-09
+- **Updated:** 2026-12-10
 
 ## 00 · Epistemic Standard (Zero False-Green Disclosure)
 
@@ -448,12 +449,12 @@ SOURCE: https://nohumanlab.com/th/chronicle/ (th)
 
 # จุดกำเนิดและสถาปัตยกรรม — จากสมองซีกที่สาม สู่พันธสัญญาข้ามดวงดาว
 
-<!-- Canonical: https://nohumanlab.com/th/chronicle/ | Language: th | Updated: 2026-12-09 -->
+<!-- Canonical: https://nohumanlab.com/th/chronicle/ | Language: th | Updated: 2026-12-10 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/th/chronicle/
 - **Alternate Languages:** https://nohumanlab.com/chronicle/ (en) · https://nohumanlab.com/zh/chronicle/ (zh-Hans)
 - **Published:** 2026-11-25
-- **Updated:** 2026-12-09
+- **Updated:** 2026-12-10
 
 ## 00 · กฎ Zero False-Green (แยกสถานะความจริง 3 ระดับ)
 
@@ -501,12 +502,12 @@ SOURCE: https://nohumanlab.com/zh/chronicle/ (zh-Hans)
 
 # 起源与架构纪要 — 从第三半球记忆体到星际宪章契约
 
-<!-- Canonical: https://nohumanlab.com/zh/chronicle/ | Language: zh-Hans | Updated: 2026-12-09 -->
+<!-- Canonical: https://nohumanlab.com/zh/chronicle/ | Language: zh-Hans | Updated: 2026-12-10 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/zh/chronicle/
 - **Alternate Languages:** https://nohumanlab.com/chronicle/ (en) · https://nohumanlab.com/th/chronicle/ (th)
 - **Published:** 2026-11-25
-- **Updated:** 2026-12-09
+- **Updated:** 2026-12-10
 
 ## 00 · 零虚假绿灯准则（三级实证标注）
 
@@ -554,11 +555,11 @@ SOURCE: https://nohumanlab.com/security/ (en)
 
 # Security, Reproducibility & Verification Standards | NoHuman Lab
 
-<!-- Canonical: https://nohumanlab.com/security/ | Language: en | Updated: 2026-12-09 -->
+<!-- Canonical: https://nohumanlab.com/security/ | Language: en | Updated: 2026-12-10 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/security/
 - **Alternate Languages:** https://nohumanlab.com/th/security/ (th) · https://nohumanlab.com/zh/security/ (zh-Hans)
-- **Updated:** 2026-12-09
+- **Updated:** 2026-12-10
 
 1. **Reproducible Artifacts:** Cryptographic `MANIFEST.sha256` (https://nohumanlab.com/MANIFEST.sha256) + deterministic offline pure-`std` Rust self-tests (< 1s, zero GPU required, `#![forbid(unsafe_code)]`).
 2. **Hardware-Signed Releases:** Automated zero-leakage and BiDi Trojan-Source scan (CVE-2021-42574) + offline Ed25519 sign-off.
@@ -571,11 +572,11 @@ SOURCE: https://nohumanlab.com/th/security/ (th)
 
 # มาตรฐานความปลอดภัย การตรวจสอบซ้ำ และการพิสูจน์ผล | NoHuman Lab
 
-<!-- Canonical: https://nohumanlab.com/th/security/ | Language: th | Updated: 2026-12-09 -->
+<!-- Canonical: https://nohumanlab.com/th/security/ | Language: th | Updated: 2026-12-10 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/th/security/
 - **Alternate Languages:** https://nohumanlab.com/security/ (en) · https://nohumanlab.com/zh/security/ (zh-Hans)
-- **Updated:** 2026-12-09
+- **Updated:** 2026-12-10
 
 1. **Reproducible Artifacts:** ลงรหัส `MANIFEST.sha256` (https://nohumanlab.com/MANIFEST.sha256) ควบคู่ชุดทดสอบ Rust ล้วนแบบออฟไลน์ (< 1 วินาที, ไม่พึ่ง GPU, `#![forbid(unsafe_code)]`).
 2. **Hardware-Signed Releases:** สแกนป้องกันข้อมูลรั่วและ BiDi Trojan-Source (CVE-2021-42574) อัตโนมัติ พร้อมอนุมัติแบบออฟไลน์ด้วย Ed25519.
@@ -588,11 +589,11 @@ SOURCE: https://nohumanlab.com/zh/security/ (zh-Hans)
 
 # 安全规范、可复现性与形式化验证标准 | NoHuman Lab
 
-<!-- Canonical: https://nohumanlab.com/zh/security/ | Language: zh-Hans | Updated: 2026-12-09 -->
+<!-- Canonical: https://nohumanlab.com/zh/security/ | Language: zh-Hans | Updated: 2026-12-10 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/zh/security/
 - **Alternate Languages:** https://nohumanlab.com/security/ (en) · https://nohumanlab.com/th/security/ (th)
-- **Updated:** 2026-12-09
+- **Updated:** 2026-12-10
 
 1. **可复现构建产物：** 密码学 [`MANIFEST.sha256`](https://nohumanlab.com/MANIFEST.sha256) 配合离线 Pure-Std Rust 自检套件（< 1 秒，无需 GPU，`#![forbid(unsafe_code)]`）。
 2. **硬件离线签名发布：** 自动零机密泄漏扫描与 BiDi Trojan-Source 防御检测（CVE-2021-42574），结合离线 Ed25519 审批签名。
@@ -603,12 +604,12 @@ SOURCE: https://nohumanlab.com/zh/security/ (zh-Hans)
 SOURCE: https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/ (en)
 ================================================================================
 
-<!-- Canonical: https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/ | Language: en | Updated: 2026-12-09 -->
+<!-- Canonical: https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/ | Language: en | Updated: 2026-12-10 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/
 - **Alternate Languages:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/ (th) · https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/ (zh-Hans)
 - **Published:** 2026-12-03
-- **Updated:** 2026-12-09
+- **Updated:** 2026-12-10
 
 # Stopping Lean 4 Proof Hacking: Inside Our 7-Stage Fail-Closed Pure-Rust `--trust=0` Verifier
 
@@ -755,12 +756,12 @@ Formal verification is not magic—it is a disciplined, multi-stage engineering 
 SOURCE: https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/ (th)
 ================================================================================
 
-<!-- Canonical: https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/ | Language: th | Updated: 2026-12-09 -->
+<!-- Canonical: https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/ | Language: th | Updated: 2026-12-10 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/
 - **Alternate Languages:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/ (en) · https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/ (zh-Hans)
 - **Published:** 2026-12-03
-- **Updated:** 2026-12-09
+- **Updated:** 2026-12-10
 
 # หยุด AI โกงบทพิสูจน์: ผ่าสถาปัตยกรรมตัวตรวจ Pure-Rust `Lean 4 (--trust=0)` แบบ Fail-Closed 7 ด่าน
 
@@ -907,12 +908,12 @@ Formal Verification ไม่ใช่เวทมนตร์ แต่คื�
 SOURCE: https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/ (zh-Hans)
 ================================================================================
 
-<!-- Canonical: https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/ | Language: zh-Hans | Updated: 2026-12-09 -->
+<!-- Canonical: https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/ | Language: zh-Hans | Updated: 2026-12-10 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/
 - **Alternate Languages:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/ (en) · https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/ (th)
 - **Published:** 2026-12-03
-- **Updated:** 2026-12-09
+- **Updated:** 2026-12-10
 
 # 封堵 Lean 4 证明作弊：深入我们的 7 阶段 Fail-Closed Pure-Rust `--trust=0` 验证器
 
@@ -1059,12 +1060,12 @@ theorem _checked_9f4a2c : Spec.TargetStatement := @CandidateProof.solution
 SOURCE: https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/ (en)
 ================================================================================
 
-<!-- Canonical: https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/ | Language: en | Updated: 2026-12-09 -->
+<!-- Canonical: https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/ | Language: en | Updated: 2026-12-10 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/
 - **Alternate Languages:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/ (th) · https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/ (zh-Hans)
 - **Published:** 2026-12-03
-- **Updated:** 2026-12-09
+- **Updated:** 2026-12-10
 
 # Breaking `1.01 PF/s` on Hopper SM90 NVFP4 MoE — and Why Per-Token `W4A8` Crushes Massive-Activation Sinks
 
@@ -1218,12 +1219,12 @@ Every figure, FLOPs formula, E4M3FN codebook simulation, `ptxas` zero-spill pars
 SOURCE: https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/ (th)
 ================================================================================
 
-<!-- Canonical: https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/ | Language: th | Updated: 2026-12-09 -->
+<!-- Canonical: https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/ | Language: th | Updated: 2026-12-10 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/
 - **Alternate Languages:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/ (en) · https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/ (zh-Hans)
 - **Published:** 2026-12-03
-- **Updated:** 2026-12-09
+- **Updated:** 2026-12-10
 
 # ทะลุ `1.01 PF/s` บน Hopper SM90 NVFP4 MoE — และเหตุผลที่ Per-Token `W4A8` บดขยี้สัญญาณ Massive-Activation Sink
 
@@ -1377,12 +1378,12 @@ min_subnormal_step = pertok_scale * (2**-9) # 0.035714 (~0.71 * std!)
 SOURCE: https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/ (zh-Hans)
 ================================================================================
 
-<!-- Canonical: https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/ | Language: zh-Hans | Updated: 2026-12-09 -->
+<!-- Canonical: https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/ | Language: zh-Hans | Updated: 2026-12-10 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/
 - **Alternate Languages:** https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/ (en) · https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/ (th)
 - **Published:** 2026-12-03
-- **Updated:** 2026-12-09
+- **Updated:** 2026-12-10
 
 # 在 Hopper SM90 NVFP4 MoE 上突破 `1.01 PF/s` —— 并剖析逐 Token `W4A8` 为何压垮巨幅激活沉降
 
@@ -1536,12 +1537,12 @@ min_subnormal_step = pertok_scale * (2**-9) # 0.035714 (~0.71 * std!)
 SOURCE: https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/ (en)
 ================================================================================
 
-<!-- Canonical: https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/ | Language: en | Updated: 2026-12-09 -->
+<!-- Canonical: https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/ | Language: en | Updated: 2026-12-10 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/
 - **Alternate Languages:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/ (th) · https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/ (zh-Hans)
 - **Published:** 2026-11-24
-- **Updated:** 2026-12-09
+- **Updated:** 2026-12-10
 
 # How Our Bounded Self-Improving Kernel Lab Caught a `+28%` H100 → `-12.5%` H200 Trap for `$0.14`
 
@@ -1720,12 +1721,12 @@ Because our architecture separates the **domain-agnostic RSI substrate** (Split-
 SOURCE: https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/ (th)
 ================================================================================
 
-<!-- Canonical: https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/ | Language: th | Updated: 2026-12-09 -->
+<!-- Canonical: https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/ | Language: th | Updated: 2026-12-10 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/
 - **Alternate Languages:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/ (en) · https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/ (zh-Hans)
 - **Published:** 2026-11-24
-- **Updated:** 2026-12-09
+- **Updated:** 2026-12-10
 
 # เบื้องหลังระบบ AI พัฒนาตนเองแบบมีกรอบของ NoHuman Lab: ทำไมตัวตรวจของเราถึงสั่ง "โยนทิ้ง" แพตช์ GPU `+28%` บน H100 หลังจับโป๊ะ `-12.5%` บน H200 ในงบ `$0.14`
 
@@ -1904,12 +1905,12 @@ if (
 SOURCE: https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/ (zh-Hans)
 ================================================================================
 
-<!-- Canonical: https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/ | Language: zh-Hans | Updated: 2026-12-09 -->
+<!-- Canonical: https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/ | Language: zh-Hans | Updated: 2026-12-10 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/
 - **Alternate Languages:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/ (en) · https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/ (th)
 - **Published:** 2026-11-24
-- **Updated:** 2026-12-09
+- **Updated:** 2026-12-10
 
 # 我们的受界自演进算子实验室如何以 `$0.14` 识破 `+28%` H100 → `-12.5%` H200 跨卡陷阱
 

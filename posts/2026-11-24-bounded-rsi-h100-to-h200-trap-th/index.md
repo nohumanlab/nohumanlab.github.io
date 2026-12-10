@@ -1,9 +1,9 @@
-<!-- Canonical: https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/ | Language: th | Updated: 2026-12-09 -->
+<!-- Canonical: https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/ | Language: th | Updated: 2026-12-10 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/
 - **Alternate Languages:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/ (en) · https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/ (zh-Hans)
 - **Published:** 2026-11-24
-- **Updated:** 2026-12-09
+- **Updated:** 2026-12-10
 
 # เบื้องหลังระบบ AI พัฒนาตนเองแบบมีกรอบของ NoHuman Lab: ทำไมตัวตรวจของเราถึงสั่ง "โยนทิ้ง" แพตช์ GPU `+28%` บน H100 หลังจับโป๊ะ `-12.5%` บน H200 ในงบ `$0.14`
 

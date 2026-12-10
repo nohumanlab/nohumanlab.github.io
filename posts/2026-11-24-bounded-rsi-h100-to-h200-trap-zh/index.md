@@ -1,9 +1,9 @@
-<!-- Canonical: https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/ | Language: zh-Hans | Updated: 2026-12-09 -->
+<!-- Canonical: https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/ | Language: zh-Hans | Updated: 2026-12-10 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/
 - **Alternate Languages:** https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/ (en) · https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/ (th)
 - **Published:** 2026-11-24
-- **Updated:** 2026-12-09
+- **Updated:** 2026-12-10
 
 # 我们的受界自演进算子实验室如何以 `$0.14` 识破 `+28%` H100 → `-12.5%` H200 跨卡陷阱
 

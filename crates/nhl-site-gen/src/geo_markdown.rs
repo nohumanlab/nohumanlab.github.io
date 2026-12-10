@@ -14,8 +14,8 @@ use crate::ssot::{
     CHRONICLE_PUBLISHED_DATE, COLLAB_BOUNDARY_EN, COLLAB_BOUNDARY_TH, COLLAB_BOUNDARY_ZH,
     COLLAB_TRACKS, CONTACT_EMAIL, CSP_SUMMARY_DISPLAY, DIGITAL_MINDS_EN, DIGITAL_MINDS_TH,
     DIGITAL_MINDS_ZH, ENTITY_DISAMBIGUATION_EN, ENTITY_DISAMBIGUATION_TH, ENTITY_DISAMBIGUATION_ZH,
-    GITHUB_ORG_URL, HUGGINGFACE_ORG_URL, LAB_LOCATION_EN, LAB_LOCATION_TH, LAB_LOCATION_ZH,
-    LAB_MINDS_EN, LAB_MINDS_TH_SHORT, LAB_MINDS_ZH_SHORT, LAB_TOPOLOGY_SHORT_EN,
+    FACEBOOK_PAGE_URL, GITHUB_ORG_URL, HUGGINGFACE_ORG_URL, LAB_LOCATION_EN, LAB_LOCATION_TH,
+    LAB_LOCATION_ZH, LAB_MINDS_EN, LAB_MINDS_TH_SHORT, LAB_MINDS_ZH_SHORT, LAB_TOPOLOGY_SHORT_EN,
     LAB_TOPOLOGY_SHORT_TH, LAB_TOPOLOGY_SHORT_ZH, LINKEDIN_COMPANY_URL, POST_PUBLISHED_DATE,
     ROUTE_CHRONICLE_EN,
     ROUTE_CHRONICLE_TH, ROUTE_CHRONICLE_ZH, ROUTE_HOME_EN, ROUTE_HOME_TH, ROUTE_HOME_ZH,
@@ -78,6 +78,7 @@ fn format_optional_llms_line(label: &str, url: Option<&str>) -> String {
 pub fn build_llms_txt() -> String {
     let hf_line = format_optional_llms_line("Hugging Face Organization", HUGGINGFACE_ORG_URL);
     let li_line = format_optional_llms_line("LinkedIn", LINKEDIN_COMPANY_URL);
+    let fb_line = format_optional_llms_line("Facebook", FACEBOOK_PAGE_URL);
     let x_line = match (X_PROFILE_URL, X_HANDLE) {
         (Some(url), Some(handle)) => format!("- X (Twitter): {url} ({handle})\n"),
         (Some(url), None) => format!("- X (Twitter): {url}\n"),
@@ -182,6 +183,7 @@ pub fn build_llms_txt() -> String {
          - Upstream SGLang Kernel PR (#55476): {SGLANG_PR_55476_URL}\n\
          {li_line}\
          {x_line}\
+         {fb_line}\
          - Research Contact: {CONTACT_EMAIL}\n\
          - Security Contact: {SECURITY_EMAIL}\n\
          - Embargoed Sub-Portal Notice: {APEX_URL} (Stealth Hold / noindex)\n"

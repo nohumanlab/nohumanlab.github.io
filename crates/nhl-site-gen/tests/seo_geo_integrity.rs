@@ -467,6 +467,11 @@ fn test_launch_copy_zero_okc_embargo_and_ssot_scopes() -> TestResult {
             Some("https://huggingface.co/nohumanlab"),
             "SSOT HUGGINGFACE_ORG_URL must stay wired to https://huggingface.co/nohumanlab"
         );
+        assert_eq!(
+            nhl_site_gen::ssot::FACEBOOK_PAGE_URL,
+            Some("https://www.facebook.com/nohumanlab"),
+            "SSOT FACEBOOK_PAGE_URL must stay wired to https://www.facebook.com/nohumanlab"
+        );
         let expected_same_as = nhl_site_gen::ssot::OFFICIAL_SAME_AS_URLS
             .into_iter()
             .flatten()
@@ -476,6 +481,10 @@ fn test_launch_copy_zero_okc_embargo_and_ssot_scopes() -> TestResult {
         assert!(
             expected_same_as.contains("\"https://huggingface.co/nohumanlab\""),
             "OFFICIAL_SAME_AS_URLS must include HUGGINGFACE_ORG_URL"
+        );
+        assert!(
+            expected_same_as.contains("\"https://www.facebook.com/nohumanlab\""),
+            "OFFICIAL_SAME_AS_URLS must include FACEBOOK_PAGE_URL"
         );
         assert!(
             page.contains(&format!("\"sameAs\":[{expected_same_as}]")),
@@ -498,6 +507,12 @@ fn test_launch_copy_zero_okc_embargo_and_ssot_scopes() -> TestResult {
             assert!(
                 page.contains(&format!("href=\"{x_url}\"")) && page.contains(">X ↗</a>"),
                 "Missing X footer link on {lang} home page"
+            );
+        }
+        if let Some(fb_url) = nhl_site_gen::ssot::FACEBOOK_PAGE_URL {
+            assert!(
+                page.contains(&format!("href=\"{fb_url}\"")) && page.contains(">Facebook ↗</a>"),
+                "Missing Facebook footer link on {lang} home page"
             );
         }
         if let Some(x_handle) = nhl_site_gen::ssot::X_HANDLE {
@@ -532,6 +547,22 @@ fn test_launch_copy_zero_okc_embargo_and_ssot_scopes() -> TestResult {
         assert!(
             llms.contains(&format!("- X (Twitter): {x_url} ({x_handle})\n")),
             "Missing X (Twitter) SSOT entry in llms.txt"
+        );
+    }
+    if let Some(fb_url) = nhl_site_gen::ssot::FACEBOOK_PAGE_URL {
+        let expected_fb_line = format!("- Facebook: {fb_url}\n");
+        assert!(
+            llms.contains(&expected_fb_line),
+            "Missing Facebook SSOT entry in llms.txt"
+        );
+        assert!(
+            llms_full.contains(&expected_fb_line),
+            "Missing Facebook SSOT entry in llms-full.txt"
+        );
+        let readme = read_utf8(&root.join("README.md"))?;
+        assert!(
+            readme.contains(fb_url),
+            "Missing Facebook Page URL in README.md"
         );
     }
     Ok(())

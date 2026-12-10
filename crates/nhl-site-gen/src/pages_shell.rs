@@ -8,9 +8,9 @@ use crate::posts_catalog::{
 };
 use crate::ssot::{
     nav_labels, render_brand_mark, SiteLang, SiteRoute, APEX_URL, BRAND_APPLE_TOUCH,
-    BRAND_FAVICON_64, CANONICAL_ORIGIN, CONTACT_EMAIL, CSP_SUMMARY_DISPLAY, FOOTER_TAGLINE,
-    GITHUB_ORG_URL, HUGGINGFACE_ORG_URL, LINKEDIN_COMPANY_URL, SECURITY_EMAIL, SITE_NAME, X_HANDLE,
-    X_PROFILE_URL,
+    BRAND_FAVICON_64, CANONICAL_ORIGIN, CONTACT_EMAIL, CSP_SUMMARY_DISPLAY, FACEBOOK_PAGE_URL,
+    FOOTER_TAGLINE, GITHUB_ORG_URL, HUGGINGFACE_ORG_URL, LINKEDIN_COMPANY_URL, SECURITY_EMAIL,
+    SITE_NAME, X_HANDLE, X_PROFILE_URL,
 };
 
 pub struct PageMeta<'a> {
@@ -161,6 +161,7 @@ pub fn wrap_shell(meta: &PageMeta<'_>, main_html: &str) -> String {
     let hf_footer_link = render_optional_footer_link(HUGGINGFACE_ORG_URL, "Hugging Face ↗");
     let linkedin_footer_link = render_optional_footer_link(LINKEDIN_COMPANY_URL, "LinkedIn ↗");
     let x_footer_link = render_optional_footer_link(X_PROFILE_URL, "X ↗");
+    let facebook_footer_link = render_optional_footer_link(FACEBOOK_PAGE_URL, "Facebook ↗");
     let twitter_site_meta = if let Some(x_handle) = X_HANDLE {
         format!(
             "\n  <meta name=\"twitter:site\" content=\"{}\"/>",
@@ -242,7 +243,7 @@ pub fn wrap_shell(meta: &PageMeta<'_>, main_html: &str) -> String {
           <a href="{POSTS_INDEX_ZH_PATH}">研究档案 (中文)</a>
           <a href="{sec_href}">{sec_label}</a>
           <a href="/.well-known/security.txt">security.txt</a>
-          <a href="{APEX_URL}" target="_blank" rel="noopener noreferrer">APEX ↗</a>{hf_footer_link}{linkedin_footer_link}{x_footer_link}
+          <a href="{APEX_URL}" target="_blank" rel="noopener noreferrer">APEX ↗</a>{hf_footer_link}{linkedin_footer_link}{x_footer_link}{facebook_footer_link}
           <a href="/llms.txt">llms.txt</a>
           <a href="/feed.xml">RSS</a>
           <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>

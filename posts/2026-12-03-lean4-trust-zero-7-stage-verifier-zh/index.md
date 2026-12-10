@@ -1,9 +1,9 @@
-<!-- Canonical: https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/ | Language: zh-Hans | Updated: 2026-12-09 -->
+<!-- Canonical: https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/ | Language: zh-Hans | Updated: 2026-12-10 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/
 - **Alternate Languages:** https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/ (en) · https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/ (th)
 - **Published:** 2026-12-03
-- **Updated:** 2026-12-09
+- **Updated:** 2026-12-10
 
 # 封堵 Lean 4 证明作弊：深入我们的 7 阶段 Fail-Closed Pure-Rust `--trust=0` 验证器
 
