@@ -467,8 +467,12 @@ fn test_launch_copy_zero_okc_embargo_and_ssot_scopes() -> TestResult {
         let fb_ssot = nhl_site_gen::ssot::FACEBOOK_PAGE_URL
             .ok_or("SSOT FACEBOOK_PAGE_URL must be Some")?;
         assert!(
-            fb_ssot.starts_with("https://www.facebook.com/") && !fb_ssot.contains("profile.php"),
-            "SSOT FACEBOOK_PAGE_URL must be a canonical Facebook vanity URL: {fb_ssot}"
+            fb_ssot.starts_with("https://www.facebook.com/"),
+            "SSOT FACEBOOK_PAGE_URL must use canonical https://www.facebook.com/ origin: {fb_ssot}"
+        );
+        assert!(
+            !fb_ssot.contains("profile.php"),
+            "SSOT FACEBOOK_PAGE_URL must not use numeric profile.php path: {fb_ssot}"
         );
         let active_same_as: Vec<&str> = nhl_site_gen::ssot::OFFICIAL_SAME_AS_URLS
             .into_iter()
@@ -481,8 +485,12 @@ fn test_launch_copy_zero_okc_embargo_and_ssot_scopes() -> TestResult {
         );
         for (idx, url) in active_same_as.iter().enumerate() {
             assert!(
-                url.starts_with("https://") && !url.contains("profile.php"),
-                "sameAs URL must be canonical HTTPS vanity URL: {url}"
+                url.starts_with("https://"),
+                "sameAs URL must use HTTPS scheme: {url}"
+            );
+            assert!(
+                !url.contains("profile.php"),
+                "sameAs URL must not use numeric profile.php path: {url}"
             );
             assert!(
                 !active_same_as[..idx].contains(url),
@@ -531,8 +539,12 @@ fn test_launch_copy_zero_okc_embargo_and_ssot_scopes() -> TestResult {
         }
         if let Some(fb_url) = nhl_site_gen::ssot::FACEBOOK_PAGE_URL {
             assert!(
-                page.contains(&format!("href=\"{fb_url}\"")) && page.contains(">Facebook ↗</a>"),
-                "Missing Facebook footer link on {lang} home page"
+                page.contains(&format!("href=\"{fb_url}\"")),
+                "Missing Facebook footer href on {lang} home page"
+            );
+            assert!(
+                page.contains(">Facebook ↗</a>"),
+                "Missing Facebook footer anchor label on {lang} home page"
             );
         }
         if let Some(x_handle) = nhl_site_gen::ssot::X_HANDLE {
@@ -582,14 +594,21 @@ fn test_launch_copy_zero_okc_embargo_and_ssot_scopes() -> TestResult {
             "llms-full.txt must contain exactly one Facebook SSOT entry"
         );
         assert!(
-            !llms.contains("facebook.com/profile.php")
-                && !llms_full.contains("facebook.com/profile.php"),
-            "Raw numeric Facebook profile.php URL must never appear in llms.txt or llms-full.txt"
+            !llms.contains("facebook.com/profile.php"),
+            "Raw numeric Facebook profile.php URL must never appear in llms.txt"
+        );
+        assert!(
+            !llms_full.contains("facebook.com/profile.php"),
+            "Raw numeric Facebook profile.php URL must never appear in llms-full.txt"
         );
         let readme = read_utf8(&root.join("README.md"))?;
         assert!(
-            readme.contains(fb_url) && !readme.contains("facebook.com/profile.php"),
-            "README.md must link canonical Facebook Page URL without numeric profile.php"
+            readme.contains(fb_url),
+            "README.md must link canonical Facebook Page URL: {fb_url}"
+        );
+        assert!(
+            !readme.contains("facebook.com/profile.php"),
+            "README.md must never contain raw numeric Facebook profile.php URL"
         );
     }
     Ok(())
