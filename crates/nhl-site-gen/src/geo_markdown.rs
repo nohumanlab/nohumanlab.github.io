@@ -652,16 +652,21 @@ mod tests {
     fn optional_llms_line_omits_none_and_formats_some() {
         assert!(format_optional_llms_line("Hugging Face Organization", None).is_empty());
         assert_eq!(
-            format_optional_llms_line(
-                "Hugging Face Organization",
-                Some("https://huggingface.co/nohumanlab"),
-            ),
-            "- Hugging Face Organization: https://huggingface.co/nohumanlab\n"
+            format_optional_llms_line("Hugging Face Organization", crate::ssot::HUGGINGFACE_ORG_URL),
+            format!(
+                "- Hugging Face Organization: {}\n",
+                crate::ssot::HUGGINGFACE_ORG_URL.unwrap_or_default()
+            )
         );
+    }
+
+    #[test]
+    fn facebook_llms_line_omits_none_and_formats_ssot_some() {
         assert!(format_optional_llms_line("Facebook", None).is_empty());
+        let fb = crate::ssot::FACEBOOK_PAGE_URL.expect("SSOT FACEBOOK_PAGE_URL must be Some");
         assert_eq!(
-            format_optional_llms_line("Facebook", Some("https://www.facebook.com/nohumanlab")),
-            "- Facebook: https://www.facebook.com/nohumanlab\n"
+            format_optional_llms_line("Facebook", Some(fb)),
+            format!("- Facebook: {fb}\n")
         );
     }
 

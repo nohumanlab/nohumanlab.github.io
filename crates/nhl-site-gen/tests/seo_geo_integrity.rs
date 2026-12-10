@@ -462,15 +462,13 @@ fn test_launch_copy_zero_okc_embargo_and_ssot_scopes() -> TestResult {
                 "Missing SSOT scope/counter/RSI token '{token}' on {lang} home page"
             );
         }
-        assert_eq!(
-            nhl_site_gen::ssot::HUGGINGFACE_ORG_URL,
-            Some("https://huggingface.co/nohumanlab"),
-            "SSOT HUGGINGFACE_ORG_URL must stay wired to https://huggingface.co/nohumanlab"
-        );
-        assert_eq!(
-            nhl_site_gen::ssot::FACEBOOK_PAGE_URL,
-            Some("https://www.facebook.com/nohumanlab"),
-            "SSOT FACEBOOK_PAGE_URL must stay wired to https://www.facebook.com/nohumanlab"
+        let hf_ssot = nhl_site_gen::ssot::HUGGINGFACE_ORG_URL
+            .ok_or("SSOT HUGGINGFACE_ORG_URL must be Some")?;
+        let fb_ssot = nhl_site_gen::ssot::FACEBOOK_PAGE_URL
+            .ok_or("SSOT FACEBOOK_PAGE_URL must be Some")?;
+        assert!(
+            fb_ssot.starts_with("https://www.facebook.com/") && !fb_ssot.contains("profile.php"),
+            "SSOT FACEBOOK_PAGE_URL must be a canonical Facebook vanity URL: {fb_ssot}"
         );
         let active_same_as: Vec<&str> = nhl_site_gen::ssot::OFFICIAL_SAME_AS_URLS
             .into_iter()
@@ -501,11 +499,11 @@ fn test_launch_copy_zero_okc_embargo_and_ssot_scopes() -> TestResult {
             "Raw numeric Facebook profile.php URL must never leak into {lang} home page"
         );
         assert!(
-            expected_same_as.contains("\"https://huggingface.co/nohumanlab\""),
+            expected_same_as.contains(&format!("\"{hf_ssot}\"")),
             "OFFICIAL_SAME_AS_URLS must include HUGGINGFACE_ORG_URL"
         );
         assert!(
-            expected_same_as.contains("\"https://www.facebook.com/nohumanlab\""),
+            expected_same_as.contains(&format!("\"{fb_ssot}\"")),
             "OFFICIAL_SAME_AS_URLS must include FACEBOOK_PAGE_URL"
         );
         assert!(

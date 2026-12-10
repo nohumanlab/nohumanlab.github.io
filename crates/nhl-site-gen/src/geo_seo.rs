@@ -462,19 +462,26 @@ mod tests {
         );
         assert!(!omitted.contains("huggingface"));
         assert!(!omitted.contains(",,"));
-        let fb_none = format_same_as_json(&[
-            Some("https://github.com/nohumanlab"),
-            Some("https://huggingface.co/nohumanlab"),
-            Some("https://www.linkedin.com/company/nohumanlab"),
-            Some("https://x.com/NoHumanLabAI"),
-            None,
-        ]);
-        assert!(!fb_none.contains("facebook"));
-        assert!(!fb_none.ends_with(','));
         assert!(format_same_as_json(&[None, None]).is_empty());
         let escaped = format_same_as_json(&[Some("https://example.com/</script>")]);
         assert!(!escaped.contains("</script>"));
         assert!(escaped.contains("\\u003c/script\\u003e"));
+    }
+
+    #[test]
+    fn format_same_as_json_handles_facebook_none_and_ssot_five_channels() {
+        let without_fb = format_same_as_json(&[
+            Some(crate::ssot::GITHUB_ORG_URL),
+            crate::ssot::HUGGINGFACE_ORG_URL,
+            crate::ssot::LINKEDIN_COMPANY_URL,
+            crate::ssot::X_PROFILE_URL,
+            None,
+        ]);
+        assert!(!without_fb.contains("facebook"));
+        assert!(!without_fb.ends_with(','));
+        let full = format_same_as_json(&crate::ssot::OFFICIAL_SAME_AS_URLS);
+        let fb_url = crate::ssot::FACEBOOK_PAGE_URL.expect("SSOT FACEBOOK_PAGE_URL must be Some");
+        assert!(full.contains(&format!("\"{fb_url}\"")));
     }
 
     #[test]
