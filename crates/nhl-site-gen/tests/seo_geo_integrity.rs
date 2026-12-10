@@ -472,12 +472,34 @@ fn test_launch_copy_zero_okc_embargo_and_ssot_scopes() -> TestResult {
             Some("https://www.facebook.com/nohumanlab"),
             "SSOT FACEBOOK_PAGE_URL must stay wired to https://www.facebook.com/nohumanlab"
         );
-        let expected_same_as = nhl_site_gen::ssot::OFFICIAL_SAME_AS_URLS
+        let active_same_as: Vec<&str> = nhl_site_gen::ssot::OFFICIAL_SAME_AS_URLS
             .into_iter()
             .flatten()
+            .collect();
+        assert_eq!(
+            active_same_as.len(),
+            5,
+            "OFFICIAL_SAME_AS_URLS must resolve to all 5 live social channels"
+        );
+        for (idx, url) in active_same_as.iter().enumerate() {
+            assert!(
+                url.starts_with("https://") && !url.contains("profile.php"),
+                "sameAs URL must be canonical HTTPS vanity URL: {url}"
+            );
+            assert!(
+                !active_same_as[..idx].contains(url),
+                "Duplicate URL in OFFICIAL_SAME_AS_URLS: {url}"
+            );
+        }
+        let expected_same_as = active_same_as
+            .iter()
             .map(|u| format!("\"{u}\""))
             .collect::<Vec<_>>()
             .join(",");
+        assert!(
+            !page.contains("facebook.com/profile.php"),
+            "Raw numeric Facebook profile.php URL must never leak into {lang} home page"
+        );
         assert!(
             expected_same_as.contains("\"https://huggingface.co/nohumanlab\""),
             "OFFICIAL_SAME_AS_URLS must include HUGGINGFACE_ORG_URL"
@@ -551,18 +573,25 @@ fn test_launch_copy_zero_okc_embargo_and_ssot_scopes() -> TestResult {
     }
     if let Some(fb_url) = nhl_site_gen::ssot::FACEBOOK_PAGE_URL {
         let expected_fb_line = format!("- Facebook: {fb_url}\n");
-        assert!(
-            llms.contains(&expected_fb_line),
-            "Missing Facebook SSOT entry in llms.txt"
+        assert_eq!(
+            llms.matches(&expected_fb_line).count(),
+            1,
+            "llms.txt must contain exactly one Facebook SSOT entry"
+        );
+        assert_eq!(
+            llms_full.matches(&expected_fb_line).count(),
+            1,
+            "llms-full.txt must contain exactly one Facebook SSOT entry"
         );
         assert!(
-            llms_full.contains(&expected_fb_line),
-            "Missing Facebook SSOT entry in llms-full.txt"
+            !llms.contains("facebook.com/profile.php")
+                && !llms_full.contains("facebook.com/profile.php"),
+            "Raw numeric Facebook profile.php URL must never appear in llms.txt or llms-full.txt"
         );
         let readme = read_utf8(&root.join("README.md"))?;
         assert!(
-            readme.contains(fb_url),
-            "Missing Facebook Page URL in README.md"
+            readme.contains(fb_url) && !readme.contains("facebook.com/profile.php"),
+            "README.md must link canonical Facebook Page URL without numeric profile.php"
         );
     }
     Ok(())

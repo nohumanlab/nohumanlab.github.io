@@ -461,6 +461,14 @@ mod tests {
         assert!(hf.contains("href=\"https://huggingface.co/nohumanlab\""));
         assert!(hf.contains("rel=\"noopener noreferrer\""));
         assert!(hf.contains(">Hugging Face ↗</a>"));
+        assert!(render_optional_footer_link(None, "Facebook ↗").is_empty());
+        let fb = render_optional_footer_link(
+            Some("https://www.facebook.com/nohumanlab"),
+            "Facebook ↗",
+        );
+        assert!(fb.contains("href=\"https://www.facebook.com/nohumanlab\""));
+        assert!(fb.contains("target=\"_blank\" rel=\"noopener noreferrer\""));
+        assert!(fb.contains(">Facebook ↗</a>"));
         let xss = render_optional_footer_link(
             Some("https://example.com/\" onclick=\"alert(1)"),
             "<script>",

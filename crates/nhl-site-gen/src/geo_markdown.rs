@@ -658,6 +658,11 @@ mod tests {
             ),
             "- Hugging Face Organization: https://huggingface.co/nohumanlab\n"
         );
+        assert!(format_optional_llms_line("Facebook", None).is_empty());
+        assert_eq!(
+            format_optional_llms_line("Facebook", Some("https://www.facebook.com/nohumanlab")),
+            "- Facebook: https://www.facebook.com/nohumanlab\n"
+        );
     }
 
     #[test]

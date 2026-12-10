@@ -462,6 +462,15 @@ mod tests {
         );
         assert!(!omitted.contains("huggingface"));
         assert!(!omitted.contains(",,"));
+        let fb_none = format_same_as_json(&[
+            Some("https://github.com/nohumanlab"),
+            Some("https://huggingface.co/nohumanlab"),
+            Some("https://www.linkedin.com/company/nohumanlab"),
+            Some("https://x.com/NoHumanLabAI"),
+            None,
+        ]);
+        assert!(!fb_none.contains("facebook"));
+        assert!(!fb_none.ends_with(','));
         assert!(format_same_as_json(&[None, None]).is_empty());
         let escaped = format_same_as_json(&[Some("https://example.com/</script>")]);
         assert!(!escaped.contains("</script>"));
