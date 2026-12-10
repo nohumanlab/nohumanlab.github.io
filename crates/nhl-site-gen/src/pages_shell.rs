@@ -454,9 +454,11 @@ mod tests {
     #[test]
     fn optional_footer_link_omits_none_and_escapes_some() {
         assert!(render_optional_footer_link(None, "Hugging Face ↗").is_empty());
-        let hf_url = crate::ssot::HUGGINGFACE_ORG_URL.expect("SSOT HUGGINGFACE_ORG_URL must be Some");
-        let hf = render_optional_footer_link(Some(hf_url), "Hugging Face ↗");
-        assert!(hf.contains(&format!("href=\"{hf_url}\"")));
+        let hf = render_optional_footer_link(
+            Some("https://huggingface.co/nohumanlab"),
+            "Hugging Face ↗",
+        );
+        assert!(hf.contains("href=\"https://huggingface.co/nohumanlab\""));
         assert!(hf.contains("rel=\"noopener noreferrer\""));
         assert!(hf.contains(">Hugging Face ↗</a>"));
         let xss = render_optional_footer_link(
@@ -470,9 +472,8 @@ mod tests {
     #[test]
     fn facebook_footer_link_omits_none_and_uses_ssot_url() {
         assert!(render_optional_footer_link(None, "Facebook ↗").is_empty());
-        let fb_url = crate::ssot::FACEBOOK_PAGE_URL.expect("SSOT FACEBOOK_PAGE_URL must be Some");
-        let fb = render_optional_footer_link(Some(fb_url), "Facebook ↗");
-        assert!(fb.contains(&format!("href=\"{fb_url}\"")));
+        let fb = render_optional_footer_link(crate::ssot::FACEBOOK_PAGE_URL, "Facebook ↗");
+        assert!(fb.contains("href=\"https://www.facebook.com/nohumanlab\""));
         assert!(fb.contains("target=\"_blank\" rel=\"noopener noreferrer\""));
         assert!(fb.contains(">Facebook ↗</a>"));
     }

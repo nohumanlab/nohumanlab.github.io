@@ -480,8 +480,7 @@ mod tests {
         assert!(!without_fb.contains("facebook"));
         assert!(!without_fb.ends_with(','));
         let full = format_same_as_json(&crate::ssot::OFFICIAL_SAME_AS_URLS);
-        let fb_url = crate::ssot::FACEBOOK_PAGE_URL.expect("SSOT FACEBOOK_PAGE_URL must be Some");
-        assert!(full.contains(&format!("\"{fb_url}\"")));
+        assert!(full.contains("\"https://www.facebook.com/nohumanlab\""));
     }
 
     #[test]
