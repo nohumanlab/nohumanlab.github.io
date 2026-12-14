@@ -6,7 +6,7 @@ Sovereign trilingual (EN / TH / 简体中文) static publication and WebAssembly
 
 - **100% Pure-Std Rust + WebAssembly:** Engineered in Rust (`#![forbid(unsafe_code)]`, `clippy -D warnings`) with **zero external Cargo dependencies**, zero trackers, zero cookies, and zero third-party CDNs.
 - **Self-Contained WASM Compiler (`crates/rehoboam-wasm`):** Deterministic pure-`std` WebAssembly binary emitter (`17.0 KB` `rehoboam_ring.wasm`) verified directly inside V8 during `cargo test`.
-- **Cryptographic Reproducibility (`MANIFEST.sha256`):** Pure-`std` FIPS 180-4 SHA-256 manifest sealing all 91 served artifacts (`HTML`, `Markdown` mirrors, `llms.txt`, `llms-full.txt`, IndexNow key file, `CSS`, `JS`, `WASM`, `WOFF2`, `WebP`, `PNG`, `SVG`, `_headers`, `_redirects`, trilingual RFC 4287 `feed.xml`, and RFC 9116 `security.txt`).
+- **Cryptographic Reproducibility (`MANIFEST.sha256`):** Pure-`std` FIPS 180-4 SHA-256 manifest sealing all 101 served artifacts (`HTML`, `Markdown` mirrors, `llms.txt`, `llms-full.txt`, IndexNow key file, `CSS`, `JS`, `WASM`, `WOFF2`, `WebP`, `PNG`, `SVG`, `_headers`, `_redirects`, trilingual RFC 4287 `feed.xml`, and RFC 9116 `security.txt`).
 - **Strict Zero-Inline CSP & HSTS `A+`:** Enforces `default-src 'self'; style-src 'self'; script-src 'self' 'wasm-unsafe-eval'` with zero `'unsafe-inline'`.
 
 ## Published Research Dossiers (EN / TH / 简体中文)
@@ -15,6 +15,7 @@ Browse the complete trilingual archive at **[nohumanlab.com/posts/](https://nohu
 
 | Dossier | Topic & Verified Outcome | English | Thai (ภาษาไทย) | Chinese (简体中文) | Markdown |
 | :---: | :--- | :---: | :---: | :---: | :---: |
+| **`#2026-04`** | **Sub-7ms `Qwen4-35B-A3B` on `1× RTX 5090` (`SM120`)** (`6.985 ms/step` · `639.57 tok/s` code · `-98.2%` CPU gap · `$0.28`) | [Read EN](https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b/) | [อ่าน TH](https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-th/) | [阅读中文](https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-zh/) | [index.md](https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b/index.md) |
 | **`#2026-03`** | **7-Stage Pure-Rust `Lean 4.36 (--trust=0)` Verifier** (`10/10` Red-Team Blocked · `24/24` Pass, `955 ms` median) | [Read EN](https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/) | [อ่าน TH](https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/) | [阅读中文](https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/) | [index.md](https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/index.md) |
 | **`#2026-02`** | **`1.01 PF/s` Hopper SM90 NVFP4 MoE & E4M3FN Sink Physics** (`1,009.9 TF` · `3.95×` Marlin · `0/45` Spills) | [Read EN](https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/) | [อ่าน TH](https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/) | [阅读中文](https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/) | [index.md](https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/index.md) |
 | **`#2026-01`** | **Catching a `+28%` H100 → `-12.5%` H200 Trap for `$0.14`** (`-39.0%` Scratch VRAM · Clean-Room Gate) | [Read EN](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/) | [อ่าน TH](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/) | [阅读中文](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/) | [index.md](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/index.md) |
@@ -25,6 +26,8 @@ Browse the complete trilingual archive at **[nohumanlab.com/posts/](https://nohu
 - **Tier-1 Benchmark & RFC 8032 Ed25519 Receipt Verifier:** [github.com/nohumanlab/hopper-nvfp4-moe-bench](https://github.com/nohumanlab/hopper-nvfp4-moe-bench) (`1.01 PF/s` Hopper SM90 NVFP4 MoE · `0/45` PTXAS spills · `<=1.25%` cross-corpus PPL gate).
 - **Upstream SGLang MoE Kernel PR:** [sgl-project/sglang#55424](https://github.com/sgl-project/sglang/pull/55424) — Warp-aggregated `moe_align` (`-47.55%` latency) & filtered persistent `silu_and_mul` (`-46.66%` latency, `max_err = 0.0` on `1× NVIDIA H200 SXM`).
 - **Upstream SGLang Speculative Kernel PR:** [sgl-project/sglang#55476](https://github.com/sgl-project/sglang/pull/55476) — DFlash2 CUDA selector/walk (`-81.6%` / `5.43×` combined `77.87 → 14.34 µs` on `1× NVIDIA RTX 4000 SFF Ada`, `1.14×` on `H200 SXM`) & fused unpacked TP merge (`2.22×`, exact IDs, `35/35` CUDA tests).
+- **Upstream SGLang Marlin Scratch-Cache PR:** [sgl-project/sglang#55579](https://github.com/sgl-project/sglang/pull/55579) — Marlin scratch-cache optimization (`perf/marlin-scratch-cache`).
+- **Upstream SGLang Router GEMV Kernel PR:** [sgl-project/sglang#55576](https://github.com/sgl-project/sglang/pull/55576) — `SM90` direct BF16 and FP32 CuTeDSL paths in `muse_spark_router_gemv` (`1.17×–4.56×` on `1× NVIDIA H200 SXM` `E = 256`, `K = 8192`).
 
 ## Official Channels & Contact
 

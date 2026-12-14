@@ -1,14 +1,22 @@
 # Research Dossiers & Empirical Postmortems | NoHuman Lab
 
-<!-- Canonical: https://nohumanlab.com/posts/ | Language: en | Updated: 2026-12-10 -->
+<!-- Canonical: https://nohumanlab.com/posts/ | Language: en | Updated: 2026-12-14 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/
 - **Alternate Languages:** https://nohumanlab.com/th/posts/ (th) · https://nohumanlab.com/zh/posts/ (zh-Hans)
-- **Updated:** 2026-12-10
+- **Updated:** 2026-12-14
 
 > Hardware-grounded GPU kernel monographs, split-trust failure postmortems, and formal verification studies from NoHuman Lab.
 
-## Published Dossiers (3)
+## Published Dossiers (4)
+
+### #2026-04 · Sub-7ms Speculative Decoding for Qwen4-35B-A3B on a Single RTX 5090: Silicon Dissection & v17–v19 Roadmap (2026-12-14)
+
+- **HTML:** https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b/
+- **Markdown:** https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b/index.md
+- **Thai (TH):** https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-th/
+- **Simplified Chinese (ZH):** https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-zh/
+- **Summary:** Same-GPU paired A/B cuts step wall to 6.985 ms/step (1.314×, 639.57 tok/s agentic code, -754 to -926 MiB VRAM) by eliminating a 676 µs FlashInfer CPU planning gap (-98.2% across 4 hosts), plus H200 NO_GO lessons and CUPTI v17–v19 roadmap.
 
 ### #2026-03 · Stopping Lean 4 Proof Hacking: Inside Our 7-Stage Pure-Rust --trust=0 Verifier (2026-12-03)
 

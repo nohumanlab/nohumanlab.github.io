@@ -1,14 +1,22 @@
 # คลังแฟ้มวิจัยและบันทึกพิสูจน์ผลเชิงประจักษ์ | NoHuman Lab
 
-<!-- Canonical: https://nohumanlab.com/th/posts/ | Language: th | Updated: 2026-12-10 -->
+<!-- Canonical: https://nohumanlab.com/th/posts/ | Language: th | Updated: 2026-12-14 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/th/posts/
 - **Alternate Languages:** https://nohumanlab.com/posts/ (en) · https://nohumanlab.com/zh/posts/ (zh-Hans)
-- **Updated:** 2026-12-10
+- **Updated:** 2026-12-14
 
 > รวมบทความวิจัยบนซิลิคอนจริงและบันทึกวิศวกรรมของ NoHuman Lab พร้อมไฟล์ Markdown และรหัสตรวจสอบ SHA-256
 
-## รายการแฟ้มวิจัยทั้งหมด (3 ชิ้น)
+## รายการแฟ้มวิจัยทั้งหมด (4 ชิ้น)
+
+### #2026-04 · ทะลุต่ำกว่า 7 ms/step สำหรับ Qwen4-35B-A3B บน RTX 5090 ใบเดียว: ผ่าซิลิคอนและแผนงาน v17–v19 (2026-12-14)
+
+- **HTML:** https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-th/
+- **Markdown:** https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-th/index.md
+- **English:** https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b/
+- **简体中文 (ZH):** https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-zh/
+- **สรุป:** ทดสอบ Paired A/B บน RTX 5090 ใบเดียวกดเวลาสเต็ปเหลือ 6.985 ms/step (1.314×, โค้ด 639.57 tok/s, ลด VRAM -754 ถึง -926 MiB) หลังตัดช่องว่าง CPU 676 µs ลง -98.2% ซ้ำครบ 4 โฮสต์ พร้อมบทเรียน H200 NO_GO และแผน v17–v19
 
 ### #2026-03 · หยุด AI โกงบทพิสูจน์: ผ่าตัวตรวจ Pure-Rust Lean 4 (--trust=0) แบบ Fail-Closed 7 ด่าน (2026-12-03)
 

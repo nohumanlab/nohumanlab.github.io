@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="340" viewBox="0 0 820 340">
+  <rect width="820" height="340" fill="#080808"/>
+  <rect x="8" y="6" width="804" height="328" rx="14" fill="#121212"/>
+  <text x="410" y="30" fill="#f5f5f3" font-family="Geist Mono, monospace" font-size="12" font-weight="700" text-anchor="middle">RTX 5090 (SM120) SUB-7ms STEP PIPELINE &amp; DRAFT CPU GAP FIX (v16.6 · POD #65855015)</text>
+
+  <!-- Top Row: 4-Stage Per-Step Execution Pipeline -->
+  <g font-family="Geist Mono, monospace">
+    <rect x="20" y="46" width="184" height="78" rx="8" fill="#080808" stroke="#262624"/>
+    <text x="32" y="66" fill="#969690" font-size="9.5" font-weight="600">01 // TARGET VERIFY</text>
+    <text x="32" y="84" fill="#f5f5f3" font-size="11" font-weight="700">40L NVFP4 + HC4-MIX</text>
+    <text x="32" y="100" fill="#b0b0ac" font-size="9.5">6.257 ms median (88.9%)</text>
+    <text x="32" y="114" fill="#969690" font-size="9">FlashInfer + Online-FP8</text>
+
+    <line x1="204" y1="85" x2="217" y2="85" stroke="#f5f5f3" stroke-width="1.5"/>
+    <polygon points="219,85 213,81.5 213,88.5" fill="#f5f5f3"/>
+
+    <rect x="220" y="46" width="176" height="78" rx="8" fill="#080808" stroke="#262624"/>
+    <text x="232" y="66" fill="#969690" font-size="9.5" font-weight="600">02 // ASYNC FORK-JOIN</text>
+    <text x="232" y="84" fill="#f5f5f3" font-size="11" font-weight="700">DFlash2 L36 -&gt; L39</text>
+    <text x="232" y="100" fill="#b0b0ac" font-size="9.5">0.009 ms aux overlap</text>
+    <text x="232" y="114" fill="#969690" font-size="9">Overlapped inside verify</text>
+
+    <line x1="396" y1="85" x2="409" y2="85" stroke="#f5f5f3" stroke-width="1.5"/>
+    <polygon points="411,85 405,81.5 405,88.5" fill="#f5f5f3"/>
+
+    <rect x="412" y="46" width="188" height="78" rx="8" fill="#080808" stroke="#262624"/>
+    <text x="424" y="66" fill="#969690" font-size="9.5" font-weight="600">03 // TRITON DRAFT</text>
+    <text x="424" y="84" fill="#f5f5f3" font-size="11" font-weight="700">64K + QKV-FP8 (0.661 ms)</text>
+    <text x="424" y="100" fill="#ef4444" font-size="9.5" font-weight="700">12 us CPU gap (-98.2%)</text>
+    <text x="424" y="114" fill="#969690" font-size="9">prep 0.010 + commit 0.099</text>
+
+    <line x1="600" y1="85" x2="613" y2="85" stroke="#f5f5f3" stroke-width="1.5"/>
+    <polygon points="615,85 609,81.5 609,88.5" fill="#f5f5f3"/>
+
+    <rect x="616" y="46" width="184" height="78" rx="8" fill="#f5f5f3"/>
+    <text x="628" y="66" fill="#52524e" font-size="9.5" font-weight="600">04 // SEALED STEP</text>
+    <text x="628" y="84" fill="#0a0a0a" font-size="11.5" font-weight="700">6.985 ms/step (1.314x)</text>
+    <text x="628" y="100" fill="#52524e" font-size="9.5">463.5 tok/s · 639.6 code</text>
+    <text x="628" y="114" fill="#0a0a0a" font-size="9" font-weight="700">-754 MiB VRAM · 15/15 win</text>
+  </g>
+
+  <!-- Divider -->
+  <line x1="20" y1="138" x2="800" y2="138" stroke="#222220" stroke-width="1.2"/>
+  <line x1="410" y1="146" x2="410" y2="322" stroke="#222220" stroke-width="1.2"/>
+
+  <!-- Bottom Left: Draft CPU Planning Gap (676 us max -> 170 px; scale: 0.2515 px/us) -->
+  <g font-family="Geist Mono, monospace">
+    <text x="215" y="160" fill="#b0b0ac" font-size="10" font-weight="700" text-anchor="middle">A. DRAFT CPU PLANNING GAP (us · LOWER = BETTER)</text>
+
+    <text x="24" y="185" fill="#ef4444" font-size="9.5" font-weight="700">v16.3 FI (#65126752 · FlashInfer .plan)</text>
+    <text x="394" y="185" fill="#ef4444" font-size="9.5" font-weight="700" text-anchor="end">676 us</text>
+    <rect x="24" y="191" width="370" height="9" rx="3" fill="#222220"/>
+    <rect x="24" y="191" width="370" height="9" rx="3" fill="#ef4444"/>
+
+    <text x="24" y="222" fill="#f5f5f3" font-size="9.5">v16.3 QA (#65124017 · FlashInfer .plan)</text>
+    <text x="394" y="222" fill="#b0b0ac" font-size="9.5" text-anchor="end">418 us</text>
+    <rect x="24" y="228" width="370" height="9" rx="3" fill="#222220"/>
+    <rect x="24" y="228" width="229" height="9" rx="3" fill="#6b7280"/>
+
+    <text x="24" y="259" fill="#f5f5f3" font-size="9.5">v16.6 MN / IE / TX (Triton Draft)</text>
+    <text x="394" y="259" fill="#f5f5f3" font-size="9.5" font-weight="600" text-anchor="end">9–15 us</text>
+    <rect x="24" y="265" width="370" height="9" rx="3" fill="#222220"/>
+    <rect x="24" y="265" width="8" height="9" rx="3" fill="#f5f5f3"/>
+
+    <text x="24" y="296" fill="#f5f5f3" font-size="9.5" font-weight="700">v16.6 MA (#65855015 · Triton Draft)</text>
+    <text x="394" y="296" fill="#f5f5f3" font-size="9.5" font-weight="700" text-anchor="end">12 us (-98.2%)</text>
+    <rect x="24" y="302" width="370" height="9" rx="3" fill="#222220"/>
+    <rect x="24" y="302" width="7" height="9" rx="3" fill="#f5f5f3"/>
+  </g>
+
+  <!-- Bottom Right: RTX 5090 Step Wall Latency (10.0 ms max -> 370 px; scale: 37 px/ms) -->
+  <g font-family="Geist Mono, monospace">
+    <text x="610" y="160" fill="#b0b0ac" font-size="10" font-weight="700" text-anchor="middle">B. STEP WALL LATENCY (ms/step · LOWER = FASTER)</text>
+
+    <text x="426" y="185" fill="#b0b0ac" font-size="9.5">Stock Arm A (MA #65855015)</text>
+    <text x="796" y="185" fill="#b0b0ac" font-size="9.5" text-anchor="end">9.180 ms</text>
+    <rect x="426" y="191" width="370" height="9" rx="3" fill="#222220"/>
+    <rect x="426" y="191" width="340" height="9" rx="3" fill="#6b7280"/>
+
+    <text x="426" y="222" fill="#f5f5f3" font-size="9.5">v16.6 MN (#65226531 · 1.379x)</text>
+    <text x="796" y="222" fill="#f5f5f3" font-size="9.5" text-anchor="end">7.952 ms</text>
+    <rect x="426" y="228" width="370" height="9" rx="3" fill="#222220"/>
+    <rect x="426" y="228" width="294" height="9" rx="3" fill="#6b7280"/>
+
+    <text x="426" y="259" fill="#f5f5f3" font-size="9.5">v16.3 FI (#65126752 · 1.175x)</text>
+    <text x="796" y="259" fill="#f5f5f3" font-size="9.5" text-anchor="end">7.808 ms</text>
+    <rect x="426" y="265" width="370" height="9" rx="3" fill="#222220"/>
+    <rect x="426" y="265" width="289" height="9" rx="3" fill="#f5f5f3"/>
+
+    <text x="426" y="296" fill="#ef4444" font-size="9.5" font-weight="700">v16.6 MA (#65855015 · 15/15 wins)</text>
+    <text x="796" y="296" fill="#ef4444" font-size="9.5" font-weight="700" text-anchor="end">6.985 ms (-23.9%)</text>
+    <rect x="426" y="302" width="370" height="9" rx="3" fill="#222220"/>
+    <rect x="426" y="302" width="258" height="9" rx="3" fill="#ef4444"/>
+  </g>
+</svg>

@@ -4,14 +4,15 @@
 
 use crate::markdown::html_escape;
 use crate::posts_catalog::{
-    POST_01, POST_02, POST_03, ROUTE_POSTS_EN, ROUTE_POSTS_TH, ROUTE_POSTS_ZH,
+    POST_01, POST_02, POST_03, POST_04, ROUTE_POSTS_EN, ROUTE_POSTS_TH, ROUTE_POSTS_ZH,
 };
 
 pub use crate::posts_catalog::{
     POSTS_INDEX_EN_PATH, POSTS_INDEX_TH_PATH, POSTS_INDEX_ZH_PATH, POST_01_EN_PATH as POST_EN_PATH,
     POST_01_PUBLISHED_DATE as POST_PUBLISHED_DATE, POST_01_TH_PATH as POST_TH_PATH,
     POST_01_ZH_PATH, POST_02_EN_PATH, POST_02_PUBLISHED_DATE, POST_02_TH_PATH, POST_02_ZH_PATH,
-    POST_03_EN_PATH, POST_03_PUBLISHED_DATE, POST_03_TH_PATH, POST_03_ZH_PATH,
+    POST_03_EN_PATH, POST_03_PUBLISHED_DATE, POST_03_TH_PATH, POST_03_ZH_PATH, POST_04_EN_PATH,
+    POST_04_PUBLISHED_DATE, POST_04_TH_PATH, POST_04_ZH_PATH,
 };
 
 /// Single Source of Truth for all supported site languages (`EN` / `TH` / `ZH-Hans`).
@@ -254,7 +255,7 @@ pub const COLLAB_BOUNDARY_TH: &str =
 pub const COLLAB_BOUNDARY_ZH: &str =
     "坚持 1 · 6 · 1 精干实验室拓扑 — 不扩招常规人力，不承接通用定制外包咨询。";
 
-pub const SITE_LASTMOD_DATE: &str = "2026-12-10";
+pub const SITE_LASTMOD_DATE: &str = "2026-12-14";
 pub const CHRONICLE_PUBLISHED_DATE: &str = "2026-11-25";
 
 pub const ENTITY_ALTERNATE_NAMES: [&str; 2] = ["nohumanlab", "nohumanlab.com"];
@@ -465,7 +466,7 @@ pub const ROUTE_POST_EN: SiteRoute = POST_01.route_en;
 pub const ROUTE_POST_TH: SiteRoute = POST_01.route_th;
 pub const ROUTE_POST_ZH: SiteRoute = POST_01.route_zh;
 
-pub const SITE_ROUTES: [SiteRoute; 21] = [
+pub const SITE_ROUTES: [SiteRoute; 24] = [
     ROUTE_HOME_EN,
     ROUTE_HOME_TH,
     ROUTE_HOME_ZH,
@@ -478,6 +479,9 @@ pub const SITE_ROUTES: [SiteRoute; 21] = [
     ROUTE_SECURITY_EN,
     ROUTE_SECURITY_TH,
     ROUTE_SECURITY_ZH,
+    POST_04.route_en,
+    POST_04.route_th,
+    POST_04.route_zh,
     POST_03.route_en,
     POST_03.route_th,
     POST_03.route_zh,
@@ -913,7 +917,7 @@ mod tests {
 
     #[test]
     fn site_routes_cover_exact_trilingual_parity_with_no_duplicates() {
-        assert_eq!(SITE_ROUTES.len(), 21);
+        assert_eq!(SITE_ROUTES.len(), 24);
         let mut seen = std::collections::BTreeSet::new();
         for r in &SITE_ROUTES {
             assert!(
@@ -930,7 +934,7 @@ mod tests {
         }
         assert_eq!(
             SITE_ROUTES.iter().filter(|r| SiteLang::from_tag(r.lang) == SiteLang::Zh).count(),
-            7
+            8
         );
     }
 }

@@ -31,6 +31,11 @@ pub const POST_03_EN_PATH: &str = "/posts/2026-12-03-lean4-trust-zero-7-stage-ve
 pub const POST_03_TH_PATH: &str = "/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/";
 pub const POST_03_ZH_PATH: &str = "/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/";
 
+pub const POST_04_PUBLISHED_DATE: &str = "2026-12-14";
+pub const POST_04_EN_PATH: &str = "/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b/";
+pub const POST_04_TH_PATH: &str = "/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-th/";
+pub const POST_04_ZH_PATH: &str = "/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-zh/";
+
 #[derive(Clone, Copy)]
 pub struct FigureSlot {
     pub after_h2: usize,
@@ -207,6 +212,29 @@ const POST_03_FIGURES: [FigureSlot; 2] = [
         caption_en: "Figure 2 — Live Lean 4.36.0 Telemetry: 10/10 Red-Team Interception by Stage (7 in <1 ms) and 24/24 Cold-Start --trust=0 Suite Latency (839–1,092 ms, Median 955 ms).",
         caption_th: "รูปที่ 2 — ผลวัดจริงบน Lean 4.36.0: การสกัด 10/10 ช่องโหว่แยกตามด่าน (7 ข้อใน <1 ms) และความหน่วงสตาร์ทเย็นครบ 24/24 ชุด (839–1,092 ms, มัธยฐาน 955 ms)",
         caption_zh: "图 2 — Lean 4.36.0 实测遥测：按阶段分布的 10/10 红队拦截（7 项 <1 ms）与 24/24 冷启动 --trust=0 套件耗时（839–1,092 ms，中位数 955 ms）。",
+    },
+];
+
+const POST_04_FIGURES: [FigureSlot; 2] = [
+    FigureSlot {
+        after_h2: 3,
+        light_src: "/assets/rtx5090-sm120-sub7ms-pipeline.svg",
+        dark_src: "/assets/rtx5090-sm120-sub7ms-pipeline-dark.svg",
+        width: 820,
+        height: 340,
+        caption_en: "Figure 1 — v16.6 Sub-7ms RTX 5090 Speculative Execution Pipeline (Pod #65855015), Draft CPU Planning Gap Elimination (676 µs -> 9–15 µs, -98.2%), and Cross-Host Step Latency (9.180 -> 6.985 ms/step).",
+        caption_th: "รูปที่ 1 — ท่อรัน Speculative Decoding ต่ำกว่า 7 ms บน RTX 5090 (v16.6 · Pod #65855015), การตัดช่องว่าง CPU ฝั่ง Draft (676 µs -> 9–15 µs, -98.2%) และเทียบ Step Wall ข้ามโฮสต์ (9.180 -> 6.985 ms/step)",
+        caption_zh: "图 1 — RTX 5090 上 v16.6 亚 7ms 投机解码流水线（Pod #65855015）、草稿 CPU 规划间隙消除（676 µs -> 9–15 µs，-98.2%）及跨节点每步延迟（9.180 -> 6.985 ms/step）。",
+    },
+    FigureSlot {
+        after_h2: 6,
+        light_src: "/assets/rtx5090-sm120-cupti-roadmap.svg",
+        dark_src: "/assets/rtx5090-sm120-cupti-roadmap-dark.svg",
+        width: 820,
+        height: 340,
+        caption_en: "Figure 2 — CUPTI Target Verify Device Dissection (8.017 ms/step total; dense_proj_gemm 33.3%, moe_nvfp4 24.2%, hc4_norm_residual 22.0%) and Two-Tier v17–v19 Roofline Roadmap.",
+        caption_th: "รูปที่ 2 — การผ่าตัดเวลาเคอร์เนล Target Verify ด้วย CUPTI (รวม 8.017 ms/step; dense_proj_gemm 33.3%, moe_nvfp4 24.2%, hc4_norm_residual 22.0%) และแผนงาน Two-Tier Roofline ระยะ v17–v19",
+        caption_zh: "图 2 — CUPTI 目标验证算子耗时剖析（设备总和 8.017 ms/step；dense_proj_gemm 33.3%、moe_nvfp4 24.2%、hc4_norm_residual 22.0%）与 v17–v19 双层屋顶线演进路线。",
     },
 ];
 
@@ -464,8 +492,93 @@ pub const POST_03: PostEntry = PostEntry {
     figures: &POST_03_FIGURES,
 };
 
+pub const POST_04: PostEntry = PostEntry {
+    id: "04",
+    dossier_code: "#2026-04",
+    report_number: "NHL-TR-2026-04",
+    bibtex_key: "nohumanlab2026rtx5090_sub7ms_qwen4",
+    published_date: POST_04_PUBLISHED_DATE,
+    en_slug: "2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b",
+    th_slug: "2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-th",
+    zh_slug: "2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-zh",
+    content_en_file: "2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b.md",
+    content_th_file: "2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-th.md",
+    content_zh_file: "2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-zh.md",
+    route_en: SiteRoute {
+        canonical_path: POST_04_EN_PATH,
+        en_path: POST_04_EN_PATH,
+        th_path: POST_04_TH_PATH,
+        zh_path: POST_04_ZH_PATH,
+        md_path: "/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b/index.md",
+        lang: "en",
+        title: "Sub-7ms Qwen4-35B-A3B on RTX 5090: Silicon & v17–v19 | NoHuman Lab",
+        description: "How v16.6 hits 6.985 ms/step (639.57 tok/s code, -754 MiB VRAM) on 1× RTX 5090 by cutting a 676 µs FlashInfer CPU gap by 98.2% ($0.28).",
+        lastmod: SITE_LASTMOD_DATE,
+        published_date: Some(POST_04_PUBLISHED_DATE),
+        breadcrumb_label: "Sub-7ms RTX 5090 Qwen4-35B",
+        include_rehoboam_js: false,
+        preload_serif: true,
+    },
+    route_th: SiteRoute {
+        canonical_path: POST_04_TH_PATH,
+        en_path: POST_04_EN_PATH,
+        th_path: POST_04_TH_PATH,
+        zh_path: POST_04_ZH_PATH,
+        md_path: "/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-th/index.md",
+        lang: "th",
+        title: "ทะลุต่ำกว่า 7ms Qwen4-35B-A3B บน RTX 5090 & แผน v17–v19 | NoHuman Lab",
+        description: "เบื้องหลัง v16.6 กด Qwen4-35B เหลือ 6.985 ms/step (โค้ด 639.57 tok/s, ลด VRAM -754 MiB) บน RTX 5090 หลังตัดช่องว่าง CPU 676 µs ลง 98.2%",
+        lastmod: SITE_LASTMOD_DATE,
+        published_date: Some(POST_04_PUBLISHED_DATE),
+        breadcrumb_label: "Qwen4-35B ต่ำกว่า 7ms บน RTX 5090",
+        include_rehoboam_js: false,
+        preload_serif: false,
+    },
+    route_zh: SiteRoute {
+        canonical_path: POST_04_ZH_PATH,
+        en_path: POST_04_EN_PATH,
+        th_path: POST_04_TH_PATH,
+        zh_path: POST_04_ZH_PATH,
+        md_path: "/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-zh/index.md",
+        lang: "zh-Hans",
+        title: "单卡 RTX 5090 亚 7ms Qwen4-35B-A3B 与 v17–v19 路线图 | NoHuman Lab",
+        description: "解析 v16.6 如何将 RTX 5090 上 Qwen4-35B 步长压入 6.985 ms（代码 639.57 tok/s，显存 -754 MiB），并消除 98.2% 的 676 µs CPU 规划间隙。",
+        lastmod: SITE_LASTMOD_DATE,
+        published_date: Some(POST_04_PUBLISHED_DATE),
+        breadcrumb_label: "RTX 5090 亚 7ms Qwen4-35B",
+        include_rehoboam_js: false,
+        preload_serif: false,
+    },
+    banner_title_en: "+ DOSSIER CLASSIFICATION // BLACKWELL SM120 MONOGRAPH #2026-04",
+    banner_title_th: "+ DOSSIER CLASSIFICATION // แฟ้มวิจัยซิลิคอน BLACKWELL SM120 #2026-04",
+    banner_title_zh: "+ DOSSIER CLASSIFICATION // BLACKWELL SM120 硅片专论 #2026-04",
+    banner_right: "[ 1× RTX 5090 (SM120) · 6.985 ms/step · 15/15 STEP WINS ]",
+    toc_meta_lines: &[
+        "SILICON: 1× RTX 5090 32GB (SM120)",
+        "STEP WALL: 6.985 ms/step (1.314×)",
+        "DRAFT GAP: 676 µs -> 12 µs (-98.2%)",
+    ],
+    card_title_en: "Sub-7ms Speculative Decoding for Qwen4-35B-A3B on a Single RTX 5090: Silicon Dissection & v17–v19 Roadmap",
+    card_title_th: "ทะลุต่ำกว่า 7 ms/step สำหรับ Qwen4-35B-A3B บน RTX 5090 ใบเดียว: ผ่าซิลิคอนและแผนงาน v17–v19",
+    card_title_zh: "单卡 RTX 5090 上 Qwen4-35B-A3B 突破亚 7ms 投机解码：硅片剖析与 v17–v19 路线图",
+    summary_en: "Same-GPU paired A/B cuts step wall to 6.985 ms/step (1.314×, 639.57 tok/s agentic code, -754 to -926 MiB VRAM) by eliminating a 676 µs FlashInfer CPU planning gap (-98.2% across 4 hosts), plus H200 NO_GO lessons and CUPTI v17–v19 roadmap.",
+    summary_th: "ทดสอบ Paired A/B บน RTX 5090 ใบเดียวกดเวลาสเต็ปเหลือ 6.985 ms/step (1.314×, โค้ด 639.57 tok/s, ลด VRAM -754 ถึง -926 MiB) หลังตัดช่องว่าง CPU 676 µs ลง -98.2% ซ้ำครบ 4 โฮสต์ พร้อมบทเรียน H200 NO_GO และแผน v17–v19",
+    summary_zh: "单卡 RTX 5090 同卡配对 A/B 将每步墙钟压至 6.985 ms/step（1.314×，代码 639.57 tok/s，显存 -754 至 -926 MiB），在四台独立节点复现消除 676 µs FlashInfer CPU 间隙（-98.2%），并附 H200 NO_GO 教训与 CUPTI v17–v19 路线图。",
+    badge_primary_en: "6.985 ms/step · 640 tok/s",
+    badge_primary_th: "6.985 ms/step · โค้ด 640 t/s",
+    badge_primary_zh: "6.985 ms/step · 代码 640 t/s",
+    badge_primary_is_alert: false,
+    badge_secondary_en: "-98.2% CPU Gap · $0.28",
+    badge_secondary_th: "ลดช่องว่าง CPU 98.2% · $0.28",
+    badge_secondary_zh: "CPU 间隙 -98.2% · $0.28",
+    read_time_en: "10 min read",
+    read_time_th: "อ่าน 10 นาที",
+    read_time_zh: "阅读 10 分钟",
+    figures: &POST_04_FIGURES,
+};
+
 /// Canonical trilingual dossier catalog ordered newest-first for `/posts/`, `feed.xml`, and `llms.txt`.
-pub const POSTS: [PostEntry; 3] = [POST_03, POST_02, POST_01];
+pub const POSTS: [PostEntry; 4] = [POST_04, POST_03, POST_02, POST_01];
 
 /// Finds a registered dossier by its English, Thai, or Simplified Chinese canonical path.
 pub fn find_post_by_path(canonical_path: &str) -> Option<&'static PostEntry> {
@@ -664,7 +777,7 @@ mod tests {
 
     use super::{
         build_posts_index_main, find_post_by_path, POSTS, POST_01_EN_PATH, POST_02_TH_PATH,
-        POST_03_EN_PATH, POST_03_ZH_PATH,
+        POST_03_EN_PATH, POST_03_ZH_PATH, POST_04_EN_PATH, POST_04_TH_PATH, POST_04_ZH_PATH,
     };
     use crate::ssot::SITE_ROUTES;
 
@@ -680,8 +793,11 @@ mod tests {
         assert_eq!(find_post_by_path(POST_02_TH_PATH).map(|p| p.id), Some("02"));
         assert_eq!(find_post_by_path(POST_03_EN_PATH).map(|p| p.id), Some("03"));
         assert_eq!(find_post_by_path(POST_03_ZH_PATH).map(|p| p.id), Some("03"));
+        assert_eq!(find_post_by_path(POST_04_EN_PATH).map(|p| p.id), Some("04"));
+        assert_eq!(find_post_by_path(POST_04_TH_PATH).map(|p| p.id), Some("04"));
+        assert_eq!(find_post_by_path(POST_04_ZH_PATH).map(|p| p.id), Some("04"));
         assert!(find_post_by_path("/nonexistent/").is_none());
-        assert_eq!(POSTS.len(), 3);
+        assert_eq!(POSTS.len(), 4);
     }
 
     #[test]
@@ -689,9 +805,12 @@ mod tests {
         let en = build_posts_index_main("en");
         let th = build_posts_index_main("th");
         let zh = build_posts_index_main("zh-Hans");
-        assert!(en.contains("#2026-03") && en.contains("#2026-02") && en.contains("#2026-01"));
-        assert!(th.contains("#2026-03") && th.contains("#2026-02") && th.contains("#2026-01"));
-        assert!(zh.contains("#2026-03") && zh.contains("#2026-02") && zh.contains("#2026-01"));
+        assert!(en.contains("#2026-04") && en.contains("#2026-03") && en.contains("#2026-02") && en.contains("#2026-01"));
+        assert!(th.contains("#2026-04") && th.contains("#2026-03") && th.contains("#2026-02") && th.contains("#2026-01"));
+        assert!(zh.contains("#2026-04") && zh.contains("#2026-03") && zh.contains("#2026-02") && zh.contains("#2026-01"));
+        assert!(en.contains("/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b/index.md"));
+        assert!(th.contains("/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-th/index.md"));
+        assert!(zh.contains("/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-zh/index.md"));
         assert!(en.contains("/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/index.md"));
         assert!(th.contains("/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/index.md"));
         assert!(zh.contains("/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/index.md"));

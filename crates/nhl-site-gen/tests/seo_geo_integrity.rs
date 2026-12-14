@@ -252,7 +252,7 @@ fn test_seo_geo_llms_markdown_schema_and_horizons_visibility() -> TestResult {
 
     // 4. Validate trilingual sitemap.xml (xhtml:link), Atom feed.xml, and robots.txt.
     let expected_routes = nhl_site_gen::ssot::SITE_ROUTES.len();
-    assert_eq!(expected_routes, 21, "Expected 21 trilingual canonical routes (7 EN + 7 TH + 7 ZH)");
+    assert_eq!(expected_routes, 24, "Expected 24 trilingual canonical routes (8 EN + 8 TH + 8 ZH)");
     let sitemap = read_utf8(&root.join("sitemap.xml"))?;
     assert!(sitemap.contains("xmlns:xhtml=\"http://www.w3.org/1999/xhtml\""));
     assert_eq!(sitemap.matches("<url>").count(), expected_routes);
@@ -266,12 +266,13 @@ fn test_seo_geo_llms_markdown_schema_and_horizons_visibility() -> TestResult {
         .iter()
         .filter(|r| r.published_date.is_some())
         .count();
-    assert_eq!(expected_feed_entries, 12);
+    assert_eq!(expected_feed_entries, 15);
     assert!(feed.contains("xml:lang=\"en\""));
     assert!(feed.contains("xml:lang=\"th\""));
     assert!(feed.contains("xml:lang=\"zh-Hans\""));
     assert_eq!(feed.matches("<entry ").count(), expected_feed_entries);
     assert!(feed.contains("type=\"text/markdown\""));
+    assert!(feed.contains("2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b"));
     assert!(feed.contains("2026-12-03-lean4-trust-zero-7-stage-verifier"));
     assert!(feed.contains("2026-12-03-hopper-sm90-nvfp4-moe-1pfs"));
 
@@ -334,7 +335,7 @@ fn test_indexnow_ssot_key_file_manifest_headers_and_payload() -> TestResult {
         manifest.lines().any(|l| l == expected_line),
         "MANIFEST.sha256 missing sealed entry for {key_file}"
     );
-    assert_eq!(manifest.lines().count(), 91, "Expected 91 sealed artifacts across EN/TH/ZH routes, V-Prism SVGs, /posts/ archives, and Dossiers #01–#03");
+    assert_eq!(manifest.lines().count(), 101, "Expected 101 sealed artifacts across EN/TH/ZH routes, V-Prism SVGs, /posts/ archives, and Dossiers #01–#04");
 
     // 3. Explicit text/plain UTF-8 header rule in _headers.
     let headers = read_utf8(&root.join("_headers"))?;
@@ -357,6 +358,9 @@ fn test_indexnow_ssot_key_file_manifest_headers_and_payload() -> TestResult {
     assert!(payload.contains("https://nohumanlab.com/posts/"));
     assert!(payload.contains("https://nohumanlab.com/th/posts/"));
     assert!(payload.contains("https://nohumanlab.com/zh/posts/"));
+    assert!(payload.contains("https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b/"));
+    assert!(payload.contains("https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-th/"));
+    assert!(payload.contains("https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-zh/"));
     assert!(payload.contains("https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier/"));
     assert!(payload.contains("https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-th/"));
     assert!(payload.contains("https://nohumanlab.com/posts/2026-12-03-lean4-trust-zero-7-stage-verifier-zh/"));
@@ -768,6 +772,38 @@ fn test_dossier_03_investor_safe_zero_internal_or_db_leak() -> TestResult {
     assert!(d3.contains("@techreport{nohumanlab2026lean4_trust_zero,"));
     let home = read_utf8(&root.join("index.html"))?;
     assert!(home.contains("id=\"collaborate\"") && !home.contains("name=\"citation_title\""));
+    Ok(())
+}
+
+#[test]
+fn test_dossier_04_public_safe_and_svg_parity() -> TestResult {
+    let root = ensure_built()?;
+    for rel in [
+        "posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b/index.html",
+        "posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-th/index.html",
+        "posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-zh/index.html",
+    ] {
+        let html = read_utf8(&root.join(rel))?;
+        assert!(html.contains("name=\"citation_technical_report_number\" content=\"NHL-TR-2026-04\""));
+        assert!(html.contains("nohumanlab2026rtx5090_sub7ms_qwen4"));
+        assert!(html.contains("rtx5090-sm120-sub7ms-pipeline.svg"));
+        assert!(html.contains("rtx5090-sm120-cupti-roadmap.svg"));
+        assert!(html.contains("6.9847") && html.contains("639.57"));
+        assert!(!contains_forbidden_digest(&html, &FORBIDDEN_INTERNAL_DIGESTS));
+        assert!(!html.contains(".db") && !html.contains(".sqlite"));
+    }
+    for svg_rel in [
+        "assets/rtx5090-sm120-sub7ms-pipeline.svg",
+        "assets/rtx5090-sm120-sub7ms-pipeline-dark.svg",
+        "assets/rtx5090-sm120-cupti-roadmap.svg",
+        "assets/rtx5090-sm120-cupti-roadmap-dark.svg",
+    ] {
+        let svg = read_utf8(&root.join(svg_rel))?;
+        assert!(!contains_forbidden_digest(&svg, &FORBIDDEN_INTERNAL_DIGESTS));
+        assert!(!svg.contains(".db") && !svg.contains(".sqlite"));
+    }
+    let home = read_utf8(&root.join("index.html"))?;
+    assert!(home.contains("#2026-04"));
     Ok(())
 }
 

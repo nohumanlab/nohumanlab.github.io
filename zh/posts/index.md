@@ -1,14 +1,22 @@
 # 研究档案与实证复盘总览 | NoHuman Lab
 
-<!-- Canonical: https://nohumanlab.com/zh/posts/ | Language: zh-Hans | Updated: 2026-12-10 -->
+<!-- Canonical: https://nohumanlab.com/zh/posts/ | Language: zh-Hans | Updated: 2026-12-14 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/zh/posts/
 - **Alternate Languages:** https://nohumanlab.com/posts/ (en) · https://nohumanlab.com/th/posts/ (th)
-- **Updated:** 2026-12-10
+- **Updated:** 2026-12-14
 
 > NoHuman Lab 裸金属 GPU 算子专论、分权拦截复盘与形式化验证研究合集，附带纯净 Markdown 镜像与 SHA-256 校验。
 
-## 已发布研究档案（共 3 篇）
+## 已发布研究档案（共 4 篇）
+
+### #2026-04 · 单卡 RTX 5090 上 Qwen4-35B-A3B 突破亚 7ms 投机解码：硅片剖析与 v17–v19 路线图 (2026-12-14)
+
+- **HTML:** https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-zh/
+- **Markdown:** https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-zh/index.md
+- **English (EN):** https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b/
+- **ภาษาไทย (TH):** https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-th/
+- **摘要：** 单卡 RTX 5090 同卡配对 A/B 将每步墙钟压至 6.985 ms/step（1.314×，代码 639.57 tok/s，显存 -754 至 -926 MiB），在四台独立节点复现消除 676 µs FlashInfer CPU 间隙（-98.2%），并附 H200 NO_GO 教训与 CUPTI v17–v19 路线图。
 
 ### #2026-03 · 封堵 Lean 4 证明作弊：深入 7 阶段 Fail-Closed Pure-Rust --trust=0 验证器 (2026-12-03)
 
