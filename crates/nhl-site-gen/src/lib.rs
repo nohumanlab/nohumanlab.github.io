@@ -5,6 +5,7 @@
 
 pub mod bifurcation_js;
 pub mod citations;
+pub mod collab_ssot;
 pub mod error;
 pub mod geo_markdown;
 pub mod geo_seo;
@@ -21,6 +22,7 @@ pub mod pages_home_zh;
 pub mod pages_horizons;
 pub mod pages_shell;
 pub mod posts_catalog;
+pub mod rehoboam_ssot;
 pub mod sha256_manifest;
 pub mod ssot;
 pub mod standalone;

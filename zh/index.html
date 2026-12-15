@@ -748,35 +748,63 @@
       <div class="section-head" data-reveal>
         <div>
           <div class="section-kicker">08 · Collaboration Scope</div>
-          <h2 id="collab-heading" class="section-title">科研合作、算力共建与独立审计范围</h2>
-          <p class="section-sub">面向注重裸金属硅片实测、Lean 4 (--trust=0) 形式化证明与零虚假绿灯透明度的研发机构、算力伙伴与深度科技投资方开放合作。</p>
+          <h2 id="collab-heading" class="section-title">科研合作、算力共建与联合 PoC 范围</h2>
+          <p class="section-sub">面向注重裸金属硅片实测、Lean 4 (--trust=0) 形式化证明、Pure-Rust 模型安全门控与洁净室可复现 PoC 实证的研发机构及工程团队开放合作。</p>
         </div>
         <a class="pill-btn" href="mailto:hello@nohumanlab.com?subject=Research%20Collaboration%20%E2%80%94%20NoHuman%20Lab">hello@nohumanlab.com</a>
       </div>
       <div class="collab-grid">
         <article class="collab-card" data-reveal>
-          <span class="collab-tag">01 // BENCHMARKS</span>
-          <h3>联合硅片与形式化验证基准</h3>
-          <p>共建裸金属 Hopper/Blackwell 算子基准套件与 Lean 4 (--trust=0) 形式化验证任务，并公开发布可复现的 SHA-256 验证回执。</p>
+          <span class="collab-tag">01 // MODEL HYGIENE &amp; THAI EVAL</span>
+          <h3>模型供应链安全与泰语评估</h3>
+          <p>基于离线 Pure-Rust 的 .safetensors 入库前安全门控、泰语分词器诊断，以及确定性可复现的泰语语音/ASR 评估基准套件。</p>
         </article>
         <article class="collab-card reveal-d1" data-reveal>
-          <span class="collab-tag">02 // COMPUTE</span>
-          <h3>算力资助与裸金属硬件支持</h3>
-          <p>直接提供 H100/H200/SM100 裸金属算力或专用 CPU 形式化验证集群，支持公开实证研究档案与上游 SGLang 算子贡献。</p>
+          <span class="collab-tag">02 // ZERO-TRUST &amp; RED-TEAM</span>
+          <h3>零信任智能体验证与红队审计</h3>
+          <p>故障关闭（Fail-Closed）的 Lean 4 (--trust=0) 形式化验证卡匣（triple-kernel-lean4-tcb）、防止虚假绿灯的安全停机评估套件，以及外部可靠性与红队对抗审计。</p>
         </article>
         <article class="collab-card reveal-d2" data-reveal>
-          <span class="collab-tag">03 // RED-TEAM</span>
-          <h3>外部红队对抗与验证器审计</h3>
-          <p>针对分权评估器、Pure-Rust 验证卡匣与可靠性边界开展对抗压力测试，欢迎通过负责任披露渠道提交安全报告。</p>
+          <span class="collab-tag">03 // SILICON &amp; COMPUTE</span>
+          <h3>GPU 推理服务、MoE 算子与算力支持</h3>
+          <p>裸金属 Hopper (SM90) / Blackwell (SM120) 推理算子（hopper-nvfp4-moe-bench 及上游 SGLang 贡献）、PTXAS 零溢出审计、跨代硅片回归门控，以及 H100/H200/SM100 裸金属算力联合研发支持。</p>
         </article>
+        <article class="collab-card reveal-d3" data-reveal>
+          <span class="collab-tag">04 // SCOPED CO-POC</span>
+          <h3>限时边界联合 PoC 与技术设计合作</h3>
+          <p>聚焦 2–4 周的洁净室技术评估与联合研发基准，严格限定仅使用公开开源权重或合成测试样本 — 零客户个人隐私数据（PII），零生产网络凭证接触。</p>
+        </article>
+      </div>
+      <div class="collab-copoc reveal-d1" data-reveal>
+        <div class="collab-copoc-head">
+          <span class="audit-receipt-kicker">SCOPED CO-POC PROTOCOL · 2–4 WEEKS</span>
+          <h3>三步式洁净室联合 PoC 协作流程（2–4 周）</h3>
+        </div>
+        <ol class="collab-copoc-grid">
+          <li class="collab-copoc-step">
+            <span class="collab-tag">01 // ALIGN</span>
+            <h4>Phase 0 · 对齐目标（15–20 分钟沟通 + 1 页边界说明）</h4>
+            <p>选定一项可量化验证的具体假设（模型供应链安全、泰语分词/ASR 评估、零信任验证或 GPU 推理瓶颈），并在确需使用非客户专有测试样本时确认双向保密协议（Mutual NDA）。</p>
+          </li>
+          <li class="collab-copoc-step">
+            <span class="collab-tag">02 // BASELINE</span>
+            <h4>Phase 1 · 洁净室基线（第 1–2 周）</h4>
+            <p>严格基于公开开源权重或合成测试样本构建可复现基准 — 零银行客户隐私数据（PII）、零 VPN 接入、零生产环境凭证。</p>
+          </li>
+          <li class="collab-copoc-step">
+            <span class="collab-tag">03 // VERIFY &amp; HANDOFF</span>
+            <h4>Phase 2 · 验证与交付（第 3–4 周回执）</h4>
+            <p>交付独立运行的 Pure-Rust 验证工具及测试报告，附带确定性 FIPS 180-4 SHA256SUMS 校验回执；默认严格保密，除非双方书面同意联合发布。</p>
+          </li>
+        </ol>
       </div>
       <div class="collab-boundary reveal-d2" data-reveal>
         <div class="collab-boundary-copy">
           <span class="audit-receipt-kicker">LAB BOUNDARY · 1 · 6 · 1 · 泰国曼谷</span>
-          <p>坚持 1 · 6 · 1 精干实验室拓扑 — 不扩招常规人力，不承接通用定制外包咨询。</p>
+          <p>坚持 1 · 6 · 1 单人首席研究员精干实验室拓扑 — 专注于联合研发、可复现基准测试、模型供应链安全审计、智能体验证卡匣、硬件/算力支持及 2–4 周边界可控的联合 PoC；明确不扩招常规人力、不提供人员外包驻场（Staff Augmentation）、不承接定制软件外包，亦不承担 24×7 企业级生产运维 SLA。</p>
         </div>
         <div class="collab-boundary-actions">
-          <a class="btn-primary" href="mailto:hello@nohumanlab.com?subject=Research%20Collaboration%20%E2%80%94%20NoHuman%20Lab">发起科研或投资交流 →</a>
+          <a class="btn-primary" href="mailto:hello@nohumanlab.com?subject=Research%20Collaboration%20%E2%80%94%20NoHuman%20Lab">发起科研或联合 PoC 交流 →</a>
           <a class="btn-secondary" href="mailto:security@nohumanlab.com?subject=Security%20Disclosure%20%E2%80%94%20NoHuman%20Lab">安全漏洞披露（RFC 9116） →</a>
         </div>
       </div>

@@ -147,27 +147,99 @@ fn test_scholar_meta_bibtex_citations_and_collab_scope() -> TestResult {
     assert!(en_home.contains("id=\"collaborate\""), "Missing #collaborate on EN home");
     assert!(th_home.contains("id=\"collaborate\""), "Missing #collaborate on TH home");
     assert!(zh_home.contains("id=\"collaborate\""), "Missing #collaborate on ZH home");
-    assert!(en_home.contains(nhl_site_gen::ssot::COLLAB_BOUNDARY_EN));
-    assert!(th_home.contains(nhl_site_gen::ssot::COLLAB_BOUNDARY_TH));
-    assert!(zh_home.contains(nhl_site_gen::ssot::COLLAB_BOUNDARY_ZH));
+    assert_eq!(nhl_site_gen::ssot::COLLAB_TRACKS.len(), 4, "COLLAB_TRACKS must have 4 tracks");
+    assert_eq!(nhl_site_gen::ssot::COPOC_STEPS.len(), 3, "COPOC_STEPS must have 3 steps");
+    assert!(en_home.contains(&nhl_site_gen::markdown::html_escape(nhl_site_gen::ssot::COLLAB_BOUNDARY_EN)));
+    assert!(th_home.contains(&nhl_site_gen::markdown::html_escape(nhl_site_gen::ssot::COLLAB_BOUNDARY_TH)));
+    assert!(zh_home.contains(&nhl_site_gen::markdown::html_escape(nhl_site_gen::ssot::COLLAB_BOUNDARY_ZH)));
     assert!(en_md.contains(nhl_site_gen::ssot::COLLAB_BOUNDARY_EN));
     assert!(th_md.contains(nhl_site_gen::ssot::COLLAB_BOUNDARY_TH));
     assert!(zh_md.contains(nhl_site_gen::ssot::COLLAB_BOUNDARY_ZH));
     assert!(llms.contains(nhl_site_gen::ssot::COLLAB_BOUNDARY_EN));
+    assert!(en_home.contains("01 // MODEL HYGIENE &amp; THAI EVAL"));
+    assert!(en_home.contains("04 // SCOPED CO-POC"));
+    assert!(en_home.contains("staff augmentation"));
+    assert!(en_home.contains("24×7 enterprise production SLAs"));
+    assert!(en_home.contains(nhl_site_gen::ssot::COPOC_PROTOCOL_KICKER));
+    assert!(th_home.contains(nhl_site_gen::ssot::COPOC_PROTOCOL_KICKER));
+    assert!(zh_home.contains(nhl_site_gen::ssot::COPOC_PROTOCOL_KICKER));
+    assert!(en_home.contains(&nhl_site_gen::markdown::html_escape(nhl_site_gen::ssot::COPOC_PROTOCOL_TITLE_EN)));
+    assert!(th_home.contains(&nhl_site_gen::markdown::html_escape(nhl_site_gen::ssot::COPOC_PROTOCOL_TITLE_TH)));
+    assert!(zh_home.contains(&nhl_site_gen::markdown::html_escape(nhl_site_gen::ssot::COPOC_PROTOCOL_TITLE_ZH)));
+    assert!(en_md.contains(nhl_site_gen::ssot::COPOC_PROTOCOL_TITLE_EN));
+    assert!(th_md.contains(nhl_site_gen::ssot::COPOC_PROTOCOL_TITLE_TH));
+    assert!(zh_md.contains(nhl_site_gen::ssot::COPOC_PROTOCOL_TITLE_ZH));
+    assert!(llms.contains(nhl_site_gen::ssot::COPOC_PROTOCOL_TITLE_EN));
+
     for tr in &nhl_site_gen::ssot::COLLAB_TRACKS {
         assert!(
-            en_home.contains(tr.tag)
+            en_home.contains(&nhl_site_gen::markdown::html_escape(tr.tag))
                 && en_home.contains(&nhl_site_gen::markdown::html_escape(tr.title_en))
+                && en_home.contains(&nhl_site_gen::markdown::html_escape(tr.body_en))
         );
         assert!(
-            th_home.contains(tr.tag)
+            th_home.contains(&nhl_site_gen::markdown::html_escape(tr.tag))
                 && th_home.contains(&nhl_site_gen::markdown::html_escape(tr.title_th))
+                && th_home.contains(&nhl_site_gen::markdown::html_escape(tr.body_th))
         );
         assert!(
-            zh_home.contains(tr.tag)
+            zh_home.contains(&nhl_site_gen::markdown::html_escape(tr.tag))
                 && zh_home.contains(&nhl_site_gen::markdown::html_escape(tr.title_zh))
+                && zh_home.contains(&nhl_site_gen::markdown::html_escape(tr.body_zh))
         );
-        assert!(llms.contains(tr.title_en));
+        assert!(en_md.contains(tr.tag) && en_md.contains(tr.title_en) && en_md.contains(tr.body_en));
+        assert!(th_md.contains(tr.tag) && th_md.contains(tr.title_th) && th_md.contains(tr.body_th));
+        assert!(zh_md.contains(tr.tag) && zh_md.contains(tr.title_zh) && zh_md.contains(tr.body_zh));
+        assert!(llms.contains(tr.tag) && llms.contains(tr.title_en) && llms.contains(tr.body_en));
+    }
+
+    for step in &nhl_site_gen::ssot::COPOC_STEPS {
+        assert!(
+            en_home.contains(&nhl_site_gen::markdown::html_escape(step.tag))
+                && en_home.contains(&nhl_site_gen::markdown::html_escape(step.phase_en))
+                && en_home.contains(&nhl_site_gen::markdown::html_escape(step.body_en))
+        );
+        assert!(
+            th_home.contains(&nhl_site_gen::markdown::html_escape(step.tag))
+                && th_home.contains(&nhl_site_gen::markdown::html_escape(step.phase_th))
+                && th_home.contains(&nhl_site_gen::markdown::html_escape(step.body_th))
+        );
+        assert!(
+            zh_home.contains(&nhl_site_gen::markdown::html_escape(step.tag))
+                && zh_home.contains(&nhl_site_gen::markdown::html_escape(step.phase_zh))
+                && zh_home.contains(&nhl_site_gen::markdown::html_escape(step.body_zh))
+        );
+        assert!(en_md.contains(step.phase_en) && en_md.contains(step.body_en));
+        assert!(th_md.contains(step.phase_th) && th_md.contains(step.body_th));
+        assert!(zh_md.contains(step.phase_zh) && zh_md.contains(step.body_zh));
+        assert!(llms.contains(step.phase_en) && llms.contains(step.body_en));
+    }
+
+    for doc in [&en_home, &th_home, &zh_home, &en_md, &th_md, &zh_md, &llms] {
+        assert!(doc.contains(nhl_site_gen::ssot::CONTACT_EMAIL));
+        assert!(doc.contains(nhl_site_gen::ssot::SECURITY_EMAIL));
+    }
+
+    let css = read_utf8(&root.join("style.css"))?;
+    assert!(css.contains(".collab-grid {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));"));
+    assert!(css.contains(".collab-copoc-grid {\n  list-style: none;\n  margin: 0;\n  padding: 0;\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));"));
+
+    let forbidden_ai_domain = ["nohumanlab", "ai"].join(".");
+    let mut public_docs: Vec<std::path::PathBuf> = vec![
+        root.join("llms.txt"),
+        root.join("llms-full.txt"),
+        root.join("style.css"),
+        root.join("README.md"),
+    ];
+    nhl_site_gen::collect_files_by_ext(&root, "html", &mut public_docs)?;
+    nhl_site_gen::collect_files_by_ext(&root, "md", &mut public_docs)?;
+    for path in &public_docs {
+        let doc = read_utf8(path)?;
+        assert!(
+            !doc.to_ascii_lowercase().contains(&forbidden_ai_domain),
+            "Forbidden .ai domain leaked into {}",
+            path.display()
+        );
     }
     assert!(llms_full.contains("@techreport{nohumanlab2026lean4_trust_zero,"));
     assert!(llms_full.contains("@techreport{nohumanlab2026lean4_trust_zero_th,"));

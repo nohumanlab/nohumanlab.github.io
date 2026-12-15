@@ -60,7 +60,15 @@ Single-kernel prefill speed (`M=8192`), scratch-VRAM reductions, and static proo
 
 ## 07 · Research Collaboration Scope (`#collaborate`)
 
-- **Joint Silicon & Formal-Proof Benchmarks (01 // BENCHMARKS):** Shared bare-metal Hopper/Blackwell kernel suites and Lean 4 (--trust=0) verification tasks published with reproducible SHA-256 receipts.
-- **Compute & Bare-Metal Hardware Grants (02 // COMPUTE):** Direct H100/H200/SM100 silicon allocation or dedicated CPU verification compute backing public empirical dossiers and upstream SGLang kernels.
-- **External Red-Team & Verifier Audits (03 // RED-TEAM):** Adversarial stress-testing of split-trust evaluators, Pure-Rust verification cartridges, and soundness boundaries — responsible disclosure welcome.
-- **Lab Boundary (`1 · 6 · 1`):** Intentional 1 · 6 · 1 compact lab topology — no headcount hiring or bespoke agency consulting. Research contact: `hello@nohumanlab.com` · Security (RFC 9116): `security@nohumanlab.com`.
+- **Model Supply-Chain Hygiene & Thai Evaluations (01 // MODEL HYGIENE & THAI EVAL):** Offline Pure-Rust pre-ingest .safetensors safety gating, Thai tokenizer diagnostics, and deterministic Thai speech/ASR evaluation harnesses.
+- **Zero-Trust Agent Verification & Red-Team Audits (02 // ZERO-TRUST & RED-TEAM):** Fail-closed Lean 4 (--trust=0) verification cartridges (triple-kernel-lean4-tcb), safe-stopping evaluation suites preventing false-green failures, and external soundness / red-team audits.
+- **GPU Serving, MoE Kernels & Hardware Grants (03 // SILICON & COMPUTE):** Bare-metal Hopper (SM90) / Blackwell (SM120) inference kernels (hopper-nvfp4-moe-bench & upstream SGLang contributions), PTXAS zero-spill auditing, cross-silicon regression gates, and bare-metal H100/H200/SM100 compute partnerships.
+- **Scoped Technical Co-PoCs & Design Partnerships (04 // SCOPED CO-POC):** Focused 2–4 week clean-room evaluations and joint R&D benchmarks built strictly on public open-weight models or synthetic fixtures — zero customer PII and zero production network credentials.
+
+### Three-Step Clean-Room Co-PoC Workflow
+
+1. **Phase 0 · Align (15–20 Min Intro + 1-Page Scope):** Select one concrete hypothesis (model hygiene, Thai tokenizer/ASR eval, zero-trust verification, or GPU serving bottleneck) and confirm Mutual NDA if proprietary non-customer test fixtures are ever needed.
+2. **Phase 1 · Baseline (Week 1–2 Clean-Room):** Build reproducible benchmarks using strictly public open-weight artifacts or synthetic fixtures — zero bank customer PII, zero VPN, and zero production credentials.
+3. **Phase 2 · Verify & Handoff (Week 3–4 Receipt):** Deliver standalone Pure-Rust verification tooling/reports with deterministic FIPS 180-4 SHA256SUMS receipts; confidential by default unless co-publication is mutually approved.
+
+- **Lab Boundary (`1 · 6 · 1`):** Intentional 1 · 6 · 1 solo-principal lab topology — built for joint R&D, reproducible benchmarks, model supply-chain audits, agent verification fixtures, hardware/compute grants, and scoped 2–4 week Co-PoCs; no headcount hiring, staff augmentation, bespoke agency contracting, or 24×7 enterprise production SLAs. Research / Co-PoC contact: `hello@nohumanlab.com` · Security (RFC 9116): `security@nohumanlab.com`.

@@ -749,35 +749,63 @@
       <div class="section-head" data-reveal>
         <div>
           <div class="section-kicker">08 · Collaboration Scope</div>
-          <h2 id="collab-heading" class="section-title">ขอบเขตความร่วมมือวิจัยและทดสอบเชิงประจักษ์</h2>
-          <p class="section-sub">เปิดรับความร่วมมือทางวิศวกรรมที่วัดผลบนฮาร์ดแวร์และสมการจริงภายใต้กรอบความโปร่งใส Zero False-Green</p>
+          <h2 id="collab-heading" class="section-title">ขอบเขตความร่วมมือวิจัย ฮาร์ดแวร์ และ Scoped Co-PoC</h2>
+          <p class="section-sub">เปิดรับความร่วมมือทางวิศวกรรมและ Scoped Co-PoC ที่วัดผลบนซิลิคอนจริง, บทพิสูจน์ Lean 4 (--trust=0) และสุขอนามัยโมเดล Pure-Rust ภายใต้มาตรฐาน Zero False-Green</p>
         </div>
         <a class="pill-btn" href="mailto:hello@nohumanlab.com?subject=Research%20Collaboration%20%E2%80%94%20NoHuman%20Lab">hello@nohumanlab.com</a>
       </div>
       <div class="collab-grid">
         <article class="collab-card" data-reveal>
-          <span class="collab-tag">01 // BENCHMARKS</span>
-          <h3>โจทย์วัดผลซิลิคอนและการพิสูจน์สมการร่วมกัน</h3>
-          <p>พัฒนาชุดทดสอบเคอร์เนล GPU (Hopper/Blackwell) หรือด่านตรวจ Lean 4 (--trust=0) ร่วมกันพร้อมเผยแพร่หลักฐานวัดผลและรหัส SHA-256 ที่ตรวจซ้ำได้</p>
+          <span class="collab-tag">01 // MODEL HYGIENE &amp; THAI EVAL</span>
+          <h3>สุขอนามัยซัพพลายเชนโมเดลและการประเมินภาษาไทย</h3>
+          <p>ด่านตรวจความปลอดภัยไฟล์ .safetensors แบบออฟไลน์ด้วย Pure-Rust ก่อนนำเข้าโมเดล การวินิจฉัยตัวตัดคำภาษาไทย (Thai Tokenizer) และชุดทดสอบประเมินผลเสียงพูดภาษาไทย (Thai Speech/ASR) ที่ทำซ้ำได้แน่นอน</p>
         </article>
         <article class="collab-card reveal-d1" data-reveal>
-          <span class="collab-tag">02 // COMPUTE</span>
-          <h3>สนับสนุนฮาร์ดแวร์และชั่วโมงคำนวณวิจัย</h3>
-          <p>ทุนจัดสรรเครื่อง H100/H200/SM100 หรือคลัสเตอร์ CPU สำหรับงานพิสูจน์คณิตศาสตร์ เพื่อรองรับแฟ้มวิจัยเปิดสาธารณะและเคอร์เนลสาย Upstream SGLang</p>
+          <span class="collab-tag">02 // ZERO-TRUST &amp; RED-TEAM</span>
+          <h3>การพิสูจน์เอเจนต์แบบ Zero-Trust และทดสอบเจาะระบบ</h3>
+          <p>ตลับพิสูจน์ความถูกต้องแบบ Fail-Closed ด้วย Lean 4 (--trust=0) (triple-kernel-lean4-tcb) ชุดทดสอบหยุดปลอดภัยเพื่อกันผลลัพธ์หลอก (False-Green) และงานตรวจสอบความสมบูรณ์เชิงรุกจากภายนอก (Red-Team Audits)</p>
         </article>
         <article class="collab-card reveal-d2" data-reveal>
-          <span class="collab-tag">03 // RED-TEAM</span>
-          <h3>ทดสอบเจาะด่านตรวจและประเมินสถาปัตยกรรม</h3>
-          <p>ร่วมทดสอบเชิงรุก (Red-Team) เพื่อค้นหาช่องโหว่ในตัวตรวจแยกอำนาจ ตลับ Pure-Rust และกรอบความปลอดภัย พร้อมเปิดรับการแจ้งช่องโหว่อย่างรับผิดชอบ</p>
+          <span class="collab-tag">03 // SILICON &amp; COMPUTE</span>
+          <h3>การให้บริการ GPU เคอร์เนล MoE และทุนคำนวณวิจัย</h3>
+          <p>เคอร์เนลอนุมานระดับซิลิคอนจริง Hopper (SM90) / Blackwell (SM120) (hopper-nvfp4-moe-bench และโค้ดสาย Upstream SGLang) การตรวจจับรีจิสเตอร์ PTXAS Zero-Spill ด่านสกัดความถดถอยข้ามชิป และความร่วมมือจัดสรรเครื่อง H100/H200/SM100</p>
         </article>
+        <article class="collab-card reveal-d3" data-reveal>
+          <span class="collab-tag">04 // SCOPED CO-POC</span>
+          <h3>โครงการนำร่องเชิงเทคนิคแบบจำกัดขอบเขต (Scoped Co-PoC)</h3>
+          <p>การประเมินผลและสร้าง Benchmark ร่วมกันในห้องสะอาดระยะสั้น 2–4 สัปดาห์ โดยใช้เฉพาะโมเดล Open-Weight สาธารณะหรือข้อมูลจำลอง (Synthetic Fixtures) — ปลอดข้อมูลส่วนบุคคลลูกค้า (Zero PII) และไม่เข้าถึงเครือข่าย Production</p>
+        </article>
+      </div>
+      <div class="collab-copoc reveal-d1" data-reveal>
+        <div class="collab-copoc-head">
+          <span class="audit-receipt-kicker">SCOPED CO-POC PROTOCOL · 2–4 WEEKS</span>
+          <h3>ขั้นตอนการทำ Scoped Co-PoC 3 ระยะใน Clean-Room</h3>
+        </div>
+        <ol class="collab-copoc-grid">
+          <li class="collab-copoc-step">
+            <span class="collab-tag">01 // ALIGN</span>
+            <h4>Phase 0 · กำหนดโจทย์ (คุยสั้น 15–20 นาที + ขอบเขต 1 หน้า)</h4>
+            <p>เลือกสมมติฐานที่วัดผลได้ 1 ข้อ (Model Hygiene, การประเมิน Thai Tokenizer/ASR, Zero-Trust Verification หรือคอขวด GPU Serving) และลงนาม Mutual NDA หากจำเป็นต้องใช้ชุดทดสอบที่ไม่ใช่ข้อมูลลูกค้า</p>
+          </li>
+          <li class="collab-copoc-step">
+            <span class="collab-tag">02 // BASELINE</span>
+            <h4>Phase 1 · สร้างเกณฑ์ฐาน (สัปดาห์ที่ 1–2 ใน Clean-Room)</h4>
+            <p>พัฒนาชุดวัดผลที่ทำซ้ำได้ด้วยโมเดล Open-Weight สาธารณะหรือข้อมูลสังเคราะห์เท่านั้น — ปลอดข้อมูลลูกค้าธนาคาร (Zero Bank Customer PII), ไม่ต่อ VPN และไม่ใช้สิทธิ์เข้าถึงระบบ Production</p>
+          </li>
+          <li class="collab-copoc-step">
+            <span class="collab-tag">03 // VERIFY &amp; HANDOFF</span>
+            <h4>Phase 2 · พิสูจน์ผลและส่งมอบ (สัปดาห์ที่ 3–4 พร้อม Receipt)</h4>
+            <p>ส่งมอบเครื่องมือตรวจผล Pure-Rust แบบสแตนด์อโลนและรายงานผลพร้อมรหัสยืนยัน FIPS 180-4 SHA256SUMS ที่ทำซ้ำได้ตรงกัน — เก็บเป็นความลับโดยค่าเริ่มต้น เว้นแต่ตกลงเผยแพร่ร่วมกัน</p>
+          </li>
+        </ol>
       </div>
       <div class="collab-boundary reveal-d2" data-reveal>
         <div class="collab-boundary-copy">
           <span class="audit-receipt-kicker">LAB BOUNDARY · 1 · 6 · 1 · กรุงเทพฯ, ประเทศไทย</span>
-          <p>คงขนาดโครงสร้างแล็บ 1 · 6 · 1 ตามเจตจำนง — ไม่เปิดรับสมัครบุคลากรเพิ่มและไม่รับงานที่ปรึกษาพัฒนาซอฟต์แวร์ทั่วไป</p>
+          <p>คงโครงสร้างแล็บ 1 · 6 · 1 ที่มีผู้วิจัยหลักเพียงคนเดียวตามเจตจำนง — ออกแบบเพื่อการวิจัยร่วม, ชุดวัดผลที่ทำซ้ำได้, การตรวจซัพพลายเชนโมเดล, ชุดทดสอบยืนยันเอเจนต์, ทุนฮาร์ดแวร์/ชั่วโมงคำนวณ และ Scoped Co-PoC ระยะ 2–4 สัปดาห์; ไม่เปิดรับสมัครพนักงาน, ไม่รับจัดส่งคนทำงาน (Staff Augmentation), ไม่รับจ้างพัฒนาซอฟต์แวร์แบบเอเจนซี และไม่ผูก SLA ระบบ Production 24×7</p>
         </div>
         <div class="collab-boundary-actions">
-          <a class="btn-primary" href="mailto:hello@nohumanlab.com?subject=Research%20Collaboration%20%E2%80%94%20NoHuman%20Lab">ส่งข้อเสนอความร่วมมือวิจัย →</a>
+          <a class="btn-primary" href="mailto:hello@nohumanlab.com?subject=Research%20Collaboration%20%E2%80%94%20NoHuman%20Lab">ส่งข้อเสนอวิจัย / Scoped Co-PoC →</a>
           <a class="btn-secondary" href="mailto:security@nohumanlab.com?subject=Security%20Disclosure%20%E2%80%94%20NoHuman%20Lab">แจ้งช่องโหว่ (RFC 9116) →</a>
         </div>
       </div>

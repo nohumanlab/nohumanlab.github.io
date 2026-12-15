@@ -8,9 +8,9 @@ use crate::pages_home_zh::build_home_zh_main;
 use crate::ssot::{
     html_text_with_nbsp, BifLabels, SiteLang, BENCH_LEAN0_PROOFS, BENCH_PPL_GATE_PCT,
     BENCH_SEALED_TRUTHS, BENCH_VRAM_CUT_PCT, COLLAB_BOUNDARY_EN, COLLAB_BOUNDARY_TH,
-    COLLAB_BOUNDARY_ZH, COLLAB_TRACKS, CONTACT_EMAIL, LAB_LOCATION_EN, LAB_LOCATION_TH,
-    LAB_LOCATION_ZH, RSI_GEN0_PERF, RSI_GEN1_GATE, RSI_GEN2_PERF, RSI_GEN3_PERF, RSI_GEN4_PERF,
-    SECURITY_EMAIL,
+    COLLAB_BOUNDARY_ZH, COLLAB_TRACKS, CONTACT_EMAIL, COPOC_PROTOCOL_KICKER, COPOC_STEPS,
+    copoc_protocol_title, LAB_LOCATION_EN, LAB_LOCATION_TH, LAB_LOCATION_ZH, RSI_GEN0_PERF,
+    RSI_GEN1_GATE, RSI_GEN2_PERF, RSI_GEN3_PERF, RSI_GEN4_PERF, SECURITY_EMAIL,
 };
 
 pub(crate) const INVERSION_TWIN_HTML: &str = r##"<div class="inversion-twin-grid" role="group" aria-label="H100 lab illusion vs H200 production telemetry comparison">
@@ -425,31 +425,31 @@ pub(crate) fn build_collab_scope_section(lang: &str) -> String {
         match site_lang {
             SiteLang::Th => (
                 "08 · Collaboration Scope",
-                "ขอบเขตความร่วมมือวิจัยและทดสอบเชิงประจักษ์",
-                "เปิดรับความร่วมมือทางวิศวกรรมที่วัดผลบนฮาร์ดแวร์และสมการจริงภายใต้กรอบความโปร่งใส Zero False-Green",
+                "ขอบเขตความร่วมมือวิจัย ฮาร์ดแวร์ และ Scoped Co-PoC",
+                "เปิดรับความร่วมมือทางวิศวกรรมและ Scoped Co-PoC ที่วัดผลบนซิลิคอนจริง, บทพิสูจน์ Lean 4 (--trust=0) และสุขอนามัยโมเดล Pure-Rust ภายใต้มาตรฐาน Zero False-Green",
                 "LAB BOUNDARY · 1 · 6 · 1",
                 COLLAB_BOUNDARY_TH,
-                "ส่งข้อเสนอความร่วมมือวิจัย →",
+                "ส่งข้อเสนอวิจัย / Scoped Co-PoC →",
                 "แจ้งช่องโหว่ (RFC 9116) →",
                 LAB_LOCATION_TH,
             ),
             SiteLang::Zh => (
                 "08 · Collaboration Scope",
-                "科研合作、算力共建与独立审计范围",
-                "面向注重裸金属硅片实测、Lean 4 (--trust=0) 形式化证明与零虚假绿灯透明度的研发机构、算力伙伴与深度科技投资方开放合作。",
+                "科研合作、算力共建与联合 PoC 范围",
+                "面向注重裸金属硅片实测、Lean 4 (--trust=0) 形式化证明、Pure-Rust 模型安全门控与洁净室可复现 PoC 实证的研发机构及工程团队开放合作。",
                 "LAB BOUNDARY · 1 · 6 · 1",
                 COLLAB_BOUNDARY_ZH,
-                "发起科研或投资交流 →",
+                "发起科研或联合 PoC 交流 →",
                 "安全漏洞披露（RFC 9116） →",
                 LAB_LOCATION_ZH,
             ),
             SiteLang::En => (
                 "08 · Collaboration Scope",
-                "Research Collaboration & Hardware Scope",
-                "Targeted technical partnerships grounded in bare-metal silicon telemetry, Lean 4 (--trust=0) proofs, and open empirical reproducibility.",
+                "Research Collaboration, Compute &amp; Scoped Co-PoCs",
+                "Targeted technical partnerships grounded in bare-metal silicon telemetry, Lean 4 (--trust=0) proofs, Pure-Rust model hygiene, and clean-room Co-PoC evidence.",
                 "LAB BOUNDARY · 1 · 6 · 1",
                 COLLAB_BOUNDARY_EN,
-                "Propose a Research Collaboration →",
+                "Propose Research / Scoped Co-PoC →",
                 "Security Disclosure (RFC 9116) →",
                 LAB_LOCATION_EN,
             ),
@@ -459,13 +459,10 @@ pub(crate) fn build_collab_scope_section(lang: &str) -> String {
         let rev_cls = match idx {
             1 => " reveal-d1",
             2 => " reveal-d2",
+            3 => " reveal-d3",
             _ => "",
         };
-        let (t_raw, b_raw) = match site_lang {
-            SiteLang::Th => (tr.title_th, tr.body_th),
-            SiteLang::Zh => (tr.title_zh, tr.body_zh),
-            SiteLang::En => (tr.title_en, tr.body_en),
-        };
+        let (t_raw, b_raw) = tr.text_for(site_lang);
         let t_esc = html_escape(t_raw);
         let b_esc = html_escape(b_raw);
         let tag_esc = html_escape(tr.tag);
@@ -475,6 +472,23 @@ pub(crate) fn build_collab_scope_section(lang: &str) -> String {
           <h3>{t_esc}</h3>
           <p>{b_esc}</p>
         </article>
+"##
+        ));
+    }
+    let copoc_title = html_escape(copoc_protocol_title(site_lang));
+    let copoc_kicker = html_escape(COPOC_PROTOCOL_KICKER);
+    let mut copoc_items = String::new();
+    for step in &COPOC_STEPS {
+        let (phase_raw, body_raw) = step.text_for(site_lang);
+        let tag_esc = html_escape(step.tag);
+        let phase_esc = html_escape(phase_raw);
+        let body_esc = html_escape(body_raw);
+        copoc_items.push_str(&format!(
+            r##"          <li class="collab-copoc-step">
+            <span class="collab-tag">{tag_esc}</span>
+            <h4>{phase_esc}</h4>
+            <p>{body_esc}</p>
+          </li>
 "##
         ));
     }
@@ -492,6 +506,14 @@ pub(crate) fn build_collab_scope_section(lang: &str) -> String {
       </div>
       <div class="collab-grid">
 {cards}      </div>
+      <div class="collab-copoc reveal-d1" data-reveal>
+        <div class="collab-copoc-head">
+          <span class="audit-receipt-kicker">{copoc_kicker}</span>
+          <h3>{copoc_title}</h3>
+        </div>
+        <ol class="collab-copoc-grid">
+{copoc_items}        </ol>
+      </div>
       <div class="collab-boundary reveal-d2" data-reveal>
         <div class="collab-boundary-copy">
           <span class="audit-receipt-kicker">{boundary_kicker} · {loc_esc}</span>

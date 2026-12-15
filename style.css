@@ -2805,7 +2805,7 @@ article.prose .cite-note {
 /* Research Collaboration Scope Band (#collaborate) */
 .collab-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.35rem;
 }
 
@@ -2848,6 +2848,81 @@ article.prose .cite-note {
   font-size: 0.95rem;
   line-height: 1.58;
   color: var(--fg-muted);
+}
+
+.collab-copoc {
+  margin-top: 1.35rem;
+  background: var(--surface-card);
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.collab-copoc-head {
+  padding: 0.95rem 1.4rem;
+  border-bottom: 1px solid var(--hair);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.collab-copoc-head h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: var(--fg);
+}
+
+.collab-copoc-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.collab-copoc-step {
+  padding: 1.2rem 1.4rem;
+  border-right: 1px solid var(--hair);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.collab-copoc-step:last-child {
+  border-right: 0;
+}
+
+.collab-copoc-step h4 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.38;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+}
+
+.collab-copoc-step p {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.56;
+  color: var(--fg-muted);
+}
+
+@media (max-width: 960px) {
+  .collab-copoc-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .collab-copoc-step {
+    border-right: 0;
+    border-bottom: 1px solid var(--hair);
+  }
+  .collab-copoc-step:last-child {
+    border-bottom: 0;
+  }
 }
 
 .collab-boundary {

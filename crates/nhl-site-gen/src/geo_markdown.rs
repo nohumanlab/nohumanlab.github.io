@@ -12,7 +12,8 @@ use crate::ssot::{
     BENCH_REPO_URL, BENCH_SCOPE_MOE, BENCH_SCOPE_VRAM_M, BENCH_SEALED_TRUTHS, BENCH_SM90_TAG,
     BENCH_SPEEDUP_NUM, BENCH_VRAM_CUT_PCT, BENCH_VRAM_TAG, CANONICAL_ORIGIN,
     CHRONICLE_PUBLISHED_DATE, COLLAB_BOUNDARY_EN, COLLAB_BOUNDARY_TH, COLLAB_BOUNDARY_ZH,
-    COLLAB_TRACKS, CONTACT_EMAIL, CSP_SUMMARY_DISPLAY, DIGITAL_MINDS_EN, DIGITAL_MINDS_TH,
+    COLLAB_TRACKS, CONTACT_EMAIL, COPOC_STEPS, copoc_protocol_title, CSP_SUMMARY_DISPLAY,
+    DIGITAL_MINDS_EN, DIGITAL_MINDS_TH,
     DIGITAL_MINDS_ZH, ENTITY_DISAMBIGUATION_EN, ENTITY_DISAMBIGUATION_TH, ENTITY_DISAMBIGUATION_ZH,
     FACEBOOK_PAGE_URL, GITHUB_ORG_URL, HUGGINGFACE_ORG_URL, LAB_LOCATION_EN, LAB_LOCATION_TH,
     LAB_LOCATION_ZH, LAB_MINDS_EN, LAB_MINDS_TH_SHORT, LAB_MINDS_ZH_SHORT, LAB_TOPOLOGY_SHORT_EN,
@@ -39,27 +40,30 @@ fn build_collab_md_block(lang: &str) -> String {
     let site_lang = SiteLang::from_tag(lang);
     let mut out = String::new();
     for tr in &COLLAB_TRACKS {
-        let (title, body) = match site_lang {
-            SiteLang::Th => (tr.title_th, tr.body_th),
-            SiteLang::Zh => (tr.title_zh, tr.body_zh),
-            SiteLang::En => (tr.title_en, tr.body_en),
-        };
+        let (title, body) = tr.text_for(site_lang);
         out.push_str(&format!("- **{} ({}):** {body}\n", title, tr.tag));
     }
+    let copoc_heading = copoc_protocol_title(site_lang);
+    out.push_str(&format!("\n### {copoc_heading}\n\n"));
+    for (idx, step) in COPOC_STEPS.iter().enumerate() {
+        let (phase, body) = step.text_for(site_lang);
+        out.push_str(&format!("{}. **{phase}:** {body}\n", idx + 1));
+    }
+    out.push('\n');
     match site_lang {
         SiteLang::Th => {
             out.push_str(&format!(
-                "- **ขอบเขตแล็บ (`1 · 6 · 1`):** {COLLAB_BOUNDARY_TH} ติดต่อวิจัย: `{CONTACT_EMAIL}` · แจ้งช่องโหว่ (RFC 9116): `{SECURITY_EMAIL}`.\n"
+                "- **ขอบเขตแล็บ (`1 · 6 · 1`):** {COLLAB_BOUNDARY_TH} ติดต่อวิจัยและ Co-PoC: `{CONTACT_EMAIL}` · แจ้งช่องโหว่ (RFC 9116): `{SECURITY_EMAIL}`.\n"
             ));
         }
         SiteLang::Zh => {
             out.push_str(&format!(
-                "- **实验室边界 (`1 · 6 · 1`):** {COLLAB_BOUNDARY_ZH} 科研与投资联系：`{CONTACT_EMAIL}` · 安全披露（RFC 9116）：`{SECURITY_EMAIL}`。\n"
+                "- **实验室边界 (`1 · 6 · 1`):** {COLLAB_BOUNDARY_ZH}科研与联合 PoC 联系：`{CONTACT_EMAIL}` · 安全披露（RFC 9116）：`{SECURITY_EMAIL}`。\n"
             ));
         }
         SiteLang::En => {
             out.push_str(&format!(
-                "- **Lab Boundary (`1 · 6 · 1`):** {COLLAB_BOUNDARY_EN} Research contact: `{CONTACT_EMAIL}` · Security (RFC 9116): `{SECURITY_EMAIL}`.\n"
+                "- **Lab Boundary (`1 · 6 · 1`):** {COLLAB_BOUNDARY_EN} Research / Co-PoC contact: `{CONTACT_EMAIL}` · Security (RFC 9116): `{SECURITY_EMAIL}`.\n"
             ));
         }
     }
@@ -426,7 +430,7 @@ fn build_home_zh_md() -> String {
          - **第三重 — 雄鹰（`VERIFIED TODAY`）：** 360 条 SHA-256 编译锁定宪章护栏（确立人类与{DIGITAL_MINDS_ZH}的对等边界）、高风险红区离线 Ed25519 人类签名，以及 Pure-Rust Lean 4（`--trust=0`：`{BENCH_LEAN_TAG}`）证明卡匣。\n\
          - **第四重 — 飞蝇（`R&D + COVENANT`）：** 无外网隔离的扁平 1 层专项沙盒、因果漂移清创 [Lab R&D] 与零虚假绿灯问责纪律。\n\
          - **第五重 — 未写之章（`NORMATIVE COVENANT`）：** 反转保真测试，从 100% 复刻过去转为在下一轮循环执笔更安全的轨迹。\n\n\
-         ## 05 · 科研合作与审计范围（`#collaborate`）\n\n\
+         ## 05 · 科研合作与联合 PoC 范围（`#collaborate`）\n\n\
          {}",
         md_front_header(&ROUTE_HOME_ZH),
         build_collab_md_block("zh-Hans"),
