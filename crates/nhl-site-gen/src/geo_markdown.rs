@@ -36,19 +36,22 @@ pub struct LoadedPost<'a> {
     pub zh_md: String,
 }
 
-fn push_usize_ascii(out: &mut String, mut n: usize) {
-    let mut buf = [0u8; 20];
-    let mut pos = buf.len();
-    loop {
-        pos -= 1;
-        buf[pos] = b'0' + (n % 10) as u8;
-        n /= 10;
-        if n == 0 {
-            break;
-        }
+/// Appends decimal ASCII digits for `value` directly onto `out` without allocating or `Result` checks.
+fn push_usize_ascii(out: &mut String, mut value: usize) {
+    if value == 0 {
+        out.push('0');
+        return;
     }
-    if let Ok(s) = std::str::from_utf8(&buf[pos..]) {
-        out.push_str(s);
+    // 39 decimal digits accommodate up to 128-bit `usize`; `pos > 0` prevents underflow.
+    let mut buf = [0u8; 39];
+    let mut pos = buf.len();
+    while value > 0 && pos > 0 {
+        pos -= 1;
+        buf[pos] = b'0' + (value % 10) as u8;
+        value /= 10;
+    }
+    for &digit in &buf[pos..] {
+        out.push(char::from(digit));
     }
 }
 
@@ -704,8 +707,20 @@ pub fn build_llms_full_txt(loaded_posts: &[LoadedPost<'_>]) -> String {
 
 #[cfg(test)]
 mod tests {
-    use super::{build_llms_full_txt, build_llms_txt, format_optional_llms_line, LoadedPost};
+    use super::{
+        build_llms_full_txt, build_llms_txt, format_optional_llms_line, push_usize_ascii,
+        LoadedPost,
+    };
     use crate::posts_catalog::POSTS;
+
+    #[test]
+    fn push_usize_ascii_handles_zero_boundaries_and_max() {
+        for sample in [0usize, 1, 9, 10, 99, 100, 1_234_567_890, usize::MAX] {
+            let mut buf = String::new();
+            push_usize_ascii(&mut buf, sample);
+            assert_eq!(buf, sample.to_string());
+        }
+    }
 
     #[test]
     fn optional_llms_line_omits_none_and_formats_some() {
