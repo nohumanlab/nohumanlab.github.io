@@ -539,6 +539,7 @@ pub fn build_home_main(lang: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::build_collab_scope_section;
+    use crate::markdown::html_escape;
     use crate::ssot::{CONTACT_EMAIL, SECURITY_EMAIL};
 
     #[test]
@@ -546,16 +547,37 @@ mod tests {
         let forbidden_ai = ["nohumanlab", "ai"].join(".");
         for tag in ["en", "th", "zh-Hans"] {
             let html = build_collab_scope_section(tag);
+            let lower = html.to_ascii_lowercase();
             assert_eq!(html.matches("class=\"collab-card").count(), 4);
             assert_eq!(html.matches("class=\"collab-copoc-step\"").count(), 3);
             assert!(html.contains(&format!("mailto:{CONTACT_EMAIL}")));
             assert!(html.contains(&format!("mailto:{SECURITY_EMAIL}")));
-            assert!(!html.contains("<script"));
-            assert!(!html.contains(" style=\""));
-            assert!(!html.to_ascii_lowercase().contains(&forbidden_ai));
+            for forbidden_vec in [
+                "<script",
+                "style=",
+                "javascript:",
+                "onerror=",
+                "onload=",
+                "onclick=",
+                "onmouseover=",
+                "onfocus=",
+            ] {
+                assert!(
+                    !lower.contains(forbidden_vec),
+                    "CSP / attribute-injection vector `{forbidden_vec}` found in {tag} #collaborate"
+                );
+            }
+            assert!(!lower.contains(&forbidden_ai));
         }
         let en = build_collab_scope_section("en");
         assert!(en.contains("Research Collaboration, Compute &amp; Scoped Co-PoCs"));
         assert!(en.contains("joint R&amp;D"));
+
+        // Verify html_escape neutralizes mixed-case XSS and attribute-breakout payloads.
+        let payload = "<ScRiPt onload='alert(1)' \" style=\"color:red\" onclick=alert(2)>";
+        let escaped = html_escape(payload);
+        assert!(!escaped.contains('<') && !escaped.contains('>'));
+        assert!(!escaped.contains('"') && !escaped.contains('\''));
+        assert!(escaped.starts_with("&lt;ScRiPt"));
     }
 }
