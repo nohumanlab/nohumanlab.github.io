@@ -134,3 +134,45 @@ pub const COLLAB_BOUNDARY_TH: &str =
     "คงโครงสร้างแล็บ 1 · 6 · 1 ที่มีผู้วิจัยหลักเพียงคนเดียวตามเจตจำนง — ออกแบบเพื่อการวิจัยร่วม, ชุดวัดผลที่ทำซ้ำได้, การตรวจซัพพลายเชนโมเดล, ชุดทดสอบยืนยันเอเจนต์, ทุนฮาร์ดแวร์/ชั่วโมงคำนวณ และ Scoped Co-PoC ระยะ 2–4 สัปดาห์; ไม่เปิดรับสมัครพนักงาน, ไม่รับจัดส่งคนทำงาน (Staff Augmentation), ไม่รับจ้างพัฒนาซอฟต์แวร์แบบเอเจนซี และไม่ผูก SLA ระบบ Production 24×7";
 pub const COLLAB_BOUNDARY_ZH: &str =
     "坚持 1 · 6 · 1 单人首席研究员精干实验室拓扑 — 专注于联合研发、可复现基准测试、模型供应链安全审计、智能体验证卡匣、硬件/算力支持及 2–4 周边界可控的联合 PoC；明确不扩招常规人力、不提供人员外包驻场（Staff Augmentation）、不承接定制软件外包，亦不承担 24×7 企业级生产运维 SLA。";
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn collab_tracks_and_copoc_steps_cover_trilingual_parity_and_opsec_negatives() {
+        assert_eq!(COLLAB_TRACKS.len(), 4);
+        assert_eq!(COPOC_STEPS.len(), 3);
+        let forbidden_ai = ["nohumanlab", "ai"].join(".");
+        let forbidden_gh = ["nohumanlab", "github", "io"].join(".");
+
+        for tr in &COLLAB_TRACKS {
+            for lang in SiteLang::ALL {
+                let (title, body) = tr.text_for(lang);
+                assert!(!title.is_empty() && !body.is_empty());
+                let lower = format!("{} {title} {body}", tr.tag).to_ascii_lowercase();
+                assert!(!lower.contains(&forbidden_ai), "Forbidden .ai domain in {}", tr.tag);
+                assert!(!lower.contains(&forbidden_gh), "Forbidden github.io in {}", tr.tag);
+                assert!(!lower.contains(".db") && !lower.contains(".sqlite"));
+                assert!(!lower.contains("<script") && !lower.contains("style="));
+            }
+        }
+        for step in &COPOC_STEPS {
+            for lang in SiteLang::ALL {
+                let (phase, body) = step.text_for(lang);
+                assert!(!phase.is_empty() && !body.is_empty());
+                let lower = format!("{} {phase} {body}", step.tag).to_ascii_lowercase();
+                assert!(!lower.contains(&forbidden_ai), "Forbidden .ai domain in {}", step.tag);
+                assert!(!lower.contains(".db") && !lower.contains(".sqlite"));
+            }
+        }
+        for lang in SiteLang::ALL {
+            assert!(!copoc_protocol_title(lang).is_empty());
+        }
+        assert!(COLLAB_BOUNDARY_EN.contains("staff augmentation"));
+        assert!(COLLAB_BOUNDARY_EN.contains("24×7 enterprise production SLAs"));
+        assert!(!COLLAB_BOUNDARY_EN.to_ascii_lowercase().contains(&forbidden_ai));
+        assert!(!COLLAB_BOUNDARY_TH.to_ascii_lowercase().contains(&forbidden_ai));
+        assert!(!COLLAB_BOUNDARY_ZH.to_ascii_lowercase().contains(&forbidden_ai));
+    }
+}

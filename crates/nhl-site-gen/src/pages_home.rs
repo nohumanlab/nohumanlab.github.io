@@ -535,3 +535,27 @@ pub fn build_home_main(lang: &str) -> String {
         SiteLang::Zh => build_home_zh_main(),
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::build_collab_scope_section;
+    use crate::ssot::{CONTACT_EMAIL, SECURITY_EMAIL};
+
+    #[test]
+    fn collab_section_escapes_html_and_forbids_inline_csp_or_legacy_domains() {
+        let forbidden_ai = ["nohumanlab", "ai"].join(".");
+        for tag in ["en", "th", "zh-Hans"] {
+            let html = build_collab_scope_section(tag);
+            assert_eq!(html.matches("class=\"collab-card").count(), 4);
+            assert_eq!(html.matches("class=\"collab-copoc-step\"").count(), 3);
+            assert!(html.contains(&format!("mailto:{CONTACT_EMAIL}")));
+            assert!(html.contains(&format!("mailto:{SECURITY_EMAIL}")));
+            assert!(!html.contains("<script"));
+            assert!(!html.contains(" style=\""));
+            assert!(!html.to_ascii_lowercase().contains(&forbidden_ai));
+        }
+        let en = build_collab_scope_section("en");
+        assert!(en.contains("Research Collaboration, Compute &amp; Scoped Co-PoCs"));
+        assert!(en.contains("joint R&amp;D"));
+    }
+}
