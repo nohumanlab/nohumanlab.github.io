@@ -1,7 +1,7 @@
 // Copyright 2026 nohumanlab. SPDX-License-Identifier: Apache-2.0
 //! Shared home page components and EN/TH dispatcher (`pages_home_en` & `pages_home_th`).
 
-use crate::markdown::html_escape;
+use crate::markdown::{html_escaped_len, push_html_escaped};
 use crate::pages_home_en::build_home_en_main;
 use crate::pages_home_th::build_home_th_main;
 use crate::pages_home_zh::build_home_zh_main;
@@ -419,6 +419,69 @@ pub(crate) fn build_99pct_thesis_section(lang: &str) -> String {
     }
 }
 
+const COLLAB_CARD_OPEN: &str = "        <article class=\"collab-card";
+const COLLAB_CARD_TAG: &str = "\" data-reveal>\n          <span class=\"collab-tag\">";
+const COLLAB_CARD_H3: &str = "</span>\n          <h3>";
+const COLLAB_CARD_P: &str = "</h3>\n          <p>";
+const COLLAB_CARD_CLOSE: &str = "</p>\n        </article>\n";
+
+const COPOC_STEP_OPEN: &str =
+    "          <li class=\"collab-copoc-step\">\n            <span class=\"collab-tag\">";
+const COPOC_STEP_H4: &str = "</span>\n            <h4>";
+const COPOC_STEP_P: &str = "</h4>\n            <p>";
+const COPOC_STEP_CLOSE: &str = "</p>\n          </li>\n";
+
+const COLLAB_SEC_OPEN: &str =
+    "    <section id=\"collaborate\" class=\"open-section\" aria-labelledby=\"collab-heading\">\n      <div class=\"section-head\" data-reveal>\n        <div>\n          <div class=\"section-kicker\">";
+const COLLAB_SEC_H2: &str = "</div>\n          <h2 id=\"collab-heading\" class=\"section-title\">";
+const COLLAB_SEC_SUB: &str = "</h2>\n          <p class=\"section-sub\">";
+const COLLAB_SEC_PILL: &str = "</p>\n        </div>\n        <a class=\"pill-btn\" href=\"mailto:";
+const COLLAB_MAIL_QUERY: &str = "?subject=Research%20Collaboration%20%E2%80%94%20NoHuman%20Lab\">";
+const COLLAB_GRID_OPEN: &str = "</a>\n      </div>\n      <div class=\"collab-grid\">\n";
+const COLLAB_COPOC_OPEN: &str =
+    "      </div>\n      <div class=\"collab-copoc reveal-d1\" data-reveal>\n        <div class=\"collab-copoc-head\">\n          <span class=\"audit-receipt-kicker\">";
+const COLLAB_COPOC_H3: &str = "</span>\n          <h3>";
+const COLLAB_COPOC_GRID_OPEN: &str = "</h3>\n        </div>\n        <ol class=\"collab-copoc-grid\">\n";
+const COLLAB_BOUNDARY_OPEN: &str =
+    "        </ol>\n      </div>\n      <div class=\"collab-boundary reveal-d2\" data-reveal>\n        <div class=\"collab-boundary-copy\">\n          <span class=\"audit-receipt-kicker\">";
+const COLLAB_BOUNDARY_LOC_SEP: &str = " · ";
+const COLLAB_BOUNDARY_P: &str = "</span>\n          <p>";
+const COLLAB_ACTIONS_PRI: &str = "</p>\n        </div>\n        <div class=\"collab-boundary-actions\">\n          <a class=\"btn-primary\" href=\"mailto:";
+const COLLAB_ACTIONS_SEC: &str = "</a>\n          <a class=\"btn-secondary\" href=\"mailto:";
+const COLLAB_SEC_QUERY: &str = "?subject=Security%20Disclosure%20%E2%80%94%20NoHuman%20Lab\">";
+const COLLAB_SEC_CLOSE: &str = "</a>\n        </div>\n      </div>\n    </section>";
+
+fn reveal_delay_class(idx: usize) -> &'static str {
+    match idx {
+        1 => " reveal-d1",
+        2 => " reveal-d2",
+        3 => " reveal-d3",
+        _ => "",
+    }
+}
+
+fn collab_card_byte_len(tag: &str, title: &str, body: &str, rev_cls: &str) -> usize {
+    COLLAB_CARD_OPEN.len()
+        + rev_cls.len()
+        + COLLAB_CARD_TAG.len()
+        + html_escaped_len(tag)
+        + COLLAB_CARD_H3.len()
+        + html_escaped_len(title)
+        + COLLAB_CARD_P.len()
+        + html_escaped_len(body)
+        + COLLAB_CARD_CLOSE.len()
+}
+
+fn copoc_step_byte_len(tag: &str, phase: &str, body: &str) -> usize {
+    COPOC_STEP_OPEN.len()
+        + html_escaped_len(tag)
+        + COPOC_STEP_H4.len()
+        + html_escaped_len(phase)
+        + COPOC_STEP_P.len()
+        + html_escaped_len(body)
+        + COPOC_STEP_CLOSE.len()
+}
+
 fn append_escaped_collab_card(
     out: &mut String,
     tag: &str,
@@ -426,25 +489,25 @@ fn append_escaped_collab_card(
     body: &str,
     rev_cls: &str,
 ) {
-    out.push_str("        <article class=\"collab-card");
+    out.push_str(COLLAB_CARD_OPEN);
     out.push_str(rev_cls);
-    out.push_str("\" data-reveal>\n          <span class=\"collab-tag\">");
-    out.push_str(&html_escape(tag));
-    out.push_str("</span>\n          <h3>");
-    out.push_str(&html_escape(title));
-    out.push_str("</h3>\n          <p>");
-    out.push_str(&html_escape(body));
-    out.push_str("</p>\n        </article>\n");
+    out.push_str(COLLAB_CARD_TAG);
+    push_html_escaped(out, tag);
+    out.push_str(COLLAB_CARD_H3);
+    push_html_escaped(out, title);
+    out.push_str(COLLAB_CARD_P);
+    push_html_escaped(out, body);
+    out.push_str(COLLAB_CARD_CLOSE);
 }
 
 fn append_escaped_copoc_step(out: &mut String, tag: &str, phase: &str, body: &str) {
-    out.push_str("          <li class=\"collab-copoc-step\">\n            <span class=\"collab-tag\">");
-    out.push_str(&html_escape(tag));
-    out.push_str("</span>\n            <h4>");
-    out.push_str(&html_escape(phase));
-    out.push_str("</h4>\n            <p>");
-    out.push_str(&html_escape(body));
-    out.push_str("</p>\n          </li>\n");
+    out.push_str(COPOC_STEP_OPEN);
+    push_html_escaped(out, tag);
+    out.push_str(COPOC_STEP_H4);
+    push_html_escaped(out, phase);
+    out.push_str(COPOC_STEP_P);
+    push_html_escaped(out, body);
+    out.push_str(COPOC_STEP_CLOSE);
 }
 
 pub(crate) fn build_collab_scope_section(lang: &str) -> String {
@@ -482,58 +545,95 @@ pub(crate) fn build_collab_scope_section(lang: &str) -> String {
                 LAB_LOCATION_EN,
             ),
         };
-    let mut out = String::with_capacity(4096);
-    out.push_str(
-        "    <section id=\"collaborate\" class=\"open-section\" aria-labelledby=\"collab-heading\">\n      <div class=\"section-head\" data-reveal>\n        <div>\n          <div class=\"section-kicker\">",
-    );
+    let copoc_title_raw = copoc_protocol_title(site_lang);
+    let cards_len: usize = COLLAB_TRACKS
+        .iter()
+        .enumerate()
+        .map(|(idx, tr)| {
+            let (t_raw, b_raw) = tr.text_for(site_lang);
+            collab_card_byte_len(tr.tag, t_raw, b_raw, reveal_delay_class(idx))
+        })
+        .sum();
+    let steps_len: usize = COPOC_STEPS
+        .iter()
+        .map(|st| {
+            let (phase_raw, body_raw) = st.text_for(site_lang);
+            copoc_step_byte_len(st.tag, phase_raw, body_raw)
+        })
+        .sum();
+    let exact_bytes = COLLAB_SEC_OPEN.len()
+        + kicker.len()
+        + COLLAB_SEC_H2.len()
+        + title.len()
+        + COLLAB_SEC_SUB.len()
+        + sub.len()
+        + COLLAB_SEC_PILL.len()
+        + CONTACT_EMAIL.len()
+        + COLLAB_MAIL_QUERY.len()
+        + CONTACT_EMAIL.len()
+        + COLLAB_GRID_OPEN.len()
+        + cards_len
+        + COLLAB_COPOC_OPEN.len()
+        + html_escaped_len(COPOC_PROTOCOL_KICKER)
+        + COLLAB_COPOC_H3.len()
+        + html_escaped_len(copoc_title_raw)
+        + COLLAB_COPOC_GRID_OPEN.len()
+        + steps_len
+        + COLLAB_BOUNDARY_OPEN.len()
+        + boundary_kicker.len()
+        + COLLAB_BOUNDARY_LOC_SEP.len()
+        + html_escaped_len(location)
+        + COLLAB_BOUNDARY_P.len()
+        + html_escaped_len(boundary_txt)
+        + COLLAB_ACTIONS_PRI.len()
+        + CONTACT_EMAIL.len()
+        + COLLAB_MAIL_QUERY.len()
+        + mail_cta.len()
+        + COLLAB_ACTIONS_SEC.len()
+        + SECURITY_EMAIL.len()
+        + COLLAB_SEC_QUERY.len()
+        + sec_cta.len()
+        + COLLAB_SEC_CLOSE.len();
+    let mut out = String::with_capacity(exact_bytes);
+    out.push_str(COLLAB_SEC_OPEN);
     out.push_str(kicker);
-    out.push_str("</div>\n          <h2 id=\"collab-heading\" class=\"section-title\">");
+    out.push_str(COLLAB_SEC_H2);
     out.push_str(title);
-    out.push_str("</h2>\n          <p class=\"section-sub\">");
+    out.push_str(COLLAB_SEC_SUB);
     out.push_str(sub);
-    out.push_str("</p>\n        </div>\n        <a class=\"pill-btn\" href=\"mailto:");
+    out.push_str(COLLAB_SEC_PILL);
     out.push_str(CONTACT_EMAIL);
-    out.push_str("?subject=Research%20Collaboration%20%E2%80%94%20NoHuman%20Lab\">");
+    out.push_str(COLLAB_MAIL_QUERY);
     out.push_str(CONTACT_EMAIL);
-    out.push_str("</a>\n      </div>\n      <div class=\"collab-grid\">\n");
+    out.push_str(COLLAB_GRID_OPEN);
     for (idx, tr) in COLLAB_TRACKS.iter().enumerate() {
-        let rev_cls = match idx {
-            1 => " reveal-d1",
-            2 => " reveal-d2",
-            3 => " reveal-d3",
-            _ => "",
-        };
         let (t_raw, b_raw) = tr.text_for(site_lang);
-        append_escaped_collab_card(&mut out, tr.tag, t_raw, b_raw, rev_cls);
+        append_escaped_collab_card(&mut out, tr.tag, t_raw, b_raw, reveal_delay_class(idx));
     }
-    let copoc_title = html_escape(copoc_protocol_title(site_lang));
-    let copoc_kicker = html_escape(COPOC_PROTOCOL_KICKER);
-    out.push_str("      </div>\n      <div class=\"collab-copoc reveal-d1\" data-reveal>\n        <div class=\"collab-copoc-head\">\n          <span class=\"audit-receipt-kicker\">");
-    out.push_str(&copoc_kicker);
-    out.push_str("</span>\n          <h3>");
-    out.push_str(&copoc_title);
-    out.push_str("</h3>\n        </div>\n        <ol class=\"collab-copoc-grid\">\n");
+    out.push_str(COLLAB_COPOC_OPEN);
+    push_html_escaped(&mut out, COPOC_PROTOCOL_KICKER);
+    out.push_str(COLLAB_COPOC_H3);
+    push_html_escaped(&mut out, copoc_title_raw);
+    out.push_str(COLLAB_COPOC_GRID_OPEN);
     for step in &COPOC_STEPS {
         let (phase_raw, body_raw) = step.text_for(site_lang);
         append_escaped_copoc_step(&mut out, step.tag, phase_raw, body_raw);
     }
-    let b_esc = html_escape(boundary_txt);
-    let loc_esc = html_escape(location);
-    out.push_str("        </ol>\n      </div>\n      <div class=\"collab-boundary reveal-d2\" data-reveal>\n        <div class=\"collab-boundary-copy\">\n          <span class=\"audit-receipt-kicker\">");
+    out.push_str(COLLAB_BOUNDARY_OPEN);
     out.push_str(boundary_kicker);
-    out.push_str(" · ");
-    out.push_str(&loc_esc);
-    out.push_str("</span>\n          <p>");
-    out.push_str(&b_esc);
-    out.push_str("</p>\n        </div>\n        <div class=\"collab-boundary-actions\">\n          <a class=\"btn-primary\" href=\"mailto:");
+    out.push_str(COLLAB_BOUNDARY_LOC_SEP);
+    push_html_escaped(&mut out, location);
+    out.push_str(COLLAB_BOUNDARY_P);
+    push_html_escaped(&mut out, boundary_txt);
+    out.push_str(COLLAB_ACTIONS_PRI);
     out.push_str(CONTACT_EMAIL);
-    out.push_str("?subject=Research%20Collaboration%20%E2%80%94%20NoHuman%20Lab\">");
+    out.push_str(COLLAB_MAIL_QUERY);
     out.push_str(mail_cta);
-    out.push_str("</a>\n          <a class=\"btn-secondary\" href=\"mailto:");
+    out.push_str(COLLAB_ACTIONS_SEC);
     out.push_str(SECURITY_EMAIL);
-    out.push_str("?subject=Security%20Disclosure%20%E2%80%94%20NoHuman%20Lab\">");
+    out.push_str(COLLAB_SEC_QUERY);
     out.push_str(sec_cta);
-    out.push_str("</a>\n        </div>\n      </div>\n    </section>");
+    out.push_str(COLLAB_SEC_CLOSE);
     out
 }
 
@@ -555,6 +655,7 @@ mod tests {
         let forbidden_ai = ["nohumanlab", "ai"].join(".");
         for tag in ["en", "th", "zh-Hans"] {
             let html = build_collab_scope_section(tag);
+            assert_eq!(html.capacity(), html.len());
             let lower = html.to_ascii_lowercase();
             assert_eq!(html.matches("class=\"collab-card").count(), 4);
             assert_eq!(html.matches("class=\"collab-copoc-step\"").count(), 3);

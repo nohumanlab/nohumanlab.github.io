@@ -1,6 +1,7 @@
 // Copyright 2026 nohumanlab. SPDX-License-Identifier: Apache-2.0
 //! AI Search / GEO Markdown emitter: `/llms.txt`, `/llms-full.txt`, and per-page Markdown mirrors.
 
+use crate::collab_ssot::build_collab_md_block;
 use crate::posts_catalog::{
     build_post_bibtex, PostEntry, POSTS, POSTS_INDEX_EN_PATH, POSTS_INDEX_TH_PATH,
     POSTS_INDEX_ZH_PATH, ROUTE_POSTS_EN, ROUTE_POSTS_TH, ROUTE_POSTS_ZH,
@@ -11,18 +12,16 @@ use crate::ssot::{
     BENCH_LEAN_PROVED_PCT, BENCH_LEAN_TAG, BENCH_MOE_LAT_CUT_PCT, BENCH_PPL_GATE_PCT,
     BENCH_REPO_URL, BENCH_SCOPE_MOE, BENCH_SCOPE_VRAM_M, BENCH_SEALED_TRUTHS, BENCH_SM90_TAG,
     BENCH_SPEEDUP_NUM, BENCH_VRAM_CUT_PCT, BENCH_VRAM_TAG, CANONICAL_ORIGIN,
-    CHRONICLE_PUBLISHED_DATE, COLLAB_BOUNDARY_EN, COLLAB_BOUNDARY_TH, COLLAB_BOUNDARY_ZH,
-    COLLAB_TRACKS, CONTACT_EMAIL, COPOC_STEPS, copoc_protocol_title, CSP_SUMMARY_DISPLAY,
-    DIGITAL_MINDS_EN, DIGITAL_MINDS_TH,
-    DIGITAL_MINDS_ZH, ENTITY_DISAMBIGUATION_EN, ENTITY_DISAMBIGUATION_TH, ENTITY_DISAMBIGUATION_ZH,
-    FACEBOOK_PAGE_URL, GITHUB_ORG_URL, HUGGINGFACE_ORG_URL, LAB_LOCATION_EN, LAB_LOCATION_TH,
-    LAB_LOCATION_ZH, LAB_MINDS_EN, LAB_MINDS_TH_SHORT, LAB_MINDS_ZH_SHORT, LAB_TOPOLOGY_SHORT_EN,
-    LAB_TOPOLOGY_SHORT_TH, LAB_TOPOLOGY_SHORT_ZH, LINKEDIN_COMPANY_URL, POST_PUBLISHED_DATE,
-    ROUTE_CHRONICLE_EN,
-    ROUTE_CHRONICLE_TH, ROUTE_CHRONICLE_ZH, ROUTE_HOME_EN, ROUTE_HOME_TH, ROUTE_HOME_ZH,
-    ROUTE_SECURITY_EN, ROUTE_SECURITY_TH, ROUTE_SECURITY_ZH, RSI_GEN0_PERF, RSI_GEN1_GATE,
-    RSI_GEN2_PERF, RSI_GEN3_PERF, RSI_GEN4_PERF, SECURITY_EMAIL, SGLANG_PR_55424_URL,
-    SGLANG_PR_55476_URL, SITE_LASTMOD_DATE, SITE_NAME, SITE_ROUTES, X_HANDLE, X_PROFILE_URL,
+    CHRONICLE_PUBLISHED_DATE, CONTACT_EMAIL, CSP_SUMMARY_DISPLAY, DIGITAL_MINDS_EN,
+    DIGITAL_MINDS_TH, DIGITAL_MINDS_ZH, ENTITY_DISAMBIGUATION_EN, ENTITY_DISAMBIGUATION_TH,
+    ENTITY_DISAMBIGUATION_ZH, FACEBOOK_PAGE_URL, GITHUB_ORG_URL, HUGGINGFACE_ORG_URL,
+    LAB_LOCATION_EN, LAB_LOCATION_TH, LAB_LOCATION_ZH, LAB_MINDS_EN, LAB_MINDS_TH_SHORT,
+    LAB_MINDS_ZH_SHORT, LAB_TOPOLOGY_SHORT_EN, LAB_TOPOLOGY_SHORT_TH, LAB_TOPOLOGY_SHORT_ZH,
+    LINKEDIN_COMPANY_URL, POST_PUBLISHED_DATE, ROUTE_CHRONICLE_EN, ROUTE_CHRONICLE_TH,
+    ROUTE_CHRONICLE_ZH, ROUTE_HOME_EN, ROUTE_HOME_TH, ROUTE_HOME_ZH, ROUTE_SECURITY_EN,
+    ROUTE_SECURITY_TH, ROUTE_SECURITY_ZH, RSI_GEN0_PERF, RSI_GEN1_GATE, RSI_GEN2_PERF,
+    RSI_GEN3_PERF, RSI_GEN4_PERF, SECURITY_EMAIL, SGLANG_PR_55424_URL, SGLANG_PR_55476_URL,
+    SITE_LASTMOD_DATE, SITE_NAME, SITE_ROUTES, X_HANDLE, X_PROFILE_URL,
 };
 use crate::svg_vprism::{
     VPRISM_CORE_R, VPRISM_CROWN_R, VPRISM_FILLET_R, VPRISM_KEYSTONE_R, VPRISM_LIMB_R_RANGE,
@@ -34,98 +33,6 @@ pub struct LoadedPost<'a> {
     pub en_md: String,
     pub th_md: String,
     pub zh_md: String,
-}
-
-/// Appends decimal ASCII digits for `value` directly onto `out` without allocating or `Result` checks.
-fn push_usize_ascii(out: &mut String, mut value: usize) {
-    if value == 0 {
-        out.push('0');
-        return;
-    }
-    // 39 decimal digits accommodate up to 128-bit `usize`; `pos > 0` prevents underflow.
-    let mut buf = [0u8; 39];
-    let mut pos = buf.len();
-    while value > 0 && pos > 0 {
-        pos -= 1;
-        buf[pos] = b'0' + (value % 10) as u8;
-        value /= 10;
-    }
-    for &digit in &buf[pos..] {
-        out.push(char::from(digit));
-    }
-}
-
-fn build_collab_md_block(lang: &str) -> String {
-    let site_lang = SiteLang::from_tag(lang);
-    let track_bytes: usize = COLLAB_TRACKS
-        .iter()
-        .map(|tr| {
-            let (t, b) = tr.text_for(site_lang);
-            t.len() + tr.tag.len() + b.len() + 16
-        })
-        .sum();
-    let step_bytes: usize = COPOC_STEPS
-        .iter()
-        .map(|st| {
-            let (p, b) = st.text_for(site_lang);
-            p.len() + b.len() + 16
-        })
-        .sum();
-    let mut out = String::with_capacity(track_bytes + step_bytes + 512);
-    for tr in &COLLAB_TRACKS {
-        let (title, body) = tr.text_for(site_lang);
-        out.push_str("- **");
-        out.push_str(title);
-        out.push_str(" (");
-        out.push_str(tr.tag);
-        out.push_str("):** ");
-        out.push_str(body);
-        out.push('\n');
-    }
-    let copoc_heading = copoc_protocol_title(site_lang);
-    out.push_str("\n### ");
-    out.push_str(copoc_heading);
-    out.push_str("\n\n");
-    for (idx, step) in COPOC_STEPS.iter().enumerate() {
-        let (phase, body) = step.text_for(site_lang);
-        push_usize_ascii(&mut out, idx + 1);
-        out.push_str(". **");
-        out.push_str(phase);
-        out.push_str(":** ");
-        out.push_str(body);
-        out.push('\n');
-    }
-    out.push('\n');
-    match site_lang {
-        SiteLang::Th => {
-            out.push_str("- **ขอบเขตแล็บ (`1 · 6 · 1`):** ");
-            out.push_str(COLLAB_BOUNDARY_TH);
-            out.push_str(" ติดต่อวิจัยและ Co-PoC: `");
-            out.push_str(CONTACT_EMAIL);
-            out.push_str("` · แจ้งช่องโหว่ (RFC 9116): `");
-            out.push_str(SECURITY_EMAIL);
-            out.push_str("`.\n");
-        }
-        SiteLang::Zh => {
-            out.push_str("- **实验室边界 (`1 · 6 · 1`):** ");
-            out.push_str(COLLAB_BOUNDARY_ZH);
-            out.push_str("科研与联合 PoC 联系：`");
-            out.push_str(CONTACT_EMAIL);
-            out.push_str("` · 安全披露（RFC 9116）：`");
-            out.push_str(SECURITY_EMAIL);
-            out.push_str("`。\n");
-        }
-        SiteLang::En => {
-            out.push_str("- **Lab Boundary (`1 · 6 · 1`):** ");
-            out.push_str(COLLAB_BOUNDARY_EN);
-            out.push_str(" Research / Co-PoC contact: `");
-            out.push_str(CONTACT_EMAIL);
-            out.push_str("` · Security (RFC 9116): `");
-            out.push_str(SECURITY_EMAIL);
-            out.push_str("`.\n");
-        }
-    }
-    out
 }
 
 fn format_optional_llms_line(label: &str, url: Option<&str>) -> String {
@@ -707,20 +614,8 @@ pub fn build_llms_full_txt(loaded_posts: &[LoadedPost<'_>]) -> String {
 
 #[cfg(test)]
 mod tests {
-    use super::{
-        build_llms_full_txt, build_llms_txt, format_optional_llms_line, push_usize_ascii,
-        LoadedPost,
-    };
+    use super::{build_llms_full_txt, build_llms_txt, format_optional_llms_line, LoadedPost};
     use crate::posts_catalog::POSTS;
-
-    #[test]
-    fn push_usize_ascii_handles_zero_boundaries_and_max() {
-        for sample in [0usize, 1, 9, 10, 99, 100, 1_234_567_890, usize::MAX] {
-            let mut buf = String::new();
-            push_usize_ascii(&mut buf, sample);
-            assert_eq!(buf, sample.to_string());
-        }
-    }
 
     #[test]
     fn optional_llms_line_omits_none_and_formats_some() {

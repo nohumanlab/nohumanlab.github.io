@@ -2,7 +2,7 @@
 //! Single Source of Truth (`SSOT`) for `#collaborate` tracks, the 3-step Scoped Co-PoC protocol,
 //! and the intentional `1 · 6 · 1` solo-principal lab boundary across EN / TH / ZH-Hans.
 
-use crate::ssot::SiteLang;
+use crate::ssot::{SiteLang, CONTACT_EMAIL, SECURITY_EMAIL};
 
 #[derive(Clone, Copy)]
 pub struct CollabTrack {
@@ -135,6 +135,130 @@ pub const COLLAB_BOUNDARY_TH: &str =
 pub const COLLAB_BOUNDARY_ZH: &str =
     "坚持 1 · 6 · 1 单人首席研究员精干实验室拓扑 — 专注于联合研发、可复现基准测试、模型供应链安全审计、智能体验证卡匣、硬件/算力支持及 2–4 周边界可控的联合 PoC；明确不扩招常规人力、不提供人员外包驻场（Staff Augmentation）、不承接定制软件外包，亦不承担 24×7 企业级生产运维 SLA。";
 
+fn decimal_digits_len(value: usize) -> usize {
+    value.checked_ilog10().map_or(1, |d| d as usize + 1)
+}
+
+/// Appends decimal ASCII digits for `value` directly onto `out` without allocating or `Result` checks.
+fn push_usize_ascii(out: &mut String, mut value: usize) {
+    if value == 0 {
+        out.push('0');
+        return;
+    }
+    // 39 decimal digits accommodate up to 128-bit `usize`; `pos > 0` prevents underflow.
+    let mut buf = [0u8; 39];
+    let mut pos = buf.len();
+    while value > 0 && pos > 0 {
+        pos -= 1;
+        buf[pos] = b'0' + (value % 10) as u8;
+        value /= 10;
+    }
+    for &digit in &buf[pos..] {
+        out.push(char::from(digit));
+    }
+}
+
+fn collab_boundary_md_fragments(
+    site_lang: SiteLang,
+) -> (
+    &'static str,
+    &'static str,
+    &'static str,
+    &'static str,
+    &'static str,
+) {
+    match site_lang {
+        SiteLang::Th => (
+            "- **ขอบเขตแล็บ (`1 · 6 · 1`):** ",
+            COLLAB_BOUNDARY_TH,
+            " ติดต่อวิจัยและ Co-PoC: `",
+            "` · แจ้งช่องโหว่ (RFC 9116): `",
+            "`.\n",
+        ),
+        SiteLang::Zh => (
+            "- **实验室边界 (`1 · 6 · 1`):** ",
+            COLLAB_BOUNDARY_ZH,
+            "科研与联合 PoC 联系：`",
+            "` · 安全披露（RFC 9116）：`",
+            "`。\n",
+        ),
+        SiteLang::En => (
+            "- **Lab Boundary (`1 · 6 · 1`):** ",
+            COLLAB_BOUNDARY_EN,
+            " Research / Co-PoC contact: `",
+            "` · Security (RFC 9116): `",
+            "`.\n",
+        ),
+    }
+}
+
+/// Renders `#collaborate` Markdown block with exact byte capacity and zero intermediate allocations.
+pub(crate) fn build_collab_md_block(lang: &str) -> String {
+    let site_lang = SiteLang::from_tag(lang);
+    let copoc_heading = copoc_protocol_title(site_lang);
+    let (b_head, b_body, b_contact, b_sec, b_tail) = collab_boundary_md_fragments(site_lang);
+    let track_bytes: usize = COLLAB_TRACKS
+        .iter()
+        .map(|tr| {
+            let (t, b) = tr.text_for(site_lang);
+            4 + t.len() + 2 + tr.tag.len() + 5 + b.len() + 1
+        })
+        .sum();
+    let step_bytes: usize = COPOC_STEPS
+        .iter()
+        .enumerate()
+        .map(|(idx, st)| {
+            let (p, b) = st.text_for(site_lang);
+            decimal_digits_len(idx + 1) + 4 + p.len() + 4 + b.len() + 1
+        })
+        .sum();
+    let exact_bytes = track_bytes
+        + 5
+        + copoc_heading.len()
+        + 2
+        + step_bytes
+        + 1
+        + b_head.len()
+        + b_body.len()
+        + b_contact.len()
+        + CONTACT_EMAIL.len()
+        + b_sec.len()
+        + SECURITY_EMAIL.len()
+        + b_tail.len();
+    let mut out = String::with_capacity(exact_bytes);
+    for tr in &COLLAB_TRACKS {
+        let (title, body) = tr.text_for(site_lang);
+        out.push_str("- **");
+        out.push_str(title);
+        out.push_str(" (");
+        out.push_str(tr.tag);
+        out.push_str("):** ");
+        out.push_str(body);
+        out.push('\n');
+    }
+    out.push_str("\n### ");
+    out.push_str(copoc_heading);
+    out.push_str("\n\n");
+    for (idx, step) in COPOC_STEPS.iter().enumerate() {
+        let (phase, body) = step.text_for(site_lang);
+        push_usize_ascii(&mut out, idx + 1);
+        out.push_str(". **");
+        out.push_str(phase);
+        out.push_str(":** ");
+        out.push_str(body);
+        out.push('\n');
+    }
+    out.push('\n');
+    out.push_str(b_head);
+    out.push_str(b_body);
+    out.push_str(b_contact);
+    out.push_str(CONTACT_EMAIL);
+    out.push_str(b_sec);
+    out.push_str(SECURITY_EMAIL);
+    out.push_str(b_tail);
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -174,5 +298,19 @@ mod tests {
         assert!(!COLLAB_BOUNDARY_EN.to_ascii_lowercase().contains(&forbidden_ai));
         assert!(!COLLAB_BOUNDARY_TH.to_ascii_lowercase().contains(&forbidden_ai));
         assert!(!COLLAB_BOUNDARY_ZH.to_ascii_lowercase().contains(&forbidden_ai));
+    }
+
+    #[test]
+    fn push_usize_ascii_and_collab_md_block_cover_boundaries_and_exact_capacity() {
+        for sample in [0usize, 1, 9, 10, 99, 100, 1_234_567_890, usize::MAX] {
+            let mut buf = String::new();
+            push_usize_ascii(&mut buf, sample);
+            assert_eq!(buf, sample.to_string());
+        }
+        for lang in ["en", "th", "zh-Hans"] {
+            let md = build_collab_md_block(lang);
+            assert!(!md.is_empty());
+            assert_eq!(md.capacity(), md.len());
+        }
     }
 }

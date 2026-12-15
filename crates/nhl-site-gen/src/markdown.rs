@@ -4,8 +4,20 @@
 use crate::posts_catalog::FigureSlot;
 use crate::ssot::SiteLang;
 
-pub fn html_escape(s: &str) -> String {
-    let mut out = String::with_capacity(s.len() + 16);
+/// Returns the exact UTF-8 byte length of `s` after HTML entity escaping.
+pub fn html_escaped_len(s: &str) -> usize {
+    s.bytes()
+        .map(|b| match b {
+            b'&' => 5,
+            b'<' | b'>' => 4,
+            b'"' | b'\'' => 6,
+            _ => 1,
+        })
+        .sum()
+}
+
+/// Appends HTML-escaped `s` directly onto `out` without intermediate allocations.
+pub fn push_html_escaped(out: &mut String, s: &str) {
     for ch in s.chars() {
         match ch {
             '&' => out.push_str("&amp;"),
@@ -16,6 +28,11 @@ pub fn html_escape(s: &str) -> String {
             _ => out.push(ch),
         }
     }
+}
+
+pub fn html_escape(s: &str) -> String {
+    let mut out = String::with_capacity(html_escaped_len(s));
+    push_html_escaped(&mut out, s);
     out
 }
 
@@ -320,8 +337,27 @@ pub fn markdown_to_article_html(
 
 #[cfg(test)]
 mod tests {
-    use super::markdown_to_article_html;
+    use super::{html_escape, html_escaped_len, markdown_to_article_html, push_html_escaped};
     use crate::posts_catalog::FigureSlot;
+
+    #[test]
+    fn html_escaped_len_matches_emitted_bytes_across_scripts_and_entities() {
+        for sample in [
+            "",
+            "plain ascii",
+            "<script attr=\"x\" 'quote'>&amp;</script>",
+            "ร่วมมือวิจัย & Scoped Co-PoC 'ไทย'",
+            "科研合作 & \"洁净室\" <PoC>",
+        ] {
+            let escaped = html_escape(sample);
+            assert_eq!(escaped.len(), html_escaped_len(sample));
+            let mut streamed = String::with_capacity(html_escaped_len(sample));
+            let cap_before = streamed.capacity();
+            push_html_escaped(&mut streamed, sample);
+            assert_eq!(streamed, escaped);
+            assert_eq!(streamed.capacity(), cap_before);
+        }
+    }
 
     #[test]
     fn renders_blockquotes_dynamic_table_hint_and_figure_slots() {
