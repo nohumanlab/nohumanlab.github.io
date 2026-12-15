@@ -1,8 +1,6 @@
 // Copyright 2026 nohumanlab. SPDX-License-Identifier: Apache-2.0
 //! Shared home page components and EN/TH dispatcher (`pages_home_en` & `pages_home_th`).
 
-use std::fmt::Write as _;
-
 use crate::markdown::html_escape;
 use crate::pages_home_en::build_home_en_main;
 use crate::pages_home_th::build_home_th_main;
@@ -421,6 +419,34 @@ pub(crate) fn build_99pct_thesis_section(lang: &str) -> String {
     }
 }
 
+fn append_escaped_collab_card(
+    out: &mut String,
+    tag: &str,
+    title: &str,
+    body: &str,
+    rev_cls: &str,
+) {
+    out.push_str("        <article class=\"collab-card");
+    out.push_str(rev_cls);
+    out.push_str("\" data-reveal>\n          <span class=\"collab-tag\">");
+    out.push_str(&html_escape(tag));
+    out.push_str("</span>\n          <h3>");
+    out.push_str(&html_escape(title));
+    out.push_str("</h3>\n          <p>");
+    out.push_str(&html_escape(body));
+    out.push_str("</p>\n        </article>\n");
+}
+
+fn append_escaped_copoc_step(out: &mut String, tag: &str, phase: &str, body: &str) {
+    out.push_str("          <li class=\"collab-copoc-step\">\n            <span class=\"collab-tag\">");
+    out.push_str(&html_escape(tag));
+    out.push_str("</span>\n            <h4>");
+    out.push_str(&html_escape(phase));
+    out.push_str("</h4>\n            <p>");
+    out.push_str(&html_escape(body));
+    out.push_str("</p>\n          </li>\n");
+}
+
 pub(crate) fn build_collab_scope_section(lang: &str) -> String {
     let site_lang = SiteLang::from_tag(lang);
     let (kicker, title, sub, boundary_kicker, boundary_txt, mail_cta, sec_cta, location) =
@@ -457,20 +483,19 @@ pub(crate) fn build_collab_scope_section(lang: &str) -> String {
             ),
         };
     let mut out = String::with_capacity(4096);
-    let _ = write!(
-        out,
-        r##"    <section id="collaborate" class="open-section" aria-labelledby="collab-heading">
-      <div class="section-head" data-reveal>
-        <div>
-          <div class="section-kicker">{kicker}</div>
-          <h2 id="collab-heading" class="section-title">{title}</h2>
-          <p class="section-sub">{sub}</p>
-        </div>
-        <a class="pill-btn" href="mailto:{CONTACT_EMAIL}?subject=Research%20Collaboration%20%E2%80%94%20NoHuman%20Lab">{CONTACT_EMAIL}</a>
-      </div>
-      <div class="collab-grid">
-"##
+    out.push_str(
+        "    <section id=\"collaborate\" class=\"open-section\" aria-labelledby=\"collab-heading\">\n      <div class=\"section-head\" data-reveal>\n        <div>\n          <div class=\"section-kicker\">",
     );
+    out.push_str(kicker);
+    out.push_str("</div>\n          <h2 id=\"collab-heading\" class=\"section-title\">");
+    out.push_str(title);
+    out.push_str("</h2>\n          <p class=\"section-sub\">");
+    out.push_str(sub);
+    out.push_str("</p>\n        </div>\n        <a class=\"pill-btn\" href=\"mailto:");
+    out.push_str(CONTACT_EMAIL);
+    out.push_str("?subject=Research%20Collaboration%20%E2%80%94%20NoHuman%20Lab\">");
+    out.push_str(CONTACT_EMAIL);
+    out.push_str("</a>\n      </div>\n      <div class=\"collab-grid\">\n");
     for (idx, tr) in COLLAB_TRACKS.iter().enumerate() {
         let rev_cls = match idx {
             1 => " reveal-d1",
@@ -479,65 +504,36 @@ pub(crate) fn build_collab_scope_section(lang: &str) -> String {
             _ => "",
         };
         let (t_raw, b_raw) = tr.text_for(site_lang);
-        let t_esc = html_escape(t_raw);
-        let b_esc = html_escape(b_raw);
-        let tag_esc = html_escape(tr.tag);
-        let _ = write!(
-            out,
-            r##"        <article class="collab-card{rev_cls}" data-reveal>
-          <span class="collab-tag">{tag_esc}</span>
-          <h3>{t_esc}</h3>
-          <p>{b_esc}</p>
-        </article>
-"##
-        );
+        append_escaped_collab_card(&mut out, tr.tag, t_raw, b_raw, rev_cls);
     }
     let copoc_title = html_escape(copoc_protocol_title(site_lang));
     let copoc_kicker = html_escape(COPOC_PROTOCOL_KICKER);
-    let _ = write!(
-        out,
-        r##"      </div>
-      <div class="collab-copoc reveal-d1" data-reveal>
-        <div class="collab-copoc-head">
-          <span class="audit-receipt-kicker">{copoc_kicker}</span>
-          <h3>{copoc_title}</h3>
-        </div>
-        <ol class="collab-copoc-grid">
-"##
-    );
+    out.push_str("      </div>\n      <div class=\"collab-copoc reveal-d1\" data-reveal>\n        <div class=\"collab-copoc-head\">\n          <span class=\"audit-receipt-kicker\">");
+    out.push_str(&copoc_kicker);
+    out.push_str("</span>\n          <h3>");
+    out.push_str(&copoc_title);
+    out.push_str("</h3>\n        </div>\n        <ol class=\"collab-copoc-grid\">\n");
     for step in &COPOC_STEPS {
         let (phase_raw, body_raw) = step.text_for(site_lang);
-        let tag_esc = html_escape(step.tag);
-        let phase_esc = html_escape(phase_raw);
-        let body_esc = html_escape(body_raw);
-        let _ = write!(
-            out,
-            r##"          <li class="collab-copoc-step">
-            <span class="collab-tag">{tag_esc}</span>
-            <h4>{phase_esc}</h4>
-            <p>{body_esc}</p>
-          </li>
-"##
-        );
+        append_escaped_copoc_step(&mut out, step.tag, phase_raw, body_raw);
     }
     let b_esc = html_escape(boundary_txt);
     let loc_esc = html_escape(location);
-    let _ = write!(
-        out,
-        r##"        </ol>
-      </div>
-      <div class="collab-boundary reveal-d2" data-reveal>
-        <div class="collab-boundary-copy">
-          <span class="audit-receipt-kicker">{boundary_kicker} · {loc_esc}</span>
-          <p>{b_esc}</p>
-        </div>
-        <div class="collab-boundary-actions">
-          <a class="btn-primary" href="mailto:{CONTACT_EMAIL}?subject=Research%20Collaboration%20%E2%80%94%20NoHuman%20Lab">{mail_cta}</a>
-          <a class="btn-secondary" href="mailto:{SECURITY_EMAIL}?subject=Security%20Disclosure%20%E2%80%94%20NoHuman%20Lab">{sec_cta}</a>
-        </div>
-      </div>
-    </section>"##
-    );
+    out.push_str("        </ol>\n      </div>\n      <div class=\"collab-boundary reveal-d2\" data-reveal>\n        <div class=\"collab-boundary-copy\">\n          <span class=\"audit-receipt-kicker\">");
+    out.push_str(boundary_kicker);
+    out.push_str(" · ");
+    out.push_str(&loc_esc);
+    out.push_str("</span>\n          <p>");
+    out.push_str(&b_esc);
+    out.push_str("</p>\n        </div>\n        <div class=\"collab-boundary-actions\">\n          <a class=\"btn-primary\" href=\"mailto:");
+    out.push_str(CONTACT_EMAIL);
+    out.push_str("?subject=Research%20Collaboration%20%E2%80%94%20NoHuman%20Lab\">");
+    out.push_str(mail_cta);
+    out.push_str("</a>\n          <a class=\"btn-secondary\" href=\"mailto:");
+    out.push_str(SECURITY_EMAIL);
+    out.push_str("?subject=Security%20Disclosure%20%E2%80%94%20NoHuman%20Lab\">");
+    out.push_str(sec_cta);
+    out.push_str("</a>\n        </div>\n      </div>\n    </section>");
     out
 }
 
@@ -552,7 +548,6 @@ pub fn build_home_main(lang: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::build_collab_scope_section;
-    use crate::markdown::html_escape;
     use crate::ssot::{CONTACT_EMAIL, SECURITY_EMAIL};
 
     #[test]
@@ -586,11 +581,28 @@ mod tests {
         assert!(en.contains("Research Collaboration, Compute &amp; Scoped Co-PoCs"));
         assert!(en.contains("joint R&amp;D"));
 
-        // Verify html_escape neutralizes mixed-case XSS and attribute-breakout payloads.
-        let payload = "<ScRiPt onload='alert(1)' \" style=\"color:red\" onclick=alert(2)>";
-        let escaped = html_escape(payload);
-        assert!(!escaped.contains('<') && !escaped.contains('>'));
-        assert!(!escaped.contains('"') && !escaped.contains('\''));
-        assert!(escaped.starts_with("&lt;ScRiPt"));
+        // Verify production collab card/step helpers neutralize untrusted XSS & attribute-breakout payloads.
+        let mut inj_html = String::new();
+        super::append_escaped_collab_card(
+            &mut inj_html,
+            "<ScRiPt>tag",
+            "title\" onclick=alert(1)",
+            "body' onerror=alert(2) style='x'>",
+            "",
+        );
+        super::append_escaped_copoc_step(
+            &mut inj_html,
+            "00 // <IMG>",
+            "Phase\" onload='x'",
+            "Body<script>alert(3)</script>",
+        );
+        assert!(!inj_html.contains("<script") && !inj_html.contains("<ScRiPt"));
+        assert!(!inj_html.contains("<IMG>"));
+        assert!(inj_html.contains("&lt;ScRiPt&gt;tag"));
+        assert!(inj_html.contains("&quot; onclick=alert(1)"));
+        assert!(inj_html.contains("&#x27; onerror=alert(2) style=&#x27;x&#x27;&gt;"));
+        assert!(inj_html.contains("00 // &lt;IMG&gt;"));
+        assert!(inj_html.contains("Phase&quot; onload=&#x27;x&#x27;"));
+        assert!(inj_html.contains("Body&lt;script&gt;alert(3)&lt;/script&gt;"));
     }
 }

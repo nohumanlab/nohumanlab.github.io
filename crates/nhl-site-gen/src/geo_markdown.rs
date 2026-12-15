@@ -1,8 +1,6 @@
 // Copyright 2026 nohumanlab. SPDX-License-Identifier: Apache-2.0
 //! AI Search / GEO Markdown emitter: `/llms.txt`, `/llms-full.txt`, and per-page Markdown mirrors.
 
-use std::fmt::Write as _;
-
 use crate::posts_catalog::{
     build_post_bibtex, PostEntry, POSTS, POSTS_INDEX_EN_PATH, POSTS_INDEX_TH_PATH,
     POSTS_INDEX_ZH_PATH, ROUTE_POSTS_EN, ROUTE_POSTS_TH, ROUTE_POSTS_ZH,
@@ -38,38 +36,90 @@ pub struct LoadedPost<'a> {
     pub zh_md: String,
 }
 
+fn push_usize_ascii(out: &mut String, mut n: usize) {
+    let mut buf = [0u8; 20];
+    let mut pos = buf.len();
+    loop {
+        pos -= 1;
+        buf[pos] = b'0' + (n % 10) as u8;
+        n /= 10;
+        if n == 0 {
+            break;
+        }
+    }
+    if let Ok(s) = std::str::from_utf8(&buf[pos..]) {
+        out.push_str(s);
+    }
+}
+
 fn build_collab_md_block(lang: &str) -> String {
     let site_lang = SiteLang::from_tag(lang);
-    let mut out = String::with_capacity(2048);
+    let track_bytes: usize = COLLAB_TRACKS
+        .iter()
+        .map(|tr| {
+            let (t, b) = tr.text_for(site_lang);
+            t.len() + tr.tag.len() + b.len() + 16
+        })
+        .sum();
+    let step_bytes: usize = COPOC_STEPS
+        .iter()
+        .map(|st| {
+            let (p, b) = st.text_for(site_lang);
+            p.len() + b.len() + 16
+        })
+        .sum();
+    let mut out = String::with_capacity(track_bytes + step_bytes + 512);
     for tr in &COLLAB_TRACKS {
         let (title, body) = tr.text_for(site_lang);
-        let _ = writeln!(out, "- **{title} ({}):** {body}", tr.tag);
+        out.push_str("- **");
+        out.push_str(title);
+        out.push_str(" (");
+        out.push_str(tr.tag);
+        out.push_str("):** ");
+        out.push_str(body);
+        out.push('\n');
     }
     let copoc_heading = copoc_protocol_title(site_lang);
-    let _ = write!(out, "\n### {copoc_heading}\n\n");
+    out.push_str("\n### ");
+    out.push_str(copoc_heading);
+    out.push_str("\n\n");
     for (idx, step) in COPOC_STEPS.iter().enumerate() {
         let (phase, body) = step.text_for(site_lang);
-        let _ = writeln!(out, "{}. **{phase}:** {body}", idx + 1);
+        push_usize_ascii(&mut out, idx + 1);
+        out.push_str(". **");
+        out.push_str(phase);
+        out.push_str(":** ");
+        out.push_str(body);
+        out.push('\n');
     }
     out.push('\n');
     match site_lang {
         SiteLang::Th => {
-            let _ = writeln!(
-                out,
-                "- **ขอบเขตแล็บ (`1 · 6 · 1`):** {COLLAB_BOUNDARY_TH} ติดต่อวิจัยและ Co-PoC: `{CONTACT_EMAIL}` · แจ้งช่องโหว่ (RFC 9116): `{SECURITY_EMAIL}`."
-            );
+            out.push_str("- **ขอบเขตแล็บ (`1 · 6 · 1`):** ");
+            out.push_str(COLLAB_BOUNDARY_TH);
+            out.push_str(" ติดต่อวิจัยและ Co-PoC: `");
+            out.push_str(CONTACT_EMAIL);
+            out.push_str("` · แจ้งช่องโหว่ (RFC 9116): `");
+            out.push_str(SECURITY_EMAIL);
+            out.push_str("`.\n");
         }
         SiteLang::Zh => {
-            let _ = writeln!(
-                out,
-                "- **实验室边界 (`1 · 6 · 1`):** {COLLAB_BOUNDARY_ZH}科研与联合 PoC 联系：`{CONTACT_EMAIL}` · 安全披露（RFC 9116）：`{SECURITY_EMAIL}`。"
-            );
+            out.push_str("- **实验室边界 (`1 · 6 · 1`):** ");
+            out.push_str(COLLAB_BOUNDARY_ZH);
+            out.push_str("科研与联合 PoC 联系：`");
+            out.push_str(CONTACT_EMAIL);
+            out.push_str("` · 安全披露（RFC 9116）：`");
+            out.push_str(SECURITY_EMAIL);
+            out.push_str("`。\n");
         }
         SiteLang::En => {
-            let _ = writeln!(
-                out,
-                "- **Lab Boundary (`1 · 6 · 1`):** {COLLAB_BOUNDARY_EN} Research / Co-PoC contact: `{CONTACT_EMAIL}` · Security (RFC 9116): `{SECURITY_EMAIL}`."
-            );
+            out.push_str("- **Lab Boundary (`1 · 6 · 1`):** ");
+            out.push_str(COLLAB_BOUNDARY_EN);
+            out.push_str(" Research / Co-PoC contact: `");
+            out.push_str(CONTACT_EMAIL);
+            out.push_str("` · Security (RFC 9116): `");
+            out.push_str(SECURITY_EMAIL);
+            out.push_str("`.\n");
         }
     }
     out
