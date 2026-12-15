@@ -1,6 +1,8 @@
 // Copyright 2026 nohumanlab. SPDX-License-Identifier: Apache-2.0
 //! AI Search / GEO Markdown emitter: `/llms.txt`, `/llms-full.txt`, and per-page Markdown mirrors.
 
+use std::fmt::Write as _;
+
 use crate::posts_catalog::{
     build_post_bibtex, PostEntry, POSTS, POSTS_INDEX_EN_PATH, POSTS_INDEX_TH_PATH,
     POSTS_INDEX_ZH_PATH, ROUTE_POSTS_EN, ROUTE_POSTS_TH, ROUTE_POSTS_ZH,
@@ -38,33 +40,36 @@ pub struct LoadedPost<'a> {
 
 fn build_collab_md_block(lang: &str) -> String {
     let site_lang = SiteLang::from_tag(lang);
-    let mut out = String::new();
+    let mut out = String::with_capacity(2048);
     for tr in &COLLAB_TRACKS {
         let (title, body) = tr.text_for(site_lang);
-        out.push_str(&format!("- **{} ({}):** {body}\n", title, tr.tag));
+        let _ = writeln!(out, "- **{title} ({}):** {body}", tr.tag);
     }
     let copoc_heading = copoc_protocol_title(site_lang);
-    out.push_str(&format!("\n### {copoc_heading}\n\n"));
+    let _ = write!(out, "\n### {copoc_heading}\n\n");
     for (idx, step) in COPOC_STEPS.iter().enumerate() {
         let (phase, body) = step.text_for(site_lang);
-        out.push_str(&format!("{}. **{phase}:** {body}\n", idx + 1));
+        let _ = writeln!(out, "{}. **{phase}:** {body}", idx + 1);
     }
     out.push('\n');
     match site_lang {
         SiteLang::Th => {
-            out.push_str(&format!(
-                "- **ขอบเขตแล็บ (`1 · 6 · 1`):** {COLLAB_BOUNDARY_TH} ติดต่อวิจัยและ Co-PoC: `{CONTACT_EMAIL}` · แจ้งช่องโหว่ (RFC 9116): `{SECURITY_EMAIL}`.\n"
-            ));
+            let _ = writeln!(
+                out,
+                "- **ขอบเขตแล็บ (`1 · 6 · 1`):** {COLLAB_BOUNDARY_TH} ติดต่อวิจัยและ Co-PoC: `{CONTACT_EMAIL}` · แจ้งช่องโหว่ (RFC 9116): `{SECURITY_EMAIL}`."
+            );
         }
         SiteLang::Zh => {
-            out.push_str(&format!(
-                "- **实验室边界 (`1 · 6 · 1`):** {COLLAB_BOUNDARY_ZH}科研与联合 PoC 联系：`{CONTACT_EMAIL}` · 安全披露（RFC 9116）：`{SECURITY_EMAIL}`。\n"
-            ));
+            let _ = writeln!(
+                out,
+                "- **实验室边界 (`1 · 6 · 1`):** {COLLAB_BOUNDARY_ZH}科研与联合 PoC 联系：`{CONTACT_EMAIL}` · 安全披露（RFC 9116）：`{SECURITY_EMAIL}`。"
+            );
         }
         SiteLang::En => {
-            out.push_str(&format!(
-                "- **Lab Boundary (`1 · 6 · 1`):** {COLLAB_BOUNDARY_EN} Research / Co-PoC contact: `{CONTACT_EMAIL}` · Security (RFC 9116): `{SECURITY_EMAIL}`.\n"
-            ));
+            let _ = writeln!(
+                out,
+                "- **Lab Boundary (`1 · 6 · 1`):** {COLLAB_BOUNDARY_EN} Research / Co-PoC contact: `{CONTACT_EMAIL}` · Security (RFC 9116): `{SECURITY_EMAIL}`."
+            );
         }
     }
     out

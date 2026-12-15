@@ -1,6 +1,8 @@
 // Copyright 2026 nohumanlab. SPDX-License-Identifier: Apache-2.0
 //! Shared home page components and EN/TH dispatcher (`pages_home_en` & `pages_home_th`).
 
+use std::fmt::Write as _;
+
 use crate::markdown::html_escape;
 use crate::pages_home_en::build_home_en_main;
 use crate::pages_home_th::build_home_th_main;
@@ -454,7 +456,21 @@ pub(crate) fn build_collab_scope_section(lang: &str) -> String {
                 LAB_LOCATION_EN,
             ),
         };
-    let mut cards = String::new();
+    let mut out = String::with_capacity(4096);
+    let _ = write!(
+        out,
+        r##"    <section id="collaborate" class="open-section" aria-labelledby="collab-heading">
+      <div class="section-head" data-reveal>
+        <div>
+          <div class="section-kicker">{kicker}</div>
+          <h2 id="collab-heading" class="section-title">{title}</h2>
+          <p class="section-sub">{sub}</p>
+        </div>
+        <a class="pill-btn" href="mailto:{CONTACT_EMAIL}?subject=Research%20Collaboration%20%E2%80%94%20NoHuman%20Lab">{CONTACT_EMAIL}</a>
+      </div>
+      <div class="collab-grid">
+"##
+    );
     for (idx, tr) in COLLAB_TRACKS.iter().enumerate() {
         let rev_cls = match idx {
             1 => " reveal-d1",
@@ -466,53 +482,49 @@ pub(crate) fn build_collab_scope_section(lang: &str) -> String {
         let t_esc = html_escape(t_raw);
         let b_esc = html_escape(b_raw);
         let tag_esc = html_escape(tr.tag);
-        cards.push_str(&format!(
+        let _ = write!(
+            out,
             r##"        <article class="collab-card{rev_cls}" data-reveal>
           <span class="collab-tag">{tag_esc}</span>
           <h3>{t_esc}</h3>
           <p>{b_esc}</p>
         </article>
 "##
-        ));
+        );
     }
     let copoc_title = html_escape(copoc_protocol_title(site_lang));
     let copoc_kicker = html_escape(COPOC_PROTOCOL_KICKER);
-    let mut copoc_items = String::new();
-    for step in &COPOC_STEPS {
-        let (phase_raw, body_raw) = step.text_for(site_lang);
-        let tag_esc = html_escape(step.tag);
-        let phase_esc = html_escape(phase_raw);
-        let body_esc = html_escape(body_raw);
-        copoc_items.push_str(&format!(
-            r##"          <li class="collab-copoc-step">
-            <span class="collab-tag">{tag_esc}</span>
-            <h4>{phase_esc}</h4>
-            <p>{body_esc}</p>
-          </li>
-"##
-        ));
-    }
-    let b_esc = html_escape(boundary_txt);
-    let loc_esc = html_escape(location);
-    format!(
-        r##"    <section id="collaborate" class="open-section" aria-labelledby="collab-heading">
-      <div class="section-head" data-reveal>
-        <div>
-          <div class="section-kicker">{kicker}</div>
-          <h2 id="collab-heading" class="section-title">{title}</h2>
-          <p class="section-sub">{sub}</p>
-        </div>
-        <a class="pill-btn" href="mailto:{CONTACT_EMAIL}?subject=Research%20Collaboration%20%E2%80%94%20NoHuman%20Lab">{CONTACT_EMAIL}</a>
-      </div>
-      <div class="collab-grid">
-{cards}      </div>
+    let _ = write!(
+        out,
+        r##"      </div>
       <div class="collab-copoc reveal-d1" data-reveal>
         <div class="collab-copoc-head">
           <span class="audit-receipt-kicker">{copoc_kicker}</span>
           <h3>{copoc_title}</h3>
         </div>
         <ol class="collab-copoc-grid">
-{copoc_items}        </ol>
+"##
+    );
+    for step in &COPOC_STEPS {
+        let (phase_raw, body_raw) = step.text_for(site_lang);
+        let tag_esc = html_escape(step.tag);
+        let phase_esc = html_escape(phase_raw);
+        let body_esc = html_escape(body_raw);
+        let _ = write!(
+            out,
+            r##"          <li class="collab-copoc-step">
+            <span class="collab-tag">{tag_esc}</span>
+            <h4>{phase_esc}</h4>
+            <p>{body_esc}</p>
+          </li>
+"##
+        );
+    }
+    let b_esc = html_escape(boundary_txt);
+    let loc_esc = html_escape(location);
+    let _ = write!(
+        out,
+        r##"        </ol>
       </div>
       <div class="collab-boundary reveal-d2" data-reveal>
         <div class="collab-boundary-copy">
@@ -525,7 +537,8 @@ pub(crate) fn build_collab_scope_section(lang: &str) -> String {
         </div>
       </div>
     </section>"##
-    )
+    );
+    out
 }
 
 pub fn build_home_main(lang: &str) -> String {
