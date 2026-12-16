@@ -666,6 +666,9 @@ mod tests {
         assert!(full.contains("SOURCE: https://nohumanlab.com/posts/ (en)"));
         assert!(full.contains("SOURCE: https://nohumanlab.com/th/posts/ (th)"));
         assert!(full.contains("SOURCE: https://nohumanlab.com/zh/posts/ (zh-Hans)"));
+        assert!(full.contains("# EN Post 05"));
+        assert!(full.contains("# TH Post 05"));
+        assert!(full.contains("# ZH Post 05"));
         assert!(full.contains("# EN Post 04"));
         assert!(full.contains("# TH Post 04"));
         assert!(full.contains("# ZH Post 04"));

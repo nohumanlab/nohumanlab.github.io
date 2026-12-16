@@ -251,8 +251,8 @@ fn test_seo_geo_llms_markdown_schema_and_horizons_visibility() -> TestResult {
     assert!(css.contains("html.js-ready .hz-panel:not(.is-active)"));
 
     // 4. Validate trilingual sitemap.xml (xhtml:link), Atom feed.xml, and robots.txt.
-    let expected_routes = nhl_site_gen::ssot::SITE_ROUTES.len();
-    assert_eq!(expected_routes, 24, "Expected 24 trilingual canonical routes (8 EN + 8 TH + 8 ZH)");
+    let expected_routes = nhl_site_gen::ssot::TOTAL_SITE_ROUTE_COUNT;
+    assert_eq!(nhl_site_gen::ssot::SITE_ROUTES.len(), expected_routes, "Expected SSOT trilingual canonical route parity");
     let sitemap = read_utf8(&root.join("sitemap.xml"))?;
     assert!(sitemap.contains("xmlns:xhtml=\"http://www.w3.org/1999/xhtml\""));
     assert_eq!(sitemap.matches("<url>").count(), expected_routes);
@@ -266,12 +266,17 @@ fn test_seo_geo_llms_markdown_schema_and_horizons_visibility() -> TestResult {
         .iter()
         .filter(|r| r.published_date.is_some())
         .count();
-    assert_eq!(expected_feed_entries, 15);
+    assert_eq!(
+        expected_feed_entries,
+        nhl_site_gen::ssot::SiteLang::ALL.len()
+            * (1 + nhl_site_gen::posts_catalog::POSTS.len())
+    );
     assert!(feed.contains("xml:lang=\"en\""));
     assert!(feed.contains("xml:lang=\"th\""));
     assert!(feed.contains("xml:lang=\"zh-Hans\""));
     assert_eq!(feed.matches("<entry ").count(), expected_feed_entries);
     assert!(feed.contains("type=\"text/markdown\""));
+    assert!(feed.contains("2026-12-16-pm-blind-spot-weight-forensics"));
     assert!(feed.contains("2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b"));
     assert!(feed.contains("2026-12-03-lean4-trust-zero-7-stage-verifier"));
     assert!(feed.contains("2026-12-03-hopper-sm90-nvfp4-moe-1pfs"));
@@ -335,7 +340,7 @@ fn test_indexnow_ssot_key_file_manifest_headers_and_payload() -> TestResult {
         manifest.lines().any(|l| l == expected_line),
         "MANIFEST.sha256 missing sealed entry for {key_file}"
     );
-    assert_eq!(manifest.lines().count(), 101, "Expected 101 sealed artifacts across EN/TH/ZH routes, V-Prism SVGs, /posts/ archives, and Dossiers #01–#04");
+    assert_eq!(manifest.lines().count(), 111, "Expected 111 sealed artifacts across EN/TH/ZH routes, V-Prism SVGs, /posts/ archives, and Dossiers #01–#05");
 
     // 3. Explicit text/plain UTF-8 header rule in _headers.
     let headers = read_utf8(&root.join("_headers"))?;
@@ -358,6 +363,9 @@ fn test_indexnow_ssot_key_file_manifest_headers_and_payload() -> TestResult {
     assert!(payload.contains("https://nohumanlab.com/posts/"));
     assert!(payload.contains("https://nohumanlab.com/th/posts/"));
     assert!(payload.contains("https://nohumanlab.com/zh/posts/"));
+    assert!(payload.contains("https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics/"));
+    assert!(payload.contains("https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics-th/"));
+    assert!(payload.contains("https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics-zh/"));
     assert!(payload.contains("https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b/"));
     assert!(payload.contains("https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-th/"));
     assert!(payload.contains("https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-zh/"));
@@ -804,6 +812,42 @@ fn test_dossier_04_public_safe_and_svg_parity() -> TestResult {
     }
     let home = read_utf8(&root.join("index.html"))?;
     assert!(home.contains("#2026-04"));
+    Ok(())
+}
+
+#[test]
+fn test_dossier_05_public_safe_and_svg_parity() -> TestResult {
+    let root = ensure_built()?;
+    for rel in [
+        "posts/2026-12-16-pm-blind-spot-weight-forensics/index.html",
+        "posts/2026-12-16-pm-blind-spot-weight-forensics-th/index.html",
+        "posts/2026-12-16-pm-blind-spot-weight-forensics-zh/index.html",
+    ] {
+        let html = read_utf8(&root.join(rel))?;
+        assert!(html.contains("name=\"citation_technical_report_number\" content=\"NHL-TR-2026-05\""));
+        assert!(html.contains("nohumanlab2026pm_blind_spot"));
+        assert!(html.contains("wf-pm-split-mechanism.svg"));
+        assert!(html.contains("wf-cross-script-audit.svg"));
+        assert!(html.contains("1,578") && html.contains("1,579"));
+        assert!(!contains_forbidden_digest(&html, &FORBIDDEN_INTERNAL_DIGESTS));
+        assert!(!html.contains(".db") && !html.contains(".sqlite"));
+        assert!(!html.to_ascii_lowercase().contains("nohumanlab.ai"));
+        assert!(!html.contains("/home/") && !html.contains("style=\"") && !html.contains("<script>"));
+    }
+    for svg_rel in [
+        "assets/wf-pm-split-mechanism.svg",
+        "assets/wf-pm-split-mechanism-dark.svg",
+        "assets/wf-cross-script-audit.svg",
+        "assets/wf-cross-script-audit-dark.svg",
+    ] {
+        let svg = read_utf8(&root.join(svg_rel))?;
+        assert!(!contains_forbidden_digest(&svg, &FORBIDDEN_INTERNAL_DIGESTS));
+        assert!(!svg.contains(".db") && !svg.contains(".sqlite"));
+        assert!(!svg.contains("<script") && !svg.contains("style=\""));
+        assert!(!svg.to_ascii_lowercase().contains("nohumanlab.ai"));
+    }
+    let home = read_utf8(&root.join("index.html"))?;
+    assert!(home.contains("#2026-05"));
     Ok(())
 }
 

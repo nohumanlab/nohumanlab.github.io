@@ -34,6 +34,9 @@ fn test_01_enterprise_pages_wasm_woff2_png_and_strict_csp() -> TestResult {
         nhl_site_gen::ssot::INDEXNOW_KEY_FILE,
         "index.md", "th/index.md", "zh/index.md", "posts/index.md", "th/posts/index.md", "zh/posts/index.md",
         "chronicle/index.md", "th/chronicle/index.md", "zh/chronicle/index.md", "security/index.md", "th/security/index.md", "zh/security/index.md",
+        "posts/2026-12-16-pm-blind-spot-weight-forensics/index.md",
+        "posts/2026-12-16-pm-blind-spot-weight-forensics-th/index.md",
+        "posts/2026-12-16-pm-blind-spot-weight-forensics-zh/index.md",
         "posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b/index.md",
         "posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-th/index.md",
         "posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-zh/index.md",
@@ -65,11 +68,16 @@ fn test_01_enterprise_pages_wasm_woff2_png_and_strict_csp() -> TestResult {
         "assets/lean4-redteam-latency.svg", "assets/lean4-redteam-latency-dark.svg",
         "assets/rtx5090-sm120-sub7ms-pipeline.svg", "assets/rtx5090-sm120-sub7ms-pipeline-dark.svg",
         "assets/rtx5090-sm120-cupti-roadmap.svg", "assets/rtx5090-sm120-cupti-roadmap-dark.svg",
+        "assets/wf-pm-split-mechanism.svg", "assets/wf-pm-split-mechanism-dark.svg",
+        "assets/wf-cross-script-audit.svg", "assets/wf-cross-script-audit-dark.svg",
         "assets/fonts/OFL-ATTRIBUTION.txt",
         "assets/fonts/instrument-serif-latin-400.woff2",
         "assets/fonts/instrument-serif-latin-400-italic.woff2",
         "assets/fonts/geist-latin.woff2", "assets/fonts/geist-mono-latin.woff2",
         "assets/fonts/noto-sans-thai-looped.woff2",
+        "posts/2026-12-16-pm-blind-spot-weight-forensics/index.html",
+        "posts/2026-12-16-pm-blind-spot-weight-forensics-th/index.html",
+        "posts/2026-12-16-pm-blind-spot-weight-forensics-zh/index.html",
         "posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b/index.html",
         "posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-th/index.html",
         "posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-zh/index.html",
@@ -339,6 +347,10 @@ fn test_02_internal_links_hreflang_zero_inline_and_toc() -> TestResult {
             } else if rel_posix.contains("rtx5090-sm120-sub7ms-qwen4-35b") {
                 assert!(txt.contains("rtx5090-sm120-sub7ms-pipeline.svg\" width=\"820\" height=\"340\""));
                 assert!(txt.contains("rtx5090-sm120-cupti-roadmap.svg\" width=\"820\" height=\"340\""));
+                assert!(txt.contains("<blockquote class=\"chronicle-quote\">"));
+            } else if rel_posix.contains("pm-blind-spot-weight-forensics") {
+                assert!(txt.contains("wf-pm-split-mechanism.svg\" width=\"820\" height=\"340\""));
+                assert!(txt.contains("wf-cross-script-audit.svg\" width=\"820\" height=\"340\""));
                 assert!(txt.contains("<blockquote class=\"chronicle-quote\">"));
             }
         }

@@ -1,14 +1,22 @@
 # คลังแฟ้มวิจัยและบันทึกพิสูจน์ผลเชิงประจักษ์ | NoHuman Lab
 
-<!-- Canonical: https://nohumanlab.com/th/posts/ | Language: th | Updated: 2026-12-14 -->
+<!-- Canonical: https://nohumanlab.com/th/posts/ | Language: th | Updated: 2026-12-16 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/th/posts/
 - **Alternate Languages:** https://nohumanlab.com/posts/ (en) · https://nohumanlab.com/zh/posts/ (zh-Hans)
-- **Updated:** 2026-12-14
+- **Updated:** 2026-12-16
 
 > รวมบทความวิจัยบนซิลิคอนจริงและบันทึกวิศวกรรมของ NoHuman Lab พร้อมไฟล์ Markdown และรหัสตรวจสอบ SHA-256
 
-## รายการแฟ้มวิจัยทั้งหมด (4 ชิ้น)
+## รายการแฟ้มวิจัยทั้งหมด (5 ชิ้น)
+
+### #2026-05 · ช่องโหว่ \p{M} Blind Spot: เหตุใดคลาส Unicode ที่หายไปเพียงตัวเดียวจึงฆ่าคำไทย 61% ในโมเดล LLM (2026-12-16)
+
+- **HTML:** https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics-th/
+- **Markdown:** https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics-th/index.md
+- **English:** https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics/
+- **简体中文 (ZH):** https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics-zh/
+- **สรุป:** ผลสแกน Pure-Rust แบบไร้ GPU ข้าม 14 โมเดล × 11 ชุดอักษร และไฟล์ .safetensors จริง 5 รุ่น: Regex ที่ขาด \p{M} หั่นคำไทย 1,578 คำ (61.38%) จนตรงกับแถวตาย 1:1 (cos >= 0.985) พร้อมคำเตือนห้าม Hot-Patch และวิธีล้างด้วย WeightSeal Tier A1
 
 ### #2026-04 · ทะลุต่ำกว่า 7 ms/step สำหรับ Qwen4-35B-A3B บน RTX 5090 ใบเดียว: ผ่าซิลิคอนและแผนงาน v17–v19 (2026-12-14)
 

@@ -1,9 +1,9 @@
-<!-- Canonical: https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-th/ | Language: th | Updated: 2026-12-14 -->
+<!-- Canonical: https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-th/ | Language: th | Updated: 2026-12-16 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-th/
 - **Alternate Languages:** https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b/ (en) · https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-zh/ (zh-Hans)
 - **Published:** 2026-12-14
-- **Updated:** 2026-12-14
+- **Updated:** 2026-12-16
 
 # ทะลุต่ำกว่า `7 ms/step` สำหรับ `Qwen4-35B-A3B` บน RTX 5090 ใบเดียว: ผ่าซิลิคอน ความแปรปรวนคลาวด์ และแผนงาน `v17–v19`
 

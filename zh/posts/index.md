@@ -1,14 +1,22 @@
 # 研究档案与实证复盘总览 | NoHuman Lab
 
-<!-- Canonical: https://nohumanlab.com/zh/posts/ | Language: zh-Hans | Updated: 2026-12-14 -->
+<!-- Canonical: https://nohumanlab.com/zh/posts/ | Language: zh-Hans | Updated: 2026-12-16 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/zh/posts/
 - **Alternate Languages:** https://nohumanlab.com/posts/ (en) · https://nohumanlab.com/th/posts/ (th)
-- **Updated:** 2026-12-14
+- **Updated:** 2026-12-16
 
 > NoHuman Lab 裸金属 GPU 算子专论、分权拦截复盘与形式化验证研究合集，附带纯净 Markdown 镜像与 SHA-256 校验。
 
-## 已发布研究档案（共 4 篇）
+## 已发布研究档案（共 5 篇）
+
+### #2026-05 · \p{M} 盲区：缺失一个 Unicode 字符类如何冻结开源大模型 61% 的泰语词表 (2026-12-16)
+
+- **HTML:** https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics-zh/
+- **Markdown:** https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics-zh/index.md
+- **English (EN):** https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics/
+- **ภาษาไทย (TH):** https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics-th/
+- **摘要：** 零 GPU 纯 Rust 审计 14 款开源词表 × 11 种文字系统与 5 个 SafeTensors 检查点：pre_tokenizer.Split 缺失 \p{M} 截断 1,578 个泰语词元（61.38%），与共线死行（cos >= 0.985）形成 1:1 映射，并验证 WeightSeal Tier A1 零漂移清除。
 
 ### #2026-04 · 单卡 RTX 5090 上 Qwen4-35B-A3B 突破亚 7ms 投机解码：硅片剖析与 v17–v19 路线图 (2026-12-14)
 

@@ -1,14 +1,22 @@
 # Research Dossiers & Empirical Postmortems | NoHuman Lab
 
-<!-- Canonical: https://nohumanlab.com/posts/ | Language: en | Updated: 2026-12-14 -->
+<!-- Canonical: https://nohumanlab.com/posts/ | Language: en | Updated: 2026-12-16 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/
 - **Alternate Languages:** https://nohumanlab.com/th/posts/ (th) · https://nohumanlab.com/zh/posts/ (zh-Hans)
-- **Updated:** 2026-12-14
+- **Updated:** 2026-12-16
 
 > Hardware-grounded GPU kernel monographs, split-trust failure postmortems, and formal verification studies from NoHuman Lab.
 
-## Published Dossiers (4)
+## Published Dossiers (5)
+
+### #2026-05 · The \p{M} Blind Spot: How One Missing Unicode Class Silences 61% of Thai Tokens in Open-Weight LLMs (2026-12-16)
+
+- **HTML:** https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics/
+- **Markdown:** https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics/index.md
+- **Thai (TH):** https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics-th/
+- **Simplified Chinese (ZH):** https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics-zh/
+- **Summary:** Zero-GPU Pure-Rust audit across 14 open-weight tokenizers × 11 scripts and 5 SafeTensors checkpoints: pre_tokenizer.Split omits \p{M}, severing 1,578 Thai tokens (61.38%) 1:1 with dead-sink rows (cos >= 0.985), plus WeightSeal Tier A1 (0.0 active logit diff).
 
 ### #2026-04 · Sub-7ms Speculative Decoding for Qwen4-35B-A3B on a Single RTX 5090: Silicon Dissection & v17–v19 Roadmap (2026-12-14)
 

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="340" viewBox="0 0 820 340">
+  <rect width="820" height="340" fill="#ffffff"/>
+  <rect x="8" y="6" width="804" height="328" rx="14" fill="#f7f7f6"/>
+  <text x="410" y="29" fill="#0a0a0a" font-family="Geist Mono, monospace" font-size="11.5" font-weight="700" text-anchor="middle">THE \p{M} BLIND SPOT: PRE-TOKENIZER SEVERANCE &amp; COUNTERFACTUAL RECOVERY ($0.00 GPU)</text>
+
+  <!-- Top Section: Thai Word Trace Across 4 Regimes -->
+  <g font-family="Geist Mono, monospace">
+    <text x="24" y="49" fill="#4b5158" font-size="9.5" font-weight="700">A. PRE-TOKENIZER TRACE ON &quot;ที่&quot; (U+0E17 + U+0E35 + U+0E48) · &quot;เป็น&quot; · &quot;ไม่&quot;</text>
+
+    <!-- Row 1: Qwen baseline -->
+    <rect x="20" y="56" width="780" height="24" rx="5" fill="#ffffff" stroke="#b91c1c" stroke-width="1"/>
+    <text x="30" y="72" fill="#0a0a0a" font-size="9.5" font-weight="700">Qwen2.5 / Qwen3 / SeaLLMs / DS-R1</text>
+    <text x="268" y="72" fill="#b91c1c" font-size="9">[&quot;ท&quot;|&quot;ี่&quot;] -&gt; 35884, 47171</text>
+    <text x="466" y="72" fill="#b91c1c" font-size="9">[&quot;เป&quot;|&quot;็น&quot;] 123900, 123909</text>
+    <text x="646" y="72" fill="#b91c1c" font-size="9" font-weight="700">1,578 split (61.38%)</text>
+
+    <!-- Row 2: Counterfactual unsafe hotpatch -->
+    <rect x="20" y="84" width="780" height="24" rx="5" fill="#ffffff" stroke="#e4e4e0"/>
+    <text x="30" y="100" fill="#0a0a0a" font-size="9.5" font-weight="700">Qwen2.5 (--simulate-pm-fix)</text>
+    <text x="268" y="100" fill="#4b5158" font-size="9">[&quot;ที่&quot;] -&gt; ID 123828</text>
+    <text x="466" y="100" fill="#4b5158" font-size="9">[&quot;เป็น&quot;] 124027 · [&quot;ไม่&quot;] 124033</text>
+    <text x="646" y="100" fill="#b91c1c" font-size="9" font-weight="700">UNLOCKS DEAD SINK!</text>
+
+    <!-- Row 3: Native blind Llama-3.1 -->
+    <rect x="20" y="112" width="780" height="24" rx="5" fill="#ffffff" stroke="#e4e4e0"/>
+    <text x="30" y="128" fill="#0a0a0a" font-size="9.5" font-weight="700">Llama-3.1-8B (native-blind)</text>
+    <text x="268" y="128" fill="#5c6066" font-size="9">[&quot;ท&quot;|&quot;ี่&quot;] -&gt; 36984, 48271</text>
+    <text x="466" y="128" fill="#5c6066" font-size="9">exact_vocab_token_id = null</text>
+    <text x="646" y="128" fill="#4b5158" font-size="9">VN NFD: 33 -&gt; 15 ch</text>
+
+    <!-- Row 4: Typhoon-2.1 & DeepSeek-V3 -->
+    <rect x="20" y="140" width="780" height="24" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1"/>
+    <text x="30" y="156" fill="#0a0a0a" font-size="9.5" font-weight="700">Typhoon-2.1 (SP) / DeepSeek-V3</text>
+    <text x="268" y="156" fill="#15803d" font-size="9">[&quot;ที่&quot;] 5332 / DS3 5689</text>
+    <text x="466" y="156" fill="#15803d" font-size="9">[&quot;เป็น&quot;] 15319 · [&quot;ไม่&quot;] 18351</text>
+    <text x="646" y="156" fill="#15803d" font-size="9" font-weight="700">0% Split · 2,177/2,177</text>
+
+    <!-- Safety banner -->
+    <rect x="20" y="169" width="780" height="19" rx="4" fill="#0a0a0a"/>
+    <text x="410" y="182" fill="#ffffff" font-size="8.8" font-weight="700" text-anchor="middle">SAFETY GATE: Never hot-patch \p{M} onto trained weights (routes into dead rows cos &gt;= 0.985). Gate pre-training with script-xray.</text>
+  </g>
+
+  <!-- Divider -->
+  <line x1="20" y1="196" x2="800" y2="196" stroke="#e6e6e4" stroke-width="1.2"/>
+  <line x1="406" y1="202" x2="406" y2="326" stroke="#e6e6e4" stroke-width="1.2"/>
+
+  <!-- Bottom Left: Counterfactual Token Reduction -->
+  <g font-family="Geist Mono, monospace">
+    <text x="210" y="216" fill="#4b5158" font-size="9.5" font-weight="700" text-anchor="middle">B1. QWEN2.5 --simulate-pm-fix FERTILITY</text>
+
+    <text x="24" y="238" fill="#0a0a0a" font-size="9" font-weight="700">Thai (60 ch, 13-&gt;1 chunks)</text>
+    <text x="392" y="238" fill="#b91c1c" font-size="9" font-weight="700" text-anchor="end">26 -&gt; 12 (-53.85%)</text>
+    <rect x="24" y="243" width="368" height="7" rx="3" fill="#e6e6e4"/>
+    <rect x="24" y="243" width="120" height="7" rx="3" fill="#b91c1c"/>
+    <rect x="24" y="252" width="55" height="7" rx="3" fill="#15803d"/>
+
+    <text x="24" y="276" fill="#0a0a0a" font-size="9" font-weight="700">Arabic voc. (99 ch, 49-&gt;9)</text>
+    <text x="392" y="276" fill="#0a0a0a" font-size="9" font-weight="700" text-anchor="end">80 -&gt; 62 (-22.50%)</text>
+    <rect x="24" y="281" width="368" height="7" rx="3" fill="#e6e6e4"/>
+    <rect x="24" y="281" width="368" height="7" rx="3" fill="#b91c1c"/>
+    <rect x="24" y="290" width="285" height="7" rx="3" fill="#15803d"/>
+
+    <text x="24" y="315" fill="#5c6066" font-size="8.8">Controls untouched: CJK 22-&gt;22 (0.0%) · Latin 14-&gt;14 (0.0%)</text>
+  </g>
+
+  <!-- Bottom Right: Thai Baseline Fertility (120 max -> 230 px; scale: 1.9 px/tok) -->
+  <g font-family="Geist Mono, monospace">
+    <text x="606" y="216" fill="#4b5158" font-size="9.5" font-weight="700" text-anchor="middle">B2. THAI SENTENCE FERTILITY (TOKENS · LOWER = BETTER)</text>
+
+    <text x="420" y="236" fill="#15803d" font-size="9" font-weight="700">Typhoon-2.1-4B</text>
+    <rect x="546" y="227" width="28" height="10" rx="2" fill="#15803d"/>
+    <text x="580" y="236" fill="#15803d" font-size="9" font-weight="700">15 tok (1.07/w)</text>
+
+    <text x="420" y="255" fill="#0a0a0a" font-size="9">DeepSeek-V3 / o200k</text>
+    <rect x="546" y="246" width="34" height="10" rx="2" fill="#0a0a0a"/>
+    <text x="586" y="255" fill="#0a0a0a" font-size="9">17–18 tok</text>
+
+    <text x="420" y="274" fill="#0a0a0a" font-size="9">Llama-3.1 / Mistral-N</text>
+    <rect x="546" y="265" width="47" height="10" rx="2" fill="#767670"/>
+    <text x="599" y="274" fill="#4b5158" font-size="9">24–25 tok</text>
+
+    <text x="420" y="293" fill="#b91c1c" font-size="9" font-weight="700">Qwen2.5 / Qwen3</text>
+    <rect x="546" y="284" width="50" height="10" rx="2" fill="#b91c1c"/>
+    <text x="602" y="293" fill="#b91c1c" font-size="9" font-weight="700">26 tok (12* fixed)</text>
+
+    <text x="420" y="312" fill="#5c6066" font-size="9">OLMoE / SmolLM2 / GPT-2</text>
+    <rect x="546" y="303" width="228" height="10" rx="2" fill="#767670"/>
+    <text x="778" y="312" fill="#5c6066" font-size="8.8" text-anchor="end">64–120 tok</text>
+  </g>
+</svg>

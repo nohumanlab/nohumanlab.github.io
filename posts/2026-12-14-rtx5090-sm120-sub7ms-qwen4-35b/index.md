@@ -1,9 +1,9 @@
-<!-- Canonical: https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b/ | Language: en | Updated: 2026-12-14 -->
+<!-- Canonical: https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b/ | Language: en | Updated: 2026-12-16 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b/
 - **Alternate Languages:** https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-th/ (th) · https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-zh/ (zh-Hans)
 - **Published:** 2026-12-14
-- **Updated:** 2026-12-14
+- **Updated:** 2026-12-16
 
 # Sub-7ms Speculative Decoding for `Qwen4-35B-A3B` on a Single RTX 5090: Silicon Dissection, Cloud Variance Forensics & `v17–v19` Roadmap
 

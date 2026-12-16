@@ -4,7 +4,7 @@
 
 use crate::markdown::html_escape;
 use crate::posts_catalog::{
-    POST_01, POST_02, POST_03, POST_04, ROUTE_POSTS_EN, ROUTE_POSTS_TH, ROUTE_POSTS_ZH,
+    POST_01, POST_02, POST_03, POST_04, POST_05, ROUTE_POSTS_EN, ROUTE_POSTS_TH, ROUTE_POSTS_ZH,
 };
 
 pub use crate::posts_catalog::{
@@ -12,7 +12,8 @@ pub use crate::posts_catalog::{
     POST_01_PUBLISHED_DATE as POST_PUBLISHED_DATE, POST_01_TH_PATH as POST_TH_PATH,
     POST_01_ZH_PATH, POST_02_EN_PATH, POST_02_PUBLISHED_DATE, POST_02_TH_PATH, POST_02_ZH_PATH,
     POST_03_EN_PATH, POST_03_PUBLISHED_DATE, POST_03_TH_PATH, POST_03_ZH_PATH, POST_04_EN_PATH,
-    POST_04_PUBLISHED_DATE, POST_04_TH_PATH, POST_04_ZH_PATH,
+    POST_04_PUBLISHED_DATE, POST_04_TH_PATH, POST_04_ZH_PATH, POST_05_EN_PATH,
+    POST_05_PUBLISHED_DATE, POST_05_TH_PATH, POST_05_ZH_PATH,
 };
 
 /// Single Source of Truth for all supported site languages (`EN` / `TH` / `ZH-Hans`).
@@ -213,7 +214,7 @@ pub use crate::collab_ssot::{
     COPOC_PROTOCOL_TITLE_TH, COPOC_PROTOCOL_TITLE_ZH, COPOC_STEPS,
 };
 
-pub const SITE_LASTMOD_DATE: &str = "2026-12-14";
+pub const SITE_LASTMOD_DATE: &str = "2026-12-16";
 pub const CHRONICLE_PUBLISHED_DATE: &str = "2026-11-25";
 
 pub const ENTITY_ALTERNATE_NAMES: [&str; 2] = ["nohumanlab", "nohumanlab.com"];
@@ -424,7 +425,11 @@ pub const ROUTE_POST_EN: SiteRoute = POST_01.route_en;
 pub const ROUTE_POST_TH: SiteRoute = POST_01.route_th;
 pub const ROUTE_POST_ZH: SiteRoute = POST_01.route_zh;
 
-pub const SITE_ROUTES: [SiteRoute; 24] = [
+pub const CORE_STATIC_ROUTE_COUNT: usize = 12;
+pub const TOTAL_SITE_ROUTE_COUNT: usize =
+    CORE_STATIC_ROUTE_COUNT + crate::posts_catalog::POSTS.len() * 3;
+
+pub const SITE_ROUTES: [SiteRoute; TOTAL_SITE_ROUTE_COUNT] = [
     ROUTE_HOME_EN,
     ROUTE_HOME_TH,
     ROUTE_HOME_ZH,
@@ -437,6 +442,9 @@ pub const SITE_ROUTES: [SiteRoute; 24] = [
     ROUTE_SECURITY_EN,
     ROUTE_SECURITY_TH,
     ROUTE_SECURITY_ZH,
+    POST_05.route_en,
+    POST_05.route_th,
+    POST_05.route_zh,
     POST_04.route_en,
     POST_04.route_th,
     POST_04.route_zh,
@@ -619,7 +627,7 @@ mod tests {
 
     #[test]
     fn site_routes_cover_exact_trilingual_parity_with_no_duplicates() {
-        assert_eq!(SITE_ROUTES.len(), 24);
+        assert_eq!(SITE_ROUTES.len(), TOTAL_SITE_ROUTE_COUNT);
         let mut seen = std::collections::BTreeSet::new();
         for r in &SITE_ROUTES {
             assert!(
@@ -636,7 +644,7 @@ mod tests {
         }
         assert_eq!(
             SITE_ROUTES.iter().filter(|r| SiteLang::from_tag(r.lang) == SiteLang::Zh).count(),
-            8
+            TOTAL_SITE_ROUTE_COUNT / SiteLang::ALL.len()
         );
     }
 }

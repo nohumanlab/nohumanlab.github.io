@@ -22,6 +22,7 @@ pub mod pages_home_zh;
 pub mod pages_horizons;
 pub mod pages_shell;
 pub mod posts_catalog;
+pub mod posts_entries;
 pub mod rehoboam_ssot;
 pub mod sha256_manifest;
 pub mod ssot;
@@ -31,6 +32,7 @@ pub mod svg_lean4;
 pub mod svg_nvfp4;
 pub mod svg_rtx5090;
 pub mod svg_vprism;
+pub mod svg_weight_forensics;
 pub mod theme_js;
 pub mod verify_live;
 pub mod verify_wait;
@@ -39,6 +41,9 @@ pub mod wasm_client_js;
 use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicUsize, Ordering};
+
+static TMP_WRITE_SEQ: AtomicUsize = AtomicUsize::new(0);
 
 use error::SiteError;
 use geo_markdown::{build_llms_full_txt, build_llms_txt, build_page_markdown, LoadedPost};
@@ -64,9 +69,11 @@ use svg_assets::{build_arch_svg, build_favicon_svg, build_inversion_svg, build_o
 use svg_lean4::{build_lean4_pipeline_svg, build_lean4_redteam_latency_svg};
 use svg_nvfp4::{build_nvfp4_pareto_svg, build_nvfp4_roofline_svg};
 use svg_rtx5090::{build_rtx5090_cupti_roadmap_svg, build_rtx5090_pipeline_svg};
+use svg_weight_forensics::{build_wf_cross_script_svg, build_wf_pm_split_svg};
 use theme_js::THEME_AND_REVEAL_JS;
 use wasm_client_js::build_rehoboam_client_js;
 
+/// Atomically writes `content` to `path` via a same-directory temp file and rename.
 pub fn write_utf8(path: &Path, content: &str) -> Result<(), SiteError> {
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent).map_err(|source| SiteError::Io {
@@ -74,10 +81,50 @@ pub fn write_utf8(path: &Path, content: &str) -> Result<(), SiteError> {
             source,
         })?;
     }
-    fs::write(path, content).map_err(|source| SiteError::Io {
-        path: path.to_path_buf(),
-        source,
-    })
+    let seq = TMP_WRITE_SEQ.fetch_add(1, Ordering::AcqRel);
+    let base = path
+        .file_name()
+        .and_then(|s| s.to_str())
+        .unwrap_or("site_out");
+    let tmp_name = format!(".{base}.tmp.{}.{seq}", std::process::id());
+    let parent_dir = match path.parent() {
+        Some(parent) if !parent.as_os_str().is_empty() => parent,
+        _ => Path::new("."),
+    };
+    let tmp_path = parent_dir.join(tmp_name);
+    let write_res = (|| -> io::Result<()> {
+        use io::Write as _;
+        let mut f = fs::File::create(&tmp_path)?;
+        f.write_all(content.as_bytes())?;
+        f.sync_all()?;
+        Ok(())
+    })();
+    if let Err(source) = write_res {
+        let _ = fs::remove_file(&tmp_path);
+        return Err(SiteError::Io {
+            path: tmp_path,
+            source,
+        });
+    }
+    if let Err(source) = fs::rename(&tmp_path, path) {
+        let _ = fs::remove_file(&tmp_path);
+        return Err(SiteError::Io {
+            path: path.to_path_buf(),
+            source,
+        });
+    }
+    #[cfg(unix)]
+    {
+        let dir = fs::File::open(parent_dir).map_err(|source| SiteError::Io {
+            path: parent_dir.to_path_buf(),
+            source,
+        })?;
+        dir.sync_all().map_err(|source| SiteError::Io {
+            path: parent_dir.to_path_buf(),
+            source,
+        })?;
+    }
+    Ok(())
 }
 
 pub fn read_utf8(path: &Path) -> Result<String, SiteError> {
@@ -182,6 +229,10 @@ pub fn build_all(root: &Path) -> Result<(), SiteError> {
     write_utf8(&assets.join("rtx5090-sm120-sub7ms-pipeline-dark.svg"), &build_rtx5090_pipeline_svg(true))?;
     write_utf8(&assets.join("rtx5090-sm120-cupti-roadmap.svg"), &build_rtx5090_cupti_roadmap_svg(false))?;
     write_utf8(&assets.join("rtx5090-sm120-cupti-roadmap-dark.svg"), &build_rtx5090_cupti_roadmap_svg(true))?;
+    write_utf8(&assets.join("wf-pm-split-mechanism.svg"), &build_wf_pm_split_svg(false))?;
+    write_utf8(&assets.join("wf-pm-split-mechanism-dark.svg"), &build_wf_pm_split_svg(true))?;
+    write_utf8(&assets.join("wf-cross-script-audit.svg"), &build_wf_cross_script_svg(false))?;
+    write_utf8(&assets.join("wf-cross-script-audit-dark.svg"), &build_wf_cross_script_svg(true))?;
 
     write_utf8(
         &root.join(".well-known").join("security.txt"),
@@ -506,4 +557,36 @@ pub fn collect_files_by_ext(dir: &Path, ext: &str, out: &mut Vec<PathBuf>) -> Re
         }
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{read_utf8, write_utf8};
+    use std::fs;
+    use std::time::{SystemTime, UNIX_EPOCH};
+
+    #[test]
+    fn write_utf8_overwrites_atomically_with_zero_leftover_temps() {
+        let nanos = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .map_or(0, |d| d.as_nanos());
+        let dir = std::env::temp_dir().join(format!(
+            "nhl_atomic_write_test_{}_{nanos}",
+            std::process::id()
+        ));
+        let target = dir.join("nested").join("artifact.txt");
+
+        write_utf8(&target, "v1").expect("initial atomic write");
+        write_utf8(&target, "v2-updated").expect("atomic overwrite");
+        assert_eq!(read_utf8(&target).expect("read back"), "v2-updated");
+
+        let entries: Vec<String> = fs::read_dir(target.parent().expect("parent"))
+            .expect("read_dir")
+            .filter_map(|e| e.ok())
+            .filter_map(|e| e.file_name().into_string().ok())
+            .collect();
+        assert_eq!(entries, vec!["artifact.txt".to_string()]);
+
+        let _ = fs::remove_dir_all(&dir);
+    }
 }
