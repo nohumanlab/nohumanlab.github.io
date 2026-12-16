@@ -28,6 +28,7 @@ pub mod sha256_manifest;
 pub mod ssot;
 pub mod standalone;
 pub mod svg_assets;
+pub mod svg_cs_eureka;
 pub mod svg_lean4;
 pub mod svg_nvfp4;
 pub mod svg_rtx5090;
@@ -66,6 +67,7 @@ use ssot::{
     STAGE_TOP_FILES, WWW_ORIGIN,
 };
 use svg_assets::{build_arch_svg, build_favicon_svg, build_inversion_svg, build_og_card_svg};
+use svg_cs_eureka::{build_eureka_5gate_null_svg, build_eureka_track2_leads_svg};
 use svg_lean4::{build_lean4_pipeline_svg, build_lean4_redteam_latency_svg};
 use svg_nvfp4::{build_nvfp4_pareto_svg, build_nvfp4_roofline_svg};
 use svg_rtx5090::{build_rtx5090_cupti_roadmap_svg, build_rtx5090_pipeline_svg};
@@ -233,6 +235,10 @@ pub fn build_all(root: &Path) -> Result<(), SiteError> {
     write_utf8(&assets.join("wf-pm-split-mechanism-dark.svg"), &build_wf_pm_split_svg(true))?;
     write_utf8(&assets.join("wf-cross-script-audit.svg"), &build_wf_cross_script_svg(false))?;
     write_utf8(&assets.join("wf-cross-script-audit-dark.svg"), &build_wf_cross_script_svg(true))?;
+    write_utf8(&assets.join("eureka-5gate-null-contraction.svg"), &build_eureka_5gate_null_svg(false))?;
+    write_utf8(&assets.join("eureka-5gate-null-contraction-dark.svg"), &build_eureka_5gate_null_svg(true))?;
+    write_utf8(&assets.join("eureka-track2-calibration-leads.svg"), &build_eureka_track2_leads_svg(false))?;
+    write_utf8(&assets.join("eureka-track2-calibration-leads-dark.svg"), &build_eureka_track2_leads_svg(true))?;
 
     write_utf8(
         &root.join(".well-known").join("security.txt"),

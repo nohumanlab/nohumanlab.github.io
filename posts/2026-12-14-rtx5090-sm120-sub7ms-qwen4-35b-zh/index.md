@@ -1,9 +1,9 @@
-<!-- Canonical: https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-zh/ | Language: zh-Hans | Updated: 2026-12-16 -->
+<!-- Canonical: https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-zh/ | Language: zh-Hans | Updated: 2026-12-17 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-zh/
 - **Alternate Languages:** https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b/ (en) · https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-th/ (th)
 - **Published:** 2026-12-14
-- **Updated:** 2026-12-16
+- **Updated:** 2026-12-17
 
 # 单卡 RTX 5090 上 `Qwen4-35B-A3B` 突破亚 7ms 投机解码：硅片剖析、云端时钟方差取证与 `v17–v19` 路线图
 

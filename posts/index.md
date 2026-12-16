@@ -1,14 +1,22 @@
 # Research Dossiers & Empirical Postmortems | NoHuman Lab
 
-<!-- Canonical: https://nohumanlab.com/posts/ | Language: en | Updated: 2026-12-16 -->
+<!-- Canonical: https://nohumanlab.com/posts/ | Language: en | Updated: 2026-12-17 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/
 - **Alternate Languages:** https://nohumanlab.com/th/posts/ (th) · https://nohumanlab.com/zh/posts/ (zh-Hans)
-- **Updated:** 2026-12-16
+- **Updated:** 2026-12-17
 
 > Hardware-grounded GPU kernel monographs, split-trust failure postmortems, and formal verification studies from NoHuman Lab.
 
-## Published Dossiers (5)
+## Published Dossiers (6)
+
+### #2026-06 · Pre-Registered 5-Gate Rare-Disease Drug Repurposing and 3D Structural Refinement (IN-SILICO ONLY) (2026-12-17)
+
+- **HTML:** https://nohumanlab.com/posts/2026-12-17-cs-eureka-anti-false-discovery-repurposing/
+- **Markdown:** https://nohumanlab.com/posts/2026-12-17-cs-eureka-anti-false-discovery-repurposing/index.md
+- **Thai (TH):** https://nohumanlab.com/posts/2026-12-17-cs-eureka-anti-false-discovery-repurposing-th/
+- **Simplified Chinese (ZH):** https://nohumanlab.com/posts/2026-12-17-cs-eureka-anti-false-discovery-repurposing-zh/
+- **Summary:** Pure-Rust 5-gate discovery strips 97.1% OpenTargets leakage (25,694/26,461), contracts decoy medians 2.4x (0/96 FPR, q_BH=0.0016), and pairs 0.9194 AUROC 3D docking ($0.0526) + 16/16 OpenMM ($0.00) with mandatory PED 8.4 safety gates.
 
 ### #2026-05 · The \p{M} Blind Spot: How One Missing Unicode Class Silences 61% of Thai Tokens in Open-Weight LLMs (2026-12-16)
 

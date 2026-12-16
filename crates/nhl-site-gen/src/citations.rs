@@ -142,7 +142,7 @@ mod tests {
     use std::collections::HashSet;
 
     use super::{bibtex_escape, bibtex_month_macro, build_post_bibtex, build_post_cite_html};
-    use crate::posts_catalog::{POSTS, POST_01, POST_02, POST_03, POST_04, POST_05};
+    use crate::posts_catalog::{POSTS, POST_01, POST_02, POST_03, POST_04, POST_05, POST_06};
 
     #[test]
     fn bibtex_escape_and_techreport_generation_handle_latex_specials() {
@@ -218,5 +218,12 @@ mod tests {
         let p5_html = build_post_cite_html(&POST_05, "th");
         assert!(p5_html.contains("NHL-TR-2026-05"));
         assert!(p5_html.contains("nohumanlab2026pm_blind_spot_th"));
+
+        let p6_bib = build_post_bibtex(&POST_06, "en");
+        assert!(p6_bib.contains("@techreport{nohumanlab2026cs_eureka,"));
+        assert!(p6_bib.contains("month       = dec,"));
+        let p6_html = build_post_cite_html(&POST_06, "zh-Hans");
+        assert!(p6_html.contains("NHL-TR-2026-06"));
+        assert!(p6_html.contains("nohumanlab2026cs_eureka_zh"));
     }
 }

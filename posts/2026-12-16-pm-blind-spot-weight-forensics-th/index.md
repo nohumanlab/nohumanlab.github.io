@@ -1,9 +1,9 @@
-<!-- Canonical: https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics-th/ | Language: th | Updated: 2026-12-16 -->
+<!-- Canonical: https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics-th/ | Language: th | Updated: 2026-12-17 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics-th/
 - **Alternate Languages:** https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics/ (en) · https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics-zh/ (zh-Hans)
 - **Published:** 2026-12-16
-- **Updated:** 2026-12-16
+- **Updated:** 2026-12-17
 
 # ช่องโหว่ `\p{M}` Blind Spot: เหตุใดคลาส Unicode ที่หายไปเพียงตัวเดียวจึงฆ่าคำไทย `61%` ในโมเดล LLM
 

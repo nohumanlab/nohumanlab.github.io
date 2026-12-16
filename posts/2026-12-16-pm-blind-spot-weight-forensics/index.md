@@ -1,9 +1,9 @@
-<!-- Canonical: https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics/ | Language: en | Updated: 2026-12-16 -->
+<!-- Canonical: https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics/ | Language: en | Updated: 2026-12-17 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics/
 - **Alternate Languages:** https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics-th/ (th) · https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics-zh/ (zh-Hans)
 - **Published:** 2026-12-16
-- **Updated:** 2026-12-16
+- **Updated:** 2026-12-17
 
 # The `\p{M}` Blind Spot: How One Missing Unicode Class Silences 61% of Thai Tokens in Open-Weight LLMs
 

@@ -1,14 +1,22 @@
 # คลังแฟ้มวิจัยและบันทึกพิสูจน์ผลเชิงประจักษ์ | NoHuman Lab
 
-<!-- Canonical: https://nohumanlab.com/th/posts/ | Language: th | Updated: 2026-12-16 -->
+<!-- Canonical: https://nohumanlab.com/th/posts/ | Language: th | Updated: 2026-12-17 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/th/posts/
 - **Alternate Languages:** https://nohumanlab.com/posts/ (en) · https://nohumanlab.com/zh/posts/ (zh-Hans)
-- **Updated:** 2026-12-16
+- **Updated:** 2026-12-17
 
 > รวมบทความวิจัยบนซิลิคอนจริงและบันทึกวิศวกรรมของ NoHuman Lab พร้อมไฟล์ Markdown และรหัสตรวจสอบ SHA-256
 
-## รายการแฟ้มวิจัยทั้งหมด (5 ชิ้น)
+## รายการแฟ้มวิจัยทั้งหมด (6 ชิ้น)
+
+### #2026-06 · ระบบสืบค้นยารักษาโรคหายากแบบลงทะเบียนล่วงหน้า 5 ด่าน และการจำลอง 3 มิติ (IN-SILICO ONLY) (2026-12-17)
+
+- **HTML:** https://nohumanlab.com/posts/2026-12-17-cs-eureka-anti-false-discovery-repurposing-th/
+- **Markdown:** https://nohumanlab.com/posts/2026-12-17-cs-eureka-anti-false-discovery-repurposing-th/index.md
+- **English:** https://nohumanlab.com/posts/2026-12-17-cs-eureka-anti-false-discovery-repurposing/
+- **简体中文 (ZH):** https://nohumanlab.com/posts/2026-12-17-cs-eureka-anti-false-discovery-repurposing-zh/
+- **สรุป:** เอนจิน Pure-Rust 5 ด่านตัดแถว OpenTargets ที่รั่วข้ามเวลาออก 97.1% (25,694/26,461) บีบกลุ่มหลอก 2.4x (0/96 FPR, q_BH=0.0016) ผสานจำลอง 3 มิติ AUROC 0.9194 ($0.0526) + OpenMM 16/16 ($0.00) พร้อมเกณฑ์เด็ก PED 8.4
 
 ### #2026-05 · ช่องโหว่ \p{M} Blind Spot: เหตุใดคลาส Unicode ที่หายไปเพียงตัวเดียวจึงฆ่าคำไทย 61% ในโมเดล LLM (2026-12-16)
 

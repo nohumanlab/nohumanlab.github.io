@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="340" viewBox="0 0 820 340">
+  <rect width="820" height="340" fill="#080808"/>
+  <rect x="8" y="6" width="804" height="328" rx="14" fill="#121212"/>
+  <text x="410" y="27" fill="#f5f5f3" font-family="Geist Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">5-GATE ANTI-FALSE-DISCOVERY FUNNEL, 97.1% LEAKAGE AUDIT &amp; NULL CONTRACTION</text>
+
+  <line x1="410" y1="40" x2="410" y2="274" stroke="#222220" stroke-width="1.2"/>
+
+  <!-- LEFT PANEL: 5-Gate Pipeline + 97.1% OpenTargets Leakage Stripping -->
+  <g font-family="Geist Mono, monospace">
+    <text x="20" y="52" fill="#b0b0ac" font-size="9.2" font-weight="700">A. 5-GATE FAIL-CLOSED PIPELINE &amp; LEAKAGE STRIP</text>
+
+    <rect x="20" y="60" width="378" height="27" rx="5" fill="#080808" stroke="#262624"/>
+    <text x="28" y="77" fill="#f5f5f3" font-size="8.8" font-weight="700">G0 Biosecurity</text>
+    <text x="122" y="77" fill="#b0b0ac" font-size="8.5">Compile-time SHA-256 allowlist (fail-closed)</text>
+
+    <rect x="20" y="91" width="378" height="27" rx="5" fill="#080808" stroke="#262624"/>
+    <text x="28" y="108" fill="#f5f5f3" font-size="8.8" font-weight="700">G1 Snapshot</text>
+    <text x="122" y="108" fill="#b0b0ac" font-size="8.5">1,094 SHA-256 blobs (100% ok) · 0700 dir</text>
+
+    <rect x="20" y="122" width="378" height="27" rx="5" fill="#080808" stroke="#262624"/>
+    <text x="28" y="139" fill="#f5f5f3" font-size="8.8" font-weight="700">G2 Pre-Reg</text>
+    <text x="122" y="139" fill="#b0b0ac" font-size="8.5">14-trigger ledger (16:12:32Z &lt; 16:13:58Z)</text>
+
+    <rect x="20" y="153" width="378" height="27" rx="5" fill="#080808" stroke="#22c55e" stroke-width="1"/>
+    <text x="28" y="170" fill="#22c55e" font-size="8.8" font-weight="700">G3 Null + FDR</text>
+    <text x="122" y="170" fill="#f5f5f3" font-size="8.5">4 axes + Coupled Null (B=10k, q_BH &lt;= 0.05)</text>
+
+    <rect x="20" y="184" width="378" height="27" rx="5" fill="#080808" stroke="#262624"/>
+    <text x="28" y="201" fill="#f5f5f3" font-size="8.8" font-weight="700">G4 Novelty</text>
+    <text x="122" y="201" fill="#b0b0ac" font-size="8.5">5 sources + 19-query alias + Cmax,free PK</text>
+
+    <text x="20" y="229" fill="#f5f5f3" font-size="8.8" font-weight="700">OpenTargets Raw: 26,461</text>
+    <text x="398" y="229" fill="#ef4444" font-size="8.8" font-weight="700" text-anchor="end">97.1% Stripped (25,694) -&gt; 767</text>
+    <rect x="20" y="235" width="378" height="10" rx="3" fill="#222220"/>
+    <rect x="20" y="235" width="367" height="10" rx="2" fill="#ef4444"/>
+    <rect x="387" y="235" width="11" height="10" rx="2" fill="#22c55e"/>
+    <text x="20" y="259" fill="#969690" font-size="8.2">Removed: eva 11,135 · epmc 8,690 · impc 5,014 · clin 502 · other 353</text>
+    <text x="20" y="271" fill="#22c55e" font-size="8.2" font-weight="700">Retained: 767 dated Mendelian rows · 0 post-T_cut leaks</text>
+  </g>
+
+  <!-- RIGHT PANEL: 3-Gen Decoy Contraction (v1 -> v2 -> v3) -->
+  <g font-family="Geist Mono, monospace">
+    <text x="422" y="52" fill="#b0b0ac" font-size="9.2" font-weight="700">B. 3-GEN DECOY CONTRACTION (v1 -&gt; v2 -&gt; v3)</text>
+
+    <!-- v1 -->
+    <text x="422" y="75" fill="#f5f5f3" font-size="8.8" font-weight="700">v1 Unstratified (43/76)</text>
+    <text x="800" y="75" fill="#b0b0ac" font-size="8.5" text-anchor="end">med 0.3642 · max 0.7333</text>
+    <rect x="422" y="81" width="220" height="9" rx="3" fill="#222220"/>
+    <rect x="422" y="81" width="89" height="9" rx="3" fill="#6b7280"/>
+    <text x="650" y="89" fill="#969690" font-size="8.2">&gt;=0.70: 3.9% · FPR 0/76</text>
+    <text x="422" y="103" fill="#969690" font-size="8.2">Gate 3 hits: 1 (sole hit InClinicalTrial · 0 novel)</text>
+
+    <!-- v2 -->
+    <text x="422" y="127" fill="#ef4444" font-size="8.8" font-weight="700">v2 Unstratified (60/112)</text>
+    <text x="800" y="127" fill="#ef4444" font-size="8.5" font-weight="700" text-anchor="end">med 0.4445 · max 0.8900</text>
+    <rect x="422" y="133" width="220" height="9" rx="3" fill="#222220"/>
+    <rect x="422" y="133" width="109" height="9" rx="3" fill="#ef4444"/>
+    <text x="650" y="141" fill="#ef4444" font-size="8.2">&gt;=0.70: 9.8% (11/112)</text>
+    <text x="422" y="155" fill="#969690" font-size="8.2">Null-tail inflation: min q_BH = 0.0797 (0 Gate 3 hits)</text>
+
+    <!-- v3 -->
+    <text x="422" y="179" fill="#22c55e" font-size="8.8" font-weight="700">v3 Cross-Family (30/96)</text>
+    <text x="800" y="179" fill="#22c55e" font-size="8.5" font-weight="700" text-anchor="end">med 0.1826 (-2.4x) · 0.7100</text>
+    <rect x="422" y="185" width="220" height="9" rx="3" fill="#222220"/>
+    <rect x="422" y="185" width="45" height="9" rx="3" fill="#22c55e"/>
+    <text x="650" y="193" fill="#22c55e" font-size="8.2" font-weight="700">&gt;=0.70: 1.0% (-9.4x)</text>
+    <text x="422" y="207" fill="#22c55e" font-size="8.2" font-weight="700">FPR 0.0000 (0/96) · p_perm = 0.0001 · q_BH = 0.0016</text>
+
+    <!-- v3 Cohort Yield Card -->
+    <rect x="422" y="220" width="378" height="52" rx="6" fill="#080808" stroke="#22c55e" stroke-width="1"/>
+    <text x="432" y="237" fill="#f5f5f3" font-size="8.8" font-weight="700">v3 YIELD: 8 / 30 GATE 3 HITS (q_BH = 0.0016)</text>
+    <text x="432" y="252" fill="#22c55e" font-size="8.4">5 CandidateNovelInSilico (all from retest_from_p3d)</text>
+    <text x="432" y="265" fill="#b0b0ac" font-size="8.2">2 Controls + 1 KnownInLit | 0/21 fresh_blind &lt;= 0.05</text>
+  </g>
+
+  <!-- BOTTOM BANNER -->
+  <rect x="20" y="282" width="780" height="42" rx="8" fill="#f5f5f3"/>
+  <text x="32" y="299" fill="#0a0a0a" font-family="Geist Mono, monospace" font-size="9" font-weight="700">LEDGER SEAL: 14 IMMUTABLE TRIGGERS · 0.0000 EMPIRICAL DECOY FPR (0/96) · 2x BIT-IDENTICAL REPLAY</text>
+  <text x="32" y="314" fill="#52524e" font-family="Geist Mono, monospace" font-size="8.4">FullUnfiltered scope hard-locked ExitCode 4 | Top blind exploratory #11 deucravacitinib q_BH = 0.3830 (Sub-Threshold)</text>
+</svg>

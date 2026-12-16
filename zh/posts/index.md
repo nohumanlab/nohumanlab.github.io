@@ -1,14 +1,22 @@
 # 研究档案与实证复盘总览 | NoHuman Lab
 
-<!-- Canonical: https://nohumanlab.com/zh/posts/ | Language: zh-Hans | Updated: 2026-12-16 -->
+<!-- Canonical: https://nohumanlab.com/zh/posts/ | Language: zh-Hans | Updated: 2026-12-17 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/zh/posts/
 - **Alternate Languages:** https://nohumanlab.com/posts/ (en) · https://nohumanlab.com/th/posts/ (th)
-- **Updated:** 2026-12-16
+- **Updated:** 2026-12-17
 
 > NoHuman Lab 裸金属 GPU 算子专论、分权拦截复盘与形式化验证研究合集，附带纯净 Markdown 镜像与 SHA-256 校验。
 
-## 已发布研究档案（共 5 篇）
+## 已发布研究档案（共 6 篇）
+
+### #2026-06 · 预注册五门控防伪发现药物重定位与孟德尔罕见病 3D 结构精修（IN-SILICO ONLY） (2026-12-17)
+
+- **HTML:** https://nohumanlab.com/posts/2026-12-17-cs-eureka-anti-false-discovery-repurposing-zh/
+- **Markdown:** https://nohumanlab.com/posts/2026-12-17-cs-eureka-anti-false-discovery-repurposing-zh/index.md
+- **English (EN):** https://nohumanlab.com/posts/2026-12-17-cs-eureka-anti-false-discovery-repurposing/
+- **ภาษาไทย (TH):** https://nohumanlab.com/posts/2026-12-17-cs-eureka-anti-false-discovery-repurposing-th/
+- **摘要：** Pure-Rust 五门控系统剥离 97.1% OpenTargets 泄漏行（25,694/26,461），将诱饵中位数压缩 2.4x（0/96 FPR，q_BH=0.0016），并结合 0.9194 AUROC 3D 校准（$0.0526）与 16/16 OpenMM 弛豫（$0.00）及 PED 8.4 安全门控。
 
 ### #2026-05 · \p{M} 盲区：缺失一个 Unicode 字符类如何冻结开源大模型 61% 的泰语词表 (2026-12-16)
 

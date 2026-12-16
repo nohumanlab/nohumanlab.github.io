@@ -4,7 +4,8 @@
 
 use crate::markdown::html_escape;
 use crate::posts_catalog::{
-    POST_01, POST_02, POST_03, POST_04, POST_05, ROUTE_POSTS_EN, ROUTE_POSTS_TH, ROUTE_POSTS_ZH,
+    POST_01, POST_02, POST_03, POST_04, POST_05, POST_06, ROUTE_POSTS_EN, ROUTE_POSTS_TH,
+    ROUTE_POSTS_ZH,
 };
 
 pub use crate::posts_catalog::{
@@ -13,7 +14,8 @@ pub use crate::posts_catalog::{
     POST_01_ZH_PATH, POST_02_EN_PATH, POST_02_PUBLISHED_DATE, POST_02_TH_PATH, POST_02_ZH_PATH,
     POST_03_EN_PATH, POST_03_PUBLISHED_DATE, POST_03_TH_PATH, POST_03_ZH_PATH, POST_04_EN_PATH,
     POST_04_PUBLISHED_DATE, POST_04_TH_PATH, POST_04_ZH_PATH, POST_05_EN_PATH,
-    POST_05_PUBLISHED_DATE, POST_05_TH_PATH, POST_05_ZH_PATH,
+    POST_05_PUBLISHED_DATE, POST_05_TH_PATH, POST_05_ZH_PATH, POST_06_EN_PATH,
+    POST_06_PUBLISHED_DATE, POST_06_TH_PATH, POST_06_ZH_PATH,
 };
 
 /// Single Source of Truth for all supported site languages (`EN` / `TH` / `ZH-Hans`).
@@ -214,7 +216,7 @@ pub use crate::collab_ssot::{
     COPOC_PROTOCOL_TITLE_TH, COPOC_PROTOCOL_TITLE_ZH, COPOC_STEPS,
 };
 
-pub const SITE_LASTMOD_DATE: &str = "2026-12-16";
+pub const SITE_LASTMOD_DATE: &str = "2026-12-17";
 pub const CHRONICLE_PUBLISHED_DATE: &str = "2026-11-25";
 
 pub const ENTITY_ALTERNATE_NAMES: [&str; 2] = ["nohumanlab", "nohumanlab.com"];
@@ -442,6 +444,9 @@ pub const SITE_ROUTES: [SiteRoute; TOTAL_SITE_ROUTE_COUNT] = [
     ROUTE_SECURITY_EN,
     ROUTE_SECURITY_TH,
     ROUTE_SECURITY_ZH,
+    POST_06.route_en,
+    POST_06.route_th,
+    POST_06.route_zh,
     POST_05.route_en,
     POST_05.route_th,
     POST_05.route_zh,

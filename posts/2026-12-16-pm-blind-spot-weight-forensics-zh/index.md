@@ -1,9 +1,9 @@
-<!-- Canonical: https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics-zh/ | Language: zh-Hans | Updated: 2026-12-16 -->
+<!-- Canonical: https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics-zh/ | Language: zh-Hans | Updated: 2026-12-17 -->
 - **Organization:** NoHuman Lab (https://nohumanlab.com/)
 - **Canonical HTML:** https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics-zh/
 - **Alternate Languages:** https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics/ (en) · https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics-th/ (th)
 - **Published:** 2026-12-16
-- **Updated:** 2026-12-16
+- **Updated:** 2026-12-17
 
 # `\p{M}` 盲区：缺失一个 Unicode 字符类如何冻结开源大模型 `61%` 的泰语词表
 
