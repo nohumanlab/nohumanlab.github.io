@@ -738,7 +738,7 @@ SOURCE: https://nohumanlab.com/posts/2026-12-17-cs-eureka-anti-false-discovery-r
 
 To block post-hoc threshold tuning and silent data leakage fail-closed, our Pure-Rust (`#![forbid(unsafe_code)]`) harness enforces five sequential gates before any repurposing hypothesis is emitted:
 
-1. **Gate 0 — Biosecurity Allowlist Firewall:** Compile-time SHA-256 denylist blocking non-approved pathogen or toxin queries prior to network collection.
+1. **Gate 0 — Biosecurity Firewall:** Compile-time SHA-256 denylist blocking non-approved pathogen or toxin queries prior to network collection.
 2. **Gate 1 — Deterministic Snapshot & License Provenance:** All upstream open-data collectors (`google-deepmind/science-skills` `v1.4.0`, pinned commit `370f8f33e5bb27dffe8289ea9bdec436686613ce`, Apache 2.0) execute inside an isolated `0700` directory with zero credential files, hashing every response into a verified manifest (`1,094` entries in cohort `v3`, `100% ok = true`).
 3. **Gate 2 — Cryptographic Pre-Registration:** Protocol specifications and candidate/decoy rosters are SHA-256-hashed and sealed inside the `14`-trigger append-only ledger strictly prior to evidence collection (`2026-12-14T16:12:32Z` registration timestamp preceding the earliest snapshot at `2026-12-14T16:13:58Z`).
 4. **Gate 3 — Orthogonal Evidence, Temporal Blinding & Coupled Bipartite Null:** Candidate pairs (`30` tiered candidates + `96` matched decoys across `24` FDA-approved systemic small molecules and `12` Mendelian rare diseases) are scored on `4` orthogonal axes: `0.30` Mendelian genetics & disambiguated literature, `0.25` ChEMBL MoA-anchored selectivity & inverse promiscuity, `0.25` UniProt-anchored Reactome IDF (`<= 250` entities) plus anti-hub degree-damped 1-hop/2-hop `STRING >= 950` PPI, and `0.20` openFDA systemic route & safety feasibility. Pairs with `< 3` active axes (`>= 0.15`) incur a `0.50` orthogonality penalty. Significance requires `q_BH <= 0.05` (`B = 10,000` Coupled Bipartite Label-Swap Null permutations, `seed = 42`) under the calibrated `Track1AKnownTargetPathway` scope (`FullUnfiltered` remains hard-locked at `ExitCode 4`).
@@ -876,7 +876,7 @@ SOURCE: https://nohumanlab.com/posts/2026-12-17-cs-eureka-anti-false-discovery-r
 
 เพื่อป้องกันการปรับเกณฑ์ย้อนหลังและการรั่วไหลของข้อมูล เอนจิน Pure Rust (`#![forbid(unsafe_code)]`) บังคับตรวจผ่าน 5 ด่านตามลำดับก่อนออกรายงาน:
 
-1. **ด่าน 0 — Biosecurity Allowlist Firewall:** ตรวจจับและบล็อกคำค้นเชื้อโรคหรือสารพิษนอกบัญชีอนุญาตด้วย SHA-256 ตั้งแต่ขั้นคอมไพล์
+1. **ด่าน 0 — Biosecurity Firewall:** ตรวจจับและบล็อกคำค้นเชื้อโรคหรือสารพิษนอกบัญชีอนุญาตด้วย SHA-256 ตั้งแต่ขั้นคอมไพล์
 2. **ด่าน 1 — Deterministic Snapshot & License Provenance:** ตัวเก็บข้อมูลเปิด (`google-deepmind/science-skills` `v1.4.0`, commit `370f8f33e5bb27dffe8289ea9bdec436686613ce`, Apache 2.0) รันในสภาพแวดล้อมปิดสิทธิ์ `0700` ที่ไร้ไฟล์ความลับ พร้อมคำนวณ SHA-256 ครบทุกไฟล์ (`1,094` รายการในชุด `v3`, `100% ok = true`)
 3. **ด่าน 2 — Cryptographic Pre-Registration:** ลงทะเบียน JSON แผนวิจัยและรายชื่อคู่ทดสอบทั้งหมดลงในสมุดบัญชีถาวร (`14` Triggers) **ก่อน** เริ่มดึงข้อมูลจริง (`2026-12-14T16:12:32Z` ก่อน Snapshot แรกที่ `2026-12-14T16:13:58Z`)
 4. **ด่าน 3 — หลักฐาน 4 แกนอิสระ, การปิดตาข้ามเวลา และ Coupled Bipartite Null:** ประเมิน `30` คู่เป้าหมาย + `96` คู่หลอกสมดุล (จาก `24` ยา FDA ที่ออกฤทธิ์ทั่วร่างกาย `13` ตัวเป็น Non-Kinase × `12` โรคพันธุกรรมหายาก) ข้าม 4 แกน: พันธุศาสตร์เมนเดเลียน & วรรณกรรม (`0.30`), ความจำเพาะระดับโมเลกุล ChEMBL (`0.25`), เครือข่าย Reactome IDF `<= 250` + `STRING >= 950` 1-hop/2-hop (`0.25`), และความปลอดภัยช่องทางให้ยา openFDA (`0.20`) หากคู่ใดมีแกนที่ทำงาน `< 3` แกน (`>= 0.15`) จะถูกหักคะแนน `0.50` และต้องผ่าน `q_BH <= 0.05` (`B = 10,000` รอบสุ่ม `seed = 42`) ในขอบเขต `Track1AKnownTargetPathway` (ขอบเขต `FullUnfiltered` ถูกล็อกตาย `ExitCode 4`)
@@ -1012,7 +1012,7 @@ SOURCE: https://nohumanlab.com/posts/2026-12-17-cs-eureka-anti-false-discovery-r
 
 系统以 Pure Rust（`#![forbid(unsafe_code)]`）强制执行五道顺序门控，杜绝事后调参与静默泄漏：
 
-1. **门控 0 — 生物安全白名单防火墙：** 编译期 SHA-256 黑名单在任何网络采集前拦截非授权病原体或毒素查询。
+1. **门控 0 — 生物安全防火墙：** 编译期 SHA-256 黑名单在任何网络采集前拦截非授权病原体或毒素查询。
 2. **门控 1 — 确定性快照与许可溯源：** 所有上游开放数据采集器（`google-deepmind/science-skills` `v1.4.0`，锁定提交 `370f8f33e5bb27dffe8289ea9bdec436686613ce`，Apache 2.0）均在零密钥 `0700` 隔离目录中运行，逐响应计算 SHA-256 校验清单（`v3` 队列 `1,094` 条，`100% ok = true`）。
 3. **门控 2 — 密码学预注册：** 协议 JSON 与全部候选/诱饵清单在证据采集前写入 `14` 触发器哈希链账本（注册时间 `2026-12-14T16:12:32Z` 严格早于最早快照 `2026-12-14T16:13:58Z`）。
 4. **门控 3 — 四轴正交证据、时间盲法与耦合二部零分布：** 对 `24` 种 FDA 获批全身性小分子（含 `13` 种非激酶）与 `12` 种孟德尔罕见病组成的 `30` 个分级候选与 `96` 个跨超家族诱饵进行四轴评分：`0.30` 孟德尔遗传与消歧文献、`0.25` ChEMBL MoA 选择性与反泛素性、`0.25` UniProt 锚定 Reactome IDF（`<= 250` 实体）+ 反枢纽度阻尼 1-hop/2-hop `STRING >= 950` PPI、`0.20` openFDA 全身给药与安全可行性。少于 `3` 个活跃轴（`>= 0.15`）将触发 `0.50` 正交惩罚；显著性要求在已校准的 `Track1AKnownTargetPathway` 范围下满足 `q_BH <= 0.05`（`B = 10,000` 次耦合二部标签置换，`seed = 42`；`FullUnfiltered` 范围保持 `ExitCode 4` 锁定）。

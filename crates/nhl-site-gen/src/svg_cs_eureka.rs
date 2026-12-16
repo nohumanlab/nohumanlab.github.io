@@ -96,7 +96,7 @@ pub fn build_eureka_5gate_null_svg(dark: bool) -> String {
 
     <rect x="20" y="60" width="378" height="27" rx="5" fill="{bg}" stroke="{hair}"/>
     <text x="28" y="77" fill="{fg}" font-size="8.8" font-weight="700">G0 Biosecurity</text>
-    <text x="122" y="77" fill="{muted}" font-size="8.5">Compile-time SHA-256 allowlist (fail-closed)</text>
+    <text x="122" y="77" fill="{muted}" font-size="8.5">Compile-time SHA-256 denylist (fail-closed)</text>
 
     <rect x="20" y="91" width="378" height="27" rx="5" fill="{bg}" stroke="{hair}"/>
     <text x="28" y="108" fill="{fg}" font-size="8.8" font-weight="700">G1 Snapshot</text>

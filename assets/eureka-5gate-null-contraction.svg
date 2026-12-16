@@ -11,7 +11,7 @@
 
     <rect x="20" y="60" width="378" height="27" rx="5" fill="#ffffff" stroke="#e4e4e0"/>
     <text x="28" y="77" fill="#0a0a0a" font-size="8.8" font-weight="700">G0 Biosecurity</text>
-    <text x="122" y="77" fill="#4b5158" font-size="8.5">Compile-time SHA-256 allowlist (fail-closed)</text>
+    <text x="122" y="77" fill="#4b5158" font-size="8.5">Compile-time SHA-256 denylist (fail-closed)</text>
 
     <rect x="20" y="91" width="378" height="27" rx="5" fill="#ffffff" stroke="#e4e4e0"/>
     <text x="28" y="108" fill="#0a0a0a" font-size="8.8" font-weight="700">G1 Snapshot</text>
