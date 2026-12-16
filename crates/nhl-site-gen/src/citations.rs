@@ -220,18 +220,77 @@ mod tests {
         assert!(p5_html.contains("nohumanlab2026pm_blind_spot_th"));
 
         let p6_bib = build_post_bibtex(&POST_06, "en");
-        assert!(p6_bib.contains("@techreport{nohumanlab2026cs_eureka,"));
-        assert!(p6_bib.contains("month       = dec,"));
+        assert!(
+            p6_bib.contains("@techreport{nohumanlab2026cs_eureka,"),
+            "POST_06 EN BibTeX missing canonical citation key"
+        );
+        assert!(
+            p6_bib.contains("month       = dec,"),
+            "POST_06 EN BibTeX missing dec month macro"
+        );
         let p6_bib_th = build_post_bibtex(&POST_06, "th");
-        assert!(p6_bib_th.contains("@techreport{nohumanlab2026cs_eureka_th,"));
-        assert!(p6_bib_th.contains("language    = {th},"));
+        assert!(
+            p6_bib_th.contains("@techreport{nohumanlab2026cs_eureka_th,"),
+            "POST_06 TH BibTeX missing _th citation key"
+        );
+        assert!(
+            p6_bib_th.contains("language    = {th},"),
+            "POST_06 TH BibTeX missing language = {{th}} field"
+        );
+        assert!(
+            !p6_bib_th.contains("_zh,") && !p6_bib_th.contains("language    = {en},"),
+            "POST_06 TH BibTeX leaked zh or en language markers"
+        );
         let p6_html_en = build_post_cite_html(&POST_06, "en");
-        assert!(p6_html_en.contains("NHL-TR-2026-06"));
+        assert!(
+            p6_html_en.contains("NHL-TR-2026-06"),
+            "POST_06 EN cite HTML missing report number NHL-TR-2026-06"
+        );
         let p6_html_th = build_post_cite_html(&POST_06, "th");
-        assert!(p6_html_th.contains("NHL-TR-2026-06"));
-        assert!(p6_html_th.contains("nohumanlab2026cs_eureka_th"));
+        assert!(
+            p6_html_th.contains("NHL-TR-2026-06"),
+            "POST_06 TH cite HTML missing report number NHL-TR-2026-06"
+        );
+        assert!(
+            p6_html_th.contains("nohumanlab2026cs_eureka_th"),
+            "POST_06 TH cite HTML missing _th BibTeX key"
+        );
+        assert!(
+            p6_html_th.contains("คัดลอก BibTeX") && !p6_html_th.contains("Copy BibTeX") && !p6_html_th.contains("_zh"),
+            "POST_06 TH cite HTML must isolate Thai UI copy from EN/ZH markers"
+        );
         let p6_html = build_post_cite_html(&POST_06, "zh-Hans");
-        assert!(p6_html.contains("NHL-TR-2026-06"));
-        assert!(p6_html.contains("nohumanlab2026cs_eureka_zh"));
+        assert!(
+            p6_html.contains("NHL-TR-2026-06"),
+            "POST_06 ZH cite HTML missing report number NHL-TR-2026-06"
+        );
+        assert!(
+            p6_html.contains("nohumanlab2026cs_eureka_zh"),
+            "POST_06 ZH cite HTML missing _zh BibTeX key"
+        );
+        assert!(
+            p6_html.contains("复制 BibTeX") && !p6_html.contains("คัดลอก BibTeX") && !p6_html.contains("_th"),
+            "POST_06 ZH cite HTML must isolate Chinese UI copy from TH markers"
+        );
+
+        // Negative & boundary language-tag checks: unsupported or prefix-colliding tags
+        // must fail-closed to canonical EN without emitting _th/_zh keys or non-EN UI text.
+        for unsupported_tag in ["", "fr", "thx", "zhx", "t"] {
+            let fallback_bib = build_post_bibtex(&POST_06, unsupported_tag);
+            assert!(
+                fallback_bib.contains("@techreport{nohumanlab2026cs_eureka,")
+                    && fallback_bib.contains("language    = {en},")
+                    && !fallback_bib.contains("_th,")
+                    && !fallback_bib.contains("_zh,"),
+                "Unsupported lang tag {unsupported_tag:?} must fall back strictly to EN BibTeX"
+            );
+            let fallback_html = build_post_cite_html(&POST_06, unsupported_tag);
+            assert!(
+                fallback_html.contains("Copy BibTeX")
+                    && !fallback_html.contains("คัดลอก BibTeX")
+                    && !fallback_html.contains("复制 BibTeX"),
+                "Unsupported lang tag {unsupported_tag:?} must fall back strictly to EN cite HTML"
+            );
+        }
     }
 }
