@@ -342,6 +342,11 @@ fn test_indexnow_ssot_key_file_manifest_headers_and_payload() -> TestResult {
         "MANIFEST.sha256 missing sealed entry for {key_file}"
     );
     assert_eq!(manifest.lines().count(), 121, "Expected 121 sealed artifacts across EN/TH/ZH routes, V-Prism SVGs, /posts/ archives, and Dossiers #01–#06");
+    let readme = read_utf8(&root.join("README.md"))?;
+    assert!(
+        readme.contains(&format!("sealing all {} served artifacts", manifest.lines().count())),
+        "README.md artifact count out of sync with MANIFEST.sha256"
+    );
 
     // 3. Explicit text/plain UTF-8 header rule in _headers.
     let headers = read_utf8(&root.join("_headers"))?;

@@ -222,6 +222,14 @@ mod tests {
         let p6_bib = build_post_bibtex(&POST_06, "en");
         assert!(p6_bib.contains("@techreport{nohumanlab2026cs_eureka,"));
         assert!(p6_bib.contains("month       = dec,"));
+        let p6_bib_th = build_post_bibtex(&POST_06, "th");
+        assert!(p6_bib_th.contains("@techreport{nohumanlab2026cs_eureka_th,"));
+        assert!(p6_bib_th.contains("language    = {th},"));
+        let p6_html_en = build_post_cite_html(&POST_06, "en");
+        assert!(p6_html_en.contains("NHL-TR-2026-06"));
+        let p6_html_th = build_post_cite_html(&POST_06, "th");
+        assert!(p6_html_th.contains("NHL-TR-2026-06"));
+        assert!(p6_html_th.contains("nohumanlab2026cs_eureka_th"));
         let p6_html = build_post_cite_html(&POST_06, "zh-Hans");
         assert!(p6_html.contains("NHL-TR-2026-06"));
         assert!(p6_html.contains("nohumanlab2026cs_eureka_zh"));
