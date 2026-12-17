@@ -658,7 +658,48 @@ mod tests {
         );
         assert_eq!(SITE_LASTMOD_DATE, POST_07_PUBLISHED_DATE);
         assert_ne!(SITE_LASTMOD_DATE, CHRONICLE_PUBLISHED_DATE);
-        assert!(!SITE_LASTMOD_DATE.contains('T') && SITE_LASTMOD_DATE.len() == 10);
-        assert!(SITE_LASTMOD_DATE.as_bytes().get(4) == Some(&b'-') && SITE_LASTMOD_DATE.as_bytes().get(7) == Some(&b'-'));
+        assert!(is_valid_iso_date(SITE_LASTMOD_DATE));
+        for bad in [
+            "",
+            "2026-12-17T00:00:00Z",
+            "2026-00-10",
+            "2026-13-01",
+            "2026-02-29",
+            "2026-04-31",
+            "2026-99-99",
+            "abcd-12-17",
+            "+026-12-17",
+            "๒๐๒๖-๑๒-๑๗",
+        ] {
+            assert!(!is_valid_iso_date(bad), "rejected invalid date: {bad}");
+        }
+        assert!(is_valid_iso_date("2024-02-29"));
+    }
+
+    fn is_valid_iso_date(s: &str) -> bool {
+        let b = s.as_bytes();
+        if b.len() != 10
+            || !b.iter().enumerate().all(|(i, c)| {
+                if i == 4 || i == 7 {
+                    *c == b'-'
+                } else {
+                    c.is_ascii_digit()
+                }
+            })
+        {
+            return false;
+        }
+        let Ok(y) = s[0..4].parse::<u32>() else { return false };
+        let Ok(m) = s[5..7].parse::<u32>() else { return false };
+        let Ok(d) = s[8..10].parse::<u32>() else { return false };
+        let leap = (y % 4 == 0 && y % 100 != 0) || (y % 400 == 0);
+        let max_d = match m {
+            1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
+            4 | 6 | 9 | 11 => 30,
+            2 if leap => 29,
+            2 => 28,
+            _ => return false,
+        };
+        (1..=max_d).contains(&d)
     }
 }
