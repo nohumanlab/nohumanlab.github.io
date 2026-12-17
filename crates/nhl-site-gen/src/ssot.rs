@@ -217,7 +217,7 @@ pub use crate::collab_ssot::{
     COPOC_PROTOCOL_TITLE_TH, COPOC_PROTOCOL_TITLE_ZH, COPOC_STEPS,
 };
 
-pub const SITE_LASTMOD_DATE: &str = "2026-12-17";
+pub const SITE_LASTMOD_DATE: &str = POST_07_PUBLISHED_DATE;
 pub const CHRONICLE_PUBLISHED_DATE: &str = "2026-11-25";
 
 pub const ENTITY_ALTERNATE_NAMES: [&str; 2] = ["nohumanlab", "nohumanlab.com"];
