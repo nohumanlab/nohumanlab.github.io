@@ -215,7 +215,10 @@ pub fn build_reader_shell(
         SiteLang::Th => "อ้างอิง (BibTeX)",
         SiteLang::Zh => "引用 (BibTeX)",
     };
-    toc_items.push_str(&format!("<li><a href=\"#how-to-cite\">{cite_toc_lbl}</a></li>"));
+    toc_items.push_str(&format!(
+        "<li><a href=\"#how-to-cite\">{}</a></li>",
+        html_escape(cite_toc_lbl)
+    ));
     let report_esc = html_escape(post.report_number);
     let cite_html = build_post_cite_html(post, lang);
     let mut switch_links = String::new();
