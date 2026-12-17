@@ -656,5 +656,7 @@ mod tests {
             SITE_ROUTES.iter().filter(|r| SiteLang::from_tag(r.lang) == SiteLang::Zh).count(),
             TOTAL_SITE_ROUTE_COUNT / SiteLang::ALL.len()
         );
+        assert_eq!(SITE_LASTMOD_DATE, POST_07_PUBLISHED_DATE);
+        assert_eq!(SITE_LASTMOD_DATE, "2026-12-17");
     }
 }
