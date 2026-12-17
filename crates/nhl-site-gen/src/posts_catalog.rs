@@ -166,9 +166,8 @@ pub const ROUTE_POSTS_ZH: SiteRoute = SiteRoute {
     preload_serif: false,
 };
 
-pub use crate::posts_entries::{
-    POST_01, POST_02, POST_03, POST_04, POST_05, POST_06, POST_07, POST_08,
-};
+pub use crate::posts_entries::{POST_01, POST_02, POST_03, POST_04, POST_05, POST_06};
+pub use crate::posts_entries_thai_sea::{POST_07, POST_08};
 
 /// Canonical trilingual dossier catalog ordered newest-first for `/posts/`, `feed.xml`, and `llms.txt`.
 pub const POSTS: [PostEntry; 8] = [

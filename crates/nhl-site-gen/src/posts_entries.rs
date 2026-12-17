@@ -1,7 +1,5 @@
 // Copyright 2026 nohumanlab. SPDX-License-Identifier: Apache-2.0
-//! Registered trilingual research dossier metadata (`POST_01..POST_06` + re-exported `POST_07..POST_08`) and figure slots.
-
-pub use crate::posts_entries_thai_sea::{POST_07, POST_08};
+//! Registered trilingual research dossier metadata (`POST_01..POST_06`) and figure slots.
 
 use crate::posts_catalog::{
     FigureSlot, PostEntry, POST_01_EN_PATH, POST_01_PUBLISHED_DATE, POST_01_TH_PATH,
