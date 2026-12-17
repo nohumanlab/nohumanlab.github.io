@@ -4,8 +4,7 @@
 
 use crate::markdown::html_escape;
 use crate::posts_catalog::{
-    POST_01, POST_02, POST_03, POST_04, POST_05, POST_06, POST_07, POST_08, ROUTE_POSTS_EN,
-    ROUTE_POSTS_TH, ROUTE_POSTS_ZH,
+    POST_01, ROUTE_POSTS_EN, ROUTE_POSTS_TH, ROUTE_POSTS_ZH,
 };
 
 pub use crate::posts_catalog::{
@@ -489,7 +488,7 @@ pub const CORE_STATIC_ROUTE_COUNT: usize = 15;
 pub const TOTAL_SITE_ROUTE_COUNT: usize =
     CORE_STATIC_ROUTE_COUNT + crate::posts_catalog::POSTS.len() * 3;
 
-pub const SITE_ROUTES: [SiteRoute; TOTAL_SITE_ROUTE_COUNT] = [
+const CORE_STATIC_ROUTES: [SiteRoute; CORE_STATIC_ROUTE_COUNT] = [
     ROUTE_HOME_EN,
     ROUTE_HOME_TH,
     ROUTE_HOME_ZH,
@@ -505,31 +504,28 @@ pub const SITE_ROUTES: [SiteRoute; TOTAL_SITE_ROUTE_COUNT] = [
     ROUTE_AUDIT_EN,
     ROUTE_AUDIT_TH,
     ROUTE_AUDIT_ZH,
-    POST_08.route_en,
-    POST_08.route_th,
-    POST_08.route_zh,
-    POST_07.route_en,
-    POST_07.route_th,
-    POST_07.route_zh,
-    POST_06.route_en,
-    POST_06.route_th,
-    POST_06.route_zh,
-    POST_05.route_en,
-    POST_05.route_th,
-    POST_05.route_zh,
-    POST_04.route_en,
-    POST_04.route_th,
-    POST_04.route_zh,
-    POST_03.route_en,
-    POST_03.route_th,
-    POST_03.route_zh,
-    POST_02.route_en,
-    POST_02.route_th,
-    POST_02.route_zh,
-    POST_01.route_en,
-    POST_01.route_th,
-    POST_01.route_zh,
 ];
+
+const fn build_site_routes() -> [SiteRoute; TOTAL_SITE_ROUTE_COUNT] {
+    let mut routes = [ROUTE_HOME_EN; TOTAL_SITE_ROUTE_COUNT];
+    let mut i = 0;
+    while i < CORE_STATIC_ROUTE_COUNT {
+        routes[i] = CORE_STATIC_ROUTES[i];
+        i += 1;
+    }
+    let posts = crate::posts_catalog::POSTS;
+    let mut p = 0;
+    while p < posts.len() {
+        let base = CORE_STATIC_ROUTE_COUNT + p * 3;
+        routes[base] = posts[p].route_en;
+        routes[base + 1] = posts[p].route_th;
+        routes[base + 2] = posts[p].route_zh;
+        p += 1;
+    }
+    routes
+}
+
+pub const SITE_ROUTES: [SiteRoute; TOTAL_SITE_ROUTE_COUNT] = build_site_routes();
 
 pub const STAGE_TOP_FILES: [&str; 10] = [
     "404.html",

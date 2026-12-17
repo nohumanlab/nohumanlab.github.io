@@ -206,28 +206,24 @@ pub fn build_reader_shell(
         SiteLang::Th => "สารบัญแฟ้มรายงาน",
         SiteLang::Zh => "档案目录",
     };
+    use std::fmt::Write as _;
     let mut toc_items = String::new();
     for (sid, lbl) in toc {
-        toc_items.push_str(&format!("<li><a href=\"#{sid}\">{}</a></li>", html_escape(lbl)));
+        let _ = write!(toc_items, "<li><a href=\"#{sid}\">{}</a></li>", html_escape(lbl));
     }
     let cite_toc_lbl = match site_lang {
         SiteLang::En => "Cite (BibTeX)",
         SiteLang::Th => "อ้างอิง (BibTeX)",
         SiteLang::Zh => "引用 (BibTeX)",
     };
-    toc_items.push_str(&format!(
-        "<li><a href=\"#how-to-cite\">{}</a></li>",
-        html_escape(cite_toc_lbl)
-    ));
+    let _ = write!(toc_items, "<li><a href=\"#how-to-cite\">{}</a></li>", html_escape(cite_toc_lbl));
     let report_esc = html_escape(post.report_number);
     let cite_html = build_post_cite_html(post, lang);
     let mut switch_links = String::new();
     for alt in site_lang.alt_langs() {
         let href = post.route_for(alt).canonical_path;
         let lbl = alt.reader_switch_label();
-        switch_links.push_str(&format!(
-            "<a class=\"toc-switch-link\" href=\"{href}\">{lbl}</a>"
-        ));
+        let _ = write!(switch_links, "<a class=\"toc-switch-link\" href=\"{href}\">{lbl}</a>");
     }
     let banner_left = match site_lang {
         SiteLang::En => post.banner_title_en,
