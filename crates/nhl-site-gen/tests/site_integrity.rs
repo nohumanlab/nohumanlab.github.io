@@ -36,6 +36,9 @@ fn test_01_enterprise_pages_wasm_woff2_png_and_strict_csp() -> TestResult {
         "chronicle/index.md", "th/chronicle/index.md", "zh/chronicle/index.md",
         "audit/index.md", "th/audit/index.md", "zh/audit/index.md",
         "security/index.md", "th/security/index.md", "zh/security/index.md",
+        "posts/2026-12-17-sea-thai-llm-tokenizer-index-2026/index.md",
+        "posts/2026-12-17-sea-thai-llm-tokenizer-index-2026-th/index.md",
+        "posts/2026-12-17-sea-thai-llm-tokenizer-index-2026-zh/index.md",
         "posts/2026-12-17-typhoon21-thai-ai-verification-and-asr/index.md",
         "posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-th/index.md",
         "posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-zh/index.md",
@@ -87,11 +90,16 @@ fn test_01_enterprise_pages_wasm_woff2_png_and_strict_csp() -> TestResult {
         "assets/eureka-track2-calibration-leads.svg", "assets/eureka-track2-calibration-leads-dark.svg",
         "assets/thai-ai-typhoon-tokenizer-contrast.svg", "assets/thai-ai-typhoon-tokenizer-contrast-dark.svg",
         "assets/thai-asr-visai-parity-eval.svg", "assets/thai-asr-visai-parity-eval-dark.svg",
+        "assets/sea-tokenizer-thai-reachability-index.svg", "assets/sea-tokenizer-thai-reachability-index-dark.svg",
+        "assets/sea-tokenizer-cross-script-audit.svg", "assets/sea-tokenizer-cross-script-audit-dark.svg",
         "assets/fonts/OFL-ATTRIBUTION.txt",
         "assets/fonts/instrument-serif-latin-400.woff2",
         "assets/fonts/instrument-serif-latin-400-italic.woff2",
         "assets/fonts/geist-latin.woff2", "assets/fonts/geist-mono-latin.woff2",
         "assets/fonts/noto-sans-thai-looped.woff2",
+        "posts/2026-12-17-sea-thai-llm-tokenizer-index-2026/index.html",
+        "posts/2026-12-17-sea-thai-llm-tokenizer-index-2026-th/index.html",
+        "posts/2026-12-17-sea-thai-llm-tokenizer-index-2026-zh/index.html",
         "posts/2026-12-17-typhoon21-thai-ai-verification-and-asr/index.html",
         "posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-th/index.html",
         "posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-zh/index.html",
@@ -384,6 +392,10 @@ fn test_02_internal_links_hreflang_zero_inline_and_toc() -> TestResult {
             } else if rel_posix.contains("typhoon21-thai-ai-verification-and-asr") {
                 assert!(txt.contains("thai-ai-typhoon-tokenizer-contrast.svg\" width=\"820\" height=\"340\""));
                 assert!(txt.contains("thai-asr-visai-parity-eval.svg\" width=\"820\" height=\"340\""));
+                assert!(txt.contains("<blockquote class=\"chronicle-quote\">"));
+            } else if rel_posix.contains("sea-thai-llm-tokenizer-index-2026") {
+                assert!(txt.contains("sea-tokenizer-thai-reachability-index.svg\" width=\"820\" height=\"360\""));
+                assert!(txt.contains("sea-tokenizer-cross-script-audit.svg\" width=\"820\" height=\"360\""));
                 assert!(txt.contains("<blockquote class=\"chronicle-quote\">"));
             }
         }

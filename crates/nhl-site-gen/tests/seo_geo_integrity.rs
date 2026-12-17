@@ -276,6 +276,7 @@ fn test_seo_geo_llms_markdown_schema_and_horizons_visibility() -> TestResult {
     assert!(feed.contains("xml:lang=\"zh-Hans\""));
     assert_eq!(feed.matches("<entry ").count(), expected_feed_entries);
     assert!(feed.contains("type=\"text/markdown\""));
+    assert!(feed.contains("2026-12-17-sea-thai-llm-tokenizer-index-2026"));
     assert!(feed.contains("2026-12-17-typhoon21-thai-ai-verification-and-asr"));
     assert!(feed.contains("2026-12-17-cs-eureka-anti-false-discovery-repurposing"));
     assert!(feed.contains("2026-12-16-pm-blind-spot-weight-forensics"));
@@ -342,7 +343,7 @@ fn test_indexnow_ssot_key_file_manifest_headers_and_payload() -> TestResult {
         manifest.lines().any(|l| l == expected_line),
         "MANIFEST.sha256 missing sealed entry for {key_file}"
     );
-    assert_eq!(manifest.lines().count(), 142, "Expected 142 sealed artifacts across EN/TH/ZH routes, /audit/ + 4 PDFs + audit-ui.js, V-Prism SVGs, /posts/ archives, and Dossiers #01–#07");
+    assert_eq!(manifest.lines().count(), 152, "Expected 152 sealed artifacts across EN/TH/ZH routes, /audit/ + 4 PDFs + audit-ui.js, V-Prism SVGs, /posts/ archives, and Dossiers #01–#08");
     let readme = read_utf8(&root.join("README.md"))?;
     assert!(
         readme.contains(&format!("sealing all {} served artifacts", manifest.lines().count())),
@@ -373,6 +374,9 @@ fn test_indexnow_ssot_key_file_manifest_headers_and_payload() -> TestResult {
     assert!(payload.contains("https://nohumanlab.com/posts/"));
     assert!(payload.contains("https://nohumanlab.com/th/posts/"));
     assert!(payload.contains("https://nohumanlab.com/zh/posts/"));
+    assert!(payload.contains("https://nohumanlab.com/posts/2026-12-17-sea-thai-llm-tokenizer-index-2026/"));
+    assert!(payload.contains("https://nohumanlab.com/posts/2026-12-17-sea-thai-llm-tokenizer-index-2026-th/"));
+    assert!(payload.contains("https://nohumanlab.com/posts/2026-12-17-sea-thai-llm-tokenizer-index-2026-zh/"));
     assert!(payload.contains("https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr/"));
     assert!(payload.contains("https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-th/"));
     assert!(payload.contains("https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-zh/"));
@@ -939,6 +943,43 @@ fn test_dossier_07_public_safe_and_svg_parity() -> TestResult {
     }
     let home = read_utf8(&root.join("index.html"))?;
     assert!(home.contains("#2026-07"));
+    Ok(())
+}
+
+#[test]
+fn test_dossier_08_public_safe_and_svg_parity() -> TestResult {
+    let root = ensure_built()?;
+    for rel in [
+        "posts/2026-12-17-sea-thai-llm-tokenizer-index-2026/index.html",
+        "posts/2026-12-17-sea-thai-llm-tokenizer-index-2026-th/index.html",
+        "posts/2026-12-17-sea-thai-llm-tokenizer-index-2026-zh/index.html",
+    ] {
+        let html = read_utf8(&root.join(rel))?;
+        assert!(html.contains("name=\"citation_technical_report_number\" content=\"NHL-TR-2026-08\""));
+        assert!(html.contains("nohumanlab2026sea_tokenizer_index"));
+        assert!(html.contains("sea-tokenizer-thai-reachability-index.svg"));
+        assert!(html.contains("sea-tokenizer-cross-script-audit.svg"));
+        assert!(html.contains("1,579") && html.contains("3,692"));
+        assert!(html.contains("UNSAFE_TO_HOTPATCH_TRAINED_WEIGHTS"));
+        assert!(!contains_forbidden_digest(&html, &FORBIDDEN_INTERNAL_DIGESTS));
+        assert!(!html.contains(".db") && !html.contains(".sqlite"));
+        assert!(!html.to_ascii_lowercase().contains("nohumanlab.ai"));
+        assert!(!html.contains("/home/") && !html.contains("style=\"") && !html.contains("<script>"));
+    }
+    for svg_rel in [
+        "assets/sea-tokenizer-thai-reachability-index.svg",
+        "assets/sea-tokenizer-thai-reachability-index-dark.svg",
+        "assets/sea-tokenizer-cross-script-audit.svg",
+        "assets/sea-tokenizer-cross-script-audit-dark.svg",
+    ] {
+        let svg = read_utf8(&root.join(svg_rel))?;
+        assert!(!contains_forbidden_digest(&svg, &FORBIDDEN_INTERNAL_DIGESTS));
+        assert!(!svg.contains(".db") && !svg.contains(".sqlite"));
+        assert!(!svg.contains("<script") && !svg.contains("style=\""));
+        assert!(!svg.to_ascii_lowercase().contains("nohumanlab.ai"));
+    }
+    let home = read_utf8(&root.join("index.html"))?;
+    assert!(home.contains("#2026-08"));
     Ok(())
 }
 

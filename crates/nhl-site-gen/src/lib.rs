@@ -29,6 +29,7 @@ pub mod pages_horizons;
 pub mod pages_shell;
 pub mod posts_catalog;
 pub mod posts_entries;
+pub mod posts_entries_thai_sea;
 pub mod rehoboam_ssot;
 pub mod sha256_manifest;
 pub mod ssot;
@@ -38,6 +39,7 @@ pub mod svg_cs_eureka;
 pub mod svg_lean4;
 pub mod svg_nvfp4;
 pub mod svg_rtx5090;
+pub mod svg_sea_tokenizer;
 pub mod svg_thai_ai;
 pub mod svg_vprism;
 pub mod svg_weight_forensics;
@@ -80,6 +82,9 @@ use svg_cs_eureka::{build_eureka_5gate_null_svg, build_eureka_track2_leads_svg};
 use svg_lean4::{build_lean4_pipeline_svg, build_lean4_redteam_latency_svg};
 use svg_nvfp4::{build_nvfp4_pareto_svg, build_nvfp4_roofline_svg};
 use svg_rtx5090::{build_rtx5090_cupti_roadmap_svg, build_rtx5090_pipeline_svg};
+use svg_sea_tokenizer::{
+    build_sea_tokenizer_cross_script_svg, build_sea_tokenizer_reachability_svg,
+};
 use svg_thai_ai::{build_thai_ai_typhoon_tokenizer_svg, build_thai_asr_visai_parity_svg};
 use svg_weight_forensics::{build_wf_cross_script_svg, build_wf_pm_split_svg};
 use theme_js::THEME_AND_REVEAL_JS;
@@ -254,6 +259,10 @@ pub fn build_all(root: &Path) -> Result<(), SiteError> {
     write_utf8(&assets.join("thai-ai-typhoon-tokenizer-contrast-dark.svg"), &build_thai_ai_typhoon_tokenizer_svg(true))?;
     write_utf8(&assets.join("thai-asr-visai-parity-eval.svg"), &build_thai_asr_visai_parity_svg(false))?;
     write_utf8(&assets.join("thai-asr-visai-parity-eval-dark.svg"), &build_thai_asr_visai_parity_svg(true))?;
+    write_utf8(&assets.join("sea-tokenizer-thai-reachability-index.svg"), &build_sea_tokenizer_reachability_svg(false))?;
+    write_utf8(&assets.join("sea-tokenizer-thai-reachability-index-dark.svg"), &build_sea_tokenizer_reachability_svg(true))?;
+    write_utf8(&assets.join("sea-tokenizer-cross-script-audit.svg"), &build_sea_tokenizer_cross_script_svg(false))?;
+    write_utf8(&assets.join("sea-tokenizer-cross-script-audit-dark.svg"), &build_sea_tokenizer_cross_script_svg(true))?;
 
     write_utf8(
         &root.join(".well-known").join("security.txt"),

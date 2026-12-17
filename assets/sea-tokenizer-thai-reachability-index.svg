@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="360" viewBox="0 0 820 360">
+  <rect width="820" height="360" fill="#ffffff"/>
+  <rect x="8" y="6" width="804" height="348" rx="14" fill="#f7f7f6"/>
+  <text x="410" y="28" fill="#0a0a0a" font-family="Geist Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">2026 THAI &amp; SEA TOKENIZER INDEX: THAI REACHABILITY &amp; \p{M} RECOVERY ($0.00 GPU)</text>
+
+  <line x1="408" y1="42" x2="408" y2="296" stroke="#e6e6e4" stroke-width="1.2"/>
+
+  <!-- LEFT PANEL: Thai Vocabulary Reachability (max bar 376 px = 100%) -->
+  <g font-family="Geist Mono, monospace">
+    <text x="20" y="54" fill="#4b5158" font-size="9" font-weight="700">A. THAI REACHABILITY ACROSS 40 PINNED MODELS</text>
+
+    <text x="20" y="75" fill="#15803d" font-size="8.6" font-weight="700">6 Leaders (SP Metaspace / SeaLLM-v2.5)</text>
+    <text x="396" y="75" fill="#15803d" font-size="8.4" font-weight="700" text-anchor="end">100.00% (0 unr.)</text>
+    <rect x="20" y="81" width="376" height="9" rx="3" fill="#15803d"/>
+    <text x="20" y="101" fill="#4b5158" font-size="7.7">Typhoon-2.1 · Gemma-SEA-LION-v3/v4/v5 · Nemotron-v5 · SeaLLM-v2.5</text>
+
+    <text x="20" y="121" fill="#0a0a0a" font-size="8.6" font-weight="700">PM-Aware BPE (Nemotron-v4.8, gpt-oss, DS-V3)</text>
+    <text x="396" y="121" fill="#0a0a0a" font-size="8.4" font-weight="700" text-anchor="end">98.4–99.3% reach.</text>
+    <rect x="20" y="127" width="371" height="9" rx="2" fill="#15803d"/>
+    <rect x="391" y="127" width="5" height="9" rx="1" fill="#b45309"/>
+    <text x="20" y="147" fill="#4b5158" font-size="7.7">v4.8: 563/567 (4 unr.) · gpt-oss: 1,545/1,561 · DS-V3: 1,247/1,267</text>
+
+    <text x="20" y="167" fill="#0a0a0a" font-size="8.6" font-weight="700">151K Qwen Cohort (20 TH/SEA + 3 Global)</text>
+    <text x="396" y="167" fill="#b91c1c" font-size="8.4" font-weight="700" text-anchor="end">38.58% (1,579/2,571)</text>
+    <rect x="20" y="173" width="145" height="9" rx="2" fill="#15803d"/>
+    <rect x="165" y="173" width="231" height="9" rx="2" fill="#b91c1c"/>
+    <text x="20" y="193" fill="#4b5158" font-size="7.7">1,578 \p{M} split + 1 UTF-8 · 10 TH repos clone Qwen3-4B (aeb13307)</text>
+
+    <text x="20" y="213" fill="#0a0a0a" font-size="8.6" font-weight="700">248K cl100k_blind Cohort (5 TH/SEA)</text>
+    <text x="396" y="213" fill="#b91c1c" font-size="8.4" font-weight="700" text-anchor="end">35.69% (3,692/5,741)</text>
+    <rect x="20" y="219" width="134" height="9" rx="2" fill="#15803d"/>
+    <rect x="154" y="219" width="242" height="9" rx="2" fill="#b91c1c"/>
+    <text x="20" y="239" fill="#4b5158" font-size="7.7">Pathumma-4.0 / Vision-3.0 · Qwen-SEA-LION-v5-9B / 27B / 397B-A17B</text>
+
+    <text x="20" y="259" fill="#0a0a0a" font-size="8.6" font-weight="700">Legacy / Byte Edge Cases (2 TH Models)</text>
+    <text x="396" y="259" fill="#b91c1c" font-size="8.4" font-weight="700" text-anchor="end">16.87% / 1.19% reach.</text>
+    <rect x="20" y="265" width="63" height="9" rx="2" fill="#15803d"/>
+    <rect x="83" y="265" width="313" height="9" rx="2" fill="#b91c1c"/>
+    <text x="20" y="285" fill="#5c6066" font-size="7.7">openthaigpt-1.0 (6,899/8,299 shadowed) · Pathumma-3.1 (83/84 UTF-8)</text>
+  </g>
+
+  <!-- RIGHT PANEL: Shared Hash, Fertility & Honest Skips -->
+  <g font-family="Geist Mono, monospace">
+    <text x="420" y="54" fill="#4b5158" font-size="9" font-weight="700">B. SHARED DNA, \p{M} FERTILITY &amp; HONEST SKIPS</text>
+
+    <rect x="420" y="63" width="380" height="60" rx="6" fill="#ffffff" stroke="#b91c1c" stroke-width="1"/>
+    <text x="430" y="79" fill="#b91c1c" font-size="8.4" font-weight="700">10 THAI MODELS SHARE IDENTICAL Qwen3-4B tokenizer.json</text>
+    <text x="430" y="95" fill="#0a0a0a" font-size="8">SHA-256: aeb13307a71acd8f (151,669 vocab · 151,387 merges)</text>
+    <text x="430" y="111" fill="#4b5158" font-size="7.7">Typhoon-2.5 · ThaiLLM-8B/30B · THaLLE-0.2 · Pathumma-v2/v3 · OTG</text>
+
+    <text x="420" y="142" fill="#4b5158" font-size="8.5" font-weight="700">THAI BENCHMARK FERTILITY (60 CHARS · BASELINE vs pm_fix)</text>
+
+    <!-- Fertility rows: label 420..524, bar 528..658 (max 130 px = 26 tok), text 664..800 -->
+    <text x="420" y="162" fill="#15803d" font-size="8.2" font-weight="700">Metaspace (6)</text>
+    <rect x="528" y="153" width="75" height="9" rx="2" fill="#15803d"/>
+    <text x="664" y="162" fill="#15803d" font-size="8.2" font-weight="700">15–16 tok (native)</text>
+
+    <text x="420" y="186" fill="#0a0a0a" font-size="8.2" font-weight="700">151K Cohort (23)</text>
+    <rect x="528" y="176" width="130" height="5" rx="2" fill="#b91c1c"/>
+    <rect x="528" y="183" width="60" height="5" rx="2" fill="#15803d"/>
+    <text x="664" y="186" fill="#b91c1c" font-size="8.2" font-weight="700">26 -&gt; 12 (-53.85%)</text>
+
+    <text x="420" y="210" fill="#0a0a0a" font-size="8.2" font-weight="700">248K Cohort (5)</text>
+    <rect x="528" y="200" width="130" height="5" rx="2" fill="#b91c1c"/>
+    <rect x="528" y="207" width="55" height="5" rx="2" fill="#15803d"/>
+    <text x="664" y="210" fill="#b91c1c" font-size="8.2" font-weight="700">26 -&gt; 11 (-57.69%)</text>
+
+    <text x="420" y="234" fill="#5c6066" font-size="8.2">Pathumma-v3.1</text>
+    <rect x="528" y="225" width="130" height="9" rx="2" fill="#767670"/>
+    <text x="664" y="234" fill="#5c6066" font-size="8.1">118 tok (6/8/6 byte)</text>
+
+    <rect x="420" y="248" width="380" height="44" rx="6" fill="#ffffff" stroke="#e4e4e0"/>
+    <text x="430" y="264" fill="#0a0a0a" font-size="8.2" font-weight="700">4 HONEST SKIPS (NO ROOT tokenizer.json IN REPO)</text>
+    <text x="430" y="280" fill="#4b5158" font-size="7.7">Pathumma-1.0 · Pathumma-4.1 (tiktoken) · ThaiLLM-27B-Pre · khammoon</text>
+  </g>
+
+  <!-- BOTTOM SAFETY BANNER -->
+  <rect x="20" y="302" width="780" height="42" rx="8" fill="#0a0a0a"/>
+  <text x="32" y="319" fill="#ffffff" font-family="Geist Mono, monospace" font-size="8.6" font-weight="700">UNSAFE_TO_HOTPATCH_TRAINED_WEIGHTS: Fix [\p{L}\p{M}]+ BEFORE pre-training; NEVER patch trained weights</text>
+  <text x="32" y="334" fill="#a3a3a0" font-family="Geist Mono, monospace" font-size="8.1">Hot-patching trained checkpoints unlocks cos &gt;= 0.985 dead sinks. Gate CI with cs-weight-forensics script-xray.</text>
+</svg>

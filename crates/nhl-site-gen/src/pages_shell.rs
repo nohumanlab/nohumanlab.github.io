@@ -208,14 +208,14 @@ pub fn build_reader_shell(
     };
     let mut toc_items = String::new();
     for (sid, lbl) in toc {
-        toc_items.push_str(&format!("<li><a href=\"#{sid}\">{}</a></li>\n", html_escape(lbl)));
+        toc_items.push_str(&format!("<li><a href=\"#{sid}\">{}</a></li>", html_escape(lbl)));
     }
     let cite_toc_lbl = match site_lang {
         SiteLang::En => "Cite (BibTeX)",
         SiteLang::Th => "อ้างอิง (BibTeX)",
         SiteLang::Zh => "引用 (BibTeX)",
     };
-    toc_items.push_str(&format!("<li><a href=\"#how-to-cite\">{cite_toc_lbl}</a></li>\n"));
+    toc_items.push_str(&format!("<li><a href=\"#how-to-cite\">{cite_toc_lbl}</a></li>"));
     let report_esc = html_escape(post.report_number);
     let cite_html = build_post_cite_html(post, lang);
     let mut switch_links = String::new();
@@ -223,7 +223,7 @@ pub fn build_reader_shell(
         let href = post.route_for(alt).canonical_path;
         let lbl = alt.reader_switch_label();
         switch_links.push_str(&format!(
-            "\n        <a class=\"toc-switch-link\" href=\"{href}\">{lbl}</a>"
+            "<a class=\"toc-switch-link\" href=\"{href}\">{lbl}</a>"
         ));
     }
     let banner_left = match site_lang {
@@ -234,7 +234,7 @@ pub fn build_reader_shell(
     let banner_right = html_escape(post.banner_right);
     let mut extra_meta = String::new();
     for line in post.toc_meta_lines {
-        extra_meta.push_str(&format!("\n        <span>{}</span>", html_escape(line)));
+        extra_meta.push_str(&format!("<span>{}</span>", html_escape(line)));
     }
     let next_nav = match site_lang {
         SiteLang::En => format!(

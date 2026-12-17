@@ -142,7 +142,9 @@ mod tests {
     use std::collections::HashSet;
 
     use super::{bibtex_escape, bibtex_month_macro, build_post_bibtex, build_post_cite_html};
-    use crate::posts_catalog::{POSTS, POST_01, POST_02, POST_03, POST_04, POST_05, POST_06, POST_07};
+    use crate::posts_catalog::{
+        POSTS, POST_01, POST_02, POST_03, POST_04, POST_05, POST_06, POST_07, POST_08,
+    };
 
     #[test]
     fn bibtex_escape_and_techreport_generation_handle_latex_specials() {
@@ -305,5 +307,18 @@ mod tests {
         let p7_html = build_post_cite_html(&POST_07, "en");
         assert!(p7_html.contains("NHL-TR-2026-07"));
         assert!(p7_html.contains("nohumanlab2026typhoon_thai_ai"));
+
+        let p8_bib = build_post_bibtex(&POST_08, "en");
+        assert!(p8_bib.contains("@techreport{nohumanlab2026sea_tokenizer_index,"));
+        assert!(p8_bib.contains("month       = dec,"));
+        let p8_bib_th = build_post_bibtex(&POST_08, "th");
+        assert!(p8_bib_th.contains("@techreport{nohumanlab2026sea_tokenizer_index_th,"));
+        assert!(p8_bib_th.contains("language    = {th},"));
+        let p8_bib_zh = build_post_bibtex(&POST_08, "zh-Hans");
+        assert!(p8_bib_zh.contains("@techreport{nohumanlab2026sea_tokenizer_index_zh,"));
+        assert!(p8_bib_zh.contains("language    = {zh},"));
+        let p8_html = build_post_cite_html(&POST_08, "en");
+        assert!(p8_html.contains("NHL-TR-2026-08"));
+        assert!(p8_html.contains("nohumanlab2026sea_tokenizer_index"));
     }
 }

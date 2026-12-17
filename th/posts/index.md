@@ -8,7 +8,15 @@
 
 > รวมบทความวิจัยบนซิลิคอนจริงและบันทึกวิศวกรรมของ NoHuman Lab พร้อมไฟล์ Markdown และรหัสตรวจสอบ SHA-256
 
-## รายการแฟ้มวิจัยทั้งหมด (7 ชิ้น)
+## รายการแฟ้มวิจัยทั้งหมด (8 ชิ้น)
+
+### #2026-08 · ดัชนีสุขภาพโทเคนไนเซอร์ Open-LLM ภาษาไทยและอาเซียน ปี 2026 (ตรวจ 40 โมเดล, $0.00 GPU) (2026-12-17)
+
+- **HTML:** https://nohumanlab.com/posts/2026-12-17-sea-thai-llm-tokenizer-index-2026-th/
+- **Markdown:** https://nohumanlab.com/posts/2026-12-17-sea-thai-llm-tokenizer-index-2026-th/index.md
+- **English:** https://nohumanlab.com/posts/2026-12-17-sea-thai-llm-tokenizer-index-2026/
+- **简体中文 (ZH):** https://nohumanlab.com/posts/2026-12-17-sea-thai-llm-tokenizer-index-2026-zh/
+- **สรุป:** ผลตรวจแบบไร้ GPU ข้าม 40 โมเดลบน Hugging Face (+4 คลังที่ข้าม): มีเพียง 6 รุ่นเข้าถึงไทย 100.00% (Typhoon-2.1, Gemma/Nemotron-SEA-LION, SeaLLM-v2.5) ขณะที่ 10 โมเดลไทยใช้ไฟล์ Qwen3-4B (aeb13307, ตาย 61.42%) และกลุ่ม 248K ตาย 64.31% ไทย + 48.30% เมียนมา
 
 ### #2026-07 · การพิสูจน์สุขอนามัยโทเคนไนเซอร์ Typhoon 2.1, ความตรงกันการประเมิน Thai ASR ระดับ VISAI และแนวทาง Scoped Co-PoC (2026-12-17)
 

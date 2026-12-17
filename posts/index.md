@@ -8,7 +8,15 @@
 
 > Hardware-grounded GPU kernel monographs, split-trust failure postmortems, and formal verification studies from NoHuman Lab.
 
-## Published Dossiers (7)
+## Published Dossiers (8)
+
+### #2026-08 · 2026 Thai & Southeast Asian Open-LLM Tokenizer Hygiene Index (40 Pinned Models, $0.00 GPU) (2026-12-17)
+
+- **HTML:** https://nohumanlab.com/posts/2026-12-17-sea-thai-llm-tokenizer-index-2026/
+- **Markdown:** https://nohumanlab.com/posts/2026-12-17-sea-thai-llm-tokenizer-index-2026/index.md
+- **Thai (TH):** https://nohumanlab.com/posts/2026-12-17-sea-thai-llm-tokenizer-index-2026-th/
+- **Simplified Chinese (ZH):** https://nohumanlab.com/posts/2026-12-17-sea-thai-llm-tokenizer-index-2026-zh/
+- **Summary:** Zero-GPU CPU audit across 40 pinned HF models (+4 honest skips): only 6 reach 100.00% Thai (Typhoon-2.1, Gemma/Nemotron-SEA-LION-v3/v4/v5, SeaLLM-v2.5), while 10 Thai models clone Qwen3-4B (aeb13307, 61.42% locked) and 5×248K models lock 64.31% Thai + 48.30% Myanmar.
 
 ### #2026-07 · Typhoon 2.1 Thai Tokenizer Hygiene, Deterministic VISAI ASR Parity, and Scoped Thai AI Verification (2026-12-17)
 

@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="360" viewBox="0 0 820 360">
+  <rect width="820" height="360" fill="#ffffff"/>
+  <rect x="8" y="6" width="804" height="348" rx="14" fill="#f7f7f6"/>
+  <text x="410" y="28" fill="#0a0a0a" font-family="Geist Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">CROSS-SCRIPT SEA AUDIT: THAI / MYANMAR / KHMER UNREACHABLE RATES ($0.00 GPU)</text>
+
+  <!-- Column Headers -->
+  <g font-family="Geist Mono, monospace">
+    <text x="24" y="52" fill="#4b5158" font-size="8.4" font-weight="700">MODEL / COHORT</text>
+    <text x="228" y="52" fill="#4b5158" font-size="8.4" font-weight="700">CLASS</text>
+    <text x="314" y="52" fill="#4b5158" font-size="8.4" font-weight="700">THAI UNREACH.</text>
+    <text x="478" y="52" fill="#4b5158" font-size="8.4" font-weight="700">MYANMAR UNREACH.</text>
+    <text x="642" y="52" fill="#4b5158" font-size="8.4" font-weight="700">KHMER UNREACH.</text>
+    <line x1="20" y1="59" x2="800" y2="59" stroke="#e6e6e4" stroke-width="1.2"/>
+
+    <!-- Row 1: Gemma-SEA-LION-v5 / Typhoon-2.1 -->
+    <rect x="20" y="65" width="780" height="25" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="1"/>
+    <text x="26" y="81" fill="#15803d" font-size="8.2" font-weight="700">Gemma-v5 / Typhoon-2.1 / Nem-v5</text>
+    <text x="228" y="81" fill="#15803d" font-size="8">sp_metaspace</text>
+    <rect x="314" y="73" width="54" height="8" rx="2" fill="#e6e6e4"/>
+    <text x="373" y="81" fill="#15803d" font-size="8" font-weight="700">0.00% (0/2,177)</text>
+    <rect x="478" y="73" width="54" height="8" rx="2" fill="#e6e6e4"/>
+    <text x="537" y="81" fill="#15803d" font-size="8" font-weight="700">0.00% (0/507)</text>
+    <rect x="642" y="73" width="54" height="8" rx="2" fill="#e6e6e4"/>
+    <text x="701" y="81" fill="#15803d" font-size="8" font-weight="700">0.00% (0/599)</text>
+
+    <!-- Row 2: SeaLLM-7B-v2.5 / Gemma-v3 -->
+    <rect x="20" y="94" width="780" height="25" rx="4" fill="#ffffff" stroke="#e4e4e0"/>
+    <text x="26" y="110" fill="#15803d" font-size="8.2" font-weight="700">SeaLLM-7B-v2.5 / Gemma-v3-9B</text>
+    <text x="228" y="110" fill="#4b5158" font-size="8">pm_aware / SP</text>
+    <rect x="314" y="102" width="54" height="8" rx="2" fill="#e6e6e4"/>
+    <text x="373" y="110" fill="#15803d" font-size="8" font-weight="700">0.00% (0/1,287)</text>
+    <rect x="478" y="102" width="54" height="8" rx="2" fill="#e6e6e4"/>
+    <text x="537" y="110" fill="#15803d" font-size="8" font-weight="700">0.00% (0/123)</text>
+    <rect x="642" y="102" width="54" height="8" rx="2" fill="#e6e6e4"/>
+    <text x="701" y="110" fill="#15803d" font-size="8" font-weight="700">0.00% (0/88)</text>
+
+    <!-- Row 3: Nemotron-SEA-LION-v4.8 -->
+    <rect x="20" y="123" width="780" height="25" rx="4" fill="#ffffff" stroke="#e4e4e0"/>
+    <text x="26" y="139" fill="#0a0a0a" font-size="8.2" font-weight="700">Nemotron-SEA-LION-v4.8-30B</text>
+    <text x="228" y="139" fill="#4b5158" font-size="8">o200k_pm_aware</text>
+    <rect x="314" y="131" width="54" height="8" rx="2" fill="#e6e6e4"/>
+    <rect x="314" y="131" width="2" height="8" rx="1" fill="#b45309"/>
+    <text x="373" y="139" fill="#0a0a0a" font-size="8">0.71% (4/567)</text>
+    <rect x="478" y="131" width="54" height="8" rx="2" fill="#e6e6e4"/>
+    <rect x="478" y="131" width="25" height="8" rx="2" fill="#b45309"/>
+    <text x="537" y="139" fill="#b45309" font-size="8" font-weight="700">45.73% (107)</text>
+    <rect x="642" y="131" width="54" height="8" rx="2" fill="#e6e6e4"/>
+    <text x="701" y="139" fill="#4b5158" font-size="8">n/a (0/0)</text>
+
+    <!-- Row 4: Sailor2 / SeaLLMs-v3 (151K) -->
+    <rect x="20" y="152" width="780" height="25" rx="4" fill="#ffffff" stroke="#e4e4e0"/>
+    <text x="26" y="168" fill="#0a0a0a" font-size="8.2" font-weight="700">Sailor2 / SeaLLMs-v3 (151K)</text>
+    <text x="228" y="168" fill="#b91c1c" font-size="8">cl100k_blind</text>
+    <rect x="314" y="160" width="54" height="8" rx="2" fill="#e6e6e4"/>
+    <rect x="314" y="160" width="33" height="8" rx="2" fill="#b91c1c"/>
+    <text x="373" y="168" fill="#b91c1c" font-size="8" font-weight="700">61.42% (1,579)</text>
+    <rect x="478" y="160" width="54" height="8" rx="2" fill="#e6e6e4"/>
+    <text x="537" y="168" fill="#0a0a0a" font-size="8">0.00% (0/37)</text>
+    <rect x="642" y="160" width="54" height="8" rx="2" fill="#e6e6e4"/>
+    <rect x="642" y="160" width="3" height="8" rx="1" fill="#b45309"/>
+    <text x="701" y="168" fill="#0a0a0a" font-size="8">5.26% (2/38)</text>
+
+    <!-- Row 5: Qwen-SEA-LION-v5 / Pathumma-4.0 (248K) -->
+    <rect x="20" y="181" width="780" height="25" rx="4" fill="#ffffff" stroke="#b91c1c" stroke-width="1"/>
+    <text x="26" y="197" fill="#b91c1c" font-size="8.2" font-weight="700">Qwen-SEA-LION-v5 / Pathumma-4</text>
+    <text x="228" y="197" fill="#b91c1c" font-size="8">cl100k_blind</text>
+    <rect x="314" y="189" width="54" height="8" rx="2" fill="#e6e6e4"/>
+    <rect x="314" y="189" width="35" height="8" rx="2" fill="#b91c1c"/>
+    <text x="373" y="197" fill="#b91c1c" font-size="8" font-weight="700">64.31% (3,692)</text>
+    <rect x="478" y="189" width="54" height="8" rx="2" fill="#e6e6e4"/>
+    <rect x="478" y="189" width="26" height="8" rx="2" fill="#b91c1c"/>
+    <text x="537" y="197" fill="#b91c1c" font-size="8" font-weight="700">48.30% (71)</text>
+    <rect x="642" y="189" width="54" height="8" rx="2" fill="#e6e6e4"/>
+    <rect x="642" y="189" width="11" height="8" rx="2" fill="#b45309"/>
+    <text x="701" y="197" fill="#b45309" font-size="8" font-weight="700">20.25% (16)</text>
+
+    <!-- Row 6: openthaigpt-1.0.0-7b-chat -->
+    <rect x="20" y="210" width="780" height="25" rx="4" fill="#ffffff" stroke="#e4e4e0"/>
+    <text x="26" y="226" fill="#0a0a0a" font-size="8.2">openthaigpt-1.0.0-7b-chat</text>
+    <text x="228" y="226" fill="#4b5158" font-size="8">merge_shadowed</text>
+    <rect x="314" y="218" width="54" height="8" rx="2" fill="#e6e6e4"/>
+    <rect x="314" y="218" width="45" height="8" rx="2" fill="#b91c1c"/>
+    <text x="373" y="226" fill="#b91c1c" font-size="8">83.13% (6,899)</text>
+    <rect x="478" y="218" width="54" height="8" rx="2" fill="#e6e6e4"/>
+    <rect x="478" y="218" width="54" height="8" rx="2" fill="#767670"/>
+    <text x="537" y="226" fill="#4b5158" font-size="8">100% (15/15)</text>
+    <rect x="642" y="218" width="54" height="8" rx="2" fill="#e6e6e4"/>
+    <rect x="642" y="218" width="54" height="8" rx="2" fill="#767670"/>
+    <text x="701" y="226" fill="#4b5158" font-size="8">100% (6/6)</text>
+
+    <!-- Row 7: Pathumma-vision-3.1.0 -->
+    <rect x="20" y="239" width="780" height="25" rx="4" fill="#ffffff" stroke="#e4e4e0"/>
+    <text x="26" y="255" fill="#0a0a0a" font-size="8.2">Pathumma-vision-3.1.0</text>
+    <text x="228" y="255" fill="#4b5158" font-size="8">gpt2_byte_blind</text>
+    <rect x="314" y="247" width="54" height="8" rx="2" fill="#e6e6e4"/>
+    <rect x="314" y="247" width="53" height="8" rx="2" fill="#b91c1c"/>
+    <text x="373" y="255" fill="#b91c1c" font-size="8">98.81% (83/84)</text>
+    <rect x="478" y="247" width="54" height="8" rx="2" fill="#e6e6e4"/>
+    <rect x="478" y="247" width="54" height="8" rx="2" fill="#b91c1c"/>
+    <text x="537" y="255" fill="#b91c1c" font-size="8">100% (158)</text>
+    <rect x="642" y="247" width="54" height="8" rx="2" fill="#e6e6e4"/>
+    <rect x="642" y="247" width="53" height="8" rx="2" fill="#b91c1c"/>
+    <text x="701" y="255" fill="#b91c1c" font-size="8">99.10% (110)</text>
+
+    <!-- 248K Multi-Script Collateral Note -->
+    <rect x="20" y="270" width="780" height="24" rx="5" fill="#ffffff" stroke="#e4e4e0"/>
+    <text x="30" y="285" fill="#4b5158" font-size="8">248K COLLATERAL LOSS: Devanagari 677/959 (70.59%) · Tamil 172/268 (64.18%) · Bengali 319/531 (60.08%) · Arabic 264/8,816</text>
+  </g>
+
+  <!-- BOTTOM BANNER: Same-Lab Contrast -->
+  <rect x="20" y="302" width="780" height="42" rx="8" fill="#0a0a0a"/>
+  <text x="32" y="319" fill="#ffffff" font-family="Geist Mono, monospace" font-size="8.6" font-weight="700">SAME-LAB CONTRAST (SEA-LION v5): Gemma/Nemotron-v5 (0.00% unr.) vs Qwen-SEA-LION-v5 (64.31% Thai unr.)</text>
+  <text x="32" y="334" fill="#a3a3a0" font-family="Geist Mono, monospace" font-size="8.1">Pre-tokenizer architecture decides vocabulary survival: enforce [\p{L}\p{M}]+ or Metaspace in CI before training.</text>
+</svg>

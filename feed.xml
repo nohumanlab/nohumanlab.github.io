@@ -17,6 +17,15 @@
     <summary>5-gate Rust repurposing strips 97.1% leakage (0/96 FPR, q_BH=0.0016), pairs 0.9194 AUROC 3D docking ($0.05) + 16/16 OpenMM ($0.00) with PED 8.4 gates.</summary>
   </entry>
   <entry xml:lang="en">
+    <title>2026 Thai &amp; SEA Open-LLM Tokenizer Index (40 Models) | NoHuman Lab</title>
+    <link href="https://nohumanlab.com/posts/2026-12-17-sea-thai-llm-tokenizer-index-2026/" rel="alternate" type="text/html"/>
+    <link href="https://nohumanlab.com/posts/2026-12-17-sea-thai-llm-tokenizer-index-2026/index.md" rel="alternate" type="text/markdown"/>
+    <id>https://nohumanlab.com/posts/2026-12-17-sea-thai-llm-tokenizer-index-2026/</id>
+    <published>2026-12-17T00:00:00Z</published>
+    <updated>2026-12-17T00:00:00Z</updated>
+    <summary>Zero-GPU Rust audit of 40 Thai &amp; SEA LLMs (+4 skips): 6 reach 100% Thai, 20 Qwen 151K lock 61.42%, 5 248K lock 64.31%, plus pre-training fixes.</summary>
+  </entry>
+  <entry xml:lang="en">
     <title>Typhoon 2.1 Thai Tokenizer &amp; Pure-Rust VISAI ASR Parity | NoHuman Lab</title>
     <link href="https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr/" rel="alternate" type="text/html"/>
     <link href="https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr/index.md" rel="alternate" type="text/markdown"/>
@@ -35,6 +44,15 @@
     <summary>เอนจิน Rust 5 ด่านตัดข้อมูลรั่ว 97.1% (0/96 FPR, q_BH=0.0016) ผสานจำลอง 3 มิติ AUROC 0.9194 ($0.05) + OpenMM 16/16 ($0.00) พร้อมด่าน PED 8.4</summary>
   </entry>
   <entry xml:lang="th">
+    <title>ดัชนีโทเคนไนเซอร์ LLM ไทย &amp; อาเซียน 2026 (40 รุ่น) | NoHuman Lab</title>
+    <link href="https://nohumanlab.com/posts/2026-12-17-sea-thai-llm-tokenizer-index-2026-th/" rel="alternate" type="text/html"/>
+    <link href="https://nohumanlab.com/posts/2026-12-17-sea-thai-llm-tokenizer-index-2026-th/index.md" rel="alternate" type="text/markdown"/>
+    <id>https://nohumanlab.com/posts/2026-12-17-sea-thai-llm-tokenizer-index-2026-th/</id>
+    <published>2026-12-17T00:00:00Z</published>
+    <updated>2026-12-17T00:00:00Z</updated>
+    <summary>ผลตรวจ Pure-Rust แบบไร้ GPU ครบ 40 โมเดลไทยและอาเซียน (+4 ข้าม): 6 รุ่นเข้าถึงไทย 100%, กลุ่ม 151K ตาย 61.42%, 248K ตาย 64.31% พร้อมวิธีแก้ก่อนเทรน</summary>
+  </entry>
+  <entry xml:lang="th">
     <title>พิสูจน์ Typhoon 2.1 ภาษาไทย &amp; ตัวตรวจ VISAI ASR Rust | NoHuman Lab</title>
     <link href="https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-th/" rel="alternate" type="text/html"/>
     <link href="https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-th/index.md" rel="alternate" type="text/markdown"/>
@@ -51,6 +69,15 @@
     <published>2026-12-17T00:00:00Z</published>
     <updated>2026-12-17T00:00:00Z</updated>
     <summary>Pure-Rust 五门控引擎剔除 97.1% 时间泄漏（0/96 FPR），结合 0.9194 AUROC 3D 对接（$0.05）与 16/16 OpenMM 弛豫及 PED 8.4 安全门控。</summary>
+  </entry>
+  <entry xml:lang="zh-Hans">
+    <title>2026 泰国与东南亚开源大模型分词器健康指数（40 模型） | NoHuman Lab</title>
+    <link href="https://nohumanlab.com/posts/2026-12-17-sea-thai-llm-tokenizer-index-2026-zh/" rel="alternate" type="text/html"/>
+    <link href="https://nohumanlab.com/posts/2026-12-17-sea-thai-llm-tokenizer-index-2026-zh/index.md" rel="alternate" type="text/markdown"/>
+    <id>https://nohumanlab.com/posts/2026-12-17-sea-thai-llm-tokenizer-index-2026-zh/</id>
+    <published>2026-12-17T00:00:00Z</published>
+    <updated>2026-12-17T00:00:00Z</updated>
+    <summary>零 GPU 审计 40 款泰国与东南亚开源大模型（+4 跳过）：仅 6 款达 100% 泰语可达，151K 队列封死 61.42%，248K 封死 64.31%，含预训练前修复方案。</summary>
   </entry>
   <entry xml:lang="zh-Hans">
     <title>Typhoon 2.1 泰语词表审计与 Pure-Rust VISAI ASR 对齐 | NoHuman Lab</title>

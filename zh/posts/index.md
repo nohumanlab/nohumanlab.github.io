@@ -8,7 +8,15 @@
 
 > NoHuman Lab 裸金属 GPU 算子专论、分权拦截复盘与形式化验证研究合集，附带纯净 Markdown 镜像与 SHA-256 校验。
 
-## 已发布研究档案（共 7 篇）
+## 已发布研究档案（共 8 篇）
+
+### #2026-08 · 2026 泰国与东南亚开源大语言模型分词器健康指数（40 款锁定模型，$0.00 GPU） (2026-12-17)
+
+- **HTML:** https://nohumanlab.com/posts/2026-12-17-sea-thai-llm-tokenizer-index-2026-zh/
+- **Markdown:** https://nohumanlab.com/posts/2026-12-17-sea-thai-llm-tokenizer-index-2026-zh/index.md
+- **English (EN):** https://nohumanlab.com/posts/2026-12-17-sea-thai-llm-tokenizer-index-2026/
+- **ภาษาไทย (TH):** https://nohumanlab.com/posts/2026-12-17-sea-thai-llm-tokenizer-index-2026-th/
+- **摘要：** 零 GPU 离线审计 40 款锁定版本的 Hugging Face 开源模型（+4 诚实跳过）：仅 6 款达 100.00% 泰语可达，10 款泰语模型逐字节复用 Qwen3-4B（aeb13307，61.42% 不可达），5 款 248K 模型封死 64.31% 泰语与 48.30% 缅甸语。
 
 ### #2026-07 · Typhoon 2.1 泰语词表合规审计、VISAI 确定性 ASR 对齐与受限联合 PoC 验证框架 (2026-12-17)
 

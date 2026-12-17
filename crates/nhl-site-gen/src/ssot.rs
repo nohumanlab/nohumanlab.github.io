@@ -4,8 +4,8 @@
 
 use crate::markdown::html_escape;
 use crate::posts_catalog::{
-    POST_01, POST_02, POST_03, POST_04, POST_05, POST_06, POST_07, ROUTE_POSTS_EN, ROUTE_POSTS_TH,
-    ROUTE_POSTS_ZH,
+    POST_01, POST_02, POST_03, POST_04, POST_05, POST_06, POST_07, POST_08, ROUTE_POSTS_EN,
+    ROUTE_POSTS_TH, ROUTE_POSTS_ZH,
 };
 
 pub use crate::posts_catalog::{
@@ -16,7 +16,8 @@ pub use crate::posts_catalog::{
     POST_04_PUBLISHED_DATE, POST_04_TH_PATH, POST_04_ZH_PATH, POST_05_EN_PATH,
     POST_05_PUBLISHED_DATE, POST_05_TH_PATH, POST_05_ZH_PATH, POST_06_EN_PATH,
     POST_06_PUBLISHED_DATE, POST_06_TH_PATH, POST_06_ZH_PATH, POST_07_EN_PATH,
-    POST_07_PUBLISHED_DATE, POST_07_TH_PATH, POST_07_ZH_PATH,
+    POST_07_PUBLISHED_DATE, POST_07_TH_PATH, POST_07_ZH_PATH, POST_08_EN_PATH,
+    POST_08_PUBLISHED_DATE, POST_08_TH_PATH, POST_08_ZH_PATH,
 };
 
 /// Single Source of Truth for all supported site languages (`EN` / `TH` / `ZH-Hans`).
@@ -225,7 +226,7 @@ pub use crate::collab_ssot::{
     COPOC_PROTOCOL_TITLE_TH, COPOC_PROTOCOL_TITLE_ZH, COPOC_STEPS,
 };
 
-pub const SITE_LASTMOD_DATE: &str = POST_07_PUBLISHED_DATE;
+pub const SITE_LASTMOD_DATE: &str = POST_08_PUBLISHED_DATE;
 pub const CHRONICLE_PUBLISHED_DATE: &str = "2026-11-25";
 
 pub const ENTITY_ALTERNATE_NAMES: [&str; 2] = ["nohumanlab", "nohumanlab.com"];
@@ -504,6 +505,9 @@ pub const SITE_ROUTES: [SiteRoute; TOTAL_SITE_ROUTE_COUNT] = [
     ROUTE_AUDIT_EN,
     ROUTE_AUDIT_TH,
     ROUTE_AUDIT_ZH,
+    POST_08.route_en,
+    POST_08.route_th,
+    POST_08.route_zh,
     POST_07.route_en,
     POST_07.route_th,
     POST_07.route_zh,
@@ -709,7 +713,7 @@ mod tests {
 
     #[test]
     fn site_routes_cover_exact_trilingual_parity_with_no_duplicates() {
-        assert_eq!(TOTAL_SITE_ROUTE_COUNT, CORE_STATIC_ROUTE_COUNT + 7 * 3);
+        assert_eq!(TOTAL_SITE_ROUTE_COUNT, CORE_STATIC_ROUTE_COUNT + 8 * 3);
         assert_eq!(SITE_ROUTES.len(), TOTAL_SITE_ROUTE_COUNT);
         let mut seen = std::collections::BTreeSet::new();
         for r in &SITE_ROUTES {
@@ -729,7 +733,7 @@ mod tests {
             SITE_ROUTES.iter().filter(|r| SiteLang::from_tag(r.lang) == SiteLang::Zh).count(),
             TOTAL_SITE_ROUTE_COUNT / SiteLang::ALL.len()
         );
-        assert_eq!(SITE_LASTMOD_DATE, POST_07_PUBLISHED_DATE);
+        assert_eq!(SITE_LASTMOD_DATE, POST_08_PUBLISHED_DATE);
         assert_ne!(SITE_LASTMOD_DATE, CHRONICLE_PUBLISHED_DATE);
         assert!(is_valid_iso_date(SITE_LASTMOD_DATE));
         for bad in [
