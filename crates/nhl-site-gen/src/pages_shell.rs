@@ -413,4 +413,15 @@ mod tests {
         assert!(fb.contains("target=\"_blank\" rel=\"noopener noreferrer\""));
         assert!(fb.contains(">Facebook ↗</a>"));
     }
+
+    #[test]
+    fn reader_shell_separates_toc_meta_and_switch_links_cleanly() {
+        let post = &crate::posts_catalog::POST_08;
+        let toc = vec![("sec-1".to_string(), "1. Scope".to_string())];
+        let html = super::build_reader_shell(post, "<p>Body</p>", &toc, "en");
+        assert!(html.contains("<li><a href=\"#sec-1\">1. Scope</a></li><li><a href=\"#how-to-cite\">Cite (BibTeX)</a></li>"));
+        assert!(html.contains("<span>DATE: <time datetime=\"2026-12-17\">2026-12-17</time></span><span>SCOPE: 40 AUDITED"));
+        assert!(html.contains("</span><a class=\"toc-switch-link\" href=\"/posts/2026-12-17-sea-thai-llm-tokenizer-index-2026-th/\">"));
+        assert!(html.contains("</a><a class=\"toc-switch-link\" href=\"/posts/2026-12-17-sea-thai-llm-tokenizer-index-2026-zh/\">"));
+    }
 }
