@@ -125,6 +125,19 @@ fn test_01_enterprise_pages_wasm_woff2_png_and_strict_csp() -> TestResult {
     for rel in required {
         assert!(root.join(rel).is_file(), "Missing artifact: {rel}");
     }
+    let manifest = read_utf8(&root.join("MANIFEST.sha256"))?;
+    let manifest_lines: Vec<&str> = manifest.lines().collect();
+    assert_eq!(manifest_lines.len(), 152, "MANIFEST.sha256 must seal exactly 152 artifacts");
+    for line in &manifest_lines {
+        let (digest, rel_path) = line.split_once("  ").ok_or("Malformed MANIFEST.sha256 line")?;
+        assert!(digest.len() == 64 && digest.bytes().all(|b| b.is_ascii_hexdigit()), "Bad digest in MANIFEST: {line}");
+        assert!(root.join(rel_path).is_file(), "MANIFEST.sha256 references missing file: {rel_path}");
+    }
+    let readme = read_utf8(&root.join("README.md"))?;
+    assert!(
+        readme.contains(&format!("sealing all {} served artifacts", manifest_lines.len())),
+        "README.md artifact count must match MANIFEST.sha256"
+    );
 
     let wasm_raw = fs::read(root.join("assets/wasm/rehoboam_ring.wasm"))?;
     assert_eq!(&wasm_raw[..8], b"\0asm\x01\x00\x00\x00", "Invalid WASM header");
