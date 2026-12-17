@@ -50,6 +50,7 @@ pub mod wasm_client_js;
 
 use std::fs;
 use std::io;
+use std::num::NonZeroU32;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicUsize, Ordering};
 
@@ -90,20 +91,90 @@ use svg_weight_forensics::{build_wf_cross_script_svg, build_wf_pm_split_svg};
 use theme_js::THEME_AND_REVEAL_JS;
 use wasm_client_js::build_rehoboam_client_js;
 
+/// SSOT filename prefix for same-directory atomic temp files emitted by `write_utf8`.
+pub const ATOMIC_TEMP_PREFIX: char = '.';
+/// SSOT filename marker for same-directory atomic temp files emitted by `write_utf8`.
+pub const ATOMIC_TEMP_MARKER: &str = ".tmp.";
+/// SSOT separator between process ID and monotonic sequence number in atomic temp filenames.
+pub const ATOMIC_TEMP_SEQ_SEP: char = '.';
+
+fn is_valid_atomic_temp_base(base: &str) -> bool {
+    let marker_stem = ATOMIC_TEMP_MARKER
+        .strip_suffix(ATOMIC_TEMP_SEQ_SEP)
+        .unwrap_or(ATOMIC_TEMP_MARKER);
+    !base.is_empty()
+        && base != "."
+        && base != ".."
+        && !base.contains('/')
+        && !base.contains('\\')
+        && !base.contains('\0')
+        && !base.contains(ATOMIC_TEMP_MARKER)
+        && !base.ends_with(marker_stem)
+}
+
+/// Builds the canonical same-directory atomic temp filename used by `write_utf8`.
+/// Returns `None` fail-closed if `base` is empty, `.`/`..`, contains path separators/NUL,
+/// or contains/ends with the temp marker so every `Some` output strictly round-trips through `parse_atomic_temp_name`.
+pub fn atomic_temp_file_name(base: &str, pid: NonZeroU32, seq: usize) -> Option<String> {
+    if !is_valid_atomic_temp_base(base) {
+        return None;
+    }
+    Some(format!(
+        "{ATOMIC_TEMP_PREFIX}{base}{ATOMIC_TEMP_MARKER}{pid}{ATOMIC_TEMP_SEQ_SEP}{seq}"
+    ))
+}
+
+/// Parses a canonical `write_utf8` atomic temp filename into `(base, pid, seq)` iff it strictly
+/// matches `atomic_temp_file_name(base, pid, seq)` with a valid base and non-zero `u32` pid.
+pub fn parse_atomic_temp_name(name: &str) -> Option<(&str, NonZeroU32, usize)> {
+    let rest = name.strip_prefix(ATOMIC_TEMP_PREFIX)?;
+    let (base, suffix) = rest.split_once(ATOMIC_TEMP_MARKER)?;
+    if !is_valid_atomic_temp_base(base) {
+        return None;
+    }
+    let (pid_str, seq_str) = suffix.split_once(ATOMIC_TEMP_SEQ_SEP)?;
+    let pid = pid_str.parse::<NonZeroU32>().ok()?;
+    let seq = seq_str.parse::<usize>().ok()?;
+    (atomic_temp_file_name(base, pid, seq).as_deref() == Some(name)).then_some((base, pid, seq))
+}
+
+/// Returns `true` iff `name` strictly matches `write_utf8`'s canonical atomic temp filename format.
+pub fn is_atomic_temp_name(name: &str) -> bool {
+    parse_atomic_temp_name(name).is_some()
+}
+
 /// Atomically writes `content` to `path` via a same-directory temp file and rename.
 pub fn write_utf8(path: &Path, content: &str) -> Result<(), SiteError> {
-    if let Some(parent) = path.parent() {
-        fs::create_dir_all(parent).map_err(|source| SiteError::Io {
-            path: parent.to_path_buf(),
-            source,
-        })?;
-    }
-    let seq = TMP_WRITE_SEQ.fetch_add(1, Ordering::AcqRel);
+    let pid = NonZeroU32::new(std::process::id()).ok_or_else(|| SiteError::Io {
+        path: path.to_path_buf(),
+        source: io::Error::new(io::ErrorKind::InvalidInput, "process id must be non-zero"),
+    })?;
     let base = path
         .file_name()
         .and_then(|s| s.to_str())
-        .unwrap_or("site_out");
-    let tmp_name = format!(".{base}.tmp.{}.{seq}", std::process::id());
+        .ok_or_else(|| SiteError::Io {
+            path: path.to_path_buf(),
+            source: io::Error::new(
+                io::ErrorKind::InvalidInput,
+                "target path must have a valid UTF-8 file name",
+            ),
+        })?;
+    let seq = TMP_WRITE_SEQ.fetch_add(1, Ordering::AcqRel);
+    let tmp_name = atomic_temp_file_name(base, pid, seq).ok_or_else(|| SiteError::Io {
+        path: path.to_path_buf(),
+        source: io::Error::new(
+            io::ErrorKind::InvalidInput,
+            "target file name contains forbidden atomic temp marker or path delimiter",
+        ),
+    })?;
+    if let Some(parent) = path.parent() {
+        if !parent.as_os_str().is_empty() {
+            fs::create_dir_all(parent).map_err(|source| SiteError::Io {
+                path: parent.to_path_buf(),
+                source,
+            })?;
+        }
+    }
     let parent_dir = match path.parent() {
         Some(parent) if !parent.as_os_str().is_empty() => parent,
         _ => Path::new("."),
@@ -610,9 +681,69 @@ pub fn collect_files_by_ext(dir: &Path, ext: &str, out: &mut Vec<PathBuf>) -> Re
 
 #[cfg(test)]
 mod tests {
-    use super::{read_utf8, write_utf8};
+    use super::{
+        atomic_temp_file_name, is_atomic_temp_name, parse_atomic_temp_name, read_utf8, write_utf8,
+    };
     use std::fs;
+    use std::num::NonZeroU32;
     use std::time::{SystemTime, UNIX_EPOCH};
+
+    #[test]
+    fn atomic_temp_name_roundtrip_and_strict_parser_rejects_malformed() {
+        let pid_a = NonZeroU32::new(12345).expect("non-zero pid");
+        let pid_max = NonZeroU32::MAX;
+        for (base, pid, seq) in [
+            ("index.html", pid_a, 0usize),
+            ("index.html", pid_a, 7usize),
+            (".nojekyll", pid_a, 1usize),
+            ("MANIFEST.sha256", pid_max, usize::MAX),
+        ] {
+            let generated =
+                atomic_temp_file_name(base, pid, seq).expect("valid base should build temp name");
+            assert_eq!(
+                parse_atomic_temp_name(&generated),
+                Some((base, pid, seq)),
+                "failed to roundtrip {generated}"
+            );
+            assert!(is_atomic_temp_name(&generated), "failed to match {generated}");
+        }
+        // Invalid basenames fail closed with None (zero silent fallback).
+        for bad_base in ["", ".", "..", "a/b", "a\\b", "a\0b", "foo.tmp", "foo.tmp.bar", ".tmp.1"] {
+            assert_eq!(
+                atomic_temp_file_name(bad_base, pid_a, 3),
+                None,
+                "expected fail-closed None for {bad_base:?}"
+            );
+        }
+        for bad in [
+            "index.html",
+            ".nojekyll",
+            "..tmp.1.2",
+            "...tmp.1.2",
+            "....tmp.1.2",
+            ".tmp.1.2",
+            "a.tmp.1.2",
+            ".a.tmp.abc.1",
+            ".a.tmp.1",
+            ".a.tmp.0.1",
+            ".a.tmp.01.1",
+            ".a.tmp.1.01",
+            ".a.tmp.1.00",
+            ".a.tmp.+1.0",
+            ".a.tmp.1.+0",
+            ".a/b.tmp.1.0",
+            ".a\\b.tmp.1.0",
+            ".a\0b.tmp.1.0",
+            ".a.tmp.1.2.tmp.3.4",
+            ".a.tmp.bar.tmp.3.4",
+            ".foo.tmp.tmp.1.0",
+            "..tmp.foo.tmp.1.0",
+            ".a.tmp.4294967296.0",
+            ".a.tmp.1.99999999999999999999999999999",
+        ] {
+            assert!(!is_atomic_temp_name(bad), "unexpected match for {bad}");
+        }
+    }
 
     #[test]
     fn write_utf8_overwrites_atomically_with_zero_leftover_temps() {
@@ -628,6 +759,16 @@ mod tests {
         write_utf8(&target, "v1").expect("initial atomic write");
         write_utf8(&target, "v2-updated").expect("atomic overwrite");
         assert_eq!(read_utf8(&target).expect("read back"), "v2-updated");
+
+        // Forbidden temp-marker filenames fail closed before creating directories or files.
+        let rejected = dir.join("never_created").join("bad.tmp.name");
+        let err = write_utf8(&rejected, "nope").expect_err("forbidden temp marker must fail closed");
+        assert!(matches!(
+            err,
+            super::error::SiteError::Io { ref source, .. }
+                if source.kind() == std::io::ErrorKind::InvalidInput
+        ));
+        assert!(!dir.join("never_created").exists());
 
         let entries: Vec<String> = fs::read_dir(target.parent().expect("parent"))
             .expect("read_dir")

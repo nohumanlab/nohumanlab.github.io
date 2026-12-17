@@ -5,11 +5,16 @@
 
 use std::error::Error;
 use std::fs;
+use std::io;
+use std::num::NonZeroU32;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::sync::OnceLock;
 
-use nhl_site_gen::{build_all, collect_files_by_ext, read_utf8, repo_root};
+use nhl_site_gen::{
+    atomic_temp_file_name, build_all, collect_files_by_ext, is_atomic_temp_name, read_utf8,
+    repo_root, write_utf8,
+};
 
 type TestResult = Result<(), Box<dyn Error>>;
 
@@ -509,48 +514,81 @@ fn contains_forbidden_digest(text: &str, digests: &[&str]) -> bool {
     false
 }
 
-#[test]
-fn test_03_zero_private_ip_zero_legacy_tokens_zero_bidi() -> TestResult {
-    let root = repo_root();
+const MAX_OPSEC_WALK_DEPTH: usize = 16;
+const MAX_OPSEC_WALK_FILES: usize = 4096;
+
+/// Bounded fail-closed OPSEC tree scanner for forbidden legacy domains, private CGNAT IPs, and BiDi chars.
+fn scan_opsec_tree(root: &Path, max_depth: usize, max_files: usize) -> Result<usize, Box<dyn Error>> {
     let legacy_domain = ["nohumanlab", "github", "io"].join(".");
-    let mut stack = vec![root];
     let bidi = [
         '\u{202A}', '\u{202B}', '\u{202C}', '\u{202D}', '\u{202E}', '\u{2066}', '\u{2067}',
         '\u{2068}', '\u{2069}', '\u{200B}', '\u{200C}', '\u{200D}', '\u{200E}', '\u{200F}',
         '\u{FEFF}',
     ];
-    while let Some(dir) = stack.pop() {
+    let mut stack = vec![(root.to_path_buf(), 0usize)];
+    let mut scanned_files = 0usize;
+    while let Some((dir, depth)) = stack.pop() {
+        if depth > max_depth {
+            return Err(format!("OPSEC walk exceeded max depth {max_depth} at {}", dir.display()).into());
+        }
         for entry_res in fs::read_dir(&dir)? {
-            let p = entry_res?.path();
+            let entry = entry_res?;
+            let p = entry.path();
             let name = p.file_name().and_then(|s| s.to_str()).unwrap_or("");
             if matches!(name, ".git" | "target" | "__pycache__") {
                 continue;
             }
-            if p.is_dir() {
-                stack.push(p);
+            let ft = match entry.file_type() {
+                Ok(ft) => ft,
+                Err(e) if e.kind() == io::ErrorKind::NotFound && is_atomic_temp_name(name) => continue,
+                Err(e) => return Err(e.into()),
+            };
+            if ft.is_symlink() {
+                return Err(format!("Unexpected symlink during OPSEC walk: {}", p.display()).into());
+            }
+            if ft.is_dir() {
+                if depth + 1 > max_depth {
+                    return Err(format!("OPSEC walk exceeded max depth {max_depth} at {}", p.display()).into());
+                }
+                stack.push((p, depth + 1));
                 continue;
             }
-            let raw = fs::read(&p)?;
-            let lower_ascii = String::from_utf8_lossy(&raw).to_ascii_lowercase();
-            if name != "README.md" {
-                assert!(
-                    !lower_ascii.contains(&legacy_domain),
-                    "Forbidden legacy domain in {}",
-                    p.display()
-                );
+            let raw = match fs::read(&p) {
+                Ok(bytes) => bytes,
+                Err(e) if e.kind() == io::ErrorKind::NotFound && is_atomic_temp_name(name) => continue,
+                Err(e) => return Err(e.into()),
+            };
+            scanned_files += 1;
+            if scanned_files > max_files {
+                return Err(format!("OPSEC walk exceeded max files {max_files}").into());
             }
-            assert!(
-                !contains_cgnat_ipv4(&lower_ascii),
-                "Private RFC 6598 CGNAT IP in {}",
-                p.display()
-            );
+            let lower_ascii = String::from_utf8_lossy(&raw).to_ascii_lowercase();
+            if name != "README.md" && lower_ascii.contains(&legacy_domain) {
+                return Err(format!("Forbidden legacy domain in {}", p.display()).into());
+            }
+            if contains_cgnat_ipv4(&lower_ascii) {
+                return Err(format!("Private RFC 6598 CGNAT IP in {}", p.display()).into());
+            }
             if let Ok(txt) = std::str::from_utf8(&raw) {
                 for ch in bidi {
-                    assert!(!txt.contains(ch), "BiDi Trojan char in {}", p.display());
+                    if txt.contains(ch) {
+                        return Err(format!("BiDi Trojan char in {}", p.display()).into());
+                    }
                 }
             }
         }
     }
+    Ok(scanned_files)
+}
+
+#[test]
+fn test_03_zero_private_ip_zero_legacy_tokens_zero_bidi() -> TestResult {
+    // Synchronize on BUILD_ONCE so parallel tests running `build_all` cannot
+    // create/rename atomic `.tmp.<pid>.<seq>` files while we walk `root`.
+    let root = ensure_built()?;
+    assert!(BUILD_ONCE.get().is_some(), "BUILD_ONCE must be initialized before OPSEC tree walk");
+    let scanned = scan_opsec_tree(&root, MAX_OPSEC_WALK_DEPTH, MAX_OPSEC_WALK_FILES)?;
+    assert!(scanned >= 152, "Expected >=152 scanned repo files, got {scanned}");
     let synthetic_cgnat_low = format!("http://{}.{}.0.1:8080", 100, 64);
     let synthetic_cgnat_high = format!("{}.{}.255.9", 100, 127);
     let synthetic_outside = format!("{}.{}.1.1", 100, 63);
@@ -690,5 +728,90 @@ fn test_04_wasm_sleep_engine_a11y_and_node_js_syntax() -> TestResult {
             );
         }
     }
+    Ok(())
+}
+
+#[test]
+fn test_05_opsec_walk_syncs_with_ensure_built_and_enforces_bounds_and_temp_race() -> TestResult {
+    struct TempDirGuard(PathBuf);
+    impl Drop for TempDirGuard {
+        fn drop(&mut self) {
+            let _ = fs::remove_dir_all(&self.0);
+        }
+    }
+
+    // (a) Parallel `ensure_built()` synchronization proof across threads.
+    let expected_root = repo_root();
+    std::thread::scope(|s| -> TestResult {
+        let handles: Vec<_> = (0..4)
+            .map(|_| s.spawn(|| ensure_built().map_err(|e| e.to_string())))
+            .collect();
+        for h in handles {
+            let got = h.join().map_err(|_| "ensure_built thread panicked")??;
+            assert_eq!(got, expected_root);
+        }
+        Ok(())
+    })?;
+    assert!(BUILD_ONCE.get().is_some());
+
+    // Isolated temp directory for concurrent write/scan race & bound checks.
+    let tmp_dir = std::env::temp_dir().join(format!("nhl_site_opsec_race_{}", std::process::id()));
+    let _ = fs::remove_dir_all(&tmp_dir);
+    fs::create_dir_all(&tmp_dir)?;
+    let _guard = TempDirGuard(tmp_dir.clone());
+
+    // (b) Concurrent `write_utf8` + `scan_opsec_tree` stress without ENOENT failures.
+    write_utf8(&tmp_dir.join("index.html"), "<html>clean</html>")?;
+    std::thread::scope(|s| -> TestResult {
+        let writer = s.spawn(|| -> Result<(), String> {
+            for i in 0..80 {
+                write_utf8(&tmp_dir.join("index.html"), &format!("<html>clean-{i}</html>"))
+                    .map_err(|e| e.to_string())?;
+            }
+            Ok(())
+        });
+        let reader = s.spawn(|| -> Result<(), String> {
+            for _ in 0..25 {
+                let n = scan_opsec_tree(&tmp_dir, MAX_OPSEC_WALK_DEPTH, MAX_OPSEC_WALK_FILES)
+                    .map_err(|e| e.to_string())?;
+                if n < 1 {
+                    return Err("Expected >=1 scanned file during concurrent write_utf8".to_string());
+                }
+            }
+            Ok(())
+        });
+        writer.join().map_err(|_| "writer thread panicked")??;
+        reader.join().map_err(|_| "reader thread panicked")??;
+        Ok(())
+    })?;
+
+    // (c) Atomic temp pattern & persisting temp-file fail-closed checks.
+    let sample_pid = NonZeroU32::new(12345).ok_or("invalid non-zero pid")?;
+    let sample_tmp = atomic_temp_file_name("index.html", sample_pid, 0)
+        .ok_or("valid base must build atomic temp name")?;
+    assert!(is_atomic_temp_name(&sample_tmp));
+    assert!(!is_atomic_temp_name("index.html"));
+    assert!(!is_atomic_temp_name(".nojekyll"));
+    assert!(!is_atomic_temp_name("foo.tmp"));
+    assert!(!is_atomic_temp_name(".index.html.tmp.1.2.tmp.12345.0"));
+    let stale_pid = NonZeroU32::new(99).ok_or("invalid stale pid")?;
+    let stale_name = atomic_temp_file_name("stale", stale_pid, 0)
+        .ok_or("valid stale base must build atomic temp name")?;
+    let stale_tmp = tmp_dir.join(stale_name);
+    fs::write(&stale_tmp, format!("http://{}.{}.0.1", 100, 64))?;
+    assert!(
+        scan_opsec_tree(&tmp_dir, MAX_OPSEC_WALK_DEPTH, MAX_OPSEC_WALK_FILES).is_err(),
+        "Persisting atomic temp file with CGNAT IP must still fail closed"
+    );
+    fs::remove_file(&stale_tmp)?;
+
+    // (d) Depth and file-count bound enforcement.
+    let nested = tmp_dir.join("a").join("b");
+    fs::create_dir_all(&nested)?;
+    fs::write(nested.join("deep.txt"), "clean nested file")?;
+    assert!(scan_opsec_tree(&tmp_dir, 1, MAX_OPSEC_WALK_FILES).is_err());
+    assert!(scan_opsec_tree(&tmp_dir, MAX_OPSEC_WALK_DEPTH, 1).is_err());
+    let total = scan_opsec_tree(&tmp_dir, MAX_OPSEC_WALK_DEPTH, MAX_OPSEC_WALK_FILES)?;
+    assert!(total >= 2);
     Ok(())
 }
