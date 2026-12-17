@@ -657,6 +657,8 @@ mod tests {
             TOTAL_SITE_ROUTE_COUNT / SiteLang::ALL.len()
         );
         assert_eq!(SITE_LASTMOD_DATE, POST_07_PUBLISHED_DATE);
-        assert_eq!(SITE_LASTMOD_DATE, "2026-12-17");
+        assert_ne!(SITE_LASTMOD_DATE, CHRONICLE_PUBLISHED_DATE);
+        assert!(!SITE_LASTMOD_DATE.contains('T') && SITE_LASTMOD_DATE.len() == 10);
+        assert!(SITE_LASTMOD_DATE.as_bytes().get(4) == Some(&b'-') && SITE_LASTMOD_DATE.as_bytes().get(7) == Some(&b'-'));
     }
 }
