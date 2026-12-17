@@ -506,14 +506,20 @@ const CORE_STATIC_ROUTES: [SiteRoute; CORE_STATIC_ROUTE_COUNT] = [
     ROUTE_AUDIT_ZH,
 ];
 
-const fn build_site_routes() -> [SiteRoute; TOTAL_SITE_ROUTE_COUNT] {
-    let mut routes = [ROUTE_HOME_EN; TOTAL_SITE_ROUTE_COUNT];
+const fn assemble_site_routes<const P: usize, const T: usize>(
+    static_routes: &[SiteRoute; CORE_STATIC_ROUTE_COUNT],
+    posts: &[crate::posts_catalog::PostEntry; P],
+) -> [SiteRoute; T] {
+    assert!(
+        T == CORE_STATIC_ROUTE_COUNT + P * 3,
+        "SITE_ROUTES capacity T must equal CORE_STATIC_ROUTE_COUNT + posts.len() * 3"
+    );
+    let mut routes = [ROUTE_HOME_EN; T];
     let mut i = 0;
     while i < CORE_STATIC_ROUTE_COUNT {
-        routes[i] = CORE_STATIC_ROUTES[i];
+        routes[i] = static_routes[i];
         i += 1;
     }
-    let posts = crate::posts_catalog::POSTS;
     let mut p = 0;
     while p < posts.len() {
         let base = CORE_STATIC_ROUTE_COUNT + p * 3;
@@ -523,6 +529,10 @@ const fn build_site_routes() -> [SiteRoute; TOTAL_SITE_ROUTE_COUNT] {
         p += 1;
     }
     routes
+}
+
+const fn build_site_routes() -> [SiteRoute; TOTAL_SITE_ROUTE_COUNT] {
+    assemble_site_routes(&CORE_STATIC_ROUTES, &crate::posts_catalog::POSTS)
 }
 
 pub const SITE_ROUTES: [SiteRoute; TOTAL_SITE_ROUTE_COUNT] = build_site_routes();
@@ -727,6 +737,16 @@ mod tests {
             assert_eq!(r.path_for(SiteLang::En), r.en_path);
             assert_eq!(r.path_for(SiteLang::Th), r.th_path);
             assert_eq!(r.path_for(SiteLang::Zh), r.zh_path);
+        }
+        let empty_posts_routes: [SiteRoute; CORE_STATIC_ROUTE_COUNT] =
+            assemble_site_routes(&CORE_STATIC_ROUTES, &[]);
+        assert_eq!(empty_posts_routes.len(), CORE_STATIC_ROUTE_COUNT);
+        let static_set: std::collections::BTreeSet<&str> =
+            CORE_STATIC_ROUTES.iter().map(|r| r.canonical_path).collect();
+        for p in &crate::posts_catalog::POSTS {
+            for pr in [p.route_en.canonical_path, p.route_th.canonical_path, p.route_zh.canonical_path] {
+                assert!(!static_set.contains(pr), "Post route overlaps static route: {pr}");
+            }
         }
         assert_eq!(
             SITE_ROUTES.iter().filter(|r| SiteLang::from_tag(r.lang) == SiteLang::Zh).count(),
