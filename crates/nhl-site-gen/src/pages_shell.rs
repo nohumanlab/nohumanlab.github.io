@@ -207,7 +207,7 @@ pub fn build_reader_shell(
         SiteLang::Zh => "档案目录",
     };
     use std::fmt::Write as _;
-    let mut toc_items = String::new();
+    let mut toc_items = String::with_capacity((toc.len() + 1) * 64);
     for (sid, lbl) in toc {
         let _ = write!(toc_items, "<li><a href=\"#{sid}\">{}</a></li>", html_escape(lbl));
     }
@@ -219,7 +219,7 @@ pub fn build_reader_shell(
     let _ = write!(toc_items, "<li><a href=\"#how-to-cite\">{}</a></li>", html_escape(cite_toc_lbl));
     let report_esc = html_escape(post.report_number);
     let cite_html = build_post_cite_html(post, lang);
-    let mut switch_links = String::new();
+    let mut switch_links = String::with_capacity(site_lang.alt_langs().len() * 96);
     for alt in site_lang.alt_langs() {
         let href = post.route_for(alt).canonical_path;
         let lbl = alt.reader_switch_label();
@@ -231,9 +231,9 @@ pub fn build_reader_shell(
         SiteLang::Zh => post.banner_title_zh,
     };
     let banner_right = html_escape(post.banner_right);
-    let mut extra_meta = String::new();
+    let mut extra_meta = String::with_capacity(post.toc_meta_lines.len() * 48);
     for line in post.toc_meta_lines {
-        extra_meta.push_str(&format!("<span>{}</span>", html_escape(line)));
+        let _ = write!(extra_meta, "<span>{}</span>", html_escape(line));
     }
     let next_nav = match site_lang {
         SiteLang::En => format!(
