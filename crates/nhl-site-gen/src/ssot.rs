@@ -713,7 +713,10 @@ mod tests {
 
     #[test]
     fn site_routes_cover_exact_trilingual_parity_with_no_duplicates() {
-        assert_eq!(TOTAL_SITE_ROUTE_COUNT, CORE_STATIC_ROUTE_COUNT + 8 * 3);
+        assert_eq!(
+            TOTAL_SITE_ROUTE_COUNT,
+            CORE_STATIC_ROUTE_COUNT + crate::posts_catalog::POSTS.len() * SiteLang::ALL.len()
+        );
         assert_eq!(SITE_ROUTES.len(), TOTAL_SITE_ROUTE_COUNT);
         let mut seen = std::collections::BTreeSet::new();
         for r in &SITE_ROUTES {
