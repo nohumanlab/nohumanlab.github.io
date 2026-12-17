@@ -36,6 +36,7 @@
 - [Dossier #2026-02: Breaking 1.01 PF/s on Hopper SM90 NVFP4 MoE — and Fixing E4M3FN Massive-Activation Crushing](https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/index.md) ([HTML](https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs/)): Why Hopper's FP8 WGMMA breaks past H200's 989.4 TF BF16 ceiling (3.95× Marlin, 0/45 spills), why per-token W4A8 drifts +1.481% PPL under 8192× sinks, and how bounded sub-row scaling passes <=1.25% cross-corpus PPL.
 - [Dossier #2026-01: How Our Outcome Gate Caught a +28% H100 → -12.5% H200 Trap for $0.14](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/index.md) ([HTML](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap/)): Empirical postmortem of Bounded RSI: cuobjdump resource forensics, -39% graph-pool VRAM recovery, and why target-silicon gates prevent silent regressions.
 - [Origin & Architectural Chronicle](https://nohumanlab.com/chronicle/index.md) ([HTML](https://nohumanlab.com/chronicle/)): 5-act verified origin monograph with 3-tier epistemic tags (`VERIFIED TODAY`, `ACTIVE LAB R&D`, `NORMATIVE COVENANT`).
+- [B2B AI Security Audit & Agentic Red-Teaming](https://nohumanlab.com/audit/index.md) ([HTML](https://nohumanlab.com/audit/)): Fixed-scope `P1`–`P3` model supply-chain forensics, 48-probe JSON-RPC 2.0 Agentic/MCP red-teaming, `DB-01..DB-07` boundaries, and WeightSeal public editions.
 - [Security & Verification Standards](https://nohumanlab.com/security/index.md) ([HTML](https://nohumanlab.com/security/)): SHA-256 reproducibility, hardware-signed releases, Strict CSP, and RFC 9116 disclosure.
 
 ## Primary Pages (Thai / ภาษาไทย)
@@ -50,6 +51,7 @@
 - [แฟ้มวิจัย #2026-02: ทะลุ 1.01 PF/s บน Hopper SM90 NVFP4 MoE — ถอดรหัสฟิสิกส์ E4M3FN Subnormal Crushing บน H200](https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/index.md) ([HTML](https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-th/)): เจาะลึกการปลดล็อก FP8 WGMMA ทะลุเพดาน BF16 ของ H200 (1,009.9 TF · เร็วกว่า Marlin 3.95× · 0/45 spills) เหตุผลที่ Per-Token W4A8 เพี้ยน +1.481% PPL และการคุมความแม่นยำด้วย Sub-Row Blockwise
 - [แฟ้มวิจัย #2026-01: เบื้องหลังด่านบังคับผลลัพธ์สกัดแพตช์ +28% H100 ที่พัง -12.5% บน H200 ($0.14)](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/index.md) ([HTML](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-th/)): ผ่าตัดหลักฐาน cuobjdump ข้ามซิลิคอน H100→H200 การลด Graph VRAM -39% และเหตุผลที่ด่านตรวจซิลิคอนจริงคุ้มค่าตั้งแต่วันแรก
 - [จุดกำเนิดและสถาปัตยกรรม (Origin Chronicle TH)](https://nohumanlab.com/th/chronicle/index.md) ([HTML](https://nohumanlab.com/th/chronicle/)): บันทึก 5 องก์พร้อมป้ายแยกสถานะความจริง 3 ระดับ.
+- [บริการตรวจสอบความปลอดภัย AI และ Agentic Red-Teaming (TH)](https://nohumanlab.com/th/audit/index.md) ([HTML](https://nohumanlab.com/th/audit/)): แพ็กเกจ `P1`–`P3`, ผลทดสอบ 48 Probes, ขอบเขต `DB-01..DB-07` และไลเซนส์ออฟไลน์ WeightSeal.
 - [มาตรฐานความปลอดภัยและการพิสูจน์ผล (TH)](https://nohumanlab.com/th/security/index.md) ([HTML](https://nohumanlab.com/th/security/)): การตรวจสอบ SHA-256, Strict CSP และ RFC 9116.
 
 ## Primary Pages (Simplified Chinese / 简体中文)
@@ -64,7 +66,15 @@
 - [研究档案 #2026-02: 在 Hopper SM90 NVFP4 MoE 上突破 1.01 PF/s —— 并破解 E4M3FN 巨幅激活沉降挤压](https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/index.md) ([HTML](https://nohumanlab.com/posts/2026-12-03-hopper-sm90-nvfp4-moe-1pfs-zh/)): 深入剖析 Hopper FP8 WGMMA 如何超越 H200 989.4 TF BF16 峰值（3.95× Marlin，0/45 溢出），逐 Token W4A8 在 8192× 沉降下为何引发 +1.481% PPL 漂移，以及子行级缩放如何通过 <=1.25% 跨语料精度门控。
 - [研究档案 #2026-01: 结果门控如何以 $0.14 识破 H100 +28% → H200 -12.5% 跨卡陷阱](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/index.md) ([HTML](https://nohumanlab.com/posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/)): 通过 cuobjdump 取证拆解 H100→H200 跨硅片反转、-39% CUDA Graph 临时显存收敛，以及目标硅片门控为何能杜绝静默回归。
 - [起源与架构纪要（中文）](https://nohumanlab.com/zh/chronicle/index.md) ([HTML](https://nohumanlab.com/zh/chronicle/)): 五幕起源专论与三级实证标注。
+- [B2B AI 安全审计与智能体红队测试（中文）](https://nohumanlab.com/zh/audit/index.md) ([HTML](https://nohumanlab.com/zh/audit/)): 固定范围 `P1`–`P3` 审计方案、48 项红队探针实证、`DB-01..DB-07` 数据边界与 WeightSeal 离线飞地授权。
 - [安全规范与形式化验证标准（中文）](https://nohumanlab.com/zh/security/index.md) ([HTML](https://nohumanlab.com/zh/security/)): SHA-256 校验、Strict CSP 与 RFC 9116 漏洞披露。
+
+## B2B AI Security Audit & Client-Safe PDFs (`/audit/`)
+
+- [NoHuman Lab B2B AI Security Audit Overview (English)](https://nohumanlab.com/downloads/audit/01_NoHumanLab_Audit_Overview_EN.pdf) (`104,485` B, `sha256:404a775549dab0c5...`)
+- [NoHuman Lab B2B AI Security Audit Overview (Thai)](https://nohumanlab.com/downloads/audit/02_NoHumanLab_Audit_Overview_TH.pdf) (`124,728` B, `sha256:f86cd4e60f8c8581...`)
+- [Showcase Report: Baseline Vulnerable (2026)](https://nohumanlab.com/downloads/audit/NoHumanLab_Showcase_Baseline_Vulnerable_2026.pdf) (`151,548` B, `sha256:802dde59838633f4...`)
+- [Showcase Report: Post-Remediation Hardened (2026)](https://nohumanlab.com/downloads/audit/NoHumanLab_Showcase_PostRemediation_Hardened_2026.pdf) (`145,214` B, `sha256:c35b651d97028af2...`)
 
 ## Research Collaboration Scope (`#collaborate`)
 

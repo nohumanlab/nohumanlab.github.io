@@ -24,6 +24,7 @@ pub struct PageMeta<'a> {
     pub md_path: Option<&'a str>,
     pub breadcrumb_label: &'a str,
     pub include_rehoboam_js: bool,
+    pub include_audit_js: bool,
     pub preload_serif: bool,
     pub is_error_page: bool,
     pub published_date: Option<&'a str>,
@@ -42,6 +43,7 @@ impl<'a> PageMeta<'a> {
             md_path: Some(r.md_path),
             breadcrumb_label: r.breadcrumb_label,
             include_rehoboam_js: r.include_rehoboam_js,
+            include_audit_js: r.en_path == "/audit/",
             preload_serif: r.preload_serif,
             is_error_page: false,
             published_date: r.published_date,
@@ -75,6 +77,7 @@ pub fn wrap_shell(meta: &PageMeta<'_>, main_html: &str) -> String {
     let th_url = format!("{CANONICAL_ORIGIN}{}", meta.th_path);
     let zh_url = format!("{CANONICAL_ORIGIN}{}", meta.zh_path);
     let home_href = site_lang.home_path();
+    let aud_href = site_lang.audit_path();
     let chr_href = site_lang.chronicle_path();
     let sec_href = site_lang.security_path();
     let nav = nav_labels(meta.lang);
@@ -82,6 +85,7 @@ pub fn wrap_shell(meta: &PageMeta<'_>, main_html: &str) -> String {
     let cap_label = nav.cap;
     let res_label = nav.res;
     let vis_label = nav.vis;
+    let aud_label = nav.aud;
     let chr_label = nav.chr;
     let sec_label = nav.sec;
     let brand_nav_html = render_brand_mark(28);
@@ -153,10 +157,11 @@ pub fn wrap_shell(meta: &PageMeta<'_>, main_html: &str) -> String {
     } else {
         ""
     };
-    let extra_script = if meta.include_rehoboam_js {
-        "<script src=\"/assets/js/rehoboam.js\" defer></script>"
-    } else {
-        ""
+    let extra_script = match (meta.include_rehoboam_js, meta.include_audit_js) {
+        (true, false) => "<script src=\"/assets/js/rehoboam.js\" defer></script>",
+        (false, true) => "<script src=\"/assets/js/audit-ui.js\" defer></script>",
+        (true, true) => "<script src=\"/assets/js/rehoboam.js\" defer></script><script src=\"/assets/js/audit-ui.js\" defer></script>",
+        (false, false) => "",
     };
     let hf_footer_link = render_optional_footer_link(HUGGINGFACE_ORG_URL, "Hugging Face ↗");
     let linkedin_footer_link = render_optional_footer_link(LINKEDIN_COMPANY_URL, "LinkedIn ↗");
@@ -179,9 +184,9 @@ pub fn wrap_shell(meta: &PageMeta<'_>, main_html: &str) -> String {
 <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/><meta name="theme-color" content="#ffffff"/><title>{t_esc}</title><meta name="description" content="{d_esc}"/>{seo_links}<link rel="icon" type="image/svg+xml" href="/favicon.svg"/><link rel="icon" type="image/png" sizes="64x64" href="{BRAND_FAVICON_64}"/><link rel="apple-touch-icon" sizes="180x180" href="{BRAND_APPLE_TOUCH}"/><link rel="alternate" type="application/atom+xml" title="{SITE_NAME} Research Feed" href="/feed.xml"/><meta property="og:site_name" content="{SITE_NAME}"/><meta property="og:title" content="{t_esc}"/><meta property="og:description" content="{d_esc}"/>{og_meta}<meta property="og:image" content="{CANONICAL_ORIGIN}/assets/og-card.png"/><meta property="og:image:alt" content="{SITE_NAME} — We do not predict the future. We author it. Outcome-enforcing AI architecture."/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta name="twitter:card" content="summary_large_image"/>{twitter_site_meta}<meta name="twitter:title" content="{t_esc}"/><meta name="twitter:description" content="{d_esc}"/><meta name="twitter:image" content="{CANONICAL_ORIGIN}/assets/og-card.png"/><meta name="twitter:image:alt" content="{SITE_NAME} — We do not predict the future. We author it. Outcome-enforcing AI architecture."/>{scholar_meta}{json_ld}{serif_preload}<link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin/><link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin/>{thai_preload}<link rel="stylesheet" href="/style.css"/><script src="/assets/js/theme.js"></script></head>
 <body>
   <a class="skip-link" href="#main-content">{skip_label}</a>
-  <header class="topbar"><div class="topbar-inner"><a class="brand" href="{home_href}">{brand_nav_html}<span>{SITE_NAME}</span></a><nav class="nav-links" aria-label="Primary"><a href="{home_href}#capabilities">{cap_label}</a><a href="{home_href}#research">{res_label}</a><a href="{home_href}#vision">{vis_label}</a><a href="{chr_href}">{chr_label}</a><a href="{sec_href}">{sec_label}</a></nav><div class="nav-controls"><div class="lang-switch" role="group" aria-label="Language">{lang_switch_html}</div><button id="theme-toggle" class="pill-btn" type="button" aria-pressed="false" aria-label="Switch light or dark theme">◐ Theme</button><a class="pill-btn" href="{GITHUB_ORG_URL}" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></header>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="{home_href}">{brand_nav_html}<span>{SITE_NAME}</span></a><nav class="nav-links" aria-label="Primary"><a href="{home_href}#capabilities">{cap_label}</a><a href="{home_href}#research">{res_label}</a><a href="{home_href}#vision">{vis_label}</a><a href="{aud_href}">{aud_label}</a><a href="{chr_href}">{chr_label}</a><a href="{sec_href}">{sec_label}</a></nav><div class="nav-controls"><div class="lang-switch" role="group" aria-label="Language">{lang_switch_html}</div><button id="theme-toggle" class="pill-btn" type="button" aria-pressed="false" aria-label="Switch light or dark theme">◐ Theme</button><a class="pill-btn" href="{GITHUB_ORG_URL}" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></header>
 {main_html}
-  <footer class="site-footer"><div class="container"><div class="footer-compact"><div class="footer-brand">{brand_footer_html}<strong>{SITE_NAME}</strong><span>{FOOTER_TAGLINE}</span></div><div class="footer-links"><a href="{chr_href}">{chr_label}</a><a href="{POSTS_INDEX_EN_PATH}">Research (EN)</a><a href="{POSTS_INDEX_TH_PATH}">คลังวิจัย (TH)</a><a href="{POSTS_INDEX_ZH_PATH}">研究档案 (中文)</a><a href="{sec_href}">{sec_label}</a><a href="/.well-known/security.txt">security.txt</a><a href="{APEX_URL}" target="_blank" rel="noopener noreferrer">APEX ↗</a>{hf_footer_link}{linkedin_footer_link}{x_footer_link}{facebook_footer_link}<a href="/llms.txt">llms.txt</a><a href="/feed.xml">RSS</a><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></div></div></div></footer>{extra_script}
+  <footer class="site-footer"><div class="container"><div class="footer-compact"><div class="footer-brand">{brand_footer_html}<strong>{SITE_NAME}</strong><span>{FOOTER_TAGLINE}</span></div><div class="footer-links"><a href="{aud_href}">{aud_label}</a><a href="{chr_href}">{chr_label}</a><a href="{POSTS_INDEX_EN_PATH}">Research (EN)</a><a href="{POSTS_INDEX_TH_PATH}">คลังวิจัย (TH)</a><a href="{POSTS_INDEX_ZH_PATH}">研究档案 (中文)</a><a href="{sec_href}">{sec_label}</a><a href="/.well-known/security.txt">security.txt</a><a href="{APEX_URL}" target="_blank" rel="noopener noreferrer">APEX ↗</a>{hf_footer_link}{linkedin_footer_link}{x_footer_link}{facebook_footer_link}<a href="/llms.txt">llms.txt</a><a href="/feed.xml">RSS</a><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></div></div></div></footer>{extra_script}
 </body>
 </html>
 "##,

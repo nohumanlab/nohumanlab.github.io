@@ -1,6 +1,7 @@
 // Copyright 2026 nohumanlab. SPDX-License-Identifier: Apache-2.0
 //! AI Search / GEO Markdown emitter: `/llms.txt`, `/llms-full.txt`, and per-page Markdown mirrors.
 
+use crate::audit_ssot::{build_audit_md_body, format_bytes_comma, AUDIT_PDFS};
 use crate::collab_ssot::build_collab_md_block;
 use crate::posts_catalog::{
     build_post_bibtex, PostEntry, POSTS, POSTS_INDEX_EN_PATH, POSTS_INDEX_TH_PATH,
@@ -57,6 +58,16 @@ pub fn build_llms_txt() -> String {
     let mut th_posts_block = String::new();
     let mut zh_posts_block = String::new();
     let collab_block = build_collab_md_block("en");
+    let mut audit_pdf_lines = String::new();
+    for pdf in &AUDIT_PDFS {
+        audit_pdf_lines.push_str(&format!(
+            "- [{title}]({CANONICAL_ORIGIN}{url}) (`{bytes}` B, `sha256:{prefix}...`)\n",
+            title = pdf.title_en,
+            url = pdf.url_path,
+            bytes = format_bytes_comma(pdf.size_bytes),
+            prefix = pdf.sha256_prefix,
+        ));
+    }
     for post in &POSTS {
         en_posts_block.push_str(&format!(
             "- [Dossier {}: {}]({CANONICAL_ORIGIN}{}) ([HTML]({CANONICAL_ORIGIN}{})): {}\n",
@@ -116,6 +127,7 @@ pub fn build_llms_txt() -> String {
          - [Research Dossiers Archive]({CANONICAL_ORIGIN}/posts/index.md) ([HTML]({CANONICAL_ORIGIN}{POSTS_INDEX_EN_PATH})): Complete index of hardware-grounded monographs and empirical postmortems.\n\
          {en_posts_block}\
          - [Origin & Architectural Chronicle]({CANONICAL_ORIGIN}/chronicle/index.md) ([HTML]({CANONICAL_ORIGIN}/chronicle/)): 5-act verified origin monograph with 3-tier epistemic tags (`VERIFIED TODAY`, `ACTIVE LAB R&D`, `NORMATIVE COVENANT`).\n\
+         - [B2B AI Security Audit & Agentic Red-Teaming]({CANONICAL_ORIGIN}/audit/index.md) ([HTML]({CANONICAL_ORIGIN}/audit/)): Fixed-scope `P1`–`P3` model supply-chain forensics, 48-probe JSON-RPC 2.0 Agentic/MCP red-teaming, `DB-01..DB-07` boundaries, and WeightSeal public editions.\n\
          - [Security & Verification Standards]({CANONICAL_ORIGIN}/security/index.md) ([HTML]({CANONICAL_ORIGIN}/security/)): SHA-256 reproducibility, hardware-signed releases, Strict CSP, and RFC 9116 disclosure.\n\
          \n\
          ## Primary Pages (Thai / ภาษาไทย)\n\
@@ -124,6 +136,7 @@ pub fn build_llms_txt() -> String {
          - [คลังแฟ้มวิจัยทั้งหมด (TH)]({CANONICAL_ORIGIN}/th/posts/index.md) ([HTML]({CANONICAL_ORIGIN}{POSTS_INDEX_TH_PATH})): รวมแฟ้มวิจัยซิลิคอนและบันทึกพิสูจน์ผลฉบับเต็มภาษาไทย.\n\
          {th_posts_block}\
          - [จุดกำเนิดและสถาปัตยกรรม (Origin Chronicle TH)]({CANONICAL_ORIGIN}/th/chronicle/index.md) ([HTML]({CANONICAL_ORIGIN}/th/chronicle/)): บันทึก 5 องก์พร้อมป้ายแยกสถานะความจริง 3 ระดับ.\n\
+         - [บริการตรวจสอบความปลอดภัย AI และ Agentic Red-Teaming (TH)]({CANONICAL_ORIGIN}/th/audit/index.md) ([HTML]({CANONICAL_ORIGIN}/th/audit/)): แพ็กเกจ `P1`–`P3`, ผลทดสอบ 48 Probes, ขอบเขต `DB-01..DB-07` และไลเซนส์ออฟไลน์ WeightSeal.\n\
          - [มาตรฐานความปลอดภัยและการพิสูจน์ผล (TH)]({CANONICAL_ORIGIN}/th/security/index.md) ([HTML]({CANONICAL_ORIGIN}/th/security/)): การตรวจสอบ SHA-256, Strict CSP และ RFC 9116.\n\
          \n\
          ## Primary Pages (Simplified Chinese / 简体中文)\n\
@@ -132,8 +145,11 @@ pub fn build_llms_txt() -> String {
          - [研究档案总览（中文）]({CANONICAL_ORIGIN}/zh/posts/index.md) ([HTML]({CANONICAL_ORIGIN}{POSTS_INDEX_ZH_PATH})): 裸金属 GPU 算子与形式化验证简体中文专论总目录。\n\
          {zh_posts_block}\
          - [起源与架构纪要（中文）]({CANONICAL_ORIGIN}/zh/chronicle/index.md) ([HTML]({CANONICAL_ORIGIN}/zh/chronicle/)): 五幕起源专论与三级实证标注。\n\
+         - [B2B AI 安全审计与智能体红队测试（中文）]({CANONICAL_ORIGIN}/zh/audit/index.md) ([HTML]({CANONICAL_ORIGIN}/zh/audit/)): 固定范围 `P1`–`P3` 审计方案、48 项红队探针实证、`DB-01..DB-07` 数据边界与 WeightSeal 离线飞地授权。\n\
          - [安全规范与形式化验证标准（中文）]({CANONICAL_ORIGIN}/zh/security/index.md) ([HTML]({CANONICAL_ORIGIN}/zh/security/)): SHA-256 校验、Strict CSP 与 RFC 9116 漏洞披露。\n\
          \n\
+         ## B2B AI Security Audit & Client-Safe PDFs (`/audit/`)\n\n\
+         {audit_pdf_lines}\n\
          ## Research Collaboration Scope (`#collaborate`)\n\
          \n\
          {collab_block}\
@@ -552,6 +568,9 @@ pub fn build_page_markdown(route: &SiteRoute, loaded_posts: &[LoadedPost<'_>]) -
         "/security/" => build_security_en_md(),
         "/th/security/" => build_security_th_md(),
         "/zh/security/" => build_security_zh_md(),
+        "/audit/" | "/th/audit/" | "/zh/audit/" => {
+            build_audit_md_body(route.lang, &md_front_header(route))
+        }
         other => {
             for lp in loaded_posts {
                 if other == lp.entry.route_en.canonical_path {

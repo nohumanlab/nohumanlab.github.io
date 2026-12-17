@@ -342,7 +342,7 @@ fn test_indexnow_ssot_key_file_manifest_headers_and_payload() -> TestResult {
         manifest.lines().any(|l| l == expected_line),
         "MANIFEST.sha256 missing sealed entry for {key_file}"
     );
-    assert_eq!(manifest.lines().count(), 131, "Expected 131 sealed artifacts across EN/TH/ZH routes, V-Prism SVGs, /posts/ archives, and Dossiers #01–#07");
+    assert_eq!(manifest.lines().count(), 142, "Expected 142 sealed artifacts across EN/TH/ZH routes, /audit/ + 4 PDFs + audit-ui.js, V-Prism SVGs, /posts/ archives, and Dossiers #01–#07");
     let readme = read_utf8(&root.join("README.md"))?;
     assert!(
         readme.contains(&format!("sealing all {} served artifacts", manifest.lines().count())),
@@ -367,6 +367,9 @@ fn test_indexnow_ssot_key_file_manifest_headers_and_payload() -> TestResult {
     assert!(payload.contains(&format!("\"keyLocation\":\"https://nohumanlab.com/{key_file}\"")));
     assert!(payload.contains("https://nohumanlab.com/th/"));
     assert!(payload.contains("https://nohumanlab.com/zh/"));
+    assert!(payload.contains("https://nohumanlab.com/audit/"));
+    assert!(payload.contains("https://nohumanlab.com/th/audit/"));
+    assert!(payload.contains("https://nohumanlab.com/zh/audit/"));
     assert!(payload.contains("https://nohumanlab.com/posts/"));
     assert!(payload.contains("https://nohumanlab.com/th/posts/"));
     assert!(payload.contains("https://nohumanlab.com/zh/posts/"));

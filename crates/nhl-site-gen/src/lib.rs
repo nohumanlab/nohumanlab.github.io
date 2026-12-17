@@ -3,6 +3,8 @@
 
 #![forbid(unsafe_code)]
 
+pub mod audit_ssot;
+pub mod audit_ui_js;
 pub mod bifurcation_js;
 pub mod citations;
 pub mod collab_ssot;
@@ -12,6 +14,10 @@ pub mod geo_seo;
 pub mod horizons_canvas_js;
 pub mod indexnow;
 pub mod markdown;
+pub mod pages_audit;
+pub mod pages_audit_en;
+pub mod pages_audit_th;
+pub mod pages_audit_zh;
 pub mod pages_chronicle_en;
 pub mod pages_chronicle_th;
 pub mod pages_chronicle_zh;
@@ -47,10 +53,12 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 
 static TMP_WRITE_SEQ: AtomicUsize = AtomicUsize::new(0);
 
+use audit_ui_js::AUDIT_UI_JS;
 use error::SiteError;
 use geo_markdown::{build_llms_full_txt, build_llms_txt, build_page_markdown, LoadedPost};
 use geo_seo::{build_feed_xml, build_robots_txt, build_sitemap_xml};
 use markdown::markdown_to_article_html;
+use pages_audit::build_audit_main;
 use pages_chronicle_en::build_chronicle_en_main;
 use pages_chronicle_th::build_chronicle_th_main;
 use pages_chronicle_zh::build_chronicle_zh_main;
@@ -62,10 +70,10 @@ use posts_catalog::{
 use sha256_manifest::emit_manifest_sha256;
 use ssot::{
     preview_origin, CANONICAL_ORIGIN, CSP_HEADER_VALUE, HSTS_HEADER_VALUE, IMMUTABLE_CACHE_VALUE,
-    INDEXNOW_KEY, INDEXNOW_KEY_FILE, MANIFEST_SUBDIRS, MIRROR_URL, ROUTE_CHRONICLE_EN,
-    ROUTE_CHRONICLE_TH, ROUTE_CHRONICLE_ZH, ROUTE_HOME_EN, ROUTE_HOME_TH, ROUTE_HOME_ZH,
-    ROUTE_SECURITY_EN, ROUTE_SECURITY_TH, ROUTE_SECURITY_ZH, SECURITY_EMAIL, SITE_ROUTES,
-    STAGE_TOP_FILES, WWW_ORIGIN,
+    INDEXNOW_KEY, INDEXNOW_KEY_FILE, MANIFEST_SUBDIRS, MIRROR_URL, ROUTE_AUDIT_EN,
+    ROUTE_AUDIT_TH, ROUTE_AUDIT_ZH, ROUTE_CHRONICLE_EN, ROUTE_CHRONICLE_TH, ROUTE_CHRONICLE_ZH,
+    ROUTE_HOME_EN, ROUTE_HOME_TH, ROUTE_HOME_ZH, ROUTE_SECURITY_EN, ROUTE_SECURITY_TH,
+    ROUTE_SECURITY_ZH, SECURITY_EMAIL, SITE_ROUTES, STAGE_TOP_FILES, WWW_ORIGIN,
 };
 use svg_assets::{build_arch_svg, build_favicon_svg, build_inversion_svg, build_og_card_svg};
 use svg_cs_eureka::{build_eureka_5gate_null_svg, build_eureka_track2_leads_svg};
@@ -214,6 +222,7 @@ pub fn build_all(root: &Path) -> Result<(), SiteError> {
 
     write_utf8(&root.join("favicon.svg"), &format!("{}\n", build_favicon_svg()))?;
     write_utf8(&assets.join("js").join("theme.js"), THEME_AND_REVEAL_JS)?;
+    write_utf8(&assets.join("js").join("audit-ui.js"), AUDIT_UI_JS)?;
     write_utf8(&assets.join("js").join("rehoboam.js"), &build_rehoboam_client_js())?;
     write_utf8(&assets.join("og-card.svg"), build_og_card_svg())?;
     emit_og_card_png(root, &assets)?;
@@ -286,7 +295,10 @@ pub fn build_all(root: &Path) -> Result<(), SiteError> {
              \x20 Cache-Control: {IMMUTABLE_CACHE_VALUE}\n\
              \n\
              /assets/horizons/*\n\
-             \x20 Cache-Control: {IMMUTABLE_CACHE_VALUE}\n"
+             \x20 Cache-Control: {IMMUTABLE_CACHE_VALUE}\n\
+             \n\
+             /downloads/audit/*.pdf\n\
+             \x20 Cache-Control: public, max-age=86400\n"
         ),
     )?;
 
@@ -393,6 +405,21 @@ pub fn build_all(root: &Path) -> Result<(), SiteError> {
     )?;
 
     write_utf8(
+        &root.join("audit").join("index.html"),
+        &wrap_shell(&PageMeta::from_route(&ROUTE_AUDIT_EN), &build_audit_main("en")),
+    )?;
+
+    write_utf8(
+        &root.join("th").join("audit").join("index.html"),
+        &wrap_shell(&PageMeta::from_route(&ROUTE_AUDIT_TH), &build_audit_main("th")),
+    )?;
+
+    write_utf8(
+        &root.join("zh").join("audit").join("index.html"),
+        &wrap_shell(&PageMeta::from_route(&ROUTE_AUDIT_ZH), &build_audit_main("zh-Hans")),
+    )?;
+
+    write_utf8(
         &root.join("404.html"),
         &wrap_shell(
             &PageMeta {
@@ -406,6 +433,7 @@ pub fn build_all(root: &Path) -> Result<(), SiteError> {
                 md_path: None,
                 breadcrumb_label: "404",
                 include_rehoboam_js: false,
+                include_audit_js: false,
                 preload_serif: true,
                 is_error_page: true,
                 published_date: None,

@@ -143,6 +143,14 @@ impl SiteLang {
             Self::Zh => "/zh/security/",
         }
     }
+
+    pub const fn audit_path(self) -> &'static str {
+        match self {
+            Self::En => "/audit/",
+            Self::Th => "/th/audit/",
+            Self::Zh => "/zh/audit/",
+        }
+    }
 }
 
 pub const CANONICAL_ORIGIN: &str = "https://nohumanlab.com";
@@ -424,11 +432,59 @@ pub const ROUTE_SECURITY_ZH: SiteRoute = SiteRoute {
     preload_serif: false,
 };
 
+pub const ROUTE_AUDIT_EN: SiteRoute = SiteRoute {
+    canonical_path: "/audit/",
+    en_path: "/audit/",
+    th_path: "/th/audit/",
+    zh_path: "/zh/audit/",
+    md_path: "/audit/index.md",
+    lang: "en",
+    title: "B2B AI Security Audit & Agentic Red-Teaming | NoHuman Lab",
+    description: "Fixed-scope offline model supply-chain forensics, 48-probe Agentic/MCP red-teaming, and fail-closed control blueprints for Thai and SEA financial institutions.",
+    lastmod: SITE_LASTMOD_DATE,
+    published_date: None,
+    breadcrumb_label: "AI Security Audit",
+    include_rehoboam_js: false,
+    preload_serif: true,
+};
+
+pub const ROUTE_AUDIT_TH: SiteRoute = SiteRoute {
+    canonical_path: "/th/audit/",
+    en_path: "/audit/",
+    th_path: "/th/audit/",
+    zh_path: "/zh/audit/",
+    md_path: "/th/audit/index.md",
+    lang: "th",
+    title: "บริการตรวจสอบความปลอดภัย AI และ Agentic Red-Teaming | NoHuman Lab",
+    description: "บริการตรวจสอบซัพพลายเชนน้ำหนักโมเดลแบบออฟไลน์ ทดสอบเจาะ Agentic/MCP 48 Probes และออกแบบสถาปัตยกรรม Fail-Closed สำหรับธนาคารและ FinTech ในไทยและ SEA",
+    lastmod: SITE_LASTMOD_DATE,
+    published_date: None,
+    breadcrumb_label: "ตรวจสอบความปลอดภัย AI",
+    include_rehoboam_js: false,
+    preload_serif: false,
+};
+
+pub const ROUTE_AUDIT_ZH: SiteRoute = SiteRoute {
+    canonical_path: "/zh/audit/",
+    en_path: "/audit/",
+    th_path: "/th/audit/",
+    zh_path: "/zh/audit/",
+    md_path: "/zh/audit/index.md",
+    lang: "zh-Hans",
+    title: "B2B AI 安全审计与智能体红队测试 | NoHuman Lab",
+    description: "面向泰国及东南亚金融机构的离线模型供应链取证、48 项 Agentic/MCP 红队攻防测试与故障关闭（Fail-Closed）安全架构蓝图服务。",
+    lastmod: SITE_LASTMOD_DATE,
+    published_date: None,
+    breadcrumb_label: "AI 安全审计",
+    include_rehoboam_js: false,
+    preload_serif: false,
+};
+
 pub const ROUTE_POST_EN: SiteRoute = POST_01.route_en;
 pub const ROUTE_POST_TH: SiteRoute = POST_01.route_th;
 pub const ROUTE_POST_ZH: SiteRoute = POST_01.route_zh;
 
-pub const CORE_STATIC_ROUTE_COUNT: usize = 12;
+pub const CORE_STATIC_ROUTE_COUNT: usize = 15;
 pub const TOTAL_SITE_ROUTE_COUNT: usize =
     CORE_STATIC_ROUTE_COUNT + crate::posts_catalog::POSTS.len() * 3;
 
@@ -445,6 +501,9 @@ pub const SITE_ROUTES: [SiteRoute; TOTAL_SITE_ROUTE_COUNT] = [
     ROUTE_SECURITY_EN,
     ROUTE_SECURITY_TH,
     ROUTE_SECURITY_ZH,
+    ROUTE_AUDIT_EN,
+    ROUTE_AUDIT_TH,
+    ROUTE_AUDIT_ZH,
     POST_07.route_en,
     POST_07.route_th,
     POST_07.route_zh,
@@ -491,7 +550,17 @@ pub const MANIFEST_EXTRA_TOP_FILES: [&str; 4] = [
     "_redirects",
     INDEXNOW_KEY_FILE,
 ];
-pub const MANIFEST_SUBDIRS: [&str; 7] = [".well-known", "assets", "chronicle", "posts", "security", "th", "zh"];
+pub const MANIFEST_SUBDIRS: [&str; 9] = [
+    ".well-known",
+    "assets",
+    "audit",
+    "chronicle",
+    "downloads",
+    "posts",
+    "security",
+    "th",
+    "zh",
+];
 
 pub const BENCH_SPEEDUP_NUM: &str = "3.95";
 pub const BENCH_VRAM_CUT_ABS: &str = "39.0";
@@ -542,6 +611,7 @@ pub struct NavLabels {
     pub cap: &'static str,
     pub res: &'static str,
     pub vis: &'static str,
+    pub aud: &'static str,
     pub chr: &'static str,
     pub sec: &'static str,
     pub alt_btn: &'static str,
@@ -552,6 +622,7 @@ pub const NAV_EN: NavLabels = NavLabels {
     cap: "How It Works",
     res: "Case Study",
     vis: "Vision",
+    aud: "Audit",
     chr: "Origin",
     sec: "Security",
     alt_btn: "TH ภาษาไทย",
@@ -562,6 +633,7 @@ pub const NAV_TH: NavLabels = NavLabels {
     cap: "วิธีคุมผลลัพธ์",
     res: "กรณีศึกษา",
     vis: "วิสัยทัศน์",
+    aud: "ตรวจสอบ AI",
     chr: "จุดกำเนิด",
     sec: "ความปลอดภัย",
     alt_btn: "EN English",
@@ -572,6 +644,7 @@ pub const NAV_ZH: NavLabels = NavLabels {
     cap: "运行机制",
     res: "实证案例",
     vis: "架构愿景",
+    aud: "安全审计",
     chr: "起源纪要",
     sec: "安全标准",
     alt_btn: "EN English",

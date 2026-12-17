@@ -6,7 +6,7 @@ Sovereign trilingual (EN / TH / 简体中文) static publication and WebAssembly
 
 - **100% Pure-Std Rust + WebAssembly:** Engineered in Rust (`#![forbid(unsafe_code)]`, `clippy -D warnings`) with **zero external Cargo dependencies**, zero trackers, zero cookies, and zero third-party CDNs.
 - **Self-Contained WASM Compiler (`crates/rehoboam-wasm`):** Deterministic pure-`std` WebAssembly binary emitter (`17.0 KB` `rehoboam_ring.wasm`) verified directly inside V8 during `cargo test`.
-- **Cryptographic Reproducibility (`MANIFEST.sha256`):** Pure-`std` FIPS 180-4 SHA-256 manifest sealing all 131 served artifacts (`HTML`, `Markdown` mirrors, `llms.txt`, `llms-full.txt`, IndexNow key file, `CSS`, `JS`, `WASM`, `WOFF2`, `WebP`, `PNG`, `SVG`, `_headers`, `_redirects`, trilingual RFC 4287 `feed.xml`, and RFC 9116 `security.txt`).
+- **Cryptographic Reproducibility (`MANIFEST.sha256`):** Pure-`std` FIPS 180-4 SHA-256 manifest sealing all 142 served artifacts (`HTML`, `Markdown` mirrors, `llms.txt`, `llms-full.txt`, IndexNow key file, `CSS`, `JS`, `WASM`, `WOFF2`, `WebP`, `PNG`, `SVG`, bundled `PDF`, `_headers`, `_redirects`, trilingual RFC 4287 `feed.xml`, and RFC 9116 `security.txt`).
 - **Strict Zero-Inline CSP & HSTS `A+`:** Enforces `default-src 'self'; style-src 'self'; script-src 'self' 'wasm-unsafe-eval'` with zero `'unsafe-inline'`.
 
 ## Published Research Dossiers (EN / TH / 简体中文)
@@ -35,7 +35,7 @@ Browse the complete trilingual archive at **[nohumanlab.com/posts/](https://nohu
 
 ## Official Channels & Contact
 
-- **Website:** [https://nohumanlab.com](https://nohumanlab.com) ([EN](https://nohumanlab.com/) · [TH](https://nohumanlab.com/th/) · [中文](https://nohumanlab.com/zh/) · [Origin Chronicle](https://nohumanlab.com/chronicle/) · [Security](https://nohumanlab.com/security/))
+- **Website:** [https://nohumanlab.com](https://nohumanlab.com) ([EN](https://nohumanlab.com/) · [TH](https://nohumanlab.com/th/) · [中文](https://nohumanlab.com/zh/) · [AI Security Audit](https://nohumanlab.com/audit/) · [Origin Chronicle](https://nohumanlab.com/chronicle/) · [Security](https://nohumanlab.com/security/))
 - **GitHub:** [github.com/nohumanlab](https://github.com/nohumanlab)
 - **Hugging Face:** [huggingface.co/nohumanlab](https://huggingface.co/nohumanlab)
 - **X (Twitter):** [@NoHumanLabAI](https://x.com/NoHumanLabAI)

@@ -307,8 +307,28 @@ pub fn build_json_ld_graph(meta: &PageMeta<'_>, canonical_url: &str) -> String {
         }
     };
 
+    let is_audit_page = meta.en_path == "/audit/";
+    let service_node = if is_audit_page {
+        format!(
+            ",{{\
+             \"@type\":\"Service\",\
+             \"@id\":\"{url_j}#service\",\
+             \"name\":\"{title_j}\",\
+             \"description\":\"{desc_j}\",\
+             \"serviceType\":\"B2B AI Security Audit & Agentic Red-Teaming\",\
+             \"url\":\"{url_j}\",\
+             \"inLanguage\":\"{lang_j}\",\
+             \"provider\":{{\"@id\":\"{origin_j}/#organization\"}},\
+             \"areaServed\":[\"TH\",\"SG\",\"MY\",\"ID\",\"SEA\"],\
+             \"availableChannel\":{{\"@type\":\"ServiceChannel\",\"serviceUrl\":\"mailto:{contact_j}\"}}\
+             }}"
+        )
+    } else {
+        String::new()
+    };
+
     format!(
-        "\n  <script type=\"application/ld+json\">{{\"@context\":\"https://schema.org\",\"@graph\":[{org_node},{website_node},{page_node}{breadcrumb_node}]}}</script>"
+        "\n  <script type=\"application/ld+json\">{{\"@context\":\"https://schema.org\",\"@graph\":[{org_node},{website_node},{page_node}{service_node}{breadcrumb_node}]}}</script>"
     )
 }
 

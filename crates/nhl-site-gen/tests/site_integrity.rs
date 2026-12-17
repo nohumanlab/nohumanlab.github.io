@@ -33,7 +33,9 @@ fn test_01_enterprise_pages_wasm_woff2_png_and_strict_csp() -> TestResult {
         "robots.txt", "sitemap.xml", "feed.xml", "llms.txt", "llms-full.txt",
         nhl_site_gen::ssot::INDEXNOW_KEY_FILE,
         "index.md", "th/index.md", "zh/index.md", "posts/index.md", "th/posts/index.md", "zh/posts/index.md",
-        "chronicle/index.md", "th/chronicle/index.md", "zh/chronicle/index.md", "security/index.md", "th/security/index.md", "zh/security/index.md",
+        "chronicle/index.md", "th/chronicle/index.md", "zh/chronicle/index.md",
+        "audit/index.md", "th/audit/index.md", "zh/audit/index.md",
+        "security/index.md", "th/security/index.md", "zh/security/index.md",
         "posts/2026-12-17-typhoon21-thai-ai-verification-and-asr/index.md",
         "posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-th/index.md",
         "posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-zh/index.md",
@@ -57,13 +59,18 @@ fn test_01_enterprise_pages_wasm_woff2_png_and_strict_csp() -> TestResult {
         "posts/2026-11-24-bounded-rsi-h100-to-h200-trap-zh/index.md",
         "favicon.svg", "style.css", "index.html", "th/index.html", "zh/index.html",
         "posts/index.html", "th/posts/index.html", "zh/posts/index.html", "chronicle/index.html", "th/chronicle/index.html", "zh/chronicle/index.html",
+        "audit/index.html", "th/audit/index.html", "zh/audit/index.html",
         "security/index.html", "th/security/index.html", "zh/security/index.html", ".well-known/security.txt",
+        "downloads/audit/01_NoHumanLab_Audit_Overview_EN.pdf",
+        "downloads/audit/02_NoHumanLab_Audit_Overview_TH.pdf",
+        "downloads/audit/NoHumanLab_Showcase_Baseline_Vulnerable_2026.pdf",
+        "downloads/audit/NoHumanLab_Showcase_PostRemediation_Hardened_2026.pdf",
         "assets/og-card.svg", "assets/og-card.png",
         "assets/brand/logo-light.webp", "assets/brand/logo-dark.webp",
         "assets/brand/logo-mark-512.png", "assets/brand/favicon-64.png", "assets/brand/apple-touch-icon.png",
         "assets/brand/nohumanlab-mark-currentColor.svg", "assets/brand/nohumanlab-mark-obsidian.svg",
         "assets/brand/nohumanlab-mark-light.svg", "assets/brand/nohumanlab-favicon-16.svg",
-        "assets/js/theme.js", "assets/js/rehoboam.js", "assets/wasm/rehoboam_ring.wasm",
+        "assets/js/theme.js", "assets/js/audit-ui.js", "assets/js/rehoboam.js", "assets/wasm/rehoboam_ring.wasm",
         "assets/horizons/horizon-01-horse.webp", "assets/horizons/horizon-02-bison.webp",
         "assets/horizons/horizon-03-eagle.webp", "assets/horizons/horizon-04-fly.webp",
         "assets/rsi-4pillar-architecture.svg", "assets/rsi-4pillar-architecture-dark.svg",
@@ -163,6 +170,8 @@ fn test_01_enterprise_pages_wasm_woff2_png_and_strict_csp() -> TestResult {
     assert!(headers.contains("/assets/brand/*"));
     assert!(headers.contains("/llms.txt"));
     assert!(headers.contains("/llms-full.txt"));
+    assert!(headers.contains("/downloads/audit/*.pdf"));
+    assert!(headers.contains("Cache-Control: public, max-age=86400"));
     assert!(headers.contains("/*.md"));
     assert!(headers.contains("Content-Type: text/markdown; charset=utf-8"));
 
@@ -617,7 +626,7 @@ fn test_04_wasm_sleep_engine_a11y_and_node_js_syntax() -> TestResult {
                 .map(|_| PathBuf::from("node"))
         });
     if let Some(node) = node_bin {
-        for rel_js in ["assets/js/theme.js", "assets/js/rehoboam.js"] {
+        for rel_js in ["assets/js/theme.js", "assets/js/audit-ui.js", "assets/js/rehoboam.js"] {
             let js_path = root.join(rel_js);
             let out = Command::new(&node).arg("--check").arg(&js_path).output()?;
             assert!(

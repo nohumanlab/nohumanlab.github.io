@@ -124,6 +124,9 @@ fn test_scholar_meta_bibtex_citations_and_collab_scope() -> TestResult {
         "security/index.html",
         "th/security/index.html",
         "zh/security/index.html",
+        "audit/index.html",
+        "th/audit/index.html",
+        "zh/audit/index.html",
         "404.html",
     ] {
         let html = read_utf8(&root.join(non_dossier))?;
