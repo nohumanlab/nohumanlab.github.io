@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="340" viewBox="0 0 820 340">
+  <rect width="820" height="340" fill="#ffffff"/>
+  <rect x="8" y="6" width="804" height="328" rx="14" fill="#f7f7f6"/>
+  <text x="410" y="27" fill="#0a0a0a" font-family="Geist Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">PURE-RUST THAI ASR PARITY (VISAI 2026-12-01) &amp; SCOPED CO-POC FIREWALL</text>
+
+  <line x1="408" y1="40" x2="408" y2="274" stroke="#e6e6e4" stroke-width="1.2"/>
+
+  <!-- LEFT PANEL: Pure-Rust VISAI Parity Metrics -->
+  <g font-family="Geist Mono, monospace">
+    <text x="20" y="52" fill="#4b5158" font-size="9.2" font-weight="700">A. DETERMINISTIC RUST HARNESS (40 MODELS, 3,220 HYPS)</text>
+
+    <rect x="20" y="61" width="378" height="31" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1"/>
+    <text x="28" y="75" fill="#0a0a0a" font-size="8.6" font-weight="700">Ref Normalization Exact Match</text>
+    <text x="390" y="75" fill="#15803d" font-size="8.6" font-weight="700" text-anchor="end">50 / 50 (100.00%)</text>
+    <text x="28" y="87" fill="#4b5158" font-size="8">Spoken/written NFC, digit expansion, ๆ folding, tone order</text>
+
+    <rect x="20" y="96" width="378" height="31" rx="5" fill="#ffffff" stroke="#e4e4e0"/>
+    <text x="28" y="110" fill="#0a0a0a" font-size="8.6" font-weight="700">Uncut Hyp Match &amp; SDI Edit Parity</text>
+    <text x="390" y="110" fill="#15803d" font-size="8.6" font-weight="700" text-anchor="end">99.88% / 99.97%</text>
+    <text x="28" y="122" fill="#4b5158" font-size="8">3,216/3,220 uncut hyp · 3,219/3,220 O(n) Levenshtein edits</text>
+
+    <rect x="20" y="131" width="378" height="31" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1"/>
+    <text x="28" y="145" fill="#0a0a0a" font-size="8.6" font-weight="700">Board W-CER &amp; Core Max Delta</text>
+    <text x="390" y="145" fill="#15803d" font-size="8.6" font-weight="700" text-anchor="end">0.0050% / 0.0067%</text>
+    <text x="28" y="157" fill="#4b5158" font-size="8">40 models verified · per-model CER mean delta 0.0004%</text>
+
+    <rect x="20" y="166" width="378" height="54" rx="5" fill="#ffffff" stroke="#e4e4e0"/>
+    <text x="28" y="181" fill="#0a0a0a" font-size="8.5" font-weight="700">6-Group Weights &amp; 4 Failure Classifiers</text>
+    <text x="28" y="195" fill="#4b5158" font-size="8">close 25% · tvspeech 17.5% · gs2 17.5% · fleurs/isan 15% · far 10%</text>
+    <text x="28" y="209" fill="#5c6066" font-size="8">empty · wrong_script (&lt;50% TH) · runaway · truncated (&lt;ref/2)</text>
+
+    <rect x="20" y="226" width="378" height="44" rx="5" fill="#ffffff" stroke="#e4e4e0"/>
+    <text x="28" y="243" fill="#15803d" font-size="8.6" font-weight="700">Runtime: 678 KB Static Binary · ~0.58 s (0 Python)</text>
+    <text x="28" y="259" fill="#4b5158" font-size="8">Feeds active offline Edge Thai ASR R&amp;D in Pure Rust</text>
+  </g>
+
+  <!-- RIGHT PANEL: VISAI 2026-12-01 Baselines (max 25% = 150 px) -->
+  <g font-family="Geist Mono, monospace">
+    <text x="420" y="52" fill="#4b5158" font-size="9.2" font-weight="700">B. VISAI 2026-12-01 W-CER BASELINES (LOWER = BETTER)</text>
+
+    <text x="420" y="74" fill="#15803d" font-size="8.5" font-weight="700">#1 MAI-Transcribe-2 (API)</text>
+    <text x="800" y="74" fill="#15803d" font-size="8.4" font-weight="700" text-anchor="end">flags=[] · Core 10.56%</text>
+    <rect x="420" y="79" width="230" height="9" rx="3" fill="#e6e6e4"/>
+    <rect x="420" y="79" width="120" height="9" rx="3" fill="#15803d"/>
+    <text x="658" y="87" fill="#15803d" font-size="8.5" font-weight="700">13.00% W-CER</text>
+
+    <text x="420" y="110" fill="#0a0a0a" font-size="8.5" font-weight="700">#14 typhoon-asr-qwen-1.7b-ctx</text>
+    <text x="800" y="110" fill="#15803d" font-size="8.4" font-weight="700" text-anchor="end">flags=[] · Core 15.47%</text>
+    <rect x="420" y="115" width="230" height="9" rx="3" fill="#e6e6e4"/>
+    <rect x="420" y="115" width="178" height="9" rx="3" fill="#0a0a0a"/>
+    <text x="658" y="123" fill="#0a0a0a" font-size="8.5" font-weight="700">19.32% W-CER</text>
+
+    <text x="420" y="146" fill="#0a0a0a" font-size="8.5" font-weight="700">#22 typhoon-whisper-large-v3</text>
+    <text x="800" y="146" fill="#4b5158" font-size="8.4" text-anchor="end">flags=[] · Core 15.43%</text>
+    <rect x="420" y="151" width="230" height="9" rx="3" fill="#e6e6e4"/>
+    <rect x="420" y="151" width="197" height="9" rx="3" fill="#767670"/>
+    <text x="658" y="159" fill="#4b5158" font-size="8.5">21.40% W-CER</text>
+
+    <text x="420" y="182" fill="#0a0a0a" font-size="8.5" font-weight="700">#23 typhoon-asr-edge (33M)</text>
+    <text x="800" y="182" fill="#5c6066" font-size="8.2" text-anchor="end">train-flags · Core 17.99%</text>
+    <rect x="420" y="187" width="230" height="9" rx="3" fill="#e6e6e4"/>
+    <rect x="420" y="187" width="208" height="9" rx="3" fill="#767670"/>
+    <text x="658" y="195" fill="#4b5158" font-size="8.5">22.60% W-CER</text>
+
+    <rect x="420" y="212" width="380" height="58" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="1"/>
+    <text x="428" y="228" fill="#15803d" font-size="8.5" font-weight="700">CLEAN-ROOM PARITY DISCIPLINE (flags = [])</text>
+    <text x="428" y="244" fill="#0a0a0a" font-size="8.1">Zero train/test overlap across FLEURS, Isan &amp; LOTUSDIS splits</text>
+    <text x="428" y="259" fill="#4b5158" font-size="8.1">Tracks: Model Hygiene · Thai ASR · Zero-Trust · SM90/SM120</text>
+  </g>
+
+  <!-- BOTTOM BANNER: 3-Step Scoped Co-PoC -->
+  <rect x="20" y="282" width="780" height="42" rx="8" fill="#0a0a0a"/>
+  <text x="32" y="299" fill="#ffffff" font-family="Geist Mono, monospace" font-size="8.8" font-weight="700">SCOPED CO-POC (2-4 WEEKS · 1 · 6 · 1): 01 Align (15-20m) -&gt; 02 Baseline (Public/Synth) -&gt; 03 Verify</text>
+  <text x="32" y="314" fill="#a3a3a0" font-family="Geist Mono, monospace" font-size="8.2">Zero customer PII · Zero production credentials · Pure-Rust + SHA256SUMS receipt · hello@nohumanlab.com</text>
+</svg>

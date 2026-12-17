@@ -8,7 +8,15 @@
 
 > รวมบทความวิจัยบนซิลิคอนจริงและบันทึกวิศวกรรมของ NoHuman Lab พร้อมไฟล์ Markdown และรหัสตรวจสอบ SHA-256
 
-## รายการแฟ้มวิจัยทั้งหมด (6 ชิ้น)
+## รายการแฟ้มวิจัยทั้งหมด (7 ชิ้น)
+
+### #2026-07 · การพิสูจน์สุขอนามัยโทเคนไนเซอร์ Typhoon 2.1, ความตรงกันการประเมิน Thai ASR ระดับ VISAI และแนวทาง Scoped Co-PoC (2026-12-17)
+
+- **HTML:** https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-th/
+- **Markdown:** https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-th/index.md
+- **English:** https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr/
+- **简体中文 (ZH):** https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-zh/
+- **สรุป:** เจาะตรวจ scb10x/typhoon2.1-gemma3-4b (คำไทย Active 2,177/2,177, 0 แถวตาย, 0.00% unreachable ข้าม 10 ชุดอักษร เทียบจุดบอด \p{M} ใน Qwen) คู่ตัวประเมิน Thai ASR ภาษา Pure Rust เทียบตรง VISAI (40 โมเดล, max W-CER delta 0.0050% ใน ~0.58 s) และแกน Co-PoC 4 ด้าน
 
 ### #2026-06 · ระบบสืบค้นยารักษาโรคหายากแบบลงทะเบียนล่วงหน้า 5 ด่าน และการจำลอง 3 มิติ (IN-SILICO ONLY) (2026-12-17)
 

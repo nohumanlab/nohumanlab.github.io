@@ -8,7 +8,15 @@
 
 > Hardware-grounded GPU kernel monographs, split-trust failure postmortems, and formal verification studies from NoHuman Lab.
 
-## Published Dossiers (6)
+## Published Dossiers (7)
+
+### #2026-07 · Typhoon 2.1 Thai Tokenizer Hygiene, Deterministic VISAI ASR Parity, and Scoped Thai AI Verification (2026-12-17)
+
+- **HTML:** https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr/
+- **Markdown:** https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr/index.md
+- **Thai (TH):** https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-th/
+- **Simplified Chinese (ZH):** https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-zh/
+- **Summary:** Audits scb10x/typhoon2.1-gemma3-4b (2,177/2,177 active Thai tokens, 0 dead sinks, 0.00% unreachable across 10 scripts vs Qwen \p{M} severance), deterministic Pure-Rust VISAI Thai ASR parity (40 models, 0.0050% max W-CER delta in ~0.58 s), and 4 clean-room Co-PoC tracks.
 
 ### #2026-06 · Pre-Registered 5-Gate Rare-Disease Drug Repurposing and 3D Structural Refinement (IN-SILICO ONLY) (2026-12-17)
 

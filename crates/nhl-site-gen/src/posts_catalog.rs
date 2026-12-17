@@ -46,6 +46,11 @@ pub const POST_06_EN_PATH: &str = "/posts/2026-12-17-cs-eureka-anti-false-discov
 pub const POST_06_TH_PATH: &str = "/posts/2026-12-17-cs-eureka-anti-false-discovery-repurposing-th/";
 pub const POST_06_ZH_PATH: &str = "/posts/2026-12-17-cs-eureka-anti-false-discovery-repurposing-zh/";
 
+pub const POST_07_PUBLISHED_DATE: &str = "2026-12-17";
+pub const POST_07_EN_PATH: &str = "/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr/";
+pub const POST_07_TH_PATH: &str = "/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-th/";
+pub const POST_07_ZH_PATH: &str = "/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-zh/";
+
 #[derive(Clone, Copy)]
 pub struct FigureSlot {
     pub after_h2: usize,
@@ -156,10 +161,10 @@ pub const ROUTE_POSTS_ZH: SiteRoute = SiteRoute {
     preload_serif: false,
 };
 
-pub use crate::posts_entries::{POST_01, POST_02, POST_03, POST_04, POST_05, POST_06};
+pub use crate::posts_entries::{POST_01, POST_02, POST_03, POST_04, POST_05, POST_06, POST_07};
 
 /// Canonical trilingual dossier catalog ordered newest-first for `/posts/`, `feed.xml`, and `llms.txt`.
-pub const POSTS: [PostEntry; 6] = [POST_06, POST_05, POST_04, POST_03, POST_02, POST_01];
+pub const POSTS: [PostEntry; 7] = [POST_07, POST_06, POST_05, POST_04, POST_03, POST_02, POST_01];
 
 /// Finds a registered dossier by its English, Thai, or Simplified Chinese canonical path.
 pub fn find_post_by_path(canonical_path: &str) -> Option<&'static PostEntry> {
@@ -360,7 +365,7 @@ mod tests {
         build_posts_index_main, find_post_by_path, POSTS, POST_01_EN_PATH, POST_02_TH_PATH,
         POST_03_EN_PATH, POST_03_ZH_PATH, POST_04_EN_PATH, POST_04_TH_PATH, POST_04_ZH_PATH,
         POST_05_EN_PATH, POST_05_TH_PATH, POST_05_ZH_PATH, POST_06_EN_PATH, POST_06_TH_PATH,
-        POST_06_ZH_PATH,
+        POST_06_ZH_PATH, POST_07_EN_PATH, POST_07_TH_PATH, POST_07_ZH_PATH,
     };
     use crate::ssot::SITE_ROUTES;
 
@@ -385,8 +390,11 @@ mod tests {
         assert_eq!(find_post_by_path(POST_06_EN_PATH).map(|p| p.id), Some("06"));
         assert_eq!(find_post_by_path(POST_06_TH_PATH).map(|p| p.id), Some("06"));
         assert_eq!(find_post_by_path(POST_06_ZH_PATH).map(|p| p.id), Some("06"));
+        assert_eq!(find_post_by_path(POST_07_EN_PATH).map(|p| p.id), Some("07"));
+        assert_eq!(find_post_by_path(POST_07_TH_PATH).map(|p| p.id), Some("07"));
+        assert_eq!(find_post_by_path(POST_07_ZH_PATH).map(|p| p.id), Some("07"));
         assert!(find_post_by_path("/nonexistent/").is_none());
-        assert_eq!(POSTS.len(), 6);
+        assert_eq!(POSTS.len(), 7);
     }
 
     #[test]
@@ -394,9 +402,12 @@ mod tests {
         let en = build_posts_index_main("en");
         let th = build_posts_index_main("th");
         let zh = build_posts_index_main("zh-Hans");
-        assert!(en.contains("#2026-06") && en.contains("#2026-05") && en.contains("#2026-04") && en.contains("#2026-03") && en.contains("#2026-02") && en.contains("#2026-01"));
-        assert!(th.contains("#2026-06") && th.contains("#2026-05") && th.contains("#2026-04") && th.contains("#2026-03") && th.contains("#2026-02") && th.contains("#2026-01"));
-        assert!(zh.contains("#2026-06") && zh.contains("#2026-05") && zh.contains("#2026-04") && zh.contains("#2026-03") && zh.contains("#2026-02") && zh.contains("#2026-01"));
+        assert!(en.contains("#2026-07") && en.contains("#2026-06") && en.contains("#2026-05") && en.contains("#2026-04") && en.contains("#2026-03") && en.contains("#2026-02") && en.contains("#2026-01"));
+        assert!(th.contains("#2026-07") && th.contains("#2026-06") && th.contains("#2026-05") && th.contains("#2026-04") && th.contains("#2026-03") && th.contains("#2026-02") && th.contains("#2026-01"));
+        assert!(zh.contains("#2026-07") && zh.contains("#2026-06") && zh.contains("#2026-05") && zh.contains("#2026-04") && zh.contains("#2026-03") && zh.contains("#2026-02") && zh.contains("#2026-01"));
+        assert!(en.contains("/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr/index.md"));
+        assert!(th.contains("/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-th/index.md"));
+        assert!(zh.contains("/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-zh/index.md"));
         assert!(en.contains("/posts/2026-12-17-cs-eureka-anti-false-discovery-repurposing/index.md"));
         assert!(th.contains("/posts/2026-12-17-cs-eureka-anti-false-discovery-repurposing-th/index.md"));
         assert!(zh.contains("/posts/2026-12-17-cs-eureka-anti-false-discovery-repurposing-zh/index.md"));

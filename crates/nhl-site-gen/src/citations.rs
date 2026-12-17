@@ -142,7 +142,7 @@ mod tests {
     use std::collections::HashSet;
 
     use super::{bibtex_escape, bibtex_month_macro, build_post_bibtex, build_post_cite_html};
-    use crate::posts_catalog::{POSTS, POST_01, POST_02, POST_03, POST_04, POST_05, POST_06};
+    use crate::posts_catalog::{POSTS, POST_01, POST_02, POST_03, POST_04, POST_05, POST_06, POST_07};
 
     #[test]
     fn bibtex_escape_and_techreport_generation_handle_latex_specials() {
@@ -292,5 +292,18 @@ mod tests {
                 "Unsupported lang tag {unsupported_tag:?} must fall back strictly to EN cite HTML"
             );
         }
+
+        let p7_bib = build_post_bibtex(&POST_07, "en");
+        assert!(p7_bib.contains("@techreport{nohumanlab2026typhoon_thai_ai,"));
+        assert!(p7_bib.contains("month       = dec,"));
+        let p7_bib_th = build_post_bibtex(&POST_07, "th");
+        assert!(p7_bib_th.contains("@techreport{nohumanlab2026typhoon_thai_ai_th,"));
+        assert!(p7_bib_th.contains("language    = {th},"));
+        let p7_bib_zh = build_post_bibtex(&POST_07, "zh-Hans");
+        assert!(p7_bib_zh.contains("@techreport{nohumanlab2026typhoon_thai_ai_zh,"));
+        assert!(p7_bib_zh.contains("language    = {zh},"));
+        let p7_html = build_post_cite_html(&POST_07, "en");
+        assert!(p7_html.contains("NHL-TR-2026-07"));
+        assert!(p7_html.contains("nohumanlab2026typhoon_thai_ai"));
     }
 }

@@ -1,5 +1,5 @@
 // Copyright 2026 nohumanlab. SPDX-License-Identifier: Apache-2.0
-//! Registered trilingual research dossier metadata (`POST_01..POST_06`) and figure slots.
+//! Registered trilingual research dossier metadata (`POST_01..POST_07`) and figure slots.
 
 use crate::posts_catalog::{
     FigureSlot, PostEntry, POST_01_EN_PATH, POST_01_PUBLISHED_DATE, POST_01_TH_PATH,
@@ -7,7 +7,8 @@ use crate::posts_catalog::{
     POST_03_EN_PATH, POST_03_PUBLISHED_DATE, POST_03_TH_PATH, POST_03_ZH_PATH, POST_04_EN_PATH,
     POST_04_PUBLISHED_DATE, POST_04_TH_PATH, POST_04_ZH_PATH, POST_05_EN_PATH,
     POST_05_PUBLISHED_DATE, POST_05_TH_PATH, POST_05_ZH_PATH, POST_06_EN_PATH,
-    POST_06_PUBLISHED_DATE, POST_06_TH_PATH, POST_06_ZH_PATH,
+    POST_06_PUBLISHED_DATE, POST_06_TH_PATH, POST_06_ZH_PATH, POST_07_EN_PATH,
+    POST_07_PUBLISHED_DATE, POST_07_TH_PATH, POST_07_ZH_PATH,
 };
 use crate::ssot::{SiteRoute, SITE_LASTMOD_DATE};
 
@@ -146,6 +147,29 @@ const POST_06_FIGURES: [FigureSlot; 2] = [
         caption_en: "Figure 2 — Track 2 Calibration (AUROC = 0.9194, 15/15 Re-Dock <= 1.2247 A), Cross-GPU Parity (7/7 <= 1.5905 A, 16/16 OpenMM), and Top IN-SILICO ONLY Leads with Mandatory PED 8.4 Safety Gates.",
         caption_th: "รูปที่ 2 — การสอบเทียบโครงสร้าง 3 มิติ Track 2 (AUROC = 0.9194, Re-Dock 15/15 <= 1.2247 A), ความตรงกันข้าม GPU (7/7 <= 1.5905 A, OpenMM 16/16) และรายชื่อสารต้นแบบ IN-SILICO ONLY พร้อมเกณฑ์ความปลอดภัยเด็ก PED 8.4",
         caption_zh: "图 2 — Track 2 结构校准（AUROC = 0.9194，15/15 重对接 <= 1.2247 A）、跨 GPU 一致性（7/7 <= 1.5905 A，16/16 OpenMM）与附带强制 PED 8.4 安全门控的 IN-SILICO ONLY 候选。",
+    },
+];
+
+const POST_07_FIGURES: [FigureSlot; 2] = [
+    FigureSlot {
+        after_h2: 2,
+        light_src: "/assets/thai-ai-typhoon-tokenizer-contrast.svg",
+        dark_src: "/assets/thai-ai-typhoon-tokenizer-contrast-dark.svg",
+        width: 820,
+        height: 340,
+        caption_en: "Figure 1 — Typhoon-2.1-Gemma3-4B (2,177/2,177 Active Thai Tokens, 0.00% Unreachable Across 10 Scripts, 15-Token Fertility) vs. Qwen \\p{M} Severing (1,578 Split, 1,579–1,614 Dead Sinks) & Non-Hot-Patch Gate.",
+        caption_th: "รูปที่ 1 — Typhoon-2.1-Gemma3-4B (คำไทย Active 2,177/2,177, 0.00% Unreachable ข้าม 10 ชุดอักษร, 15 โทเคน) เทียบปัญหา \\p{M} ในตระกูล Qwen (ถูกหั่น 1,578 คำ, แถวตาย 1,579–1,614) และเกณฑ์ห้าม Hot-Patch",
+        caption_zh: "图 1 — Typhoon-2.1-Gemma3-4B（2,177/2,177 泰语词元全激活、全 10 种文字 0.00% 不可达、15 词元分词率）对比 Qwen \\p{M} 截断（1,578 截断、1,579–1,614 死行）与严禁热修补门控。",
+    },
+    FigureSlot {
+        after_h2: 4,
+        light_src: "/assets/thai-asr-visai-parity-eval.svg",
+        dark_src: "/assets/thai-asr-visai-parity-eval-dark.svg",
+        width: 820,
+        height: 340,
+        caption_en: "Figure 2 — Deterministic Pure-Rust VISAI Evaluator Parity (50/50 Ref Norm, 3,219/3,220 Edit Parity, 0.0050% Max W-CER Delta in ~0.58 s), 2026-12-01 Baselines, and 3-Step Clean-Room Scoped Co-PoC.",
+        caption_th: "รูปที่ 2 — ความตรงกันของตัวประเมิน Thai ASR ภาษา Pure Rust กับ VISAI (50/50 Ref Norm, 3,219/3,220 Edit Parity, Max W-CER Delta 0.0050% ใน ~0.58 s), เกณฑ์ฐาน 2026-12-01 และขั้นตอน Scoped Co-PoC 3 ระยะ",
+        caption_zh: "图 2 — Pure-Rust VISAI 确定性评估器对齐结果（50/50 参考规范化、3,219/3,220 编辑距离对齐、W-CER 最大偏差 0.0050%，~0.58 s）、2026-12-01 榜单基线及三步洁净室联合 PoC 防火墙。",
     },
 ];
 
@@ -656,4 +680,89 @@ pub const POST_06: PostEntry = PostEntry {
     read_time_th: "อ่าน 11 นาที",
     read_time_zh: "阅读 11 分钟",
     figures: &POST_06_FIGURES,
+};
+
+pub const POST_07: PostEntry = PostEntry {
+    id: "07",
+    dossier_code: "#2026-07",
+    report_number: "NHL-TR-2026-07",
+    bibtex_key: "nohumanlab2026typhoon_thai_ai",
+    published_date: POST_07_PUBLISHED_DATE,
+    en_slug: "2026-12-17-typhoon21-thai-ai-verification-and-asr",
+    th_slug: "2026-12-17-typhoon21-thai-ai-verification-and-asr-th",
+    zh_slug: "2026-12-17-typhoon21-thai-ai-verification-and-asr-zh",
+    content_en_file: "2026-12-17-typhoon21-thai-ai-verification-and-asr.md",
+    content_th_file: "2026-12-17-typhoon21-thai-ai-verification-and-asr-th.md",
+    content_zh_file: "2026-12-17-typhoon21-thai-ai-verification-and-asr-zh.md",
+    route_en: SiteRoute {
+        canonical_path: POST_07_EN_PATH,
+        en_path: POST_07_EN_PATH,
+        th_path: POST_07_TH_PATH,
+        zh_path: POST_07_ZH_PATH,
+        md_path: "/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr/index.md",
+        lang: "en",
+        title: "Typhoon 2.1 Thai Tokenizer & Pure-Rust VISAI ASR Parity | NoHuman Lab",
+        description: "Offline Typhoon 2.1 weight hygiene (2,177/2,177 active Thai tokens) + deterministic Pure-Rust VISAI Thai ASR parity (0.0050% max W-CER delta).",
+        lastmod: SITE_LASTMOD_DATE,
+        published_date: Some(POST_07_PUBLISHED_DATE),
+        breadcrumb_label: "Typhoon 2.1 & Thai ASR Verification",
+        include_rehoboam_js: false,
+        preload_serif: true,
+    },
+    route_th: SiteRoute {
+        canonical_path: POST_07_TH_PATH,
+        en_path: POST_07_EN_PATH,
+        th_path: POST_07_TH_PATH,
+        zh_path: POST_07_ZH_PATH,
+        md_path: "/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-th/index.md",
+        lang: "th",
+        title: "พิสูจน์ Typhoon 2.1 ภาษาไทย & ตัวตรวจ VISAI ASR Rust | NoHuman Lab",
+        description: "ผลตรวจ Typhoon 2.1 ภาษาไทย (2,177/2,177 Active, 0 แถวตาย) คู่ตัวประเมิน Thai ASR ภาษา Pure Rust เทียบตรง VISAI (0.0050% max W-CER) และ Co-PoC",
+        lastmod: SITE_LASTMOD_DATE,
+        published_date: Some(POST_07_PUBLISHED_DATE),
+        breadcrumb_label: "พิสูจน์ Typhoon 2.1 & Thai ASR",
+        include_rehoboam_js: false,
+        preload_serif: false,
+    },
+    route_zh: SiteRoute {
+        canonical_path: POST_07_ZH_PATH,
+        en_path: POST_07_EN_PATH,
+        th_path: POST_07_TH_PATH,
+        zh_path: POST_07_ZH_PATH,
+        md_path: "/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-zh/index.md",
+        lang: "zh-Hans",
+        title: "Typhoon 2.1 泰语词表审计与 Pure-Rust VISAI ASR 对齐 | NoHuman Lab",
+        description: "实测 Typhoon 2.1 泰语词元 100% 激活（2,177/2,177 零死行）及 Pure-Rust VISAI 泰语 ASR 对齐评估（W-CER 最大偏差 0.0050%，0.58s）与联合 PoC。",
+        lastmod: SITE_LASTMOD_DATE,
+        published_date: Some(POST_07_PUBLISHED_DATE),
+        breadcrumb_label: "Typhoon 2.1 与泰语 ASR 验证",
+        include_rehoboam_js: false,
+        preload_serif: false,
+    },
+    banner_title_en: "+ DOSSIER CLASSIFICATION // THAI AI & ASR VERIFICATION #2026-07",
+    banner_title_th: "+ DOSSIER CLASSIFICATION // แฟ้มวิจัยการพิสูจน์ Thai LLM & ASR #2026-07",
+    banner_title_zh: "+ DOSSIER CLASSIFICATION // 泰语大模型与语音对齐专论 #2026-07",
+    banner_right: "[ TYPHOON 2.1: 2,177/2,177 ACTIVE · VISAI 40-MODEL PARITY: 0.0050% MAX DELTA ]",
+    toc_meta_lines: &[
+        "TOKENIZER: TYPHOON 2.1 (2,177/2,177 ACTIVE · 0 DEAD)",
+        "THAI ASR: PURE-RUST VISAI (0.0050% MAX W-CER DELTA)",
+        "CO-POC: 4 TRACKS · ZERO PII · CLEAN-ROOM 1 · 6 · 1",
+    ],
+    card_title_en: "Typhoon 2.1 Thai Tokenizer Hygiene, Deterministic VISAI ASR Parity, and Scoped Thai AI Verification",
+    card_title_th: "การพิสูจน์สุขอนามัยโทเคนไนเซอร์ Typhoon 2.1, ความตรงกันการประเมิน Thai ASR ระดับ VISAI และแนวทาง Scoped Co-PoC",
+    card_title_zh: "Typhoon 2.1 泰语词表合规审计、VISAI 确定性 ASR 对齐与受限联合 PoC 验证框架",
+    summary_en: "Audits scb10x/typhoon2.1-gemma3-4b (2,177/2,177 active Thai tokens, 0 dead sinks, 0.00% unreachable across 10 scripts vs Qwen \\p{M} severance), deterministic Pure-Rust VISAI Thai ASR parity (40 models, 0.0050% max W-CER delta in ~0.58 s), and 4 clean-room Co-PoC tracks.",
+    summary_th: "เจาะตรวจ scb10x/typhoon2.1-gemma3-4b (คำไทย Active 2,177/2,177, 0 แถวตาย, 0.00% unreachable ข้าม 10 ชุดอักษร เทียบจุดบอด \\p{M} ใน Qwen) คู่ตัวประเมิน Thai ASR ภาษา Pure Rust เทียบตรง VISAI (40 โมเดล, max W-CER delta 0.0050% ใน ~0.58 s) และแกน Co-PoC 4 ด้าน",
+    summary_zh: "端到端审计 scb10x/typhoon2.1-gemma3-4b（2,177/2,177 泰语词元 100% 激活、零死行、全 10 种文字 0.00% 不可达对比 Qwen \\p{M} 截断）、Pure-Rust VISAI 泰语 ASR 对齐（40 模型、W-CER 最大偏差 0.0050%、~0.58 s）与四大洁净室 Co-PoC 轨道。",
+    badge_primary_en: "2,177/2,177 Active · 0 Dead",
+    badge_primary_th: "คำไทย 2,177/2,177 Active",
+    badge_primary_zh: "2,177/2,177 全激活",
+    badge_primary_is_alert: false,
+    badge_secondary_en: "VISAI <= 0.0050% · 0.58 s",
+    badge_secondary_th: "VISAI <= 0.0050% · 0.58 วิ",
+    badge_secondary_zh: "VISAI <= 0.0050% · 0.58s",
+    read_time_en: "9 min read",
+    read_time_th: "อ่าน 9 นาที",
+    read_time_zh: "阅读 9 分钟",
+    figures: &POST_07_FIGURES,
 };

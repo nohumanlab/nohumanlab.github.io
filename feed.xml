@@ -16,6 +16,15 @@
     <updated>2026-12-17T00:00:00Z</updated>
     <summary>5-gate Rust repurposing strips 97.1% leakage (0/96 FPR, q_BH=0.0016), pairs 0.9194 AUROC 3D docking ($0.05) + 16/16 OpenMM ($0.00) with PED 8.4 gates.</summary>
   </entry>
+  <entry xml:lang="en">
+    <title>Typhoon 2.1 Thai Tokenizer &amp; Pure-Rust VISAI ASR Parity | NoHuman Lab</title>
+    <link href="https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr/" rel="alternate" type="text/html"/>
+    <link href="https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr/index.md" rel="alternate" type="text/markdown"/>
+    <id>https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr/</id>
+    <published>2026-12-17T00:00:00Z</published>
+    <updated>2026-12-17T00:00:00Z</updated>
+    <summary>Offline Typhoon 2.1 weight hygiene (2,177/2,177 active Thai tokens) + deterministic Pure-Rust VISAI Thai ASR parity (0.0050% max W-CER delta).</summary>
+  </entry>
   <entry xml:lang="th">
     <title>ระบบสืบค้นยารักษาโรคหายาก 5 ด่าน &amp; โครงสร้าง 3 มิติ | NoHuman Lab</title>
     <link href="https://nohumanlab.com/posts/2026-12-17-cs-eureka-anti-false-discovery-repurposing-th/" rel="alternate" type="text/html"/>
@@ -25,6 +34,15 @@
     <updated>2026-12-17T00:00:00Z</updated>
     <summary>เอนจิน Rust 5 ด่านตัดข้อมูลรั่ว 97.1% (0/96 FPR, q_BH=0.0016) ผสานจำลอง 3 มิติ AUROC 0.9194 ($0.05) + OpenMM 16/16 ($0.00) พร้อมด่าน PED 8.4</summary>
   </entry>
+  <entry xml:lang="th">
+    <title>พิสูจน์ Typhoon 2.1 ภาษาไทย &amp; ตัวตรวจ VISAI ASR Rust | NoHuman Lab</title>
+    <link href="https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-th/" rel="alternate" type="text/html"/>
+    <link href="https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-th/index.md" rel="alternate" type="text/markdown"/>
+    <id>https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-th/</id>
+    <published>2026-12-17T00:00:00Z</published>
+    <updated>2026-12-17T00:00:00Z</updated>
+    <summary>ผลตรวจ Typhoon 2.1 ภาษาไทย (2,177/2,177 Active, 0 แถวตาย) คู่ตัวประเมิน Thai ASR ภาษา Pure Rust เทียบตรง VISAI (0.0050% max W-CER) และ Co-PoC</summary>
+  </entry>
   <entry xml:lang="zh-Hans">
     <title>五门控防伪发现罕见病药物重定位与 3D 精修 | NoHuman Lab</title>
     <link href="https://nohumanlab.com/posts/2026-12-17-cs-eureka-anti-false-discovery-repurposing-zh/" rel="alternate" type="text/html"/>
@@ -33,6 +51,15 @@
     <published>2026-12-17T00:00:00Z</published>
     <updated>2026-12-17T00:00:00Z</updated>
     <summary>Pure-Rust 五门控引擎剔除 97.1% 时间泄漏（0/96 FPR），结合 0.9194 AUROC 3D 对接（$0.05）与 16/16 OpenMM 弛豫及 PED 8.4 安全门控。</summary>
+  </entry>
+  <entry xml:lang="zh-Hans">
+    <title>Typhoon 2.1 泰语词表审计与 Pure-Rust VISAI ASR 对齐 | NoHuman Lab</title>
+    <link href="https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-zh/" rel="alternate" type="text/html"/>
+    <link href="https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-zh/index.md" rel="alternate" type="text/markdown"/>
+    <id>https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-zh/</id>
+    <published>2026-12-17T00:00:00Z</published>
+    <updated>2026-12-17T00:00:00Z</updated>
+    <summary>实测 Typhoon 2.1 泰语词元 100% 激活（2,177/2,177 零死行）及 Pure-Rust VISAI 泰语 ASR 对齐评估（W-CER 最大偏差 0.0050%，0.58s）与联合 PoC。</summary>
   </entry>
   <entry xml:lang="en">
     <title>The \p{M} Blind Spot: Silencing 61% of Thai Tokens | NoHuman Lab</title>

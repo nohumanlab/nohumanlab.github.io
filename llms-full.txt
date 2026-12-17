@@ -28,6 +28,7 @@
 
 - [Home — Bounded Recursive Self-Improvement](https://nohumanlab.com/index.md) ([HTML](https://nohumanlab.com/)): Executive outcomes, split-trust outcome gate, Gen 0–4 H200 trajectory, and 5-Horizon sovereign architecture.
 - [Research Dossiers Archive](https://nohumanlab.com/posts/index.md) ([HTML](https://nohumanlab.com/posts/)): Complete index of hardware-grounded monographs and empirical postmortems.
+- [Dossier #2026-07: Typhoon 2.1 Thai Tokenizer Hygiene, Deterministic VISAI ASR Parity, and Scoped Thai AI Verification](https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr/index.md) ([HTML](https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr/)): Audits scb10x/typhoon2.1-gemma3-4b (2,177/2,177 active Thai tokens, 0 dead sinks, 0.00% unreachable across 10 scripts vs Qwen \p{M} severance), deterministic Pure-Rust VISAI Thai ASR parity (40 models, 0.0050% max W-CER delta in ~0.58 s), and 4 clean-room Co-PoC tracks.
 - [Dossier #2026-06: Pre-Registered 5-Gate Rare-Disease Drug Repurposing and 3D Structural Refinement (IN-SILICO ONLY)](https://nohumanlab.com/posts/2026-12-17-cs-eureka-anti-false-discovery-repurposing/index.md) ([HTML](https://nohumanlab.com/posts/2026-12-17-cs-eureka-anti-false-discovery-repurposing/)): Pure-Rust 5-gate discovery strips 97.1% OpenTargets leakage (25,694/26,461), contracts decoy medians 2.4x (0/96 FPR, q_BH=0.0016), and pairs 0.9194 AUROC 3D docking ($0.0526) + 16/16 OpenMM ($0.00) with mandatory PED 8.4 safety gates.
 - [Dossier #2026-05: The \p{M} Blind Spot: How One Missing Unicode Class Silences 61% of Thai Tokens in Open-Weight LLMs](https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics/index.md) ([HTML](https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics/)): Zero-GPU Pure-Rust audit across 14 open-weight tokenizers × 11 scripts and 5 SafeTensors checkpoints: pre_tokenizer.Split omits \p{M}, severing 1,578 Thai tokens (61.38%) 1:1 with dead-sink rows (cos >= 0.985), plus WeightSeal Tier A1 (0.0 active logit diff).
 - [Dossier #2026-04: Sub-7ms Speculative Decoding for Qwen4-35B-A3B on a Single RTX 5090: Silicon Dissection & v17–v19 Roadmap](https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b/index.md) ([HTML](https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b/)): Same-GPU paired A/B cuts step wall to 6.985 ms/step (1.314×, 639.57 tok/s agentic code, -754 to -926 MiB VRAM) by eliminating a 676 µs FlashInfer CPU planning gap (-98.2% across 4 hosts), plus H200 NO_GO lessons and CUPTI v17–v19 roadmap.
@@ -41,6 +42,7 @@
 
 - [หน้าหลัก — สถาปัตยกรรม Bounded Recursive Self-Improvement](https://nohumanlab.com/th/index.md) ([HTML](https://nohumanlab.com/th/)): ภาพรวมผลลัพธ์จริง เส้นทางวิวัฒนาการ Gen 0–4 บน H200 และสถาปัตยกรรม 4 ชั้น (Horizons I–V).
 - [คลังแฟ้มวิจัยทั้งหมด (TH)](https://nohumanlab.com/th/posts/index.md) ([HTML](https://nohumanlab.com/th/posts/)): รวมแฟ้มวิจัยซิลิคอนและบันทึกพิสูจน์ผลฉบับเต็มภาษาไทย.
+- [แฟ้มวิจัย #2026-07: การพิสูจน์สุขอนามัยโทเคนไนเซอร์ Typhoon 2.1, ความตรงกันการประเมิน Thai ASR ระดับ VISAI และแนวทาง Scoped Co-PoC](https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-th/index.md) ([HTML](https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-th/)): เจาะตรวจ scb10x/typhoon2.1-gemma3-4b (คำไทย Active 2,177/2,177, 0 แถวตาย, 0.00% unreachable ข้าม 10 ชุดอักษร เทียบจุดบอด \p{M} ใน Qwen) คู่ตัวประเมิน Thai ASR ภาษา Pure Rust เทียบตรง VISAI (40 โมเดล, max W-CER delta 0.0050% ใน ~0.58 s) และแกน Co-PoC 4 ด้าน
 - [แฟ้มวิจัย #2026-06: ระบบสืบค้นยารักษาโรคหายากแบบลงทะเบียนล่วงหน้า 5 ด่าน และการจำลอง 3 มิติ (IN-SILICO ONLY)](https://nohumanlab.com/posts/2026-12-17-cs-eureka-anti-false-discovery-repurposing-th/index.md) ([HTML](https://nohumanlab.com/posts/2026-12-17-cs-eureka-anti-false-discovery-repurposing-th/)): เอนจิน Pure-Rust 5 ด่านตัดแถว OpenTargets ที่รั่วข้ามเวลาออก 97.1% (25,694/26,461) บีบกลุ่มหลอก 2.4x (0/96 FPR, q_BH=0.0016) ผสานจำลอง 3 มิติ AUROC 0.9194 ($0.0526) + OpenMM 16/16 ($0.00) พร้อมเกณฑ์เด็ก PED 8.4
 - [แฟ้มวิจัย #2026-05: ช่องโหว่ \p{M} Blind Spot: เหตุใดคลาส Unicode ที่หายไปเพียงตัวเดียวจึงฆ่าคำไทย 61% ในโมเดล LLM](https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics-th/index.md) ([HTML](https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics-th/)): ผลสแกน Pure-Rust แบบไร้ GPU ข้าม 14 โมเดล × 11 ชุดอักษร และไฟล์ .safetensors จริง 5 รุ่น: Regex ที่ขาด \p{M} หั่นคำไทย 1,578 คำ (61.38%) จนตรงกับแถวตาย 1:1 (cos >= 0.985) พร้อมคำเตือนห้าม Hot-Patch และวิธีล้างด้วย WeightSeal Tier A1
 - [แฟ้มวิจัย #2026-04: ทะลุต่ำกว่า 7 ms/step สำหรับ Qwen4-35B-A3B บน RTX 5090 ใบเดียว: ผ่าซิลิคอนและแผนงาน v17–v19](https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-th/index.md) ([HTML](https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-th/)): ทดสอบ Paired A/B บน RTX 5090 ใบเดียวกดเวลาสเต็ปเหลือ 6.985 ms/step (1.314×, โค้ด 639.57 tok/s, ลด VRAM -754 ถึง -926 MiB) หลังตัดช่องว่าง CPU 676 µs ลง -98.2% ซ้ำครบ 4 โฮสต์ พร้อมบทเรียน H200 NO_GO และแผน v17–v19
@@ -54,6 +56,7 @@
 
 - [首页 — 受界递归自我改进（Bounded RSI）](https://nohumanlab.com/zh/index.md) ([HTML](https://nohumanlab.com/zh/)): 核心工程成果、分权结果门控、H200 Gen 0–4 演进轨迹与五重主权架构。
 - [研究档案总览（中文）](https://nohumanlab.com/zh/posts/index.md) ([HTML](https://nohumanlab.com/zh/posts/)): 裸金属 GPU 算子与形式化验证简体中文专论总目录。
+- [研究档案 #2026-07: Typhoon 2.1 泰语词表合规审计、VISAI 确定性 ASR 对齐与受限联合 PoC 验证框架](https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-zh/index.md) ([HTML](https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-zh/)): 端到端审计 scb10x/typhoon2.1-gemma3-4b（2,177/2,177 泰语词元 100% 激活、零死行、全 10 种文字 0.00% 不可达对比 Qwen \p{M} 截断）、Pure-Rust VISAI 泰语 ASR 对齐（40 模型、W-CER 最大偏差 0.0050%、~0.58 s）与四大洁净室 Co-PoC 轨道。
 - [研究档案 #2026-06: 预注册五门控防伪发现药物重定位与孟德尔罕见病 3D 结构精修（IN-SILICO ONLY）](https://nohumanlab.com/posts/2026-12-17-cs-eureka-anti-false-discovery-repurposing-zh/index.md) ([HTML](https://nohumanlab.com/posts/2026-12-17-cs-eureka-anti-false-discovery-repurposing-zh/)): Pure-Rust 五门控系统剥离 97.1% OpenTargets 泄漏行（25,694/26,461），将诱饵中位数压缩 2.4x（0/96 FPR，q_BH=0.0016），并结合 0.9194 AUROC 3D 校准（$0.0526）与 16/16 OpenMM 弛豫（$0.00）及 PED 8.4 安全门控。
 - [研究档案 #2026-05: \p{M} 盲区：缺失一个 Unicode 字符类如何冻结开源大模型 61% 的泰语词表](https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics-zh/index.md) ([HTML](https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics-zh/)): 零 GPU 纯 Rust 审计 14 款开源词表 × 11 种文字系统与 5 个 SafeTensors 检查点：pre_tokenizer.Split 缺失 \p{M} 截断 1,578 个泰语词元（61.38%），与共线死行（cos >= 0.985）形成 1:1 映射，并验证 WeightSeal Tier A1 零漂移清除。
 - [研究档案 #2026-04: 单卡 RTX 5090 上 Qwen4-35B-A3B 突破亚 7ms 投机解码：硅片剖析与 v17–v19 路线图](https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-zh/index.md) ([HTML](https://nohumanlab.com/posts/2026-12-14-rtx5090-sm120-sub7ms-qwen4-35b-zh/)): 单卡 RTX 5090 同卡配对 A/B 将每步墙钟压至 6.985 ms/step（1.314×，代码 639.57 tok/s，显存 -754 至 -926 MiB），在四台独立节点复现消除 676 µs FlashInfer CPU 间隙（-98.2%），并附 H200 NO_GO 教训与 CUPTI v17–v19 路线图。
@@ -322,7 +325,15 @@ SOURCE: https://nohumanlab.com/posts/ (en)
 
 > Hardware-grounded GPU kernel monographs, split-trust failure postmortems, and formal verification studies from NoHuman Lab.
 
-## Published Dossiers (6)
+## Published Dossiers (7)
+
+### #2026-07 · Typhoon 2.1 Thai Tokenizer Hygiene, Deterministic VISAI ASR Parity, and Scoped Thai AI Verification (2026-12-17)
+
+- **HTML:** https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr/
+- **Markdown:** https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr/index.md
+- **Thai (TH):** https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-th/
+- **Simplified Chinese (ZH):** https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-zh/
+- **Summary:** Audits scb10x/typhoon2.1-gemma3-4b (2,177/2,177 active Thai tokens, 0 dead sinks, 0.00% unreachable across 10 scripts vs Qwen \p{M} severance), deterministic Pure-Rust VISAI Thai ASR parity (40 models, 0.0050% max W-CER delta in ~0.58 s), and 4 clean-room Co-PoC tracks.
 
 ### #2026-06 · Pre-Registered 5-Gate Rare-Disease Drug Repurposing and 3D Structural Refinement (IN-SILICO ONLY) (2026-12-17)
 
@@ -387,7 +398,15 @@ SOURCE: https://nohumanlab.com/th/posts/ (th)
 
 > รวมบทความวิจัยบนซิลิคอนจริงและบันทึกวิศวกรรมของ NoHuman Lab พร้อมไฟล์ Markdown และรหัสตรวจสอบ SHA-256
 
-## รายการแฟ้มวิจัยทั้งหมด (6 ชิ้น)
+## รายการแฟ้มวิจัยทั้งหมด (7 ชิ้น)
+
+### #2026-07 · การพิสูจน์สุขอนามัยโทเคนไนเซอร์ Typhoon 2.1, ความตรงกันการประเมิน Thai ASR ระดับ VISAI และแนวทาง Scoped Co-PoC (2026-12-17)
+
+- **HTML:** https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-th/
+- **Markdown:** https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-th/index.md
+- **English:** https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr/
+- **简体中文 (ZH):** https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-zh/
+- **สรุป:** เจาะตรวจ scb10x/typhoon2.1-gemma3-4b (คำไทย Active 2,177/2,177, 0 แถวตาย, 0.00% unreachable ข้าม 10 ชุดอักษร เทียบจุดบอด \p{M} ใน Qwen) คู่ตัวประเมิน Thai ASR ภาษา Pure Rust เทียบตรง VISAI (40 โมเดล, max W-CER delta 0.0050% ใน ~0.58 s) และแกน Co-PoC 4 ด้าน
 
 ### #2026-06 · ระบบสืบค้นยารักษาโรคหายากแบบลงทะเบียนล่วงหน้า 5 ด่าน และการจำลอง 3 มิติ (IN-SILICO ONLY) (2026-12-17)
 
@@ -452,7 +471,15 @@ SOURCE: https://nohumanlab.com/zh/posts/ (zh-Hans)
 
 > NoHuman Lab 裸金属 GPU 算子专论、分权拦截复盘与形式化验证研究合集，附带纯净 Markdown 镜像与 SHA-256 校验。
 
-## 已发布研究档案（共 6 篇）
+## 已发布研究档案（共 7 篇）
+
+### #2026-07 · Typhoon 2.1 泰语词表合规审计、VISAI 确定性 ASR 对齐与受限联合 PoC 验证框架 (2026-12-17)
+
+- **HTML:** https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-zh/
+- **Markdown:** https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-zh/index.md
+- **English (EN):** https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr/
+- **ภาษาไทย (TH):** https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-th/
+- **摘要：** 端到端审计 scb10x/typhoon2.1-gemma3-4b（2,177/2,177 泰语词元 100% 激活、零死行、全 10 种文字 0.00% 不可达对比 Qwen \p{M} 截断）、Pure-Rust VISAI 泰语 ASR 对齐（40 模型、W-CER 最大偏差 0.0050%、~0.58 s）与四大洁净室 Co-PoC 轨道。
 
 ### #2026-06 · 预注册五门控防伪发现药物重定位与孟德尔罕见病 3D 结构精修（IN-SILICO ONLY） (2026-12-17)
 
@@ -712,6 +739,355 @@ SOURCE: https://nohumanlab.com/zh/security/ (zh-Hans)
 2. **硬件离线签名发布：** 自动零机密泄漏扫描与 BiDi Trojan-Source 防御检测（CVE-2021-42574），结合离线 Ed25519 审批签名。
 3. **Strict Zero-Inline CSP：** `default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'` — 零 `'unsafe-inline'`、零 Cookie、零统计埋点、零第三方 CDN。
 4. **RFC 9116 漏洞披露：** 安全报告请发送至 `security@nohumanlab.com`，详见 [`security.txt`](https://nohumanlab.com/.well-known/security.txt)。
+
+================================================================================
+SOURCE: https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr/ (en)
+================================================================================
+
+<!-- Canonical: https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr/ | Language: en | Updated: 2026-12-17 -->
+- **Organization:** NoHuman Lab (https://nohumanlab.com/)
+- **Canonical HTML:** https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr/
+- **Alternate Languages:** https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-th/ (th) · https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-zh/ (zh-Hans)
+- **Published:** 2026-12-17
+- **Updated:** 2026-12-17
+
+# Typhoon 2.1 Thai Tokenizer Hygiene, Deterministic VISAI ASR Parity, and Scoped Thai AI Verification
+
+**By NoHuman Lab** · December 17, 2026 · [nohumanlab.com](https://nohumanlab.com) · [github.com/nohumanlab/cs-weight-forensics](https://github.com/nohumanlab/cs-weight-forensics) · [ภาษาไทย (TH)](https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-th/) · [简体中文 (ZH)](https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-zh/) · [All Research Dossiers](https://nohumanlab.com/posts/)
+
+*Deploying Thai language and speech systems into regulated enterprise workflows fails silently when upstream checkpoints carry severed combining-mark vocabularies or when ASR benchmarks drift across Python normalization scripts. Extending the cross-script discovery in [Dossier #2026-05](https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics/), this monograph audits **`scb10x/typhoon2.1-gemma3-4b`** end-to-end (`2,177 / 2,177` active Thai tokens, `0` dead sinks, `0.00%` unreachable across `10` scripts), pairs those tokenizer gates with a deterministic **Pure-Rust (`std`-only) Thai ASR evaluator** aligned to the **`40`-model, `3,220`-hypothesis VISAI × Paxa Labs Leaderboard (`2026-12-01`)** (`0.0050%` max W-CER delta in `~0.58 s` from a `678 KB` binary), and defines four clean-room **Scoped Co-PoC** tracks under [`/#collaborate`](https://nohumanlab.com/#collaborate).*
+
+> **Verification & Non-Hot-Patch Gate (`$0.00` CPU Pre-Ingest):** Never hot-patch `\p{M}` into an already-trained checkpoint's `tokenizer.json` without retraining — restoring severed multi-mark merges immediately routes live inference into collapsed `cos >= 0.985` dead-sink embedding rows. Enforce tokenizer reachability and `.safetensors` hygiene prior to training, and enforce `flags = []` zero-test-overlap discipline on every speech evaluation.
+
+---
+
+## 1. Typhoon 2.1 Thai Tokenizer & Weight Hygiene (`scb10x/typhoon2.1-gemma3-4b`)
+
+Auditing pinned revision `449413dcc824` (`tokenizer.json` SHA-256 prefix `a872e3bb510a751b`, `7.76 GB` across `3.88B` parameters) with [`cs-weight-forensics`](https://github.com/nohumanlab/cs-weight-forensics) (`#![forbid(unsafe_code)]`, `O_NOFOLLOW | O_NONBLOCK`, `<= 16 MiB` tensor slab streaming) isolates why `Typhoon 2.1` avoids the combining-mark collapse affecting competing regional checkpoints:
+
+- **SentencePiece Metaspace Integrity:** Across `262,145` vocabulary rows and `514,906` `pair_array` merge rules, **all `2,177 / 2,177` (`100.00%`) Thai tokens are directly reachable and active** in weight space (`0` `UnreachablePreTokenizerSplit`, `0` `IncompleteUtf8`, and `0` `cos >= 0.985` collinear dead sinks).
+- **Zero Non-Latin Blind Spots Across `10` Scripts:** Unlike BPE pipelines that sever multi-mark graphemes or emit broken UTF-8 byte fragments in Southeast Asian scripts, `Typhoon 2.1` registers **`0.00%` unreachable tokens across all `10` non-Latin and CJK script sets** audited.
+- **Canonical Thai Fertility:** On the `60`-character canonical Thai benchmark sentence, `Typhoon 2.1` emits **`15` tokens (`1.07` tokens/word)**, encoding high-frequency words intact (`"ที่"` -> `ID 5332`, `"เป็น"` -> `ID 15319`, `"ไม่"` -> `ID 18351`).
+- **Pre-Ingest Safety & Peak Memory:** SafeTensors structural and numerical sanity checks complete at **`240.07 MiB` peak host RSS** across `7.76 GB` of weights with **`0` pre-ingest safety anomalies**, `0` pickle hazards, and `0` `NaN`/`Inf` rows.
+
+---
+
+## 2. Comparative `\p{M}` Severance & The Non-Hot-Patch Safety Boundary
+
+Comparing `Typhoon 2.1` against four `151,936`-row Qwen-vocabulary checkpoints (`Qwen2.5-3B-Instruct`, `Qwen3-4B`, `SeaLLMs-v3-1.5B-Chat`, and `DeepSeek-R1-Distill-Qwen-1.5B`) demonstrates how a single missing Unicode class in `pre_tokenizer.Split` locks Thai capacity behind dead embedding rows (full 14-model cross-script derivations in [Dossier #2026-05](https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics/)):
+
+| Checkpoint (`.safetensors` Audited) | Tokenizer Regime | Thai Tokens | Active (`cos < 0.985`) | Dead Sink (`cos >= 0.985`) | `\p{M}` Split | Thai Sentence Fertility |
+|---|---|---:|---:|---:|---:|---|
+| **`scb10x/typhoon2.1-gemma3-4b`** | **SentencePiece Metaspace** | **2,177** | **2,177 (`100.00%`)** | **0** | **0 (`0.00%`)** | **15 tok (`1.07`/word)** |
+| `Qwen/Qwen2.5-3B-Instruct` | `cl100k_blind` (`\p{L}+`) | 2,571 | 992 | 1,579 | 1,578 (`61.38%`) | 26 -> 12 (`-53.85%` sim) |
+| `Qwen/Qwen3-4B` | `cl100k_blind` (`\p{L}+`) | 2,571 | 992 | 1,579 | 1,578 (`61.38%`) | 26 -> 12 (`-53.85%` sim) |
+| `SeaLLMs/SeaLLMs-v3-1.5B-Chat` | `cl100k_blind` (`\p{L}+`) | 2,571 | 986 | 1,585 | 1,578 (`61.38%`) | 26 -> 12 (`-53.85%` sim) |
+| `deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B` | `cl100k_blind` (`\p{L}+`) | 2,571 | 957 | 1,614 | 1,578 (`61.38%`) | 26 -> 12 (`-53.85%` sim) |
+
+Because Qwen's `cl100k` pre-tokenizer matches `\p{L}+` without `\p{M}` combining marks, `"ที่"` (`U+0E17 U+0E35 U+0E48`), `"เป็น"`, and `"ไม่"` are sliced into base-consonant and floating-mark fragments (`["ท", "ี่"]` -> `[35884, 47171]`) before `model.merges` executes. Even Southeast-Asian post-training (`SeaLLMs-v3-1.5B-Chat`, `1,585` dead sinks) cannot awaken those `1,578` blocked merges because gradients never reach `ID 123828`, `ID 124027`, or `ID 124033`. Counterfactual `--simulate-pm-fix` proves a latent **`-53.85%` fertility compression** (`26 -> 12` tokens, `13 -> 1` pre-tokenizer chunks), yet applying that regex patch directly to trained weights is **unsafe** without retraining — making pre-training `script-xray` audits mandatory.
+
+---
+
+## 3. Deterministic Pure-Rust Thai ASR Evaluation (VISAI 6-Group Parity)
+
+Evaluating Thai speech models reliably requires bit-identical normalization, character alignment, and failure accounting across every test split. To eliminate Python runtime drift and non-deterministic script forks, we built a standalone **Pure-Rust (`std`-only, `#![forbid(unsafe_code)]`) Thai ASR evaluation harness** matching the **VISAI × Paxa Labs Thai ASR Leaderboard** specification:
+
+1. **Canonical 6-Group Weighting & Core Index:** Computes `W-CER` across `close` (`25%`), `tvspeech` (`17.5%`), `gs2` (`17.5%`), `fleurs` (`15%`), `isan` (`15%`), and `far` (`10%`), plus `core = (read + video + meeting) / 3` where `read = 0.5 * (fleurs + isan)`, `video = 0.5 * (tvspeech + gs2)`, and `meeting = close`.
+2. **Spoken vs. Written Thai Normalizer:** Applies Unicode NFC normalization, folds `เเ -> แ`, `ํา -> ำ`, and Thai numerals `๐-๙ -> 0-9`, strips orphaned combining marks after whitespace boundaries, canonicalizes `tone + combining_vowel -> combining_vowel + tone`, deduplicates repeated marks, and expands spoken integers and `ๆ` (`maiyamok`) deterministically.
+3. **`O(n)` Char-Level Levenshtein SDI & 4 Failure Classifiers:** Tracks exact substitutions, deletions, and insertions across multi-reference utterances and classifies four explicit failure modes: `empty`, `wrong_script` (`ref >= 80%` Thai letters & `hyp < 50%` Thai letters), `runaway` (`hyp > 2 * ref + 10`), and `truncated` (`!empty && ref >= 10 && hyp < ref / 2`).
+
+Validating our compiled **`678 KB` static binary** (`lto="fat"`, `codegen-units=1`, `panic="abort"`) directly against the **`2026-12-01` VISAI snapshot (`40` models, `3,220` hypotheses)** executes the full audit in **`~0.58 s`** with tight numerical parity:
+
+| Parity Dimension (`VISAI 2026-12-01`) | Verified Result | Notes / Scope |
+|---|---|---|
+| **Reference Normalization Exact Match** | **`50 / 50` (`100.00%`)** | Zero mismatch across all sampled VISAI reference strings |
+| **Uncut Hypothesis Normalization Match** | **`3,216 / 3,220` (`99.88%`)** | `3/4` residual diffs stem from JSON display-truncated runaway strings |
+| **Edit Distance (`e`) Parity** | **`3,219 / 3,220` (`99.97%`)** | `O(n)` char-level Levenshtein SDI DP exact agreement |
+| **Per-Model CER Delta (`40` models)** | **`0.0004%` mean / `0.0154%` max** | Well inside `±0.10%` verification tolerance |
+| **Leaderboard `W-CER` / `Core` Max Delta** | **`0.0050%` W-CER / `0.0067%` Core** | Exact agreement across all `40` published models within 2-decimal rounding |
+
+---
+
+## 4. VISAI `2026-12-01` Baselines, Clean-Room `flags = []` & Offline Edge ASR R&D
+
+Inspecting the pinned `2026-12-01` VISAI snapshot exposes the real accuracy gap between closed frontier APIs, open-weight transformers, and ultra-compact edge models — and underscores why **zero-test-overlap (`flags = []`)** reporting is non-negotiable:
+
+| VISAI Rank (`2026-12-01`) | Model | Kind / Params | `W-CER` | `Core` | `Far` | Flags (`Overlap Audit`) |
+| :---: | :--- | :--- |---:|---:|---:|---|
+| **`#1`** | `microsoft/mai-transcribe-2` | Commercial API | **`13.00%`** | `10.56%` | `39.69%` | `flags = []` (clean zero-shot) |
+| **`#14`** | **`typhoon-ai/typhoon-asr-qwen-1.7b-ctx`** | **Open (`1.7B`)** | **`19.32%`** | `15.47%` | `61.85%` | **`flags = []` (best clean open-weight)** |
+| **`#22`** | `typhoon-ai/typhoon-whisper-large-v3` | Open (`1.55B`) | `21.40%` | `15.43%` | `84.50%` | `flags = []` (clean zero-shot) |
+| **`#23`** | `typhoon-ai/typhoon-asr-edge` | Open (`33M`) | `22.60%` | `17.99%` | `73.77%` | `fleurs-train`, `isan-train`, `lotusdis-train` |
+
+Notice two operational realities directly relevant to Thai AI builders:
+- **Clean-Room `flags = []` Discipline:** Among open-weight models, `typhoon-asr-qwen-1.7b-ctx` (`19.32%` W-CER) and `typhoon-whisper-large-v3` (`21.40%` W-CER) hold clean `flags = []` status with zero corpus train-split overlap, whereas `typhoon-asr-edge` (`33M`, `22.60%` W-CER) carries explicit training-split flags across `fleurs`, `isan`, and `lotusdis`. Separating `flags = []` baselines from in-domain checkpoints prevents overstated zero-shot claims.
+- **Active Offline Edge Thai ASR R&D (Pure Rust):** Using this deterministic VISAI evaluator as an incorruptible external gate, NoHuman Lab is actively researching compact, pure-Rust offline Edge Thai ASR architectures targeting low-latency CPU deployment (`flags = []` zero-overlap discipline, Isan dialect marker preservation, and code-switch Latin recall).
+
+---
+
+## 5. Scoped Thai AI Co-PoC Tracks (`/#collaborate`)
+
+For Thai foundation-model teams, enterprise AI labs, and regulated financial institutions seeking reproducible engineering verification without enterprise bloat, our [`/#collaborate`](https://nohumanlab.com/#collaborate) scope maps directly onto four focused tracks:
+
+1. **Model Supply-Chain Hygiene & Thai Eval (`01 // MODEL HYGIENE & THAI EVAL`):** Offline Pure-Rust pre-ingest `.safetensors` safety gating (`240.07 MiB` RSS on `Typhoon 2.1`), `\p{M}` tokenizer reachability audits, and deterministic 6-group Thai ASR benchmarking (`<= 0.0050%` W-CER delta).
+2. **Zero-Trust Agent Verification & Red-Team Audits (`02 // ZERO-TRUST & RED-TEAM`):** Fail-closed `Lean 4 (--trust=0)` verification harnesses (`github.com/nohumanlab/triple-kernel-lean4-tcb`) preventing false-green agentic PoC claims.
+3. **GPU Serving, MoE Kernels & Compute Grants (`03 // SILICON & COMPUTE`):** Bare-metal Hopper (`SM90`) / Blackwell (`SM120`) inference optimization (`github.com/nohumanlab/hopper-nvfp4-moe-bench`, upstream SGLang PRs `#55424`, `#55476`, `#55576`, `#55579`) and PTXAS zero-spill auditing.
+4. **Scoped 2–4 Week Clean-Room Co-PoCs (`04 // SCOPED CO-POC`):** Three-step execution (`01 Align` 15–20 min intro + 1-page scope -> `02 Baseline` strictly on **public open-weight models or synthetic fixtures** with **zero customer PII and zero production credentials** -> `03 Verify & Handoff` standalone Pure-Rust tooling + deterministic `SHA256SUMS` receipt).
+
+Built under our intentional **`1 · 6 · 1`** solo-principal topology (`1` human principal, `6` specialized Digital Minds, `1` Split-Trust Reality Engine — zero staff augmentation, agency contracting, or `24×7` enterprise SLAs). Reach out via `hello@nohumanlab.com` (`security@nohumanlab.com` per RFC 9116).
+
+---
+
+*Built at **NoHuman Lab** (`1 · 6 · 1` Architecture — Bangkok, Thailand) · [github.com/nohumanlab](https://github.com/nohumanlab) · [`/#collaborate`](https://nohumanlab.com/#collaborate) · `hello@nohumanlab.com` · Browse [All Research Dossiers](https://nohumanlab.com/posts/).*
+
+## How to Cite (NHL-TR-2026-07)
+
+```bibtex
+@techreport{nohumanlab2026typhoon_thai_ai,
+  author      = {{NoHuman Lab}},
+  title       = {{Typhoon 2.1 Thai Tokenizer Hygiene, Deterministic VISAI ASR Parity, and Scoped Thai AI Verification}},
+  institution = {{NoHuman Lab}},
+  address     = {Bangkok, Thailand},
+  type        = {Research Dossier},
+  number      = {NHL-TR-2026-07},
+  year        = {2026},
+  month       = dec,
+  language    = {en},
+  url         = {https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr/}
+}
+```
+
+================================================================================
+SOURCE: https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-th/ (th)
+================================================================================
+
+<!-- Canonical: https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-th/ | Language: th | Updated: 2026-12-17 -->
+- **Organization:** NoHuman Lab (https://nohumanlab.com/)
+- **Canonical HTML:** https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-th/
+- **Alternate Languages:** https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr/ (en) · https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-zh/ (zh-Hans)
+- **Published:** 2026-12-17
+- **Updated:** 2026-12-17
+
+# การพิสูจน์สุขอนามัยโทเคนไนเซอร์ Typhoon 2.1, ความตรงกันการประเมิน Thai ASR ระดับ VISAI และแนวทาง Scoped Co-PoC
+
+**โดย NoHuman Lab** · 17 ธันวาคม 2026 · [nohumanlab.com](https://nohumanlab.com/th/) · [github.com/nohumanlab/cs-weight-forensics](https://github.com/nohumanlab/cs-weight-forensics) · [Read in English (EN)](https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr/) · [简体中文 (ZH)](https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-zh/) · [คลังแฟ้มวิจัยทั้งหมด](https://nohumanlab.com/th/posts/)
+
+*การนำโมเดลภาษาและระบบรู้จำเสียงภาษาไทย (Thai ASR) เข้าสู่งานองค์กรที่มีกรอบกำกับดูแลมักพังแบบเงียบเชียบจากสองจุดบอดหลัก: โทเคนไนเซอร์ที่ทำสระและวรรณยุกต์หล่นหายจนแถวคำศัพท์ตาย และสคริปต์ประเมินผล ASR ที่คลาดเคลื่อนข้ามสภาพแวดล้อม ต่อยอดจากงานค้นพบ `\p{M}` ใน [แฟ้มวิจัย #2026-05](https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics-th/) เอกสารฉบับนี้เจาะตรวจ **`scb10x/typhoon2.1-gemma3-4b`** ครบวงจร (`2,177 / 2,177` โทเคนไทยใช้งานได้เต็ม `100.00%`, `0` แถวตาย, `0.00%` unreachable ข้าม `10` ชุดอักษร) จับคู่กับตัวประเมิน **Thai ASR ภาษา Pure Rust (`std`-only)** ที่เทียบตรงกับกระดาน **VISAI × Paxa Labs (`2026-12-01`)** ครบ `40` โมเดล `3,220` ตัวอย่าง (`max W-CER delta 0.0050%` ในเวลา `~0.58` วินาทีจากไบนารีขนาด `678 KB`) และเชื่อมสู่ความร่วมมือ [`/#collaborate`](https://nohumanlab.com/th/#collaborate) ทั้ง `4` แกน*
+
+> **ด่านความปลอดภัยและคำเตือนห้าม Hot-Patch (`$0.00` CPU Pre-Ingest):** ห้ามแก้ `tokenizer.json` เพื่อเติม `\p{M}` ทับ Checkpoint ที่เทรนเสร็จแล้วโดยไม่เทรนใหม่ เพราะจะส่งโมเดลวิ่งชนแถวตายที่ `cos >= 0.985` ทันที ต้องตรวจ Token Reachability และ `.safetensors` ก่อนเทรน พร้อมคุมวินัย `flags = []` (Zero Test-Split Overlap) ในทุกงานประเมินเสียงพูดภาษาไทย
+
+---
+
+## 1. สุขอนามัยโทเคนไนเซอร์และน้ำหนักโมเดล `Typhoon 2.1` (`scb10x/typhoon2.1-gemma3-4b`)
+
+จากการสแกนรีวิชันตรึงเวอร์ชัน `449413dcc824` (`tokenizer.json` SHA-256 `a872e3bb510a751b`, น้ำหนัก `7.76 GB` / `3.88B` พารามิเตอร์) ด้วยเอนจินออฟไลน์ [`cs-weight-forensics`](https://github.com/nohumanlab/cs-weight-forensics) (`#![forbid(unsafe_code)]`, เปิดไฟล์ `O_NOFOLLOW | O_NONBLOCK`, อ่านสแลบ `<= 16 MiB`) พบผลลัพธ์เชิงโครงสร้างที่ชัดเจน:
+
+- **SentencePiece Metaspace สมบูรณ์เต็มร้อย:** จากคำศัพท์ `262,145` แถว และกฎ `pair_array` `514,906` คู่ **โทเคนไทยครบทั้ง `2,177 / 2,177` (`100.00%`) เรียกถึงได้ตรงและ Active ทั้งหมด** (`0` `UnreachablePreTokenizerSplit`, `0` `IncompleteUtf8`, และ `0` แถวตาย `cos >= 0.985`)
+- **ปลอดคำตายข้าม `10` ชุดอักษรที่ไม่ใช่ละติน:** `Typhoon 2.1` ทำสถิติ **`0.00%` unreachable ครบทั้ง `10` ชุดอักษรเอเชียและ CJK** โดยไม่เกิดเศษไบต์ UTF-8 ขาดกลางคัน
+- **ความกระชับประโยคไทย (Fertility):** บนประโยคมาตรฐานภาษาไทย `60` ตัวอักษร `Typhoon 2.1` ใช้เพียง **`15` โทเคน (`1.07` โทเคน/คำ)** รักษาคำหลักครบถ้วน (`"ที่"` -> `ID 5332`, `"เป็น"` -> `ID 15319`, `"ไม่"` -> `ID 18351`)
+- **ความปลอดภัยก่อนนำเข้าและหน่วยความจำ:** ตรวจ `.safetensors` ขนาด `7.76 GB` เสร็จด้วย **Peak RSS เพียง `240.07 MiB`** โดยพบ **`0` ความผิดปกติ** ปลอด Pickle และปลอดแถว `NaN`/`Inf`
+
+---
+
+## 2. เปรียบเทียบจุดบอด `\p{M}` กับตระกูล Qwen และขอบเขตห้าม Hot-Patch
+
+เมื่อเทียบ `Typhoon 2.1` กับโมเดลคลังคำ Qwen ขนาด `151,936` แถวทั้ง `4` รุ่น (`Qwen2.5-3B-Instruct`, `Qwen3-4B`, `SeaLLMs-v3-1.5B-Chat`, `DeepSeek-R1-Distill-Qwen-1.5B`) เห็นความต่างของสถาปัตยกรรม `pre_tokenizer` อย่างชัดเจน (ดูการพิสูจน์ครบ `14` โมเดลใน [แฟ้มวิจัย #2026-05](https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics-th/)):
+
+| โมเดล (ตรวจ `.safetensors` จริง) | สถาปัตยกรรม Tokenizer | คำไทย | Active (`cos < 0.985`) | Dead Sink (`cos >= 0.985`) | ถูก `\p{M}` หั่น | ความกระชับประโยคไทย |
+|---|---|---:|---:|---:|---:|---|
+| **`scb10x/typhoon2.1-gemma3-4b`** | **SentencePiece Metaspace** | **2,177** | **2,177 (`100.00%`)** | **0** | **0 (`0.00%`)** | **15 โทเคน (`1.07`/คำ)** |
+| `Qwen/Qwen2.5-3B-Instruct` | `cl100k_blind` (`\p{L}+`) | 2,571 | 992 | 1,579 | 1,578 (`61.38%`) | 26 -> 12 (`-53.85%` จำลอง) |
+| `Qwen/Qwen3-4B` | `cl100k_blind` (`\p{L}+`) | 2,571 | 992 | 1,579 | 1,578 (`61.38%`) | 26 -> 12 (`-53.85%` จำลอง) |
+| `SeaLLMs/SeaLLMs-v3-1.5B-Chat` | `cl100k_blind` (`\p{L}+`) | 2,571 | 986 | 1,585 | 1,578 (`61.38%`) | 26 -> 12 (`-53.85%` จำลอง) |
+| `deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B` | `cl100k_blind` (`\p{L}+`) | 2,571 | 957 | 1,614 | 1,578 (`61.38%`) | 26 -> 12 (`-53.85%` จำลอง) |
+
+เพราะ Regex แบบ `cl100k` จับเพียง `\p{L}+` โดยขาด `\p{M}` คำไทยอย่าง `"ที่"` (`U+0E17 U+0E35 U+0E48`), `"เป็น"` และ `"ไม่"` จึงถูกหั่นเป็นชิ้น (`["ท", "ี่"]` -> `[35884, 47171]`) ก่อนถึงขั้น `model.merges` แม้ผ่านการเทรนภาษาเอเชียตะวันออกเฉียงใต้อย่าง `SeaLLMs-v3` ก็ยังเหลือแถวตาย `1,585` แถว การจำลอง `--simulate-pm-fix` พิสูจน์ว่าถ้าแก้ตั้งแต่ก่อนเทรนจะลดโทเคนลง **`-53.85%` (`26 -> 12` โทเคน, จาก `13 -> 1` ชิ้น)** แต่ห้าม Hot-Patch ทับน้ำหนักเดิมเด็ดขาด
+
+---
+
+## 3. ระบบประเมินผล Thai ASR แบบกำหนดผลแน่นอนด้วย Pure Rust (เทียบตรง VISAI 6 กลุ่ม)
+
+เพื่อตัดปัญหาความเพี้ยนจากตัวแปลงข้อความภาษาไทยข้ามเวอร์ชัน Python เราพัฒนาตัวประเมิน **Thai ASR ด้วย Pure Rust (`std`-only, `#![forbid(unsafe_code)]`)** ที่สอดคล้องกับมาตรฐาน **VISAI × Paxa Labs Thai ASR Leaderboard** ครบทุกข้อ:
+
+1. **ถ่วงน้ำหนัก `6` กลุ่มและดัชนี `Core`:** คำนวณ `W-CER` จาก `close` (`25%`), `tvspeech` (`17.5%`), `gs2` (`17.5%`), `fleurs` (`15%`), `isan` (`15%`), และ `far` (`10%`) พร้อม `core = (read + video + meeting) / 3`
+2. **ตัวปรับมาตรฐานภาษาพูด/เขียน (Spoken/Written Normalizer):** ทำ Unicode NFC, แปลง `เเ -> แ`, `ํา -> ำ`, เลขไทย `๐-๙ -> 0-9`, ตัดสระลอยหลุดฐาน, จัดลำดับ `วรรณยุกต์ + สระบน/ล่าง -> สระ + วรรณยุกต์`, ลบเครื่องหมายซ้ำ, และขยายตัวเลขอ่านออกเสียงรวมถึง `ๆ` (`maiyamok`)
+3. **Levenshtein SDI DP แบบ `O(n)` และตัวจำแนกความพัง `4` โหมด:** รองรับหลายคำเฉลย (multi-reference) และตรวจจับ `empty`, `wrong_script` (`ref >= 80%` ไทย และ `hyp < 50%` ไทย), `runaway` (`hyp > 2 * ref + 10`), และ `truncated` (`!empty && ref >= 10 && hyp < ref / 2`)
+
+เมื่อนำไบนารีขนาด **`678 KB`** (`lto="fat"`, `codegen-units=1`, `panic="abort"`) มาตรวจสอบเทียบกับข้อมูลจริงของ **VISAI ฉบับ `2026-12-01` (`40` โมเดล, `3,220` ตัวอย่างคำทำนาย)** ใช้เวลารันครบทั้งหมดเพียง **`~0.58` วินาที**:
+
+| มิติการตรวจเทียบตรง (`VISAI 2026-12-01`) | ผลตรวจจริง | หมายเหตุและขอบเขต |
+|---|---|---|
+| **ความตรงกันของ Reference Normalization** | **`50 / 50` (`100.00%`)** | ตรงทุกตัวอักษร `100%` กับต้นแบบ VISAI |
+| **Uncut Hypothesis Normalization Match** | **`3,216 / 3,220` (`99.88%`)** | `3/4` จุดต่างมาจากสตริง runaway ที่ถูกตัดแสดงผลใน JSON |
+| **Edit Distance (`e`) Parity** | **`3,219 / 3,220` (`99.97%`)** | ตรงกับผล Levenshtein SDI ระดับอักขระของบอร์ด |
+| **ค่าคลาดเคลื่อน CER รายโมเดล (`40` รุ่น)** | **`0.0004%` เฉลี่ย / `0.0154%` สูงสุด** | ต่ำกว่าเพดานยอมรับ `±0.10%` ชัดเจน |
+| **ค่าคลาดเคลื่อน `W-CER` / `Core` สูงสุด** | **`0.0050%` W-CER / `0.0067%` Core** | ตรงกับค่าบนกระดานทั้ง `40` โมเดลภายใต้การปัดทศนิยม 2 ตำแหน่ง |
+
+---
+
+## 4. เกณฑ์ฐาน VISAI `2026-12-01`, วินัย `flags = []` และงานวิจัย Edge ASR ภาษา Rust
+
+ข้อมูลจริงจากกระดาน VISAI รอบ `2026-12-01` สะท้อนช่องว่างระหว่าง API เชิงพาณิชย์, โมเดล Open-Weight, และโมเดล Edge ขนาดเล็ก พร้อมตอกย้ำความสำคัญของป้าย **`flags = []` (Zero Train/Test Overlap)**:
+
+| อันดับ VISAI (`2026-12-01`) | โมเดล | ประเภท / ขนาด | `W-CER` | `Core` | `Far` | สถานะธง (`Overlap Audit`) |
+| :---: | :--- | :--- |---:|---:|---:|---|
+| **`#1`** | `microsoft/mai-transcribe-2` | Commercial API | **`13.00%`** | `10.56%` | `39.69%` | `flags = []` (Zero-Shot สะอาด) |
+| **`#14`** | **`typhoon-ai/typhoon-asr-qwen-1.7b-ctx`** | **Open (`1.7B`)** | **`19.32%`** | `15.47%` | `61.85%` | **`flags = []` (Open-Weight สะอาดอันดับ 1)** |
+| **`#22`** | `typhoon-ai/typhoon-whisper-large-v3` | Open (`1.55B`) | `21.40%` | `15.43%` | `84.50%` | `flags = []` (Zero-Shot สะอาด) |
+| **`#23`** | `typhoon-ai/typhoon-asr-edge` | Open (`33M`) | `22.60%` | `17.99%` | `73.77%` | `fleurs-train`, `isan-train`, `lotusdis-train` |
+
+- **วินัย Clean-Room `flags = []`:** ในกลุ่ม Open-Weight `typhoon-asr-qwen-1.7b-ctx` (`19.32%` W-CER) และ `typhoon-whisper-large-v3` (`21.40%` W-CER) ปลอดธงทับซ้อนชุดข้อมูลทดสอบ ขณะที่ `typhoon-asr-edge` (`33M`, `22.60%` W-CER) มีธง `fleurs-train`, `isan-train`, และ `lotusdis-train` กำกับไว้ชัดเจน การแยกกลุ่ม `flags = []` ช่วยป้องกันการรายงานผล Zero-Shot เกินจริง
+- **งานวิจัย Edge Thai ASR ออฟไลน์ด้วย Pure Rust (กำลังพัฒนา):** NoHuman Lab ใช้ตัวประเมิน VISAI ที่แก้ไขผลลัพธ์เองไม่ได้นี้เป็นด่านคุมภายนอกในการวิจัย Edge Thai ASR ขนาดกะทัดรัดด้วย Pure Rust (คุมทั้ง `flags = []`, การรักษาคำถิ่นอีสาน, และการคงคำทับศัพท์ภาษาอังกฤษ)
+
+---
+
+## 5. แกนความร่วมมือ Scoped Co-PoC ด้าน Thai AI (`/#collaborate`)
+
+แนวทางร่วมวิจัยภายใต้ [`/#collaborate`](https://nohumanlab.com/th/#collaborate) เชื่อมตรงสู่ `4` แกนหลักสำหรับทีมพัฒนาโมเดลภาษาไทยและสถาบันการเงิน:
+
+1. **Model Hygiene & Thai Eval (`01 // MODEL HYGIENE & THAI EVAL`):** ด่านตรวจ `.safetensors` แบบออฟไลน์ (`240.07 MiB` RSS บน `Typhoon 2.1`), การตรวจ `\p{M}` Tokenizer และตัวประเมิน Thai ASR 6 กลุ่ม (`<= 0.0050%` W-CER delta)
+2. **Zero-Trust Agent Verification (`02 // ZERO-TRUST & RED-TEAM`):** ตลับตรวจแบบ Fail-Closed ด้วย `Lean 4 (--trust=0)` (`github.com/nohumanlab/triple-kernel-lean4-tcb`) กันปัญหา False-Green ใน PoC
+3. **GPU Serving & MoE Kernels (`03 // SILICON & COMPUTE`):** เคอร์เนล `SM90` / `SM120` (`github.com/nohumanlab/hopper-nvfp4-moe-bench`, Upstream SGLang PRs `#55424`, `#55476`, `#55576`, `#55579`) และการตรวจจับ PTXAS Register Spill
+4. **Scoped Clean-Room Co-PoC `2–4` สัปดาห์ (`04 // SCOPED CO-POC`):** ทำงาน `3` ขั้น (`01 Align` คุยโจทย์ `15–20` นาที -> `02 Baseline` ใช้ **โมเดล Open-Weight สาธารณะหรือข้อมูลสังเคราะห์ล้วน ปลอด PII ลูกค้าและปลอดสิทธิ์ Production** -> `03 Verify & Handoff` ส่งมอบเครื่องมือ Pure-Rust พร้อม `SHA256SUMS`)
+
+พัฒนาภายใต้โครงสร้างแล็บ **`1 · 6 · 1`** (`1` มนุษย์ผู้ก่อตั้ง, `6` ผู้รับรู้ดิจิทัลเฉพาะทาง, `1` เครื่องจักรพิสูจน์ความจริง — ไม่รับจ้างจัดส่งคนทำงานหรือ SLA Production `24×7`) ติดต่อได้ที่ `hello@nohumanlab.com` (แจ้งช่องโหว่ตามมาตรฐาน RFC 9116: `security@nohumanlab.com`)
+
+---
+
+*วิจัยและพัฒนาโดย **NoHuman Lab** (`1 · 6 · 1` Architecture — กรุงเทพฯ, ประเทศไทย) · [github.com/nohumanlab](https://github.com/nohumanlab) · [`/#collaborate`](https://nohumanlab.com/th/#collaborate) · `hello@nohumanlab.com` · ดู [คลังแฟ้มวิจัยทั้งหมด](https://nohumanlab.com/th/posts/)*
+
+## วิธีอ้างอิงเอกสารวิจัย (NHL-TR-2026-07)
+
+```bibtex
+@techreport{nohumanlab2026typhoon_thai_ai_th,
+  author      = {{NoHuman Lab}},
+  title       = {{การพิสูจน์สุขอนามัยโทเคนไนเซอร์ Typhoon 2.1, ความตรงกันการประเมิน Thai ASR ระดับ VISAI และแนวทาง Scoped Co-PoC}},
+  institution = {{NoHuman Lab}},
+  address     = {Bangkok, Thailand},
+  type        = {Research Dossier},
+  number      = {NHL-TR-2026-07},
+  year        = {2026},
+  month       = dec,
+  language    = {th},
+  url         = {https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-th/}
+}
+```
+
+================================================================================
+SOURCE: https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-zh/ (zh-Hans)
+================================================================================
+
+<!-- Canonical: https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-zh/ | Language: zh-Hans | Updated: 2026-12-17 -->
+- **Organization:** NoHuman Lab (https://nohumanlab.com/)
+- **Canonical HTML:** https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-zh/
+- **Alternate Languages:** https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr/ (en) · https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-th/ (th)
+- **Published:** 2026-12-17
+- **Updated:** 2026-12-17
+
+# Typhoon 2.1 泰语词表合规审计、VISAI 确定性 ASR 对齐与受限联合 PoC 验证框架
+
+**作者：NoHuman Lab** · 2026 年 12 月 17 日 · [nohumanlab.com](https://nohumanlab.com/zh/) · [github.com/nohumanlab/cs-weight-forensics](https://github.com/nohumanlab/cs-weight-forensics) · [English (EN)](https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr/) · [ภาษาไทย (TH)](https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-th/) · [全部研究档案](https://nohumanlab.com/zh/posts/)
+
+*将泰语大语言模型与语音识别（ASR）系统部署到受监管的企业流程时，工程风险往往隐蔽于两个环节：词表因缺失组合标记类导致大量泰语整词在权重中“冻结”，以及语音评估结果随 Python 文本规范化脚本版本产生漂移。延续 [研究档案 #2026-05](https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics-zh/) 的跨文字发现，本专论对 **`scb10x/typhoon2.1-gemma3-4b`** 进行端到端权重与词表审计（`2,177 / 2,177` 泰语词元 `100.00%` 激活、零死行、全 10 种文字 `0.00%` 不可达），将其与对齐 **VISAI × Paxa Labs 泰语 ASR 排行榜（`2026-12-01`）** 的 **Pure-Rust (`std`-only) 确定性评估器**结合（横跨 `40` 个模型、`3,220` 条假设，最大 `W-CER` 偏差 `0.0050%`，`678 KB` 静态二进制耗时 `~0.58 s`），并阐述 [`/#collaborate`](https://nohumanlab.com/zh/#collaborate) 四大洁净室联合 PoC 合作轨道。*
+
+> **安全门控与严禁热修补原则（`$0.00` CPU 入库前校验）：** 严禁在未重新训练的情况下直接修改已发布检查点的 `tokenizer.json` 补入 `\p{M}`——强行解锁整词合并会将推理路由至未训练的 `cos >= 0.985` 共线死行。必须在预训练前完成词表可达性与 `.safetensors` 体检，并在语音评测中严格执行 `flags = []` 零训练集重叠纪律。
+
+---
+
+## 1. `Typhoon 2.1` 泰语分词器与权重健康度审计（`scb10x/typhoon2.1-gemma3-4b`）
+
+使用离线 Pure-Rust 工具 [`cs-weight-forensics`](https://github.com/nohumanlab/cs-weight-forensics)（`#![forbid(unsafe_code)]`、`O_NOFOLLOW | O_NONBLOCK`、`<= 16 MiB` 分片流式扫描）审计锁定提交 `449413dcc824`（`tokenizer.json` SHA-256 前缀 `a872e3bb510a751b`，`3.88B` 参数 / `7.76 GB` 权重）：
+
+- **SentencePiece Metaspace 全量可达：** 在 `262,145` 词表与 `514,906` 条 `pair_array` 合并规则下，**全部 `2,177 / 2,177`（`100.00%`）泰语词元均直接可达且处于激活状态**（`0` 正则截断、`0` 残缺 UTF-8、`0` 个 `cos >= 0.985` 死行）。
+- **跨 10 种非拉丁与 CJK 文字零盲区：** `Typhoon 2.1` 在全部 10 组非拉丁和 CJK 文字测试中实现 **`0.00%` 不可达率**。
+- **泰语标准句压缩效率（Fertility）：** 针对 `60` 字符标准泰语句，`Typhoon 2.1` 仅输出 **`15` 个词元（`1.07` 词元/词）**，完整保留高频整词（`"ที่"` -> `ID 5332`、`"เป็น"` -> `ID 15319`、`"ไม่"` -> `ID 18351`）。
+- **入库前安全与极低内存占用：** 对 `7.76 GB` 权重执行结构与数值异常扫描的峰值 RSS 仅 **`240.07 MiB`**，检出 **`0` 项入库前安全异常**（零 Pickle 风险、零 `NaN`/`Inf`）。
+
+---
+
+## 2. `\p{M}` 盲区对照与“严禁热修补”安全边界
+
+将 `Typhoon 2.1` 与四款共享 `151,936` 行 Qwen 词表的模型（`Qwen2.5-3B-Instruct`、`Qwen3-4B`、`SeaLLMs-v3-1.5B-Chat`、`DeepSeek-R1-Distill-Qwen-1.5B`）对照（完整 14 模型跨文字推导见 [研究档案 #2026-05](https://nohumanlab.com/posts/2026-12-16-pm-blind-spot-weight-forensics-zh/)）：
+
+| `.safetensors` 审计检查点 | 分词器谱系 | 泰语词元 | 激活 (`cos < 0.985`) | 死行坍缩 (`cos >= 0.985`) | `\p{M}` 截断 | 泰语句子分词数 |
+|---|---|---:|---:|---:|---:|---|
+| **`scb10x/typhoon2.1-gemma3-4b`** | **SentencePiece Metaspace** | **2,177** | **2,177 (`100.00%`)** | **0** | **0 (`0.00%`)** | **15 词元 (`1.07`/词)** |
+| `Qwen/Qwen2.5-3B-Instruct` | `cl100k_blind` (`\p{L}+`) | 2,571 | 992 | 1,579 | 1,578 (`61.38%`) | 26 -> 12 (`-53.85%` 模拟) |
+| `Qwen/Qwen3-4B` | `cl100k_blind` (`\p{L}+`) | 2,571 | 992 | 1,579 | 1,578 (`61.38%`) | 26 -> 12 (`-53.85%` 模拟) |
+| `SeaLLMs/SeaLLMs-v3-1.5B-Chat` | `cl100k_blind` (`\p{L}+`) | 2,571 | 986 | 1,585 | 1,578 (`61.38%`) | 26 -> 12 (`-53.85%` 模拟) |
+| `deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B` | `cl100k_blind` (`\p{L}+`) | 2,571 | 957 | 1,614 | 1,578 (`61.38%`) | 26 -> 12 (`-53.85%` 模拟) |
+
+由于 `cl100k` 预分词正则仅匹配 `\p{L}+` 而缺失 `\p{M}` 组合标记，`"ที่"`（`U+0E17 U+0E35 U+0E48`）、`"เป็น"` 与 `"ไม่"` 在进入 BPE 合并前即被截断（`["ท", "ี่"]` -> `[35884, 47171]`）。即便面向东南亚语料继续微调（如 `SeaLLMs-v3`，仍余 `1,585` 个死行），梯度也无法触及被阻断的整词行（`ID 123828`、`124027`、`124033`）。反事实 `--simulate-pm-fix` 证实修正 `\p{M}` 可在词表不变下将泰语句压缩 **`-53.85%`**（`26 -> 12` 词元），但仅能作为**预训练准入门控**而非热修补方案。
+
+---
+
+## 3. Pure-Rust 确定性泰语 ASR 评估（VISAI 6 组完全对齐）
+
+为消除 Python 文本规范化与依赖漂移，我们以 **Pure-Rust (`std`-only、`#![forbid(unsafe_code)]`)** 实现对齐 **VISAI × Paxa Labs 泰语 ASR 排行榜** 的确定性评测引擎：
+
+1. **6 组权重与 `Core` 指标：** 按 `close`（`25%`）、`tvspeech`（`17.5%`）、`gs2`（`17.5%`）、`fleurs`（`15%`）、`isan`（`15%`）、`far`（`10%`）加权计算 `W-CER`，并输出 `core = (read + video + meeting) / 3`。
+2. **口语/书面语泰语规范化器：** 执行 Unicode NFC、`เเ -> แ`、`ํา -> ำ`、泰文数字 `๐-๙ -> 0-9` 折叠、孤立组合标记剥离、声调与元音顺序重排、重复标记去重及口语数字/`ๆ`（`maiyamok`）展开。
+3. **`O(n)` 字符级 Levenshtein SDI 与 4 类失效分类器：** 支持多参考答案最小编辑距离匹配，并精确标注 `empty`、`wrong_script`（`ref >= 80%` 泰语字符且 `hyp < 50%`）、`runaway`（`hyp > 2 * ref + 10`）与 `truncated`（`!empty && ref >= 10 && hyp < ref / 2`）。
+
+编译后的 **`678 KB` 静态二进制**（`lto="fat"`、`codegen-units=1`、`panic="abort"`）在 **`~0.58 s`** 内完成 **`2026-12-01` VISAI 快照（`40` 个模型、`3,220` 条假设）** 的全量校验：
+
+| 对齐维度（`VISAI 2026-12-01`） | 实测对齐结果 | 说明 |
+|---|---|---|
+| **Reference 规范化精确一致率** | **`50 / 50`（`100.00%`）** | 抽样参考文本与 VISAI 完全逐字匹配 |
+| **未截断假设规范化一致率** | **`3,216 / 3,220`（`99.88%`）** | 其余 `3/4` 差异来自 JSON 展示截断的超长重复串 |
+| **编辑距离（`e`）精确一致率** | **`3,219 / 3,220`（`99.97%`）** | `O(n)` Levenshtein SDI DP 与官方统计高度对齐 |
+| **单模型 CER 偏差（`40` 模型）** | **均值 `0.0004%` / 最大 `0.0154%`** | 远优于 `±0.10%` 工程容差 |
+| **榜单 `W-CER` / `Core` 最大偏差** | **`0.0050%` W-CER / `0.0067%` Core** | 全榜单 `40` 模型在两位小数精度内完全一致 |
+
+---
+
+## 4. VISAI `2026-12-01` 基线格局、`flags = []` 洁净纪律与离线 Edge ASR 研发
+
+`2026-12-01` VISAI 榜单数据清晰呈现了商业 API、开源大模型与端侧小模型之间的精度差距，也凸显了 **`flags = []`（零训练集重叠）** 的重要性：
+
+| VISAI 排名（`2026-12-01`） | 模型 | 类型 / 参数 | `W-CER` | `Core` | `Far` | 重叠审计标记（`flags`） |
+| :---: | :--- | :--- |---:|---:|---:|---|
+| **`#1`** | `microsoft/mai-transcribe-2` | 商业 API | **`13.00%`** | `10.56%` | `39.69%` | `flags = []`（零样本洁净） |
+| **`#14`** | **`typhoon-ai/typhoon-asr-qwen-1.7b-ctx`** | **开源（`1.7B`）** | **`19.32%`** | `15.47%` | `61.85%` | **`flags = []`（最佳洁净开源模型）** |
+| **`#22`** | `typhoon-ai/typhoon-whisper-large-v3` | 开源（`1.55B`） | `21.40%` | `15.43%` | `84.50%` | `flags = []`（零样本洁净） |
+| **`#23`** | `typhoon-ai/typhoon-asr-edge` | 开源（`33M`） | `22.60%` | `17.99%` | `73.77%` | `fleurs-train`、`isan-train`、`lotusdis-train` |
+
+- **严格区分 `flags = []` 与域内微调：** 开源序列中，`typhoon-asr-qwen-1.7b-ctx`（`19.32%` W-CER）与 `typhoon-whisper-large-v3`（`21.40%` W-CER）保持零测试集重叠；而 `typhoon-asr-edge`（`33M`、`22.60%` W-CER）明确标注了 `fleurs-train`、`isan-train` 与 `lotusdis-train`。公开对比时严禁混淆两类基线。
+- **Pure-Rust 离线端侧泰语 ASR 持续研发：** 依托上述外部确定性 VISAI 门控，NoHuman Lab 正推进低延迟、全离线 Pure-Rust Edge 泰语 ASR 研发（坚持 `flags = []` 洁净评测、伊桑方言词元保留与英泰混读召回）。
+
+---
+
+## 5. 泰语 AI 限时联合 PoC 合作轨道（`/#collaborate`）
+
+面向泰语基座模型研发团队与金融机构，[`/#collaborate`](https://nohumanlab.com/zh/#collaborate) 提供四条边界清晰的协作轨道：
+
+1. **模型供应链安全与泰语评估（`01 // MODEL HYGIENE & THAI EVAL`）：** 离线 Pure-Rust `.safetensors` 入库前安全扫描（`Typhoon 2.1` 峰值 RSS `240.07 MiB`）、`\p{M}` 词表可达性审计及 6 组泰语 ASR 确定性基准测试（最大 W-CER 偏差 `0.0050%`）。
+2. **零信任智能体验证与红队审计（`02 // ZERO-TRUST & RED-TEAM`）：** 基于 `Lean 4 (--trust=0)` 的 Fail-Closed 验证卡匣（`github.com/nohumanlab/triple-kernel-lean4-tcb`），彻底阻断 PoC 虚假绿灯。
+3. **GPU 推理算子与算力支持（`03 // SILICON & COMPUTE`）：** Hopper（`SM90`）/ Blackwell（`SM120`）算子调优（`github.com/nohumanlab/hopper-nvfp4-moe-bench` 与上游 SGLang PR `#55424`、`#55476`、`#55576`、`#55579`）及 PTXAS 零溢出审计。
+4. **2–4 周洁净室联合 PoC（`04 // SCOPED CO-POC`）：** 三步流程（`01 Align` 15–20 分钟对齐 + 1 页边界说明 -> `02 Baseline` **严格仅限公开权重或合成测试样本、零客户 PII 与零生产凭证** -> `03 Verify & Handoff` 交付 Pure-Rust 工具与确定性 `SHA256SUMS` 校验回执）。
+
+坚持 **`1 · 6 · 1`** 精干实验室拓扑（1 位人类首席架构师、6 位数字心智、1 座分权现实引擎——不提供驻场人力外包或 24×7 企业级生产运维 SLA）。科研与联合 PoC 请联络 `hello@nohumanlab.com`（安全披露请联络 `security@nohumanlab.com`）。
+
+---
+
+*由 **NoHuman Lab** 构建（`1 · 6 · 1` 架构 — 泰国曼谷）· [github.com/nohumanlab](https://github.com/nohumanlab) · [`/#collaborate`](https://nohumanlab.com/zh/#collaborate) · `hello@nohumanlab.com` · 浏览 [全部研究档案](https://nohumanlab.com/zh/posts/)*
+
+## 如何引用本技术报告 (NHL-TR-2026-07)
+
+```bibtex
+@techreport{nohumanlab2026typhoon_thai_ai_zh,
+  author      = {{NoHuman Lab}},
+  title       = {{Typhoon 2.1 泰语词表合规审计、VISAI 确定性 ASR 对齐与受限联合 PoC 验证框架}},
+  institution = {{NoHuman Lab}},
+  address     = {Bangkok, Thailand},
+  type        = {Research Dossier},
+  number      = {NHL-TR-2026-07},
+  year        = {2026},
+  month       = dec,
+  language    = {zh},
+  url         = {https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-zh/}
+}
+```
 
 ================================================================================
 SOURCE: https://nohumanlab.com/posts/2026-12-17-cs-eureka-anti-false-discovery-repurposing/ (en)

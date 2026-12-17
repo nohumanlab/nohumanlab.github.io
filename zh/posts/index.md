@@ -8,7 +8,15 @@
 
 > NoHuman Lab 裸金属 GPU 算子专论、分权拦截复盘与形式化验证研究合集，附带纯净 Markdown 镜像与 SHA-256 校验。
 
-## 已发布研究档案（共 6 篇）
+## 已发布研究档案（共 7 篇）
+
+### #2026-07 · Typhoon 2.1 泰语词表合规审计、VISAI 确定性 ASR 对齐与受限联合 PoC 验证框架 (2026-12-17)
+
+- **HTML:** https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-zh/
+- **Markdown:** https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-zh/index.md
+- **English (EN):** https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr/
+- **ภาษาไทย (TH):** https://nohumanlab.com/posts/2026-12-17-typhoon21-thai-ai-verification-and-asr-th/
+- **摘要：** 端到端审计 scb10x/typhoon2.1-gemma3-4b（2,177/2,177 泰语词元 100% 激活、零死行、全 10 种文字 0.00% 不可达对比 Qwen \p{M} 截断）、Pure-Rust VISAI 泰语 ASR 对齐（40 模型、W-CER 最大偏差 0.0050%、~0.58 s）与四大洁净室 Co-PoC 轨道。
 
 ### #2026-06 · 预注册五门控防伪发现药物重定位与孟德尔罕见病 3D 结构精修（IN-SILICO ONLY） (2026-12-17)
 
