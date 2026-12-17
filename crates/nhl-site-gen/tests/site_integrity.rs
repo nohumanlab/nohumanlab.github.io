@@ -394,8 +394,14 @@ fn test_02_internal_links_hreflang_zero_inline_and_toc() -> TestResult {
                 assert!(txt.contains("thai-asr-visai-parity-eval.svg\" width=\"820\" height=\"340\""));
                 assert!(txt.contains("<blockquote class=\"chronicle-quote\">"));
             } else if rel_posix.contains("sea-thai-llm-tokenizer-index-2026") {
-                assert!(txt.contains("sea-tokenizer-thai-reachability-index.svg\" width=\"820\" height=\"360\""));
-                assert!(txt.contains("sea-tokenizer-cross-script-audit.svg\" width=\"820\" height=\"360\""));
+                for svg_ref in [
+                    "class=\"svg-light\" src=\"/assets/sea-tokenizer-thai-reachability-index.svg\" width=\"820\" height=\"360\"",
+                    "class=\"svg-dark\" src=\"/assets/sea-tokenizer-thai-reachability-index-dark.svg\" width=\"820\" height=\"360\"",
+                    "class=\"svg-light\" src=\"/assets/sea-tokenizer-cross-script-audit.svg\" width=\"820\" height=\"360\"",
+                    "class=\"svg-dark\" src=\"/assets/sea-tokenizer-cross-script-audit-dark.svg\" width=\"820\" height=\"360\"",
+                ] {
+                    assert!(txt.contains(svg_ref), "Missing SVG parity ref {svg_ref} in {rel_posix}");
+                }
                 assert!(txt.contains("<blockquote class=\"chronicle-quote\">"));
             }
         }
